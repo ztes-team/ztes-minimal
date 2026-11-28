@@ -5,6 +5,8 @@ for Interacting Binary Relations* (https://doi.org/10.20944/preprints202608.1545
 
 ## 0.1.3 (2026-11-28)
 
+Archived release: https://doi.org/10.5281/zenodo.24634452.
+
 The code of Z₀ and the ten examples of the paper are unchanged: their records are the same, event
 for event (`tests/test_records.py`).
 
