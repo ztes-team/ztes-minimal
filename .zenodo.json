@@ -12,7 +12,7 @@
   ],
   "keywords": ["execution calculus", "binary relations", "append-only record", "replay", "admission"],
   "related_identifiers": [
-    {"identifier": "10.20944/preprints202608.1545.v4", "relation": "isSupplementTo", "resource_type": "publication-preprint"},
+    {"identifier": "10.5281/zenodo.24665076", "relation": "isSupplementTo", "resource_type": "publication-preprint"},
     {"identifier": "10.3390/systems14050547", "relation": "isDerivedFrom", "resource_type": "publication-article"}
   ]
 }

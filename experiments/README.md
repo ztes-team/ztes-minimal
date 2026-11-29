@@ -1,8 +1,8 @@
 # Experiments: control as interacting relations
 
 Seven small experiments, each answering one question about the calculus of the base paper, *A
-Calculus of Execution for Interacting Binary Relations* (version 4,
-https://doi.org/10.20944/preprints202608.1545.v4). They show loops, recursion and decomposition
+Calculus of Execution for Interacting Binary Relations* (version 6,
+https://doi.org/10.5281/zenodo.24665076). They show loops, recursion and decomposition
 executed as relations that read each other through one record, what this gives without any added
 mechanism, the self-similar structure that a recursion leaves in the record, and the four ways an
 execution can end. Every experiment is a set of specifications, like the [examples](../examples/README.md);

@@ -3,7 +3,7 @@
 *This page explains why and how an abstraction can propose specifications during execution. How to
 write such a system: [writing-a-system.md](writing-a-system.md#specifications-carried-by-a-candidate).
 The history of the change is in [`CHANGELOG.md`](../CHANGELOG.md). Section and theorem numbers refer
-to version 4 of the base paper.*
+to version 6 of the base paper.*
 
 ## 1. What it is
 

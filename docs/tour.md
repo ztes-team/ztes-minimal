@@ -1,7 +1,7 @@
 # A tour of the package
 
 For a reader of the paper who wants to see the calculus run. Section, theorem and table numbers
-refer to version 4 of the base paper; [`glossary.md`](glossary.md) gives the terms of the paper next
+refer to version 6 of the base paper; [`glossary.md`](glossary.md) gives the terms of the paper next
 to those printed here (the paper calls the local outcome Not Yet *Pending*), and
 [`REPRODUCING.md`](../REPRODUCING.md) lists every result of the paper with its command. It takes four stops: one invocation
 followed from start to finish, the map from the paper to the code, the examples in order, and what

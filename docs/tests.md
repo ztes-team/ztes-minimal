@@ -5,7 +5,7 @@ page lists the main tests of the model, the substrate and the tooling and what e
 tests of the examples are listed in
 [`examples/README.md`](../examples/README.md#tests-of-the-examples), and
 [`REPRODUCING.md`](../REPRODUCING.md) names the test behind each result of the paper.
-Section, theorem and table numbers refer to version 4 of the base paper.
+Section, theorem and table numbers refer to version 6 of the base paper.
 
 | Test | What it shows |
 |---|---|

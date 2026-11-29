@@ -1,7 +1,15 @@
 # Changelog
 
-Section, theorem and table numbers refer to version 4 of the base paper, *A Calculus of Execution
-for Interacting Binary Relations* (https://doi.org/10.20944/preprints202608.1545.v4).
+Section, theorem and table numbers refer to version 6 of the base paper, *A Calculus of Execution
+for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
+
+## Unreleased
+
+* The base paper is cited by its preprint on Zenodo, version 6
+  (https://doi.org/10.5281/zenodo.24665076), in place of version 4 on Preprints.org, whose DOI is
+  not yet active. Section, theorem and table numbers are the same. Changed in the README,
+  REPRODUCING, `CITATION.cff`, `.zenodo.json`, the documents in `docs`, the examples and
+  experiments indexes and `ztes/__init__.py`.
 
 ## 0.1.3 (2026-11-28)
 

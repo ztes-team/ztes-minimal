@@ -2,8 +2,8 @@
 
 This page lists every result of the base paper that comes from this repository. For each it gives
 the command that produces it, what the command prints, and the test that checks it. Section, table
-and theorem numbers refer to version 4 of the base paper, *A Calculus of Execution for Interacting
-Binary Relations* (Preprints 2026, 2026081545, https://doi.org/10.20944/preprints202608.1545.v4).
+and theorem numbers refer to version 6 of the base paper, *A Calculus of Execution for Interacting
+Binary Relations* (Zenodo 2026, https://doi.org/10.5281/zenodo.24665076).
 The examples of the companion paper, *Observable, Governable, Cooperative: Execution Analytics and
 Adaptive Heuristic Agents in the OEE Calculus*, are reproduced in
 [oee-heuristic-agents](https://github.com/ztes-team/oee-heuristic-agents/blob/main/REPRODUCING.md).

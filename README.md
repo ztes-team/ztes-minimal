@@ -3,8 +3,8 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24416119.svg)](https://doi.org/10.5281/zenodo.24416119)
 
 A minimal executable substrate for the calculus in *A Calculus of Execution for Interacting Binary
-Relations* (Škarić, Ivanović, M. Radenković, Prokhorov, Labus, B. Radenković) [2], version 4 of the
-preprint, https://doi.org/10.20944/preprints202608.1545.v4. The heuristic agents of the companion
+Relations* (Škarić, Ivanović, M. Radenković, Prokhorov, Labus, B. Radenković) [2], version 6 of the
+preprint on Zenodo, https://doi.org/10.5281/zenodo.24665076. The heuristic agents of the companion
 paper [4] run on the same substrate in
 [oee-heuristic-agents](https://github.com/ztes-team/oee-heuristic-agents).
 
@@ -34,7 +34,7 @@ purpose: it shows the ideas of the paper, not every case.
 
 **The two papers.** This repository is the executable supplement of two papers. The base paper [2]
 defines the calculus. Its Section 8 and Table 8 describe the worked examples. Every section,
-theorem, corollary and table number in this repository refers to version 4 of [2]. The companion
+theorem, corollary and table number in this repository refers to version 6 of [2]. The companion
 paper [4], *Observable, Governable, Cooperative: Execution Analytics and Adaptive Heuristic Agents in
 the OEE Calculus*, studies heuristic agents executed by this substrate; its
 examples are in oee-heuristic-agents, and the execution indicators (KPI) described below are the
@@ -619,15 +619,15 @@ re-derives each candidate (§8.8).
    Society Colloquium Publications, Vol. 41; American Mathematical Society: Providence, RI, 1987.
    https://doi.org/10.1090/coll/041
 2. Škarić, M.; Ivanović, A.; Radenković, M.; Prokhorov, S.; Labus, A.; Radenković, B. *A Calculus of
-   Execution for Interacting Binary Relations*. Preprints **2026**, 2026081545 (version 4).
-   https://doi.org/10.20944/preprints202608.1545.v4
+   Execution for Interacting Binary Relations*. Preprint, version 6. Zenodo **2026**.
+   https://doi.org/10.5281/zenodo.24665076
 3. Ivanović, A.; Radenković, M.; Prokhorov, S.; Labus, A.; Radenković, B. Zero Tier Execution
    Substrate for Evolutionary Software Systems. *Systems* **2026**, 14, 547.
    https://doi.org/10.3390/systems14050547
 4. Radenković, M.; Prokhorov, S.; Labus, A.; Radenković, B. *Observable, Governable, Cooperative:
    Execution Analytics and Adaptive Heuristic Agents in the OEE Calculus*. Manuscript, 2026.
 
-Section, theorem, corollary and table numbers in this repository refer to version 4 of [2].
+Section, theorem, corollary and table numbers in this repository refer to version 6 of [2].
 
 ## Authorship
 

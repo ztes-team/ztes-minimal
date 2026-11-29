@@ -64,7 +64,7 @@ references:
     volume: 14
     start: 547
     doi: "10.3390/systems14050547"
-  - type: article
+  - type: generic
     title: "A Calculus of Execution for Interacting Binary Relations"
     authors:
       - {family-names: "Škarić", given-names: "Milan"}
@@ -73,9 +73,10 @@ references:
       - {family-names: "Prokhorov", given-names: "Sergei"}
       - {family-names: "Labus", given-names: "Aleksandra"}
       - {family-names: "Radenković", given-names: "Božidar"}
-    journal: "Preprints"
+    publisher: {name: "Zenodo"}
     year: 2026
-    doi: "10.20944/preprints202608.1545.v4"
+    version: "6"
+    doi: "10.5281/zenodo.24665076"
   - type: unpublished
     title: "Observable, Governable, Cooperative: Execution Analytics and Adaptive Heuristic Agents in the OEE Calculus"
     authors:

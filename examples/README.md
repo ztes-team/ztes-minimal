@@ -1,7 +1,7 @@
 # Examples
 
 Ten systems, the executable counterparts of the examples in the base paper *A Calculus of
-Execution for Interacting Binary Relations* (version 4, https://doi.org/10.20944/preprints202608.1545.v4),
+Execution for Interacting Binary Relations* (version 6, https://doi.org/10.5281/zenodo.24665076),
 Section 8 and Table 8. Seven come from its worked examples; two (`aco`, `aco-draw`) apply the same
 method to a heuristic, and `aco` is also the colony of the eight defective mechanisms of Table 5.
 The tenth, `agent`, executes the conjunctive system criterion of §9.2 (Definition 14), with ethics,
