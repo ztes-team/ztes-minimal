@@ -1,4 +1,4 @@
-"""A stand-in for a language model: an OpenAI-compatible chat endpoint with four answers written by hand.
+"""A stand-in for a language model: an OpenAI-compatible chat endpoint with six answers written by hand.
 
 It is not a language model and says so in every answer (the field "model"). It lets llm-tour run
 without a provider and with a known end, for the tests and for a first look:
@@ -18,10 +18,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 MODEL = "stand-in: answers written by hand for the tests, not a language model"
 ANSWERS = {
-    1: "The tour [0, 3, 1, 4, 2, 5] reaches every city within its window.",
-    2: "[0, 1, 2, 3, 4, 5]",
-    3: "I cannot find a tour that meets every window.",
-    4: "```json\n[0, 1, 3, 5, 4, 2]\n```",
+    1: "The tour [0, 4, 5, 6, 3, 1, 2, 7] meets every window.",
+    2: "[0, 4, 6, 5, 1, 7, 3, 2]",
+    3: "Shorter: [0, 4, 1, 6, 5, 3, 7, 2]",
+    4: "I could not find a shorter feasible tour.",
+    5: "[0, 4, 5, 6, 1, 3, 7, 2]",
+    6: "```json\n[0, 4, 6, 5, 1, 3, 7, 2]\n```",
 }
 
 

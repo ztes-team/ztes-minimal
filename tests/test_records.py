@@ -34,7 +34,7 @@ PINNED = {                      # example: (events, digest of the record)
     "computability/structural-memoization/thread/scaling-pruned": (89,  "b5bf4d7115548bc2"),   # added in 0.1.3
     "dedekind-cut":    (26,  "cb2a10ba074ba456"),
     "factorization":   (27,  "7412db70b15c9f13"),
-    "llm-tour":        (20,  "14aa142f3cd5ada7"),   # added after 0.1.3: a language model as an external service (the stand-in of conftest)
+    "llm-tour":        (24,  "9e5fafcc33ec6657"),   # added after 0.1.3: a language model as an external service (the stand-in of conftest)
     "payment":         (21,  "93eab31cd4750c1f"),
     "physics/absorbing-walk/bright":    (52,  "eb2877635c0da683"),   # added in 0.1.3
     "physics/absorbing-walk/dark":      (53,  "0ebb500a5a75349b"),   # added in 0.1.3

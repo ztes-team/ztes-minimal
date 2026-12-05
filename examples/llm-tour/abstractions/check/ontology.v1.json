@@ -1,10 +1,15 @@
 {
-  "note": "[ω] the verdict on the next recorded answer: the walk it writes, and whether that walk is a feasible tour",
-  "inputs": {"context": ["k", "ans"]},
+  "note": "[ω] the verdict on the next recorded answer: the walk it writes, whether that walk is a feasible tour, and if not, why",
+  "inputs": {
+    "context": [
+      "k",
+      "ans"
+    ]
+  },
   "returns": "Check",
   "body": {
     "walk": "parse_walk(ans['output']['content'])",
     "verdict": "evaluate(walk, D, A, B, PAIRS)",
-    "result": "{'call': ans['call'], 'walk': walk, 'feasible': verdict[0], 'length': verdict[1]}"
+    "result": "{'call': ans['call'], 'walk': walk, 'feasible': verdict[0], 'length': verdict[1], 'reason': verdict[2]}"
   }
 }

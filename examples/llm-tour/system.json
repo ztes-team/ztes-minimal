@@ -1,6 +1,6 @@
 {
   "system": "llm-tour",
-  "title": "A language model, called as an external service, proposes tours from what the record holds; the criterion admits only feasible ones, and replay reads the answers in C",
+  "title": "A language model, called as an external service, proposes tours with feedback from the record; the criterion admits only feasible ones, and replay reads the answers in C",
   "abstractions": [
     "ask",
     "check",
@@ -27,7 +27,8 @@
           "list": "integer"
         },
         "feasible": "boolean",
-        "length": "integer"
+        "length": "integer",
+        "reason": "text"
       }
     },
     "Tour": {
@@ -42,81 +43,117 @@
   },
   "constants": {
     "SYSTEM": "You solve small routing problems exactly as stated. Answer with one tour as a JSON list of city numbers and nothing else.",
-    "REQUEST": "Six cities, numbered 0 to 5. A tour starts at city 0 at time 0, visits every other city once and returns to city 0. Travelling from city i to city j takes D[i][j]. Service at city j starts at the arrival or, if the tour arrives early, at A[j]; a city reached after B[j] is late, and a late tour is infeasible. The tour must be back at city 0 by B[0]. A pair [p, q] in PAIRS requires p to be visited before q. Give the shortest feasible tour you can find, as a JSON list that starts with 0, for example [0, 1, 2, 3, 4, 5]. Data: {\"D\": [[0, 30, 19, 35, 51, 13], [14, 0, 44, 16, 33, 47], [13, 42, 0, 23, 12, 15], [37, 36, 14, 0, 25, 15], [45, 37, 13, 46, 0, 17], [24, 50, 50, 47, 13, 0]], \"A\": [0, 31, 77, 0, 64, 92], \"B\": [400, 111, 157, 75, 144, 172], \"PAIRS\": [[3, 2]]}",
+    "REQUEST": "Eight cities, numbered 0 to 7. A tour starts at city 0 at time 0, visits every other city once and returns to city 0. Travelling from city i to city j takes D[i][j]. Service at city j starts at the arrival or, if the tour arrives early, at A[j]; a city reached after B[j] is late, and a late tour is infeasible. The tour must be back at city 0 by B[0]. A pair [p, q] in PAIRS requires p to be visited before q. Give the shortest feasible tour you can find, as a JSON list that starts with 0, for example [0, 1, 2, 3, 4, 5, 6, 7]. Data: {\"D\": [[0, 39, 10, 20, 8, 51, 37, 23], [36, 0, 43, 22, 32, 23, 22, 24], [15, 42, 0, 29, 18, 60, 40, 35], [24, 25, 29, 0, 17, 42, 33, 5], [11, 30, 14, 19, 0, 47, 35, 22], [54, 20, 58, 44, 46, 0, 24, 43], [35, 21, 43, 35, 35, 20, 0, 36], [25, 24, 33, 6, 22, 44, 32, 0]], \"A\": [0, 104, 152, 91, 0, 45, 51, 190], \"B\": [276, 181, 223, 144, 34, 98, 115, 257], \"PAIRS\": [[5, 1]]}",
     "D": [
       [
         0,
-        30,
-        19,
-        35,
+        39,
+        10,
+        20,
+        8,
         51,
-        13
+        37,
+        23
       ],
       [
-        14,
+        36,
         0,
-        44,
-        16,
-        33,
-        47
+        43,
+        22,
+        32,
+        23,
+        22,
+        24
       ],
       [
-        13,
+        15,
         42,
         0,
-        23,
-        12,
-        15
-      ],
-      [
-        37,
-        36,
-        14,
-        0,
-        25,
-        15
-      ],
-      [
-        45,
-        37,
-        13,
-        46,
-        0,
-        17
+        29,
+        18,
+        60,
+        40,
+        35
       ],
       [
         24,
-        50,
-        50,
+        25,
+        29,
+        0,
+        17,
+        42,
+        33,
+        5
+      ],
+      [
+        11,
+        30,
+        14,
+        19,
+        0,
         47,
-        13,
+        35,
+        22
+      ],
+      [
+        54,
+        20,
+        58,
+        44,
+        46,
+        0,
+        24,
+        43
+      ],
+      [
+        35,
+        21,
+        43,
+        35,
+        35,
+        20,
+        0,
+        36
+      ],
+      [
+        25,
+        24,
+        33,
+        6,
+        22,
+        44,
+        32,
         0
       ]
     ],
     "A": [
       0,
-      31,
-      77,
+      104,
+      152,
+      91,
       0,
-      64,
-      92
+      45,
+      51,
+      190
     ],
     "B": [
-      400,
-      111,
-      157,
-      75,
+      276,
+      181,
+      223,
       144,
-      172
+      34,
+      98,
+      115,
+      257
     ],
     "PAIRS": [
       [
-        3,
-        2
+        5,
+        1
       ]
     ],
-    "CALLS": 4,
-    "OPT": 100
+    "CALLS": 6,
+    "OPT": 158
   },
   "bindings": {
     "asked": {
@@ -167,7 +204,7 @@
     }
   ],
   "expect": {
-    "events": 20,
+    "events": 24,
     "states": {
       "ask": "wait",
       "check": "wait",
@@ -179,46 +216,88 @@
           "call": 1,
           "walk": [
             0,
+            4,
+            5,
+            6,
             3,
             1,
-            4,
             2,
-            5
+            7
           ],
           "feasible": true,
-          "length": 156
+          "length": 242,
+          "reason": ""
         },
         {
           "call": 2,
           "walk": [
             0,
-            1,
-            2,
-            3,
             4,
-            5
+            6,
+            5,
+            1,
+            7,
+            3,
+            2
           ],
           "feasible": false,
-          "length": -1
+          "length": -1,
+          "reason": "it reaches city 3 at time 196, after its window closes at 144"
         },
         {
           "call": 3,
-          "walk": [],
+          "walk": [
+            0,
+            4,
+            1,
+            6,
+            5,
+            3,
+            7,
+            2
+          ],
           "feasible": false,
-          "length": -1
+          "length": -1,
+          "reason": "city 1 is visited before city 5"
         },
         {
           "call": 4,
+          "walk": [],
+          "feasible": false,
+          "length": -1,
+          "reason": "no tour was given"
+        },
+        {
+          "call": 5,
           "walk": [
             0,
+            4,
+            5,
+            6,
             1,
             3,
-            5,
-            4,
+            7,
             2
           ],
           "feasible": true,
-          "length": 100
+          "length": 175,
+          "reason": ""
+        },
+        {
+          "call": 6,
+          "walk": [
+            0,
+            4,
+            6,
+            5,
+            1,
+            3,
+            7,
+            2
+          ],
+          "feasible": true,
+          "length": 158,
+          "reason": ""
         }
       ],
       "best": [
@@ -226,25 +305,29 @@
           "call": 1,
           "walk": [
             0,
+            4,
+            5,
+            6,
             3,
             1,
-            4,
             2,
-            5
+            7
           ],
-          "length": 156
+          "length": 242
         },
         {
-          "call": 4,
+          "call": 6,
           "walk": [
             0,
+            4,
+            6,
+            5,
             1,
             3,
-            5,
-            4,
+            7,
             2
           ],
-          "length": 100
+          "length": 158
         }
       ]
     },
@@ -256,52 +339,94 @@
             "call": 1,
             "walk": [
               0,
+              4,
+              5,
+              6,
               3,
               1,
-              4,
               2,
-              5
+              7
             ],
             "feasible": true,
-            "length": 156
+            "length": 242,
+            "reason": ""
           },
           {
             "call": 2,
             "walk": [
               0,
-              1,
-              2,
-              3,
               4,
-              5
+              6,
+              5,
+              1,
+              7,
+              3,
+              2
             ],
             "feasible": false,
-            "length": -1
+            "length": -1,
+            "reason": "it reaches city 3 at time 196, after its window closes at 144"
           },
           {
             "call": 3,
-            "walk": [],
+            "walk": [
+              0,
+              4,
+              1,
+              6,
+              5,
+              3,
+              7,
+              2
+            ],
             "feasible": false,
-            "length": -1
+            "length": -1,
+            "reason": "city 1 is visited before city 5"
           },
           {
             "call": 4,
+            "walk": [],
+            "feasible": false,
+            "length": -1,
+            "reason": "no tour was given"
+          },
+          {
+            "call": 5,
             "walk": [
               0,
+              4,
+              5,
+              6,
               1,
               3,
-              5,
-              4,
+              7,
               2
             ],
             "feasible": true,
-            "length": 100
+            "length": 175,
+            "reason": ""
+          },
+          {
+            "call": 6,
+            "walk": [
+              0,
+              4,
+              6,
+              5,
+              1,
+              3,
+              7,
+              2
+            ],
+            "feasible": true,
+            "length": 158,
+            "reason": ""
           }
         ]
       },
       "last": {
         "best": {
-          "length": 100
+          "length": 158
         }
       }
     }

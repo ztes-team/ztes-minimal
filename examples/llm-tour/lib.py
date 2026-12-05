@@ -24,29 +24,6 @@ def parse_walk(text):
     return []
 
 
-def evaluate(walk, D, A, B, PAIRS):
-    """[feasible, length] of the closed tour that follows the walk from city 0: every city once,
-    every pair [p, q] with p before q, service started within every window [A, B] (waiting
-    allowed), back at city 0 by B[0]. An infeasible walk gives [False, -1]."""
-    n = len(D)
-    if sorted(walk) != [c for c in range(n)] or walk[0] != 0:
-        return [False, -1]
-    pos = {walk[i]: i for i in range(n)}
-    for pair in PAIRS:
-        if pos[pair[0]] > pos[pair[1]]:
-            return [False, -1]
-    t = 0
-    length = 0
-    for i in range(n):
-        a = walk[i]
-        b = walk[(i + 1) % n]
-        length += D[a][b]
-        t = max(t + D[a][b], A[b])
-        if t > B[b]:
-            return [False, -1]
-    return [True, length]
-
-
 def text_of(n):
     """The decimal digits of a non-negative integer, as text."""
     if n == 0:
@@ -66,10 +43,40 @@ def walk_text(walk):
     return "[" + ", ".join([text_of(c) for c in walk]) + "]"
 
 
+def evaluate(walk, D, A, B, PAIRS):
+    """[feasible, length, reason] of the closed tour that follows the walk from city 0: every city
+    once, every pair [p, q] with p before q, service started within every window [A, B] (waiting
+    allowed), back at city 0 by B[0]. An infeasible walk gives [False, -1, the first reason found];
+    a feasible one [True, length, ""]."""
+    n = len(D)
+    if len(walk) == 0:
+        return [False, -1, "no tour was given"]
+    if sorted(walk) != [c for c in range(n)] or walk[0] != 0:
+        return [False, -1, "not a tour: it must start at city 0 and visit each of the cities 0 to "
+                + text_of(n - 1) + " exactly once"]
+    pos = {walk[i]: i for i in range(n)}
+    for pair in PAIRS:
+        if pos[pair[0]] > pos[pair[1]]:
+            return [False, -1, "city " + text_of(pair[1]) + " is visited before city " + text_of(pair[0])]
+    t = 0
+    length = 0
+    for i in range(n):
+        a = walk[i]
+        b = walk[(i + 1) % n]
+        length += D[a][b]
+        t = max(t + D[a][b], A[b])
+        if t > B[b]:
+            if b == 0:
+                return [False, -1, "it is back at city 0 at time " + text_of(t) + ", after " + text_of(B[0])]
+            return [False, -1, "it reaches city " + text_of(b) + " at time " + text_of(t)
+                    + ", after its window closes at " + text_of(B[b])]
+    return [True, length, ""]
+
+
 def request(asked, checks, CALLS, SYSTEM, REQUEST):
     """The input of the language model for call asked + 1 (OpenAI-compatible chat): the request,
-    numbered, with the best feasible tour among the verdicts, if any, as the tour to improve.
-    None (⊥) while fewer verdicts than answers are recorded."""
+    numbered, with the verdict on the previous answer and the best feasible tour so far, both read
+    from the verdicts in the record. None (⊥) while fewer verdicts than answers are recorded."""
     if len(checks) < asked:
         return None
     best = None
@@ -77,8 +84,15 @@ def request(asked, checks, CALLS, SYSTEM, REQUEST):
         if c["feasible"] and (best is None or c["length"] < best["length"]):
             best = c
     user = "Request " + text_of(asked + 1) + " of " + text_of(CALLS) + ". " + REQUEST
+    if asked > 0:
+        last = [c for c in checks if c["call"] == asked][0]
+        if last["feasible"]:
+            user = user + " Your previous answer " + walk_text(last["walk"]) + " is feasible, of length " \
+                + text_of(last["length"]) + "."
+        else:
+            user = user + " Your previous answer " + walk_text(last["walk"]) + " is infeasible: " + last["reason"] + "."
     if best is not None:
         user = user + " The best feasible tour found so far is " + walk_text(best["walk"]) + ", of length " \
             + text_of(best["length"]) + "; give a shorter feasible tour if there is one."
     return {"messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}],
-            "temperature": "7/10", "max_tokens": 200}
+            "temperature": "7/10", "max_tokens": 4000}

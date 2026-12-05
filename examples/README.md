@@ -42,7 +42,7 @@ Each example adds one thing to the one before it; the first line of every `DESIG
 | 8 | [`aco`](aco/DESIGN.md) | §8.8, Table 5 | C2 | 2 | 73 | a heuristic: the trail is a lineage, evaporation a window, a quota replaces the draw |
 | 9 | [`aco-draw`](aco-draw/DESIGN.md) | §8.8 | C2 | 3 | 138 | the same colony with a random draw, recorded as a boundary event |
 | 10 | [`agent`](agent/DESIGN.md) | §9.2, §9.3 | C1, C2 | 7 | 85 | where ethics is: ethics, ecology and energy judge every proposal of an agent as abstractions of their own; silence is not consent; compensation; a governed norm |
-| — | [`llm-tour`](llm-tour/DESIGN.md) | §5.2, S1.4, R2 | — | 3 | 20 | outside the ten of Table 8: a language model as an external service, asked from the horizon with the best tour so far; only tours that the criterion recomputes as feasible are admitted, and replay reads the answers in C |
+| — | [`llm-tour`](llm-tour/DESIGN.md) | §5.2, S1.4, R2 | — | 3 | 24 | outside the ten of Table 8: a language model as an external service, asked from the horizon with the best tour so far; only tours that the criterion recomputes as feasible are admitted, and replay reads the answers in C |
 
 The event counts include the KPI step with which every plan ends. The column Table 10 names the contributions of the paper that the example confirms; one Z₀ executes all ten (C5).
 

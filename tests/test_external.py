@@ -37,17 +37,19 @@ def test_answers_are_occurrences_and_requests_come_from_the_horizon(stand_in_llm
     before = len(stand_in_llm.requests)
     C = run()
     asked = of(C, "ask")
-    assert [w["call"] for w in asked] == [1, 2, 3, 4]
-    assert len(stand_in_llm.requests) - before == 4                  # one call per occurrence
+    assert [w["call"] for w in asked] == [1, 2, 3, 4, 5, 6]
+    assert len(stand_in_llm.requests) - before == 6                  # one call per occurrence
     users = [w["input"]["messages"][-1]["content"] for w in asked]
     assert "best feasible tour" not in users[0]
-    assert all("[0, 3, 1, 4, 2, 5], of length 156" in u for u in users[1:])   # the verdicts in its horizon
+    assert all("of length 242" in u for u in users[1:5])           # the verdicts in its horizon
+    assert "is infeasible: it reaches city 3 at time 196, after its window closes at 144" in users[2]
+    assert "is infeasible: city 1 is visited before city 5" in users[3]
     for w in asked:
         assert w["input_sha256"] == external.digest(w["input"])
         assert w["service"] == "llm" and w["behaviour"] == "stochastic" and w["error"] == ""
         assert "not a language model" in w["provenance"]["model"]
-    assert [c["length"] for c in of(C, "check")] == [156, -1, -1, 100]
-    assert of(C, "best")[-1]["length"] == 100
+    assert [c["length"] for c in of(C, "check")] == [242, -1, -1, -1, 175, 158]
+    assert of(C, "best")[-1]["length"] == 158
 
 
 def test_replay_never_calls_the_service_and_checks_the_input(stand_in_llm, monkeypatch):

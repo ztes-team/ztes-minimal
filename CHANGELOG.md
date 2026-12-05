@@ -23,12 +23,14 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
   the field; Z₀, the agenda and the records of every other example are unchanged
   (`tests/test_records.py`). Documentation: `docs/external-services.md`. Tests:
   `tests/test_external.py`.
-* The example `llm-tour` (outside the ten of Table 8): a language model is asked four times for a
-  tour of a small instance with windows and precedence, each time with the best feasible tour found
-  so far, read from the record; every answer gets a verdict recomputed from the data, and only
-  feasible tours can become the best. `examples/llm-tour/stand_in.py`, an OpenAI-compatible
-  endpoint with four answers written by hand and labelled as not a language model, lets it run, and
-  be pinned, without a provider; with `LLM_BASE_URL` and `LLM_MODEL` set it asks a real model.
+* The example `llm-tour` (outside the ten of Table 8): a language model is asked six times for a
+  tour of a small instance with windows and precedence (eight cities; 8 of 5,040 tours feasible);
+  each request carries, read from the record, the verdict on the previous answer with its reason and
+  the best feasible tour so far. Every answer gets a verdict recomputed from the data, and only
+  feasible tours can become the best. `examples/llm-tour/stand_in.py`, an OpenAI-compatible endpoint
+  with six answers written by hand and labelled as not a language model, lets it run, and be pinned,
+  without a provider; `examples/llm-tour/live.py` runs it with Groq or OpenRouter, replays the
+  record without the service and repeats the run from the record.
 * The base paper is cited by its preprint on Zenodo, version 6
   (https://doi.org/10.5281/zenodo.24665076), in place of version 4 on Preprints.org, whose DOI is
   not yet active. Section, theorem and table numbers are the same. Changed in the README,
