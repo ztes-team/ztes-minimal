@@ -504,27 +504,29 @@ and abstractions with a declared source in `system.json`,
 which gives every phase-3 invocation of `draw` a list of 11 integers below 1,000,000 (the example
 `aco-draw`). The seed belongs to the environment; what was drawn is in C, and replay reads it there.
 
-The second kind of source asks a language model, in the OpenAI-compatible chat format that most
-providers and local servers accept (the example `llm-tour`):
+An **external** boundary abstraction is bound to the answer of a service outside the substrate:
+a language model, a quantum processor or simulator, an FPGA, any HTTP service
+(docs/external-services.md; the example `llm-tour`). Its ontology names the service and has a
+body that computes the input of the service from the horizon:
 
 ```json
-"sources": {"ask": {"llm": {"messages": [{"role": "user", "content": "…"}], "temperature": 0.7,
-                            "max_tokens": 200, "calls": 4, "transcript": "answers.jsonl"}}}
+{"boundary": true, "external": {"service": "llm", "calls": "CALLS"},
+ "inputs": {"context": ["asked", "checks"]}, "returns": "Answer"}
 ```
 
-Every invocation of `ask` is bound to one answer: a record with the number of the call, the model
-that answered, the SHA-256 of the request, the text, its tokens, and an error (empty when the call
-succeeded). The endpoint, the model and the key come from the environment (`LLM_BASE_URL`,
-`LLM_MODEL`, `LLM_API_KEY`); the key is never part of an answer. After `calls` answers the source
-gives no occurrence, and `ask` waits. An answer differs from a draw in one respect that the
-documentation of a system must state: the seed of a draw reproduces it, while a model asked again
-may answer differently, even at temperature 0. Both are evidence once admitted, and replay (R2)
-reads them in C and never consults the source; what is not guaranteed for a model is
-*re-execution*, which makes a new record. A transcript (read only) or a cache (`"cache"` or
-`LLM_CACHE`, written put-if-absent) supplies the answers of an earlier run by request and call
-number, so that a run can be repeated without the model; replay needs neither. A run interrupted
-and continued (resume.py) walks its schedule again and asks its source again, so a live run that is
-to be continued needs a cache.
+The abstraction service evaluates the body on Cⁿ, calls the service with that input and returns its
+answer, a record `{"call", "input", "input_sha256", "output", "service", "version", "behaviour",
+"provenance", "error"}`, as the occurrence; τ judges it like any candidate. A refused answer, an
+error included, leaves no event, as every refused candidate: the abstraction waits until its horizon
+changes and the service is asked again. Once admitted the answer is evidence: replay (R2) checks that
+its input is the one the body gives on its prefix and re-judges it, and never calls the service.
+Whether running the system again reproduces it depends on the behaviour the answer declares:
+`deterministic` (an HTTP service, an FPGA, a simulator with a seed) or `stochastic` (a language
+model, a quantum processor); the documentation of a system that uses a stochastic service says that
+re-execution makes a new record. A continued run, a restarted worker, or a run with
+`ZTES_FROM_RECORD` takes answers already in a record from its payloads instead of calling again.
+Endpoints and keys come from the environment of the process that runs the adapter and are never
+recorded.
 
 ```json
 {

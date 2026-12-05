@@ -5,20 +5,30 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 
 ## Unreleased
 
-* **A language model as a source of occurrences.** `ztes/system/sources.py` has a second kind of
-  source, `llm`, which asks a language model in the OpenAI-compatible chat format for every
-  invocation of a boundary abstraction (§5.2). The answer, with the model that gave it and the
-  SHA-256 of the request, is the occurrence; once admitted it is evidence, and replay reads it in C
-  and never calls the model. The key comes from the environment and is never recorded. A transcript
-  or a cache repeats a run without the model; a restarted worker passes the answers the record
-  already holds without asking again. Z₀, the model and the records of every other example are
-  unchanged (`tests/test_records.py`).
-* The example `llm-tour` (outside the ten of Table 8): a model is asked four times for a tour of a
-  small instance with windows and precedence; every answer gets a verdict recomputed from the data,
-  and only feasible tours can become the best. Its transcript holds four stand-in answers written
-  by hand for the tests, labelled as such, so that the example runs without a model; with
-  `LLM_BASE_URL` and `LLM_MODEL` set it asks a real one. Tests: `tests/test_llm_source.py`, with a
-  local server in the OpenAI-compatible format in place of a provider.
+* **External services.** A boundary abstraction (§5.2) can be bound to the answer of a service
+  outside the substrate: an HTTP (cloud-native) service, an FPGA, a language model, a quantum
+  processor or simulator. Its ontology declares `"external": {"service": …, "calls": …}` and has a
+  body that computes the input of the service from the horizon; the abstraction service
+  (`ztes/service.py`) evaluates it, calls the service and returns the answer as the occurrence, a
+  record with the input, its SHA-256, the output, the service and version, the behaviour
+  (`deterministic` or `stochastic`), the provenance and an error. τ judges it like any candidate; a
+  refused answer leaves no event, as every refused candidate. Replay (R2) re-checks the input
+  against the body and re-judges the answer without calling the service; `external.recheck` asks
+  deterministic services again. A continued run, a restarted worker or `ZTES_FROM_RECORD` reads
+  earlier answers from the payloads of the record. One convention over HTTP (`GET
+  /<name>/describe`, `POST /<name>/invoke`, `ztes.external.make_app`) reaches a service on another
+  machine (`ZTES_EXTERNAL_<NAME>`). Adapters: `llm` (OpenAI-compatible chat), `emulator`
+  (deterministic stand-in for an HTTP service or an FPGA), `quantum` (a small state-vector
+  simulator, stochastic or seeded). `ztes/model/validation.py` and `ztes/system/authoring.py` accept
+  the field; Z₀, the agenda and the records of every other example are unchanged
+  (`tests/test_records.py`). Documentation: `docs/external-services.md`. Tests:
+  `tests/test_external.py`.
+* The example `llm-tour` (outside the ten of Table 8): a language model is asked four times for a
+  tour of a small instance with windows and precedence, each time with the best feasible tour found
+  so far, read from the record; every answer gets a verdict recomputed from the data, and only
+  feasible tours can become the best. `examples/llm-tour/stand_in.py`, an OpenAI-compatible
+  endpoint with four answers written by hand and labelled as not a language model, lets it run, and
+  be pinned, without a provider; with `LLM_BASE_URL` and `LLM_MODEL` set it asks a real model.
 * The base paper is cited by its preprint on Zenodo, version 6
   (https://doi.org/10.5281/zenodo.24665076), in place of version 4 on Preprints.org, whose DOI is
   not yet active. Section, theorem and table numbers are the same. Changed in the README,

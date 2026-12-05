@@ -1,6 +1,7 @@
 {
-  "note": "[ω] boundary: one answer of the language model, as the occurrence of the invocation; not computed from C",
+  "note": "[ω] external boundary: the answer of a language model (service llm) to the request the body writes from the horizon; ⊥ until the previous answer has its verdict, and after CALLS answers",
   "boundary": true,
-  "returns": "Answer",
-  "inputs": {"context": {}}
+  "external": {"service": "llm", "calls": "CALLS"},
+  "inputs": {"context": ["asked", "checks"]},
+  "returns": "Answer"
 }

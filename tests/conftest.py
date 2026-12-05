@@ -35,3 +35,22 @@ def make_system(tmp_path, system_json, files):
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(json.dumps(content))
     return System(root)
+
+
+@pytest.fixture(scope="session", autouse=True)
+def stand_in_llm():
+    """The stand-in language model of examples/llm-tour, for every test: LLM_BASE_URL points to it
+    unless a test removes it. It answers by the number of the request, so every run is the same."""
+    import os
+    sys.path.insert(0, str(ROOT / "examples" / "llm-tour"))
+    from stand_in import StandIn
+    saved = {k: os.environ.get(k) for k in ("LLM_BASE_URL", "LLM_MODEL", "LLM_API_KEY")}
+    with StandIn() as s:
+        os.environ.update(LLM_BASE_URL=s.url, LLM_MODEL="stand-in")
+        os.environ.pop("LLM_API_KEY", None)
+        yield s
+    for k, v in saved.items():
+        if v is None:
+            os.environ.pop(k, None)
+        else:
+            os.environ[k] = v

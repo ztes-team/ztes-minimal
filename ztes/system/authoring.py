@@ -154,6 +154,8 @@ def expand(raw, abstraction, role, version, decl):
             used.add(b["window"])
     if isinstance(s.get("requires"), dict):                    # a count given by the name of a constant
         used |= {k for k in s["requires"].values() if isinstance(k, str)}
+    if isinstance(s.get("external"), dict) and isinstance(s["external"].get("calls"), str):
+        used.add(s["external"]["calls"])                       # the calls of an external service, by name
     own = set(context) | (set() if body is None or is_function(body) else set(body)) \
         | ({inputs["candidate"]["name"]} if "candidate" in inputs else set())
     # derived values: the declared ones it uses, and those they use, in declaration order

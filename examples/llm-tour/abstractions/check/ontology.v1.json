@@ -3,7 +3,7 @@
   "inputs": {"context": ["k", "ans"]},
   "returns": "Check",
   "body": {
-    "walk": "parse_walk(ans['content'])",
+    "walk": "parse_walk(ans['output']['content'])",
     "verdict": "evaluate(walk, D, A, B, PAIRS)",
     "result": "{'call': ans['call'], 'walk': walk, 'feasible': verdict[0], 'length': verdict[1]}"
   }

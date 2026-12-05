@@ -3,6 +3,6 @@
   "inputs": {"context": ["k", "answers"], "candidate": {"name": "w", "type": "Check"}},
   "body": {
     "found": "[x for x in answers if x['call'] == k + 1]",
-    "result": "len(found) == 1 and w['call'] == k + 1 and w['walk'] == parse_walk(found[0]['content']) and [w['feasible'], w['length']] == evaluate(w['walk'], D, A, B, PAIRS)"
+    "result": "len(found) == 1 and w['call'] == k + 1 and w['walk'] == parse_walk(found[0]['output']['content']) and [w['feasible'], w['length']] == evaluate(w['walk'], D, A, B, PAIRS)"
   }
 }

@@ -1,39 +1,22 @@
 {
   "system": "llm-tour",
-  "title": "A language model proposes tours; the criterion admits only the feasible ones, and replay reads the answers in C",
+  "title": "A language model, called as an external service, proposes tours from what the record holds; the criterion admits only feasible ones, and replay reads the answers in C",
   "abstractions": [
     "ask",
     "check",
     "best"
   ],
-  "sources": {
-    "ask": {
-      "llm": {
-        "messages": [
-          {
-            "role": "system",
-            "content": "You solve small routing problems exactly as stated. Answer with one tour as a JSON list of city numbers and nothing else."
-          },
-          {
-            "role": "user",
-            "content": "Six cities, numbered 0 to 5. A tour starts at city 0 at time 0, visits every other city once and returns to city 0. Travelling from city i to city j takes D[i][j]. Service at city j starts at the arrival or, if the tour arrives early, at A[j]; a city reached after B[j] is late, and a late tour is infeasible. The tour must be back at city 0 by B[0]. A pair [p, q] in PAIRS requires p to be visited before q. Give the shortest feasible tour you can find, as a JSON list that starts with 0, for example [0, 1, 2, 3, 4, 5]. Data: {\"D\": [[0, 30, 19, 35, 51, 13], [14, 0, 44, 16, 33, 47], [13, 42, 0, 23, 12, 15], [37, 36, 14, 0, 25, 15], [45, 37, 13, 46, 0, 17], [24, 50, 50, 47, 13, 0]], \"A\": [0, 31, 77, 0, 64, 92], \"B\": [400, 111, 157, 75, 144, 172], \"PAIRS\": [[3, 2]]}"
-          }
-        ],
-        "temperature": 0.7,
-        "max_tokens": 200,
-        "calls": 4,
-        "transcript": "answers.jsonl"
-      }
-    }
-  },
   "types": {
     "Answer": {
       "record": {
         "call": "integer",
-        "model": "text",
-        "request_sha256": "text",
-        "content": "text",
-        "tokens": "integer",
+        "input": "json",
+        "input_sha256": "text",
+        "output": "json",
+        "service": "text",
+        "version": "text",
+        "behaviour": "text",
+        "provenance": "json",
         "error": "text"
       }
     },
@@ -58,6 +41,8 @@
     }
   },
   "constants": {
+    "SYSTEM": "You solve small routing problems exactly as stated. Answer with one tour as a JSON list of city numbers and nothing else.",
+    "REQUEST": "Six cities, numbered 0 to 5. A tour starts at city 0 at time 0, visits every other city once and returns to city 0. Travelling from city i to city j takes D[i][j]. Service at city j starts at the arrival or, if the tour arrives early, at A[j]; a city reached after B[j] is late, and a late tour is infeasible. The tour must be back at city 0 by B[0]. A pair [p, q] in PAIRS requires p to be visited before q. Give the shortest feasible tour you can find, as a JSON list that starts with 0, for example [0, 1, 2, 3, 4, 5]. Data: {\"D\": [[0, 30, 19, 35, 51, 13], [14, 0, 44, 16, 33, 47], [13, 42, 0, 23, 12, 15], [37, 36, 14, 0, 25, 15], [45, 37, 13, 46, 0, 17], [24, 50, 50, 47, 13, 0]], \"A\": [0, 31, 77, 0, 64, 92], \"B\": [400, 111, 157, 75, 144, 172], \"PAIRS\": [[3, 2]]}",
     "D": [
       [
         0,
@@ -151,7 +136,8 @@
     "checks": {
       "from": "check",
       "select": "all",
-      "type": "Check"
+      "type": "Check",
+      "note": "every verdict so far"
     },
     "best": {
       "from": "best",

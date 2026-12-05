@@ -20,6 +20,8 @@ An execution event that carries specifications (governance.py) is checked as eve
 event, and in both modes also as specification events are: τ_root must admit what it carries, in
 order, and its coordinate must list exactly that.
 """
+import hashlib
+
 from ..model import SpecError, judge, realize, types
 from ..model.view import Record
 from . import events, lookups
@@ -65,6 +67,11 @@ def check(P, e, judgments_only=False):
         if o.get("boundary"):                                          # §5.2: the occurrence is the evidence
             w = realize(P, o, types.decode(o["returns"], e["payload"]))
             assert w == e["payload"], "S1.4 boundary occurrence does not have its declared type"
+            if "external" in o:                                        # the question asked is the horizon's
+                from ..model.ontological import external_input
+                assert e["payload"]["input"] == external_input(P, o), "S1.4 external input is not the one its body gives"
+                assert e["payload"]["input_sha256"] == hashlib.sha256(types.canon(e["payload"]["input"]).encode()).hexdigest(), \
+                    "S1.4 external input digest"
         elif judgments_only:
             w = e["payload"]                                           # the recorded candidate, as it stands
         else:

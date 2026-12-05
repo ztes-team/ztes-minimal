@@ -19,6 +19,11 @@ candidate is not computed from C but is an occurrence bound to the invocation (a
 the environment or of the execution). realize then only checks that the occurrence has the
 declared type; the criterion judges it as any candidate, and once admitted it is retained in C
 as evidence (S1.4), so that R2 replays the judgment, not the observation.
+
+An external boundary abstraction ("external": {"service": …}) also has a body: it computes, from
+the horizon of the invocation, the input of the external service whose answer is the occurrence
+(ztes/external, docs/external-services.md). external_input evaluates that body; the occurrence is
+a record of the form OCCURRENCE, and replay checks that its input is the one the body gives.
 """
 from . import types
 from .epistemic import prepared, project
@@ -36,6 +41,25 @@ def located(s, f):
         raise SpecError(f"{where_of(s)}, {x}") from None
     except Exception as x:
         raise SpecError(f"{where_of(s)}: {type(x).__name__}: {x}") from None
+
+
+OCCURRENCE = {"record": {"call": "integer", "input": "json", "input_sha256": "text", "output": "json",
+                         "service": "text", "version": "text", "behaviour": "text",
+                         "provenance": "json", "error": "text"}}
+
+
+def calls(s):
+    """The number of calls the "external" field of s allows (None: no limit); a name is a constant."""
+    k = s["external"].get("calls")
+    return s.get("constants", {}).get(k) if isinstance(k, str) else k
+
+
+def external_input(C, s):
+    """The input that the body of the external boundary ontology s gives on C, or None (⊥)."""
+    try:
+        return located(s, lambda: evaluate(s["body"], project(C, s), prepared(s).ns))
+    except Undefined:
+        return None
 
 
 def realize(C, s, occurrence=None):

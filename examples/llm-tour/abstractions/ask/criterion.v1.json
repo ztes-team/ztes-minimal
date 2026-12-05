@@ -1,5 +1,5 @@
 {
-  "note": "[τ] the next answer, while the budget of CALLS lasts; whatever it says, once admitted it is evidence (S1.4)",
+  "note": "[τ] the answer of the next call, given by the service without an error; whatever tour it writes, once admitted it is evidence (S1.4). An error, or an answer refused here, leaves no event",
   "inputs": {"context": ["asked"], "candidate": {"name": "w", "type": "Answer"}},
-  "body": {"result": "asked < CALLS and w['call'] == asked + 1"}
+  "body": {"result": "asked < CALLS and w['call'] == asked + 1 and w['service'] == 'llm' and w['error'] == ''"}
 }

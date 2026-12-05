@@ -22,7 +22,9 @@ refused by τ_root (substrate/governance.py) and found by `check`, never at exec
                  most one field of its record type is {"list": "specification"}: the field in
                  which its candidate carries specifications (substrate/governance.carry);
                  a boundary ontology ("boundary": true, §5.2) has no body: its candidate is the
-                 occurrence bound to the invocation
+                 occurrence bound to the invocation; an external one ("external": {"service": name,
+                 "calls": count}) has a body that computes the input of the service, and returns
+                 the record OCCURRENCE (model/ontological.py)
 
 What the specification means for its domain is not checked here: that is the role of its
 criterion in phase 3.
@@ -113,10 +115,31 @@ def _problems(s):
             if not types.valid(candidate.get("type")):
                 out.append(f"candidate type {candidate.get('type')!r} is not a type")
             known.add(candidate["name"])
-    if role == "ontology" and s.get("boundary") is True:
+    if role == "ontology" and s.get("boundary") is True and "external" in s:
+        from .ontological import OCCURRENCE
+        ext = s["external"]
+        if not (isinstance(ext, dict) and isinstance(ext.get("service"), str) and ext["service"]
+                and set(ext) <= {"service", "calls"}):
+            out.append('external must be {"service": name} with an optional "calls"')
+        else:
+            k = constants.get(ext["calls"]) if isinstance(ext.get("calls"), str) else ext.get("calls", 1)
+            if not isinstance(k, int) or isinstance(k, bool) or k < 1:
+                out.append("external calls: not a positive integer or the name of one among the constants")
+        if "body" not in s:
+            out.append("an external boundary ontology needs a body: it computes the input of the service")
+        if types.valid(s.get("returns")) and s["returns"] != OCCURRENCE:
+            out.append("an external boundary ontology returns the record of an occurrence: "
+                       + types.canon(OCCURRENCE))
+        body = s.get("body")
+    elif role == "ontology" and s.get("boundary") is True:
         if "body" in s:
             out.append("a boundary ontology has no body: its candidate is the occurrence of the invocation")
+        if "external" in s:
+            out.append("external belongs to a boundary ontology")
         body = None
+    elif "external" in s:
+        out.append("external belongs to a boundary ontology")
+        body = s["body"]
     else:
         body = s["body"]
     if body is None:

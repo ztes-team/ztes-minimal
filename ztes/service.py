@@ -7,6 +7,11 @@ judge for step 3b), and returns the result. It never writes to C.
 
 Changing what an abstraction does means admitting a new specification
 version (phases 1 or 2), not redeploying the service (§4.2.7).
+
+An external boundary abstraction (§5.2, docs/external-services.md) is realized here too: the
+service evaluates the body of its ontology on Cⁿ to obtain the input, calls the external service
+the ontology names (a language model, a quantum processor, an FPGA, any HTTP service) and returns
+its answer as the occurrence. Z₀ sees an occurrence like any other, and τ judges it.
 """
 import time
 
@@ -47,6 +52,9 @@ class AbstractionService:
     def realize(self, address, n, occurrence=None):
         """Step 3a [ω]: Sω(Cⁿ) → ω or None (⊥); for a boundary abstraction, the bound occurrence."""
         C, s = self._load(address, n)
+        if occurrence is None and s.get("boundary") and "external" in s:
+            from . import external                      # the answer of the external service (§5.2)
+            occurrence = external.occurrence(self.store, C, s)
         return realize(C, s, occurrence)
 
     def judge(self, address, n, w):

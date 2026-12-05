@@ -45,3 +45,40 @@ def evaluate(walk, D, A, B, PAIRS):
         if t > B[b]:
             return [False, -1]
     return [True, length]
+
+
+def text_of(n):
+    """The decimal digits of a non-negative integer, as text."""
+    if n == 0:
+        return "0"
+    s = ""
+    m = n
+    for _ in range(40):
+        if m == 0:
+            break
+        s = "0123456789"[m % 10] + s
+        m = m // 10
+    return s
+
+
+def walk_text(walk):
+    """A walk written as a JSON list, e.g. "[0, 3, 1]"."""
+    return "[" + ", ".join([text_of(c) for c in walk]) + "]"
+
+
+def request(asked, checks, CALLS, SYSTEM, REQUEST):
+    """The input of the language model for call asked + 1 (OpenAI-compatible chat): the request,
+    numbered, with the best feasible tour among the verdicts, if any, as the tour to improve.
+    None (⊥) while fewer verdicts than answers are recorded."""
+    if len(checks) < asked:
+        return None
+    best = None
+    for c in checks:
+        if c["feasible"] and (best is None or c["length"] < best["length"]):
+            best = c
+    user = "Request " + text_of(asked + 1) + " of " + text_of(CALLS) + ". " + REQUEST
+    if best is not None:
+        user = user + " The best feasible tour found so far is " + walk_text(best["walk"]) + ", of length " \
+            + text_of(best["length"]) + "; give a shorter feasible tour if there is one."
+    return {"messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}],
+            "temperature": "7/10", "max_tokens": 200}
