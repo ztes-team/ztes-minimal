@@ -23,8 +23,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 PROVIDERS = {
-    "groq":       ("https://api.groq.com/openai/v1", "openai/gpt-oss-120b", "GROQ_API_KEY"),
-    "openrouter": ("https://openrouter.ai/api/v1", "google/gemma-4-31b-it:free", "OPENROUTER_API_KEY"),
+    "groq":       ("https://api.groq.com/openai/v1", "openai/gpt-oss-120b", "GROQ_API_KEY"),   # reasoning_effort low
+    "openrouter": ("https://openrouter.ai/api/v1", "nvidia/nemotron-3.5-lightning:free", "OPENROUTER_API_KEY"),
     "stand-in":   ("http://127.0.0.1:8765/v1", "stand-in", "STAND_IN_KEY"),   # stand_in.py, for a dry run
 }
 
@@ -44,6 +44,9 @@ def of(C, a):
     return [e["payload"] for e in C if e["coord"].get("kind") == "exec" and e["coord"].get("abstraction") == a]
 
 
+last_error = [""]
+
+
 def table(C):
     asked, checks, bests = of(C, "ask"), {c["call"]: c for c in of(C, "check")}, of(C, "best")
     print(f"\n{'call':>4}  {'model':24}  {'walk':26} {'verdict':10} reason")
@@ -53,6 +56,8 @@ def table(C):
         print(f"{w['call']:>4}  {w['provenance'].get('model', '')[:24]:24}  {str(c.get('walk', ''))[:26]:26} "
               f"{verdict:10} {c.get('reason', '')}")
     print("best:", " → ".join(f"{b['length']} (call {b['call']})" for b in bests) or "none")
+    if not asked:
+        print("no answer was admitted; the service said:", last_error[0] or "(nothing)")
 
 
 def main():
@@ -75,6 +80,16 @@ def main():
     if out.exists():
         sys.exit(f"{out} exists: choose a new directory for a new record")
     os.environ.update(LLM_BASE_URL=base, LLM_MODEL=a.model or model, LLM_API_KEY=k)
+    effort = {"groq": "low", "openrouter": "none"}.get(a.provider)   # so that reasoning leaves tokens for the answer
+    if effort:
+        os.environ.setdefault("LLM_REASONING_EFFORT", effort)
+    from ztes.external import llm
+    probe = llm.Adapter.invoke
+    def watched(self, x):                                # keeps the last error, to say why nothing was admitted
+        r = probe(self, x)
+        last_error[0] = r[3] or last_error[0]
+        return r
+    llm.Adapter.invoke = watched
 
     example = ROOT / "examples" / "llm-tour"
     print(f"1. run with {a.provider} ({a.model or model}); record in {out}")

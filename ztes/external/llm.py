@@ -7,7 +7,10 @@ Provenance: the model that answered and the tokens used.
 
 The endpoint, the model and the key are read from the environment of the process that runs the
 adapter (LLM_BASE_URL, e.g. http://localhost:11434/v1 or https://api.openai.com/v1; LLM_MODEL;
-LLM_API_KEY); none of them is part of an answer. Without an endpoint the answer is an error, which
+LLM_API_KEY); none of them is part of an answer. LLM_REASONING_EFFORT (e.g. "low"), if set, is sent
+as "reasoning_effort" (as {"reasoning": {"effort": …}} to OpenRouter) to models that reason before answering, so that the reasoning does not use
+up max_tokens ("none" switches reasoning off at OpenRouter); it is recorded in the provenance. A provider that answers 429 (rate limit) is waited
+for, as long as it says (Retry-After) and at most LLM_RATE_WAIT seconds in all (default 180). Without an endpoint the answer is an error, which
 is recorded as such if the criterion admits it.
 """
 import json
@@ -16,6 +19,14 @@ from fractions import Fraction
 import time
 import urllib.error
 import urllib.request
+
+
+def _seconds(value):
+    """Seconds to wait from a Retry-After header (a number of seconds); 10 if absent or unreadable."""
+    try:
+        return max(1.0, float(value))
+    except (TypeError, ValueError):
+        return 10.0
 
 
 class Adapter:
@@ -34,21 +45,37 @@ class Adapter:
         model = os.environ.get("LLM_MODEL", "")
         if not base:
             return self.EMPTY, "stochastic", {"model": model}, "no endpoint: set LLM_BASE_URL and LLM_MODEL (and LLM_API_KEY) where the service runs"
-        body = json.dumps({"model": model, "messages": x["messages"], "temperature": float(Fraction(x.get("temperature", 0))),
-                           "max_tokens": x.get("max_tokens", 512)}).encode("utf8")
-        headers = {"Content-Type": "application/json"}
+        request = {"model": model, "messages": x["messages"], "temperature": float(Fraction(x.get("temperature", 0))),
+                   "max_tokens": x.get("max_tokens", 512)}
+        effort = os.environ.get("LLM_REASONING_EFFORT", "")
+        if effort and "openrouter.ai" in base:            # OpenRouter's own form; others take the OpenAI form
+            request["reasoning"] = {"enabled": False} if effort == "none" else {"effort": effort}
+        elif effort:
+            request["reasoning_effort"] = effort
+        body = json.dumps(request).encode("utf8")
+        headers = {"Content-Type": "application/json", "User-Agent": f"ztes-minimal/{self.VERSION}"}
         if os.environ.get("LLM_API_KEY"):
             headers["Authorization"] = "Bearer " + os.environ["LLM_API_KEY"]
-        error = ""
-        for attempt in range(3):
+        error, waited, budget = "", 0.0, float(os.environ.get("LLM_RATE_WAIT", "180"))
+        prov = {"model": model} | ({"reasoning_effort": effort} if effort else {})
+        attempt = 0
+        while attempt < 3:
             try:
                 req = urllib.request.Request(base + "/chat/completions", data=body, headers=headers)
                 with urllib.request.urlopen(req, timeout=float(os.environ.get("LLM_TIMEOUT", "120"))) as r:
                     out = json.loads(r.read().decode("utf8"))
                 content = out["choices"][0]["message"].get("content") or ""
                 tokens = int((out.get("usage") or {}).get("total_tokens", 0) or 0)
-                return {"content": content}, "stochastic", {"model": out.get("model") or model, "tokens": tokens}, ""
+                return {"content": content}, "stochastic", prov | {"model": out.get("model") or model, "tokens": tokens}, ""
+            except urllib.error.HTTPError as e:            # the provider's own words say why
+                error = f"HTTP {e.code}: {e.read()[:200].decode('utf8', 'replace').strip()}"
+                if e.code == 429 and waited < budget:      # a rate limit: wait as long as the provider says
+                    pause = min(_seconds(e.headers.get("Retry-After")), budget - waited)
+                    time.sleep(pause)
+                    waited += pause
+                    continue
             except (urllib.error.URLError, OSError, ValueError, KeyError, IndexError) as e:
                 error = f"{type(e).__name__}: {e}"[:300]
-                time.sleep(0.5 * (attempt + 1))
-        return self.EMPTY, "stochastic", {"model": model}, error
+            attempt += 1
+            time.sleep(0.5 * attempt)
+        return self.EMPTY, "stochastic", prov, error
