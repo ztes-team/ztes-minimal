@@ -1,0 +1,6 @@
+{
+  "bindings": {
+    "ans": {"from": "ask", "select": "one", "type": "Answer", "where": "x['call'] == k + 1",
+            "note": "the answer of call k + 1; without a default the check waits for it"}
+  }
+}

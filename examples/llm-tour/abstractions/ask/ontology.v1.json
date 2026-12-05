@@ -1,0 +1,6 @@
+{
+  "note": "[ω] boundary: one answer of the language model, as the occurrence of the invocation; not computed from C",
+  "boundary": true,
+  "returns": "Answer",
+  "inputs": {"context": {}}
+}

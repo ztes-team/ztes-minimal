@@ -1,0 +1,6 @@
+{
+  "note": "[ω] the shortest feasible tour among the checked answers, if it is shorter than the recorded best; ⊥ otherwise",
+  "requires": {"check": 1},
+  "inputs": {"context": ["checks", "best"]},
+  "returns": "Tour"
+}

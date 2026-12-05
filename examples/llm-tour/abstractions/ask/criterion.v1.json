@@ -1,0 +1,5 @@
+{
+  "note": "[τ] the next answer, while the budget of CALLS lasts; whatever it says, once admitted it is evidence (S1.4)",
+  "inputs": {"context": ["asked"], "candidate": {"name": "w", "type": "Answer"}},
+  "body": {"result": "asked < CALLS and w['call'] == asked + 1"}
+}

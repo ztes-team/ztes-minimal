@@ -5,6 +5,20 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 
 ## Unreleased
 
+* **A language model as a source of occurrences.** `ztes/system/sources.py` has a second kind of
+  source, `llm`, which asks a language model in the OpenAI-compatible chat format for every
+  invocation of a boundary abstraction (§5.2). The answer, with the model that gave it and the
+  SHA-256 of the request, is the occurrence; once admitted it is evidence, and replay reads it in C
+  and never calls the model. The key comes from the environment and is never recorded. A transcript
+  or a cache repeats a run without the model; a restarted worker passes the answers the record
+  already holds without asking again. Z₀, the model and the records of every other example are
+  unchanged (`tests/test_records.py`).
+* The example `llm-tour` (outside the ten of Table 8): a model is asked four times for a tour of a
+  small instance with windows and precedence; every answer gets a verdict recomputed from the data,
+  and only feasible tours can become the best. Its transcript holds four stand-in answers written
+  by hand for the tests, labelled as such, so that the example runs without a model; with
+  `LLM_BASE_URL` and `LLM_MODEL` set it asks a real one. Tests: `tests/test_llm_source.py`, with a
+  local server in the OpenAI-compatible format in place of a provider.
 * The base paper is cited by its preprint on Zenodo, version 6
   (https://doi.org/10.5281/zenodo.24665076), in place of version 4 on Preprints.org, whose DOI is
   not yet active. Section, theorem and table numbers are the same. Changed in the README,

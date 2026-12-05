@@ -1,0 +1,323 @@
+{
+  "system": "llm-tour",
+  "title": "A language model proposes tours; the criterion admits only the feasible ones, and replay reads the answers in C",
+  "abstractions": [
+    "ask",
+    "check",
+    "best"
+  ],
+  "sources": {
+    "ask": {
+      "llm": {
+        "messages": [
+          {
+            "role": "system",
+            "content": "You solve small routing problems exactly as stated. Answer with one tour as a JSON list of city numbers and nothing else."
+          },
+          {
+            "role": "user",
+            "content": "Six cities, numbered 0 to 5. A tour starts at city 0 at time 0, visits every other city once and returns to city 0. Travelling from city i to city j takes D[i][j]. Service at city j starts at the arrival or, if the tour arrives early, at A[j]; a city reached after B[j] is late, and a late tour is infeasible. The tour must be back at city 0 by B[0]. A pair [p, q] in PAIRS requires p to be visited before q. Give the shortest feasible tour you can find, as a JSON list that starts with 0, for example [0, 1, 2, 3, 4, 5]. Data: {\"D\": [[0, 30, 19, 35, 51, 13], [14, 0, 44, 16, 33, 47], [13, 42, 0, 23, 12, 15], [37, 36, 14, 0, 25, 15], [45, 37, 13, 46, 0, 17], [24, 50, 50, 47, 13, 0]], \"A\": [0, 31, 77, 0, 64, 92], \"B\": [400, 111, 157, 75, 144, 172], \"PAIRS\": [[3, 2]]}"
+          }
+        ],
+        "temperature": 0.7,
+        "max_tokens": 200,
+        "calls": 4,
+        "transcript": "answers.jsonl"
+      }
+    }
+  },
+  "types": {
+    "Answer": {
+      "record": {
+        "call": "integer",
+        "model": "text",
+        "request_sha256": "text",
+        "content": "text",
+        "tokens": "integer",
+        "error": "text"
+      }
+    },
+    "Check": {
+      "record": {
+        "call": "integer",
+        "walk": {
+          "list": "integer"
+        },
+        "feasible": "boolean",
+        "length": "integer"
+      }
+    },
+    "Tour": {
+      "record": {
+        "call": "integer",
+        "walk": {
+          "list": "integer"
+        },
+        "length": "integer"
+      }
+    }
+  },
+  "constants": {
+    "D": [
+      [
+        0,
+        30,
+        19,
+        35,
+        51,
+        13
+      ],
+      [
+        14,
+        0,
+        44,
+        16,
+        33,
+        47
+      ],
+      [
+        13,
+        42,
+        0,
+        23,
+        12,
+        15
+      ],
+      [
+        37,
+        36,
+        14,
+        0,
+        25,
+        15
+      ],
+      [
+        45,
+        37,
+        13,
+        46,
+        0,
+        17
+      ],
+      [
+        24,
+        50,
+        50,
+        47,
+        13,
+        0
+      ]
+    ],
+    "A": [
+      0,
+      31,
+      77,
+      0,
+      64,
+      92
+    ],
+    "B": [
+      400,
+      111,
+      157,
+      75,
+      144,
+      172
+    ],
+    "PAIRS": [
+      [
+        3,
+        2
+      ]
+    ],
+    "CALLS": 4,
+    "OPT": 100
+  },
+  "bindings": {
+    "asked": {
+      "from": "ask",
+      "select": "count",
+      "note": "answers already admitted"
+    },
+    "answers": {
+      "from": "ask",
+      "select": "all",
+      "type": "Answer"
+    },
+    "k": {
+      "from": "$self",
+      "select": "count"
+    },
+    "checks": {
+      "from": "check",
+      "select": "all",
+      "type": "Check"
+    },
+    "best": {
+      "from": "best",
+      "select": "last",
+      "type": "Tour",
+      "default": {
+        "call": 0,
+        "walk": [],
+        "length": 1000000000
+      }
+    }
+  },
+  "plan": [
+    {
+      "phase": 1
+    },
+    {
+      "phase": 2
+    },
+    {
+      "phase": 3,
+      "note": "CALLS answers, a verdict on each, and the best feasible tour among them"
+    },
+    {
+      "kpi": true,
+      "note": "execution indicators, once, at the end"
+    }
+  ],
+  "expect": {
+    "events": 20,
+    "states": {
+      "ask": "wait",
+      "check": "wait",
+      "best": "wait"
+    },
+    "values": {
+      "check": [
+        {
+          "call": 1,
+          "walk": [
+            0,
+            3,
+            1,
+            4,
+            2,
+            5
+          ],
+          "feasible": true,
+          "length": 156
+        },
+        {
+          "call": 2,
+          "walk": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "feasible": false,
+          "length": -1
+        },
+        {
+          "call": 3,
+          "walk": [],
+          "feasible": false,
+          "length": -1
+        },
+        {
+          "call": 4,
+          "walk": [
+            0,
+            1,
+            3,
+            5,
+            4,
+            2
+          ],
+          "feasible": true,
+          "length": 100
+        }
+      ],
+      "best": [
+        {
+          "call": 1,
+          "walk": [
+            0,
+            3,
+            1,
+            4,
+            2,
+            5
+          ],
+          "length": 156
+        },
+        {
+          "call": 4,
+          "walk": [
+            0,
+            1,
+            3,
+            5,
+            4,
+            2
+          ],
+          "length": 100
+        }
+      ]
+    },
+    "any_schedule": {
+      "note": "how often best is invoked between two verdicts decides how many improvements it records",
+      "values": {
+        "check": [
+          {
+            "call": 1,
+            "walk": [
+              0,
+              3,
+              1,
+              4,
+              2,
+              5
+            ],
+            "feasible": true,
+            "length": 156
+          },
+          {
+            "call": 2,
+            "walk": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "feasible": false,
+            "length": -1
+          },
+          {
+            "call": 3,
+            "walk": [],
+            "feasible": false,
+            "length": -1
+          },
+          {
+            "call": 4,
+            "walk": [
+              0,
+              1,
+              3,
+              5,
+              4,
+              2
+            ],
+            "feasible": true,
+            "length": 100
+          }
+        ]
+      },
+      "last": {
+        "best": {
+          "length": 100
+        }
+      }
+    }
+  }
+}

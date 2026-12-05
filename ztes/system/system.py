@@ -165,7 +165,7 @@ class System:
             z0 = Walk(z0)
         self.abstractions = list(self.declared)          # a run adopts its new abstractions again
         self.agenda = list(self.abstractions)            # phase 3 starts with every abstraction
-        self.sources = sources.make(self.declared_sources)   # every run starts from the declared seeds
+        self.sources = sources.make(self.declared_sources, self.path)   # every run starts from the declared seeds
         self.last = {}                                   # abstraction → last outcome (result, ω)
         self.outcomes = {a: {"I": 0, "A": 0, "U": 0, "H": 0, "F": 0} for a in self.abstractions}
         for step in (plan or self.plan):

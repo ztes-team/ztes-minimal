@@ -87,7 +87,7 @@ class Worker:
         self.name, self.notes, self.poll, self.hesitate = name, store, poll, hesitate
         self.store = Bounded(store)
         self.z0 = Z0(self.store, {name: AbstractionService(self.store, name)})
-        self.source = sources.make(system.declared_sources).get(name)    # a boundary abstraction (§5.2)
+        self.source = sources.make(system.declared_sources, system.path).get(name)    # a boundary abstraction (§5.2)
         self.occurrence = None                           # drawn for an invocation that has not ended yet
         self.last = (NOT_YET, None)
         self.seen, self.due, self.told = 0, True, None   # due: an invocation could change something
@@ -97,8 +97,11 @@ class Worker:
         # the prefix it finds, as that of any worker that was merely slow.
         own = sum(1 for e in read(self.store) if e["coord"]["kind"] == "exec" and e["coord"]["abstraction"] == name)
         self.outcomes = {"I": own, "A": own, "U": 0, "H": 0, "F": 0}
-        for _ in range(own if self.source else 0):
-            self.source.next()
+        if self.source and hasattr(self.source, "skip"):
+            self.source.skip(own)                        # a source that can pass occurrences without making them
+        else:
+            for _ in range(own if self.source else 0):
+                self.source.next()
 
     def run(self):
         """Step until the coordinator stops the run. A failure is written to the worker's note, where

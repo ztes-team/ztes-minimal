@@ -1,0 +1,7 @@
+{
+  "note": "[τ] a checked feasible tour, recomputed from the data, shorter than the recorded best, whoever proposed it",
+  "inputs": {"context": ["checks", "best"], "candidate": {"name": "w", "type": "Tour"}},
+  "body": {
+    "result": "{'call': w['call'], 'walk': w['walk'], 'feasible': True, 'length': w['length']} in checks and evaluate(w['walk'], D, A, B, PAIRS) == [True, w['length']] and w['length'] < best['length']"
+  }
+}
