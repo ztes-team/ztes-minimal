@@ -4,7 +4,8 @@
                                            [--provider openai] [--model gpt-6.2-astra]
 
 Arms: Z (ZTES alone), F (one deep look at the instance, then ZTES), D (ZTES, a diagnosis at every
-stall), FD (both); Fm (F with medium reasoning), D3 (D with STALL 3), FD3 (FD with STALL 3 and R 12). The system is copied once into --out with its arm set, and the record is kept in
+stall), FD (both); Fm (F with medium reasoning), D3 (D with STALL 3), FD3 (FD with STALL 3 and R 12);
+D6n (D without reasoning, STALL 6, at most 30 calls). The system is copied once into --out with its arm set, and the record is kept in
 --out/record. If the process is stopped, the same command continues the record: answers already
 recorded are read from it, never asked again.
 
@@ -78,7 +79,7 @@ def report(C, ref):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("arm", choices=["Z", "F", "D", "FD", "Fm", "D3", "FD3"])
+    p.add_argument("arm", choices=["Z", "F", "D", "FD", "Fm", "D3", "FD3", "D6n"])
     p.add_argument("--keys", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--provider", default="openai", choices=sorted(PROVIDERS))
@@ -99,7 +100,11 @@ def main():
         shutil.copytree(HERE, system_dir, ignore=shutil.ignore_patterns("live.py", "__pycache__", "runs"))
         s = json.loads((system_dir / "system.json").read_text(encoding="utf8"))
         s["constants"]["FRAME"] = a.arm in ("F", "FD", "Fm", "FD3")
-        s["constants"]["DIAGNOSE"] = a.arm in ("D", "FD", "D3", "FD3")
+        s["constants"]["DIAGNOSE"] = a.arm in ("D", "FD", "D3", "FD3", "D6n")
+        if a.arm == "D6n":                                # many quick diagnoses, without reasoning
+            s["constants"]["DIAG_EFFORT"] = "none"
+            s["constants"]["STALL"] = 6
+            s["constants"]["CALLS"] = 30
         if a.arm == "Fm":                                 # the deep look with medium reasoning
             s["constants"]["FRAME_EFFORT"] = "medium"
         if a.arm in ("D3", "FD3"):                        # more patience at a stall

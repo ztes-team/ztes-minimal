@@ -13,7 +13,7 @@ The endpoint, the model and the key are read from the environment of the process
 adapter (LLM_BASE_URL, e.g. http://localhost:11434/v1 or https://api.openai.com/v1; LLM_MODEL;
 LLM_API_KEY); none of them is part of an answer. LLM_REASONING_EFFORT (e.g. "low"), if set, is sent
 as "reasoning_effort" (as {"reasoning": {"effort": …}} to OpenRouter) to models that reason before answering, so that the reasoning does not use
-up max_tokens ("none" switches reasoning off at OpenRouter); at OpenAI max_tokens is sent as
+up max_tokens ("none" switches reasoning off at OpenRouter and DeepSeek); at OpenAI max_tokens is sent as
 max_completion_tokens. A model that refuses the temperature asked for is asked again without it, and
 the provenance says so; it is recorded in the provenance. A provider that answers 429 (rate limit) is waited
 for, as long as it says (Retry-After) and at most LLM_RATE_WAIT seconds in all (default 180). Without an endpoint the answer is an error, which
@@ -63,6 +63,8 @@ class Adapter:
             request["messages"] = [dict(m, role="developer") if m["role"] == "system" else m for m in x["messages"]]
         if effort and "openrouter.ai" in base:            # OpenRouter's own form; others take the OpenAI form
             request["reasoning"] = {"enabled": False} if effort == "none" else {"effort": effort}
+        elif effort == "none" and "api.deepseek.com" in base:   # DeepSeek: thinking switched off
+            request["thinking"] = {"type": "disabled"}
         elif effort:
             request["reasoning_effort"] = effort
         body = json.dumps(request).encode("utf8")
