@@ -17,7 +17,9 @@ that what the model adds can be measured.
 
 A tour from city 0 with an asymmetric matrix D, a time window [A[j], B[j]] at every city (waiting
 allowed; a late city makes the tour infeasible), the return to city 0 by B[0], and precedence pairs
-[p, q] (p before q). Instances of 20, 30 and 40 cities (`instances/`), with optima proved by HiGHS; the
+[p, q] (p before q). Instances of 20, 30 and 40 cities (`instances/`, each with the seed and parameters of its generator in
+`gen`; the generator is `examples/llm-repair/generator.py` of OEE Heuristic Agents), with optima proved
+by HiGHS; the
 series of twenty instances of the study is in OEE Heuristic Agents.
 The optimum is read by `live.py` and the analysis of the study only, never by a specification. Local search alone
 (greedy construction, then moves of 1–3 consecutive cities and reversals) stops 2–9 % above it.
