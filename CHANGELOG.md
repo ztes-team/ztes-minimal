@@ -43,6 +43,8 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
   instances, the probes, the analysis that regenerates its tables from the records) is in OEE
   Heuristic Agents, `examples/llm-repair`. `examples/llm-assist/DESIGN.md` gives the pilot. Rows
   for both in `examples/README.md`. `batch.py` expands `$ZTES` and `$STUDY` in the paths of instances.
+* **Documentation.** A row for external services in the table "Start here" of the README; the tests of
+  external services and of llm-organize in `docs/tests.md`.
 * The example `llm-tour` (outside the ten of Table 8): a language model is asked six times for a
   tour of a small instance with windows and precedence (eight cities; 8 of 5,040 tours feasible);
   each request carries, read from the record, the verdict on the previous answer with its reason and

@@ -89,6 +89,20 @@ They also check that a missing probe is detected even when the recorded factors 
 The [Goldbach experiment tests](../tests/test_goldbach_governed_convolution.py) reproduce
 the finite convolution records and check the admitted evidence under a change of one operand.
 
+## External services (`tests/test_external.py`, `tests/test_llm_organize.py`)
+
+| Test | What it shows |
+|---|---|
+| `test_answers_are_occurrences_and_requests_come_from_the_horizon` | the answer of a service is admitted as an occurrence (input, its SHA-256, output, service, version, behaviour, provenance); the input is computed from the horizon by the body of the boundary |
+| `test_replay_never_calls_the_service_and_checks_the_input` | R2 re-checks the recorded input against the body and re-judges the answer without calling the service |
+| `test_without_an_endpoint_nothing_is_recorded` | a call that fails leaves no event (as a refused candidate) |
+| `test_a_continued_run_reads_answers_from_the_record` | a continued run reads earlier answers from the record and never asks again |
+| `test_the_convention_over_http` | the same service through `ZTES_EXTERNAL_<NAME>` (`GET /<name>/describe`, `POST /<name>/invoke`) |
+| `test_adapters_say_how_they_behave`, `test_recheck_asks_again_only_deterministic_answers` | `llm` is stochastic, `emulator` and a seeded `quantum` deterministic; `external.recheck` calls again only deterministic services |
+| `test_validation_of_an_external_ontology` | an external boundary needs a body and an occurrence as its result |
+| `test_several_sets_and_the_memo`, `test_one_set_reads_the_last_list`, `test_parse_lists_reads_every_inner_list` | llm-organize: several sets from one answer; a set named again at the same tour is a known outcome and is not repaired twice |
+| `test_the_random_control_is_seeded_by_the_request_and_the_run` | the control `random_sets.py` answers the same request the same way in one run and differently in another |
+
 ## Experiments (`tests/test_experiments.py`)
 
 | Test | What it shows |

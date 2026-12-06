@@ -29,6 +29,7 @@ purpose: it shows the ideas of the paper, not every case.
 | Explore reuse, pruning, changes of rules or halting | [Computability guide](examples/computability/README.md) |
 | Run a loop, recursion or decomposition as interacting relations | [Experiments E1–E7](experiments/README.md) |
 | Follow a path sum or a quantum walk with an absorbing trap | [Physics models](examples/physics/README.md) |
+| Call an outside service, such as a language model, and replay without it | [External services](docs/external-services.md) · [`llm-tour`](examples/llm-tour/DESIGN.md), [`llm-organize`](examples/llm-organize/DESIGN.md) · [quantum processors (design)](docs/quantum-services.md) |
 | Write a system | [Specification guide](docs/writing-a-system.md) |
 | Look up a term or a change between versions | [Glossary](docs/glossary.md) · [Changelog](CHANGELOG.md) |
 
