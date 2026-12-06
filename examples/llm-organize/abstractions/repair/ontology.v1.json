@@ -1,13 +1,15 @@
 {
-  "note": "[ω] the named cities taken out of the stuck tour and put back, then local search: the tour, and whether it is shorter than the stuck one",
+  "note": "[ω] the named sets that this stuck tour has not seen yet, each taken out and put back, then local search: the shortest tour, and whether it is shorter than the stuck one",
   "inputs": {
     "context": [
       "k",
-      "ans"
+      "ans",
+      "repairs",
+      "diagnoses"
     ]
   },
   "returns": "Repair",
   "body": {
-    "result": "repair_verdict(ans, R, D, A, B, PAIRS)"
+    "result": "repair_verdict(ans, R, K, memo_of(ans['input']['task']['stall'], repairs, diagnoses), D, A, B, PAIRS)"
   }
 }

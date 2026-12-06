@@ -3,7 +3,8 @@
   "inputs": {
     "context": [
       "k",
-      "diagnoses"
+      "diagnoses",
+      "repairs"
     ],
     "candidate": {
       "name": "w",
@@ -12,6 +13,6 @@
   },
   "body": {
     "found": "[x for x in diagnoses if x['call'] == k + 1]",
-    "result": "len(found) == 1 and w == repair_verdict(found[0], R, D, A, B, PAIRS)"
+    "result": "len(found) == 1 and w == repair_verdict(found[0], R, K, memo_of(found[0]['input']['task']['stall'], repairs, diagnoses), D, A, B, PAIRS)"
   }
 }

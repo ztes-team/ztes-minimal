@@ -5,7 +5,9 @@
 
 Arms: Z (ZTES alone), F (one deep look at the instance, then ZTES), D (ZTES, a diagnosis at every
 stall), FD (both); Fm (F with medium reasoning), D3 (D with STALL 3), FD3 (FD with STALL 3 and R 12);
-D6n (D without reasoning, STALL 6, at most 30 calls). The system is copied once into --out with its arm set, and the record is kept in
+D6n (D without reasoning, STALL 6, at most 30 calls); D6v (D6n asking for K = 6 different sets in one
+answer, with a probability each, STALL 4); D6vm (D6v, each diagnosis also told where to look first, a
+different principle after each repair: MODES). The system is copied once into --out with its arm set, and the record is kept in
 --out/record. If the process is stopped, the same command continues the record: answers already
 recorded are read from it, never asked again.
 
@@ -64,7 +66,8 @@ def report(C, ref):
     for f in exe("framed"):
         print(f"frame: valid {f['valid']}  {f['reason']}")
     for r in exe("repair"):
-        print(f"repair {r['call']}: out {r['out']} -> {r['length']} {'improves' if r['improved'] else ''} {r['reason']}")
+        print(f"repair {r['call']}: out {r['out']} -> {r['length']} {'improves' if r['improved'] else ''} {r['reason']}"
+              f" (sets {len(r.get('sets', []))}, known {r.get('known', 0)})")
     print("stalls:", [s["length"] for s in exe("stall")])
     print("best:", " -> ".join(f"{L} ({f})" for L, f in bests))
     final = bests[-1][0] if bests else None
@@ -79,7 +82,7 @@ def report(C, ref):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("arm", choices=["Z", "F", "D", "FD", "Fm", "D3", "FD3", "D6n"])
+    p.add_argument("arm", choices=["Z", "F", "D", "FD", "Fm", "D3", "FD3", "D6n", "D6v", "D6vm"])
     p.add_argument("--keys", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--provider", default="openai", choices=sorted(PROVIDERS))
@@ -100,11 +103,30 @@ def main():
         shutil.copytree(HERE, system_dir, ignore=shutil.ignore_patterns("live.py", "__pycache__", "runs"))
         s = json.loads((system_dir / "system.json").read_text(encoding="utf8"))
         s["constants"]["FRAME"] = a.arm in ("F", "FD", "Fm", "FD3")
-        s["constants"]["DIAGNOSE"] = a.arm in ("D", "FD", "D3", "FD3", "D6n")
-        if a.arm == "D6n":                                # many quick diagnoses, without reasoning
+        s["constants"]["DIAGNOSE"] = a.arm in ("D", "FD", "D3", "FD3", "D6n", "D6v", "D6vm")
+        if a.arm in ("D6n", "D6v", "D6vm"):               # many quick diagnoses, without reasoning
             s["constants"]["DIAG_EFFORT"] = "none"
             s["constants"]["STALL"] = 6
             s["constants"]["CALLS"] = 30
+        if a.arm in ("D6v", "D6vm"):                      # several sets per answer, as a distribution
+            s["constants"]["K"] = 6
+            s["constants"]["STALL"] = 4
+            s["constants"]["SYSTEM"] = s["constants"]["SYSTEM"].replace(
+                "End every answer with one JSON list of city numbers, and write nothing after it.",
+                "End every answer with the JSON lists the task asks for, and write nothing after them.")
+            s["constants"]["DIAGNOSE_TASK"] = s["constants"]["DIAGNOSE_TASK"].replace(
+                "Give the cities as a JSON list.",
+                "Give {K} such sets, each from a different idea of what is wrong, as a distribution: one line per set,"
+                " the probability that taking it out leads to a shorter tour, then the set as a JSON list."
+                " Draw the sets from the whole distribution, not only the most likely ones.")
+        if a.arm == "D6vm":                               # a different principle after each repair
+            s["constants"]["MODES"] = [
+                "the legs of the tour that are long compared with the distances from their cities to other cities.",
+                "the cities that wait long for their windows to open.",
+                "the cities whose start is close to their latest start, so that they leave no slack.",
+                "the cities tied by the precedence pairs.",
+                "one stretch of consecutive cities in the first half of the tour.",
+                "one stretch of consecutive cities in the second half of the tour."]
         if a.arm == "Fm":                                 # the deep look with medium reasoning
             s["constants"]["FRAME_EFFORT"] = "medium"
         if a.arm in ("D3", "FD3"):                        # more patience at a stall

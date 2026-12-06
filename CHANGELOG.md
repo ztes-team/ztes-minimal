@@ -23,6 +23,13 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
   the field; Z₀, the agenda and the records of every other example are unchanged
   (`tests/test_records.py`). Documentation: `docs/external-services.md`. Tests:
   `tests/test_external.py`.
+* **llm-organize: several sets per diagnosis, a memo and modes.** A diagnosis may name `K` sets of
+  cities in one answer (by default 1); the repair takes out and puts back each set that this stuck
+  tour has not seen yet and keeps the shortest result. A set named again at the same tour is a
+  known outcome (`known` in the repair) and is not repaired twice; the request lists only the sets
+  tried at this tour. `MODES` (by default empty) names where each diagnosis should look first, the
+  next one after each repair. Arms `D6v` and `D6vm` of `live.py`. Tests: `tests/test_llm_organize.py`;
+  the pinned record of llm-organize changes (same 48 events, new payload fields).
 * The example `llm-tour` (outside the ten of Table 8): a language model is asked six times for a
   tour of a small instance with windows and precedence (eight cities; 8 of 5,040 tours feasible);
   each request carries, read from the record, the verdict on the previous answer with its reason and

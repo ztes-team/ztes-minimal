@@ -48,6 +48,22 @@ def parse_list(text, start):
     return found
 
 
+def parse_lists(text):
+    """Every list of integers written in brackets in the text, in order; inside a list of lists, the
+    inner lists."""
+    found = []
+    for i in range(len(text)):
+        if text[i] != "[":
+            continue
+        j = text.find("]", i)
+        if j < 0:
+            break
+        parts = [p.strip() for p in text[i + 1:j].split(",")]
+        if len(parts) > 0 and all(p.isdigit() for p in parts):
+            found.append([number(p) for p in parts])
+    return found
+
+
 def parse_walk(text):
     """The last list of integers written in brackets in the text, e.g. "[0, 3, 1]"; [] if none.
     The last one, because a model may show a draft before its answer."""
@@ -297,10 +313,12 @@ def frame_verdict(ans, n):
             "reason": "" if ok else "not an order of the cities 0 to " + text_of(n - 1) + " starting with 0"}
 
 
-def diagnose_request(prefix, stall, tried, DIAGNOSE, R, DIAG_EFFORT, D, A, B, key):
+def diagnose_request(prefix, stall, tried, DIAGNOSE, R, K, MODES, DIAG_EFFORT, D, A, B, key):
     """At a stall: the stuck tour, with the service start, the latest start that keeps the rest feasible
     and the waiting time at each of its cities, and what earlier diagnoses gave; the model names at most
-    R cities to take out and put back."""
+    R cities to take out and put back, as one set or, when K > 1, as K different sets. When MODES is not
+    empty, the request names one of them as the place to look first, the next one after each repair, so
+    that the diagnoses turn to different principles instead of repeating one."""
     w = stall["walk"]
     n = len(w)
     st = starts(w, D, A)
@@ -312,28 +330,59 @@ def diagnose_request(prefix, stall, tried, DIAGNOSE, R, DIAG_EFFORT, D, A, B, ke
         rows.append("city " + text_of(w[i]) + " [start " + text_of(st[i]) + ", latest " + text_of(late[i])
                     + ", wait " + text_of(max(0, A[w[i]] - arrive)) + "]")
         t = st[i]
-    past = "; ".join(["taking out " + json_of(x["out"]) + " gave " + (text_of(x["length"]) if x["length"] > 0 else "no feasible tour")
-                      for x in tried])
-    user = DIAGNOSE.replace("{R}", text_of(R)) + " The stuck tour, of length " + text_of(stall["length"]) + ": " + json_of(w) \
+    past = "; ".join(["taking out " + json_of(x["sets"][j]) + " gave " + (text_of(x["lengths"][j]) if x["lengths"][j] > 0 else "no feasible tour")
+                      for x in tried for j in range(len(x["sets"]))])
+    mode = (" Look first at " + MODES[len(tried) % len(MODES)]) if len(MODES) > 0 else ""
+    user = DIAGNOSE.replace("{R}", text_of(R)).replace("{K}", text_of(K)) + mode \
+        + " The stuck tour, of length " + text_of(stall["length"]) + ": " + json_of(w) \
         + ". Along it: " + ", ".join(rows) + ". Back at city 0 by " + text_of(B[0]) + "." \
-        + (" Earlier: " + past + "." if past else "")
+        + (" Earlier, never name these sets again: " + past + "." if past else "")
     m = message(prefix, user, DIAG_EFFORT, 16000, key)
     m["task"] = {"stall": w, "length": stall["length"]}
     return m
 
 
-def repair_verdict(ans, R, D, A, B, PAIRS):
-    """The cities the diagnosis names (at most R, none of them city 0), taken out of the stuck tour and
-    put back (reinsert); the tour it gives and whether it is shorter than the stuck one."""
+def tried_at(stall, repairs, diagnoses):
+    """The earlier repairs of this stuck tour (those whose diagnosis was asked at it)."""
+    return [r for r in repairs for d in diagnoses if d["call"] == r["call"] and d["input"]["task"]["stall"] == stall]
+
+
+def memo_of(stall, repairs, diagnoses):
+    """The sets already taken out of this stuck tour by earlier repairs, each sorted: a set named
+    again at the same tour is a known outcome and is not repaired twice."""
+    return [sorted(x) for r in repairs for d in diagnoses
+            if d["call"] == r["call"] and d["input"]["task"]["stall"] == stall for x in r["sets"]]
+
+
+def repair_verdict(ans, R, K, memo, D, A, B, PAIRS):
+    """The sets the diagnosis names (the last K lists of its answer; each 1 to R different cities,
+    without city 0), those not in memo taken out of the stuck tour and put back (reinsert); the
+    shortest tour they give and whether it is shorter than the stuck one. sets and lengths: each set
+    repaired and its length (-1: not all put back feasibly); known: sets named that memo already holds."""
     stall = {"walk": ans["input"]["task"]["stall"], "length": ans["input"]["task"]["length"]}
-    out = parse_walk(ans["output"]["content"])
+    lists = parse_lists(ans["output"]["content"])
+    lists = lists[max(0, len(lists) - K):]
     n = len(D)
-    bad = len(out) == 0 or len(out) > R or 0 in out or len(set(out)) != len(out) or any([c >= n for c in out])
-    if bad:
-        return {"call": ans["call"], "out": out, "walk": [], "length": -1, "improved": False,
-                "reason": "a list of 1 to " + text_of(R) + " different cities, without city 0"}
-    r = reinsert(stall["walk"], out, D, A, B, PAIRS)
-    if r == []:
-        return {"call": ans["call"], "out": out, "walk": [], "length": -1, "improved": False,
-                "reason": "the cities could not all be put back feasibly"}
-    return {"call": ans["call"], "out": out, "walk": r[0], "length": r[1], "improved": r[1] < stall["length"], "reason": ""}
+    sets = []
+    lengths = []
+    known = 0
+    best = []
+    for out in lists:
+        if len(out) == 0 or len(out) > R or 0 in out or len(set(out)) != len(out) or any([c >= n for c in out]):
+            continue
+        if sorted(out) in memo or sorted(out) in [sorted(x) for x in sets]:
+            known += 1
+            continue
+        r = reinsert(stall["walk"], out, D, A, B, PAIRS)
+        sets.append(out)
+        lengths.append(r[1] if r != [] else -1)
+        if r != [] and (best == [] or r[1] < best[1]):
+            best = [r[0], r[1], out]
+    if best != []:
+        return {"call": ans["call"], "out": best[2], "walk": best[0], "length": best[1], "improved": best[1] < stall["length"],
+                "reason": "", "sets": sets, "lengths": lengths, "known": known}
+    reason = "the cities could not all be put back feasibly" if len(sets) > 0 else (
+        "every set named was already tried at this tour" if known > 0 else
+        "a list of 1 to " + text_of(R) + " different cities, without city 0")
+    return {"call": ans["call"], "out": lists[-1] if len(lists) > 0 else [], "walk": [], "length": -1, "improved": False,
+            "reason": reason, "sets": sets, "lengths": lengths, "known": known}
