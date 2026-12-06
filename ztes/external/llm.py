@@ -1,9 +1,13 @@
 """Adapter llm: a language model in the OpenAI-compatible chat format (stochastic).
 
-Input:  {"messages": [{"role": …, "content": …}, …], "temperature": integer or "p/q", "max_tokens": integer}
-        (a value in C is exact, so a temperature of 0.7 is written "7/10")
+Input:  {"messages": [{"role": …, "content": …}, …], "temperature": integer or "p/q", "max_tokens": integer,
+         "reasoning_effort": text (optional), "cache_key": text (optional)}
+        (a value in C is exact, so a temperature of 0.7 is written "7/10"). reasoning_effort and cache_key,
+        when given, are part of the recorded input and win over the environment; cache_key is sent to
+        OpenAI as prompt_cache_key. Other fields of the input are recorded and not sent.
 Output: {"content": text}
-Provenance: the model that answered and the tokens used.
+Provenance: the model that answered, the tokens used, and of them the prompt, cached, completion and
+reasoning tokens where the provider reports them.
 
 The endpoint, the model and the key are read from the environment of the process that runs the
 adapter (LLM_BASE_URL, e.g. http://localhost:11434/v1 or https://api.openai.com/v1; LLM_MODEL;
@@ -51,7 +55,12 @@ class Adapter:
                    "max_tokens": x.get("max_tokens", 512)}
         if "api.openai.com" in base:                     # OpenAI's models that reason take only this name
             request["max_completion_tokens"] = request.pop("max_tokens")
-        effort = os.environ.get("LLM_REASONING_EFFORT", "")
+        effort = x.get("reasoning_effort") or os.environ.get("LLM_REASONING_EFFORT", "")
+        if x.get("cache_key") and "api.openai.com" in base:
+            request["prompt_cache_key"] = x["cache_key"]
+            # OpenAI caches a shared prefix only up to a breakpoint, and places one implicitly at the end of
+            # the leading developer messages, not of a system message: the system message is sent as one
+            request["messages"] = [dict(m, role="developer") if m["role"] == "system" else m for m in x["messages"]]
         if effort and "openrouter.ai" in base:            # OpenRouter's own form; others take the OpenAI form
             request["reasoning"] = {"enabled": False} if effort == "none" else {"effort": effort}
         elif effort:
@@ -61,7 +70,8 @@ class Adapter:
         if os.environ.get("LLM_API_KEY"):
             headers["Authorization"] = "Bearer " + os.environ["LLM_API_KEY"]
         error, waited, budget = "", 0.0, float(os.environ.get("LLM_RATE_WAIT", "180"))
-        prov = {"model": model} | ({"reasoning_effort": effort} if effort else {})
+        prov = {"model": model} | ({"reasoning_effort": effort} if effort else {}) \
+            | ({"system_sent_as": "developer"} if "prompt_cache_key" in request else {})
         attempt = 0
         while attempt < 3:
             try:
@@ -69,8 +79,13 @@ class Adapter:
                 with urllib.request.urlopen(req, timeout=float(os.environ.get("LLM_TIMEOUT", "120"))) as r:
                     out = json.loads(r.read().decode("utf8"))
                 content = out["choices"][0]["message"].get("content") or ""
-                tokens = int((out.get("usage") or {}).get("total_tokens", 0) or 0)
-                return {"content": content}, "stochastic", prov | {"model": out.get("model") or model, "tokens": tokens}, ""
+                usage = out.get("usage") or {}
+                tokens = int(usage.get("total_tokens", 0) or 0)
+                detail = {"prompt_tokens": int(usage.get("prompt_tokens", 0) or 0),
+                          "completion_tokens": int(usage.get("completion_tokens", 0) or 0),
+                          "cached_tokens": int((usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0) or 0),
+                          "reasoning_tokens": int((usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0) or 0)}
+                return {"content": content}, "stochastic", prov | {"model": out.get("model") or model, "tokens": tokens} | detail, ""
             except urllib.error.HTTPError as e:            # the provider's own words say why
                 said = e.read()[:400].decode("utf8", "replace")
                 error = f"HTTP {e.code}: {said[:200].strip()}"

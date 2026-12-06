@@ -1,0 +1,15 @@
+{
+  "note": "[ω] the best improving move from the shortest tour known: local search, one move per event; ⊥ at a local optimum",
+  "inputs": {
+    "context": [
+      "best",
+      "step"
+    ]
+  },
+  "returns": "Tour",
+  "body": {
+    "base": "step if step['walk'] != [] and step['length'] < best['length'] else best",
+    "m": "[] if base['walk'] == [] else improving(base['walk'], D, A, B, PAIRS)",
+    "result": "None if m == [] else {'walk': m[0], 'length': m[1], 'from': 'improve'}"
+  }
+}

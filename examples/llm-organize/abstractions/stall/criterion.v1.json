@@ -1,0 +1,16 @@
+{
+  "note": "[τ] the best tour, no improving move from it (recomputed), not recorded as a stall before",
+  "inputs": {
+    "context": [
+      "best",
+      "stalls"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Tour"
+    }
+  },
+  "body": {
+    "result": "w['walk'] == best['walk'] and w['length'] == best['length'] and improving(w['walk'], D, A, B, PAIRS) == [] and w['walk'] not in [s['walk'] for s in stalls]"
+  }
+}

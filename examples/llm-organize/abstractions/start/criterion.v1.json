@@ -1,0 +1,15 @@
+{
+  "note": "[τ] the first tour, feasible, its length recomputed",
+  "inputs": {
+    "context": [
+      "started"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Tour"
+    }
+  },
+  "body": {
+    "result": "started == 0 and evaluate(w['walk'], D, A, B, PAIRS) == [True, w['length'], '']"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "note": "[ω] the named cities taken out of the stuck tour and put back, then local search: the tour, and whether it is shorter than the stuck one",
+  "inputs": {
+    "context": [
+      "k",
+      "ans"
+    ]
+  },
+  "returns": "Repair",
+  "body": {
+    "result": "repair_verdict(ans, R, D, A, B, PAIRS)"
+  }
+}

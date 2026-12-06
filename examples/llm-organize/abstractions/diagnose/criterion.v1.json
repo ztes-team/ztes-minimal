@@ -1,0 +1,15 @@
+{
+  "note": "[τ] the answer of the next call, given without an error",
+  "inputs": {
+    "context": [
+      "k"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Answer"
+    }
+  },
+  "body": {
+    "result": "w['call'] == k + 1 and w['service'] == 'llm' and w['error'] == ''"
+  }
+}

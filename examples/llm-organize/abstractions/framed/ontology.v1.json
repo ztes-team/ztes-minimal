@@ -1,0 +1,13 @@
+{
+  "note": "[ω] the order the frame answer gives, and whether it is an order of all cities",
+  "inputs": {
+    "context": [
+      "k",
+      "ans"
+    ]
+  },
+  "returns": "Frame",
+  "body": {
+    "result": "frame_verdict(ans, len(D))"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "note": "[ω] the fact that local search is stuck at the best tour: the tour, once per tour",
+  "inputs": {
+    "context": [
+      "best",
+      "step",
+      "stalls"
+    ]
+  },
+  "returns": "Tour",
+  "body": {
+    "stuck": "best['walk'] != [] and not (step['walk'] != [] and step['length'] < best['length']) and improving(best['walk'], D, A, B, PAIRS) == []",
+    "result": "None if not stuck or best['walk'] in [s['walk'] for s in stalls] else {'walk': best['walk'], 'length': best['length'], 'from': 'stall'}"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "note": "[τ] the repair the recorded diagnosis gives, recomputed",
+  "inputs": {
+    "context": [
+      "k",
+      "diagnoses"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Repair"
+    }
+  },
+  "body": {
+    "found": "[x for x in diagnoses if x['call'] == k + 1]",
+    "result": "len(found) == 1 and w == repair_verdict(found[0], R, D, A, B, PAIRS)"
+  }
+}

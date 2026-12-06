@@ -1,0 +1,10 @@
+{
+  "bindings": {
+    "ans": {
+      "from": "frame",
+      "select": "one",
+      "type": "Answer",
+      "where": "x['call'] == k + 1"
+    }
+  }
+}

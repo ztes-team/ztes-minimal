@@ -1,0 +1,17 @@
+{
+  "note": "[τ] the verdict the recorded answer gives",
+  "inputs": {
+    "context": [
+      "k",
+      "frames"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Frame"
+    }
+  },
+  "body": {
+    "found": "[x for x in frames if x['call'] == k + 1]",
+    "result": "len(found) == 1 and w == frame_verdict(found[0], len(D))"
+  }
+}

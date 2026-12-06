@@ -1,0 +1,17 @@
+{
+  "note": "[τ] a neighbour of the shortest tour known, feasible, shorter, its length recomputed",
+  "inputs": {
+    "context": [
+      "best",
+      "step"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Tour"
+    }
+  },
+  "body": {
+    "base": "step if step['walk'] != [] and step['length'] < best['length'] else best",
+    "result": "w['from'] == 'improve' and w['length'] < base['length'] and evaluate(w['walk'], D, A, B, PAIRS) == [True, w['length'], ''] and w['walk'] in neighbours(base['walk'])"
+  }
+}

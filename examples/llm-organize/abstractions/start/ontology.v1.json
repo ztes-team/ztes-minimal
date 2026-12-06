@@ -1,0 +1,15 @@
+{
+  "note": "[ω] the first tour: built from the frame's order if FRAME is set and the order is valid (guided), else greedily (construct); with FRAME it waits for the frame's verdict",
+  "inputs": {
+    "context": [
+      "started",
+      "framings"
+    ]
+  },
+  "returns": "Tour",
+  "body": {
+    "wait": "started > 0 or (FRAME and len(framings) == 0)",
+    "walk": "[] if wait else (guided(framings[0]['order'], D, A, B, PAIRS) if FRAME and framings[0]['valid'] else construct(D, A, B, PAIRS))",
+    "result": "None if wait else {'walk': walk, 'length': evaluate(walk, D, A, B, PAIRS)[1], 'from': 'frame' if FRAME and framings[0]['valid'] else 'start'}"
+  }
+}

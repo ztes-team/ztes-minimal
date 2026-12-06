@@ -1,0 +1,17 @@
+{
+  "note": "[ω] external boundary (service llm): a diagnosis while local search is stuck at the last stall, when DIAGNOSE is set; asked again on the same stall with what was tried, until STALL repairs in a row fail to improve",
+  "boundary": true,
+  "external": {
+    "service": "llm",
+    "calls": "CALLS"
+  },
+  "inputs": {
+    "context": [
+      "k",
+      "stalls",
+      "repairs",
+      "best"
+    ]
+  },
+  "returns": "Answer"
+}

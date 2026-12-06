@@ -1,0 +1,17 @@
+{
+  "note": "[ω] the shortest feasible tour among the first tour, the last move and the repairs, if shorter than the best",
+  "inputs": {
+    "context": [
+      "first",
+      "step",
+      "repairs",
+      "best"
+    ]
+  },
+  "returns": "Tour",
+  "body": {
+    "pool": "[first, step] + [{'walk': r['walk'], 'length': r['length'], 'from': 'repair'} for r in repairs if r['length'] > 0]",
+    "short": "sorted([[pool[j]['length'], j] for j in range(len(pool)) if pool[j]['walk'] != []])",
+    "result": "None if short == [] or short[0][0] >= best['length'] else pool[short[0][1]]"
+  }
+}

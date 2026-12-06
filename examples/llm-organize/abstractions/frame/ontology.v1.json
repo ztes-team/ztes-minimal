@@ -1,0 +1,14 @@
+{
+  "note": "[ω] external boundary (service llm): one deep look at the instance, which gives an order of visit; only when FRAME is set",
+  "boundary": true,
+  "external": {
+    "service": "llm",
+    "calls": 1
+  },
+  "inputs": {
+    "context": [
+      "k"
+    ]
+  },
+  "returns": "Answer"
+}

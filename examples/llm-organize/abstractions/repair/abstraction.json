@@ -1,0 +1,10 @@
+{
+  "bindings": {
+    "ans": {
+      "from": "diagnose",
+      "select": "one",
+      "type": "Answer",
+      "where": "x['call'] == k + 1"
+    }
+  }
+}
