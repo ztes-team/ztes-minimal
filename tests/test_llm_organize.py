@@ -40,3 +40,14 @@ def test_one_set_reads_the_last_list():
     s = stuck()
     r = lib.repair_verdict(answer("not [5, 7] but [9, 26]", s), 10, 1, [], D, A, B, P)
     assert r["sets"] == [[9, 26]]
+
+
+def test_the_random_control_is_seeded_by_the_request_and_the_run():
+    _spec2 = importlib.util.spec_from_file_location("llm_organize_random", HERE / "random_sets.py")
+    rs = importlib.util.module_from_spec(_spec2)
+    _spec2.loader.exec_module(rs)
+    text = "Name the cities, at most 10, ... The stuck tour, of length 1405: [0, 3, 1, 2, 5, 4, 7, 6, 9, 8, 11, 10]."
+    a = rs.answer(text, "run-1")
+    assert a == rs.answer(text, "run-1") and a != rs.answer(text, "run-2")
+    sets = lib.parse_lists(a)
+    assert len(sets) == 6 and all(3 <= len(x) <= 10 and 0 not in x for x in sets)

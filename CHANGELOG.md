@@ -30,6 +30,10 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
   tried at this tour. `MODES` (by default empty) names where each diagnosis should look first, the
   next one after each repair. Arms `D6v` and `D6vm` of `live.py`. Tests: `tests/test_llm_organize.py`;
   the pinned record of llm-organize changes (same 48 events, new payload fields).
+* **llm-organize: a control without a model.** `random_sets.py` answers every diagnosis with K random
+  sets (half drawn at random, half a random stretch of the stuck tour), seeded by the request and the
+  name of the run; `live.py --provider random` runs any arm with it, without a key or tokens. The
+  difference between an arm with a model and the same arm with this control is what the model adds.
 * The example `llm-tour` (outside the ten of Table 8): a language model is asked six times for a
   tour of a small instance with windows and precedence (eight cities; 8 of 5,040 tours feasible);
   each request carries, read from the record, the verdict on the previous answer with its reason and

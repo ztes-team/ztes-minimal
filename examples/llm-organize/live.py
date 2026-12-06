@@ -31,6 +31,7 @@ PROVIDERS = {
     "deepseek":   ("https://api.deepseek.com", "deepseek-v4-pro", "DEEPSEEK_API_KEY"),
     "groq":       ("https://api.groq.com/openai/v1", "openai/gpt-oss-120b", "GROQ_API_KEY"),
     "openrouter": ("https://openrouter.ai/api/v1", "nvidia/nemotron-3.5-lightning:free", "OPENROUTER_API_KEY"),
+    "random":     (None, "random-sets", None),        # the control: random_sets.py, no model, no key
 }
 
 
@@ -100,7 +101,7 @@ def main():
     out = Path(a.out)
     system_dir = out / "system"
     if not system_dir.exists():
-        shutil.copytree(HERE, system_dir, ignore=shutil.ignore_patterns("live.py", "__pycache__", "runs"))
+        shutil.copytree(HERE, system_dir, ignore=shutil.ignore_patterns("live.py", "random_sets.py", "__pycache__", "runs"))
         s = json.loads((system_dir / "system.json").read_text(encoding="utf8"))
         s["constants"]["FRAME"] = a.arm in ("F", "FD", "Fm", "FD3")
         s["constants"]["DIAGNOSE"] = a.arm in ("D", "FD", "D3", "FD3", "D6n", "D6v", "D6vm")
@@ -147,9 +148,13 @@ def main():
     ref = s["reference"]["length"]
 
     base, model, keyname = PROVIDERS[a.provider]
-    k = keys(a.keys).get(keyname)
-    if not k:
-        sys.exit(f"{keyname} is not in {a.keys}")
+    if a.provider == "random":                           # the control endpoint, in this process
+        from random_sets import RandomSets
+        base, k = RandomSets(seed=out.name).url, "none"   # the name of the run seeds the draw
+    else:
+        k = keys(a.keys).get(keyname)
+        if not k:
+            sys.exit(f"{keyname} is not in {a.keys}")
     os.environ.update(LLM_BASE_URL=base, LLM_MODEL=a.model or model, LLM_API_KEY=k)
     run_note = out / "run.json"
     if not run_note.exists():
@@ -180,7 +185,7 @@ def main():
         return
     C = list(read(store))
     for f in (out / "record").iterdir():
-        if f.is_file():
+        if f.is_file() and a.provider != "random":
             assert k not in f.read_bytes().decode("latin1"), "the key is in the record"
     result = report(C, ref)
     os.environ["LLM_BASE_URL"] = "http://127.0.0.1:9/v1"
