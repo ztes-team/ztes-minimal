@@ -80,7 +80,9 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--provider", default="openai", choices=sorted(PROVIDERS))
     p.add_argument("--model")
-    p.add_argument("--effort", default="medium")
+    p.add_argument("--effort", default="low")
+    p.add_argument("--deadline", type=float, default=0, help="seconds after which no new call is started (0: none);"
+                   " the run stops cleanly and the same command continues it")
     a = p.parse_args()
 
     from ztes.substrate.replay import verify
@@ -107,10 +109,27 @@ def main():
         run_note.write_text(json.dumps({"arm": a.arm, "provider": a.provider, "model": a.model or model,
                                         "effort": a.effort}, indent=2) + "\n")
 
+    import time
+    from ztes.external import llm
+    began, plain = time.monotonic(), llm.Adapter.invoke
+
+    class Deadline(Exception):
+        pass
+
+    def bounded(self, x):                                # no new call after the deadline: stop, continue later
+        if a.deadline and time.monotonic() - began > a.deadline:
+            raise Deadline()
+        return plain(self, x)
+    llm.Adapter.invoke = bounded
+
     store = DiskStore(out / "record")
     print(f"arm {a.arm}, {a.provider} {a.model or model}, effort {a.effort}; record {out / 'record'}"
           f" ({len(read(store))} events before this run)", flush=True)
-    System(system_dir).run(store, log=lambda *x: None)
+    try:
+        System(system_dir).run(store, log=lambda *x: None)
+    except Deadline:
+        print(f"deadline: stopped with {len(read(store))} events; run the same command again to continue")
+        return
     C = list(read(store))
     for f in (out / "record").iterdir():
         if f.is_file():
