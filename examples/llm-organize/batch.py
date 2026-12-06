@@ -24,13 +24,20 @@ def main():
     p.add_argument("--root", required=True)
     p.add_argument("--parallel", type=int, default=6)
     p.add_argument("--deadline", type=float, default=110)
+    p.add_argument("--max-tokens", type=int, default=0, help="no new job once the finished jobs have used this many tokens (0: no limit)")
     a = p.parse_args()
     root = Path(a.root)
     jobs = json.loads(Path(a.jobs).read_text())
     todo = [j for j in jobs if not (root / j["name"] / "result.json").exists()]
     running = []
     began = time.monotonic()
+    def used():
+        return sum(json.loads((root / j["name"] / "result.json").read_text()).get("tokens", 0)
+                   for j in jobs if (root / j["name"] / "result.json").exists())
     for j in todo:
+        if a.max_tokens and used() >= a.max_tokens:
+            print(f"token limit {a.max_tokens} reached ({used()} used): no new job is started")
+            break
         while len(running) >= a.parallel:
             running = [r for r in running if r.poll() is None]
             time.sleep(0.5)
@@ -58,7 +65,7 @@ def main():
                   f" cached {x['cached_tokens']}/{x['prompt_tokens']} to1% {x['tokens_to_1pct']} toopt {x['tokens_to_opt']}")
         else:
             print(f"{j['name']:28} running")
-    print(f"{done} of {len(jobs)} done")
+    print(f"{done} of {len(jobs)} done; tokens used by finished jobs: {used()}")
 
 
 if __name__ == "__main__":
