@@ -2,8 +2,9 @@
 
     python examples/llm-tour/live.py groq       --keys C:\\oee\\keys\\llm.env --out runs/groq-1
     python examples/llm-tour/live.py openrouter --keys C:\\oee\\keys\\llm.env --out runs/or-1
+    python examples/llm-tour/live.py openai     --keys C:\\oee\\keys\\llm.env --out runs/openai-1
 
-A keys file has lines NAME=VALUE (GROQ_API_KEY=…, OPENROUTER_API_KEY=…). The key of the chosen
+A keys file has lines NAME=VALUE (GROQ_API_KEY=…, OPENROUTER_API_KEY=…, OPENAI_API_KEY=…). The key of the chosen
 provider is put in the environment of this process only; it is never printed, and it is never part
 of the record (the adapter llm sends it in a header and records only the model that answered).
 
@@ -25,6 +26,7 @@ sys.path.insert(0, str(ROOT))
 PROVIDERS = {
     "groq":       ("https://api.groq.com/openai/v1", "openai/gpt-oss-120b", "GROQ_API_KEY"),   # reasoning_effort low
     "openrouter": ("https://openrouter.ai/api/v1", "nvidia/nemotron-3.5-lightning:free", "OPENROUTER_API_KEY"),
+    "openai":     ("https://api.openai.com/v1", "gpt-5.5", "OPENAI_API_KEY"),
     "stand-in":   ("http://127.0.0.1:8765/v1", "stand-in", "STAND_IN_KEY"),   # stand_in.py, for a dry run
 }
 
@@ -80,7 +82,7 @@ def main():
     if out.exists():
         sys.exit(f"{out} exists: choose a new directory for a new record")
     os.environ.update(LLM_BASE_URL=base, LLM_MODEL=a.model or model, LLM_API_KEY=k)
-    effort = {"groq": "low", "openrouter": "none"}.get(a.provider)   # so that reasoning leaves tokens for the answer
+    effort = {"groq": "low", "openrouter": "none", "openai": "low"}.get(a.provider)   # so that reasoning leaves tokens for the answer
     if effort:
         os.environ.setdefault("LLM_REASONING_EFFORT", effort)
     from ztes.external import llm

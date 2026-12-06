@@ -51,9 +51,19 @@ def evaluate(walk, D, A, B, PAIRS):
     n = len(D)
     if len(walk) == 0:
         return [False, -1, "no tour was given"]
-    if sorted(walk) != [c for c in range(n)] or walk[0] != 0:
-        return [False, -1, "not a tour: it must start at city 0 and visit each of the cities 0 to "
-                + text_of(n - 1) + " exactly once"]
+    if len(walk) == n + 1 and walk[0] == 0 and walk[n] == 0 and sorted(walk[:n]) == [c for c in range(n)]:
+        return [False, -1, "the list returns to city 0 at the end: write each city once, without the return to city 0"]
+    if walk[0] != 0:
+        return [False, -1, "the list must start with city 0"]
+    for c in walk:
+        if c >= n:
+            return [False, -1, "there is no city " + text_of(c) + "; the cities are 0 to " + text_of(n - 1)]
+    for c in range(n):
+        k = len([x for x in walk if x == c])
+        if k > 1:
+            return [False, -1, "city " + text_of(c) + " appears " + text_of(k) + " times; each city is visited once"]
+        if k == 0:
+            return [False, -1, "city " + text_of(c) + " is missing"]
     pos = {walk[i]: i for i in range(n)}
     for pair in PAIRS:
         if pos[pair[0]] > pos[pair[1]]:

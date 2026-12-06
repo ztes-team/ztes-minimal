@@ -9,7 +9,9 @@ The endpoint, the model and the key are read from the environment of the process
 adapter (LLM_BASE_URL, e.g. http://localhost:11434/v1 or https://api.openai.com/v1; LLM_MODEL;
 LLM_API_KEY); none of them is part of an answer. LLM_REASONING_EFFORT (e.g. "low"), if set, is sent
 as "reasoning_effort" (as {"reasoning": {"effort": …}} to OpenRouter) to models that reason before answering, so that the reasoning does not use
-up max_tokens ("none" switches reasoning off at OpenRouter); it is recorded in the provenance. A provider that answers 429 (rate limit) is waited
+up max_tokens ("none" switches reasoning off at OpenRouter); at OpenAI max_tokens is sent as
+max_completion_tokens. A model that refuses the temperature asked for is asked again without it, and
+the provenance says so; it is recorded in the provenance. A provider that answers 429 (rate limit) is waited
 for, as long as it says (Retry-After) and at most LLM_RATE_WAIT seconds in all (default 180). Without an endpoint the answer is an error, which
 is recorded as such if the criterion admits it.
 """
@@ -47,6 +49,8 @@ class Adapter:
             return self.EMPTY, "stochastic", {"model": model}, "no endpoint: set LLM_BASE_URL and LLM_MODEL (and LLM_API_KEY) where the service runs"
         request = {"model": model, "messages": x["messages"], "temperature": float(Fraction(x.get("temperature", 0))),
                    "max_tokens": x.get("max_tokens", 512)}
+        if "api.openai.com" in base:                     # OpenAI's models that reason take only this name
+            request["max_completion_tokens"] = request.pop("max_tokens")
         effort = os.environ.get("LLM_REASONING_EFFORT", "")
         if effort and "openrouter.ai" in base:            # OpenRouter's own form; others take the OpenAI form
             request["reasoning"] = {"enabled": False} if effort == "none" else {"effort": effort}
@@ -68,7 +72,13 @@ class Adapter:
                 tokens = int((out.get("usage") or {}).get("total_tokens", 0) or 0)
                 return {"content": content}, "stochastic", prov | {"model": out.get("model") or model, "tokens": tokens}, ""
             except urllib.error.HTTPError as e:            # the provider's own words say why
-                error = f"HTTP {e.code}: {e.read()[:200].decode('utf8', 'replace').strip()}"
+                said = e.read()[:400].decode("utf8", "replace")
+                error = f"HTTP {e.code}: {said[:200].strip()}"
+                if e.code == 400 and "temperature" in said and "temperature" in request:
+                    request.pop("temperature")            # the model takes only its default; said so in the provenance
+                    prov["temperature"] = "not sent: the model takes only its default"
+                    body = json.dumps(request).encode("utf8")
+                    continue
                 if e.code == 429 and waited < budget:      # a rate limit: wait as long as the provider says
                     pause = min(_seconds(e.headers.get("Retry-After")), budget - waited)
                     time.sleep(pause)
