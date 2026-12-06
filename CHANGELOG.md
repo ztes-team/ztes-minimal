@@ -38,6 +38,10 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
   without reasoning, gpt-6.2-astra) for 3 sets at the same stuck tour of every instance of a series,
   repairs each set and measures, after the call, whether it improves and what share of its cities
   are out of place against the proved optimum, which no request contains.
+* **Quantum services: design note.** `docs/quantum-services.md` fixes how a processor on a real device
+  is to be used as an external service (located calls, a budget of quantum seconds, τ judging every
+  decoded sample, replay without the device) and the first example, `examples/quantum-repair` (step 0,
+  not yet a system).
 * The example `llm-tour` (outside the ten of Table 8): a language model is asked six times for a
   tour of a small instance with windows and precedence (eight cities; 8 of 5,040 tours feasible);
   each request carries, read from the record, the verdict on the previous answer with its reason and

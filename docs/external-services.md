@@ -118,6 +118,8 @@ the process it runs in, and never appear in an input, an answer or the record.
 | `emulator` | deterministic | functions in software (`two_opt`) standing in for an HTTP service or an FPGA, labelled as such in every answer |
 | `quantum` | stochastic, or deterministic with a seed | a state-vector simulator of a few qubits (gates h, x, z, cx) measured `shots` times, labelled as a stand-in; a back end on a real device (IonQ, IBM) is another adapter with the same input and output |
 
+How a quantum processor on a real device is to be used, and the first example planned for it: [quantum-services.md](quantum-services.md).
+
 An adapter is a class with `VERSION`, `describe()` and `invoke(input) → (output, behaviour,
 provenance, error)`; adding a device means adding a class to `ADAPTERS`, not changing Z₀.
 
