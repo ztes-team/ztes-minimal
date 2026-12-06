@@ -34,18 +34,15 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
   sets (half drawn at random, half a random stretch of the stuck tour), seeded by the request and the
   name of the run; `live.py --provider random` runs any arm with it, without a key or tokens. The
   difference between an arm with a model and the same arm with this control is what the model adds.
-* **llm-organize: a probe of "where".** `probe_where.py` asks each arm (random, DeepSeek with and
-  without reasoning, gpt-6.2-astra) for 3 sets at the same stuck tour of every instance of a series,
-  repairs each set and measures, after the call, whether it improves and what share of its cities
-  are out of place against the proved optimum, which no request contains.
 * **Quantum services: design note.** `docs/quantum-services.md` fixes how a processor on a real device
   is to be used as an external service (located calls, a budget of quantum seconds, τ judging every
   decoded sample, replay without the device) and the first example, `examples/quantum-repair` (step 0,
   not yet a system).
-* **llm-organize and llm-assist: designs and results.** `examples/llm-organize/DESIGN.md` gives the
-  design, the arms and the results of 192 runs and three probes (December 2026), regenerated from the
-  records by `analysis.py` into `results/` (arms.md, probes.md, runs.csv); `examples/llm-assist/DESIGN.md`
-  the pilot. Rows for both in `examples/README.md`.
+* **llm-organize and llm-assist: designs.** `examples/llm-organize/DESIGN.md` gives the design and
+  arms and summarises what the study run with it found; the study itself (a series of twenty
+  instances, the probes, the analysis that regenerates its tables from the records) is in OEE
+  Heuristic Agents, `examples/llm-proposer`. `examples/llm-assist/DESIGN.md` gives the pilot. Rows
+  for both in `examples/README.md`. `batch.py` expands `$ZTES` and `$STUDY` in the paths of instances.
 * The example `llm-tour` (outside the ten of Table 8): a language model is asked six times for a
   tour of a small instance with windows and precedence (eight cities; 8 of 5,040 tours feasible);
   each request carries, read from the record, the verdict on the previous answer with its reason and

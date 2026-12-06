@@ -9,6 +9,7 @@ from the records. Nothing is asked twice: a continued run reads the answers alre
 """
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -49,7 +50,7 @@ def main():
         if j.get("model"):
             cmd += ["--model", j["model"]]
         if j.get("instance"):
-            cmd += ["--instance", j["instance"]]
+            cmd += ["--instance", os.path.expandvars(j["instance"])]   # $ZTES, $STUDY: checkouts named in the environment
         (root / j["name"]).mkdir(parents=True, exist_ok=True)
         log = open(root / j["name"] / "log.txt", "a")
         running.append(subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT))
