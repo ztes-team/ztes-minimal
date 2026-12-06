@@ -25,6 +25,7 @@ sys.path.insert(0, str(HERE.parents[1]))
 
 PROVIDERS = {
     "openai":     ("https://api.openai.com/v1", "gpt-6.2-astra", "OPENAI_API_KEY"),
+    "deepseek":   ("https://api.deepseek.com", "deepseek-v4-pro", "DEEPSEEK_API_KEY"),
     "groq":       ("https://api.groq.com/openai/v1", "openai/gpt-oss-120b", "GROQ_API_KEY"),
     "openrouter": ("https://openrouter.ai/api/v1", "nvidia/nemotron-3.5-lightning:free", "OPENROUTER_API_KEY"),
 }
