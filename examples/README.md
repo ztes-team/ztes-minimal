@@ -43,6 +43,8 @@ Each example adds one thing to the one before it; the first line of every `DESIG
 | 9 | [`aco-draw`](aco-draw/DESIGN.md) | §8.8 | C2 | 3 | 138 | the same colony with a random draw, recorded as a boundary event |
 | 10 | [`agent`](agent/DESIGN.md) | §9.2, §9.3 | C1, C2 | 7 | 85 | where ethics is: ethics, ecology and energy judge every proposal of an agent as abstractions of their own; silence is not consent; compensation; a governed norm |
 | — | [`llm-tour`](llm-tour/DESIGN.md) | §5.2, S1.4, R2 | — | 3 | 24 | outside the ten of Table 8: a language model as an external service, asked from the horizon with the best tour so far; only tours that the criterion recomputes as feasible are admitted, and replay reads the answers in C |
+| — | [`llm-assist`](llm-assist/DESIGN.md) | §5.2, S1.4, R2 | — | 5 | 29 | outside the ten of Table 8: a pilot in which ZTES asks a language model only where its own local search is stuck, in four forms of request |
+| — | [`llm-organize`](llm-organize/DESIGN.md) | §5.2, S1.4, R2 | — | 8 | 48 | outside the ten of Table 8: a language model as two abstractions (a look at the instance, a diagnosis at each stall) while ZTES builds, repairs, remembers and judges; a control with random sets through the same machinery measures what the model adds (192 runs, results in its DESIGN.md) |
 
 The event counts include the KPI step with which every plan ends. The column Table 10 names the contributions of the paper that the example confirms; one Z₀ executes all ten (C5).
 
@@ -60,7 +62,8 @@ The event counts include the KPI step with which every plan ends. The column Tab
 | equal payloads distinguished only by evidence | `payment` |
 | reuse of earlier results | `factorization`, `tsp`, `tsp-bnb` |
 | a datum that is not computed from the record | `aco-draw` (`draw`), `llm-tour` (`ask`), and the KPI `profile` in every example |
-| an external service (here a language model) as evidence: replay without the service, re-execution with it | `llm-tour` |
+| an external service (here a language model) as evidence: replay without the service, re-execution with it | `llm-tour`, `llm-assist`, `llm-organize` |
+| what a model adds, measured against a control through the same machinery | `llm-organize` (arm R6, `random_sets.py`) |
 | forgetting without changing the record | `aco` (the window of `trail`) |
 | indicators computed from the record (KPI) | `tsp`, `tsp-bnb`, `aco` |
 | an ethical criterion: consent before a deadline, silence is not consent | `agent` (`ethics`) |

@@ -42,6 +42,10 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
   is to be used as an external service (located calls, a budget of quantum seconds, τ judging every
   decoded sample, replay without the device) and the first example, `examples/quantum-repair` (step 0,
   not yet a system).
+* **llm-organize and llm-assist: designs and results.** `examples/llm-organize/DESIGN.md` gives the
+  design, the arms and the results of 192 runs and three probes (December 2026), regenerated from the
+  records by `analysis.py` into `results/` (arms.md, probes.md, runs.csv); `examples/llm-assist/DESIGN.md`
+  the pilot. Rows for both in `examples/README.md`.
 * The example `llm-tour` (outside the ten of Table 8): a language model is asked six times for a
   tour of a small instance with windows and precedence (eight cities; 8 of 5,040 tours feasible);
   each request carries, read from the record, the verdict on the previous answer with its reason and

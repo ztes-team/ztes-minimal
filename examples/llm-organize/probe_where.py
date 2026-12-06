@@ -41,6 +41,13 @@ ARMS = {  # base url, model, key name, reasoning effort
     "astra":          ("https://api.openai.com/v1", "gpt-6.2-astra", "OPENAI_API_KEY", "medium"),
 }
 K, R = 3, 10
+MODES = [  # as arm D6vm of live.py
+    "the legs of the tour that are long compared with the distances from their cities to other cities.",
+    "the cities that wait long for their windows to open.",
+    "the cities whose start is close to their latest start, so that they leave no slack.",
+    "the cities tied by the precedence pairs.",
+    "one stretch of consecutive cities in the first half of the tour.",
+    "one stretch of consecutive cities in the second half of the tour."]
 SYSTEM_END = ("End every answer with one JSON list of city numbers, and write nothing after it.",
               "End every answer with the JSON lists the task asks for, and write nothing after them.")
 TASK_END = ("Give the cities as a JSON list.",
@@ -77,6 +84,7 @@ def main():
     p.add_argument("--arm", required=True, choices=sorted(ARMS))
     p.add_argument("--samples", type=int, default=2)
     p.add_argument("--parallel", type=int, default=4)
+    p.add_argument("--modes", action="store_true", help="sample s looks first at principle s of MODES (rotating), as D6vm does")
     a = p.parse_args()
 
     system = json.loads((HERE / "system.json").read_text(encoding="utf8"))["constants"]
@@ -92,7 +100,7 @@ def main():
         os.environ.update(LLM_BASE_URL=base, LLM_MODEL=model, LLM_API_KEY=k, LLM_TIMEOUT=os.environ.get("LLM_TIMEOUT", "900"))
         from ztes.external import llm
         adapter = llm.Adapter()
-    out = Path(a.out) / a.arm
+    out = Path(a.out) / (a.arm + ("-modes" if a.modes else ""))
     out.mkdir(parents=True, exist_ok=True)
     lock = threading.Lock()
 
@@ -102,8 +110,9 @@ def main():
         name = Path(path).stem
         stall = lib.descend(lib.construct(D, A, B, P), D, A, B, P)
         length = lib.evaluate(stall, D, A, B, P)[1]
+        modes = [MODES[(sample - 1) % len(MODES)]] if a.modes else []
         req = lib.diagnose_request(lib.static_prefix(sysmsg, D, A, B, P), {"walk": stall, "length": length}, [],
-                                   task, R, K, [], effort, D, A, B, "probe-where:" + name)
+                                   task, R, K, modes, effort, D, A, B, "probe-where:" + name)
         req["max_tokens"] = 32000
         f = out / f"{name}-{sample}.json"
         if f.exists():
