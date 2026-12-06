@@ -46,12 +46,15 @@
   },
   "constants": {
     "ARM": "ZS",
-    "CALLS": 8,
+    "CALLS": 10,
+    "STALL": 2,
     "K": 8,
+    "R": 6,
     "EFFORT_TOKENS": 16000,
     "SYSTEM": "You solve routing problems exactly as stated. Work as you need to, then end your answer with one JSON list of city numbers, and write nothing after it.",
-    "WHOLE": "Twenty cities, numbered 0 to 19. A tour starts at city 0 at time 0, visits every other city once and returns to city 0. Travelling from city i to city j takes D[i][j]. Service at city j starts at the arrival or, if the tour arrives early, at A[j]; a city reached after B[j] is late, and a late tour is infeasible. The tour must be back at city 0 by B[0]. A pair [p, q] in PAIRS requires p to be visited before q. Give the shortest feasible tour you can find, as a JSON list that starts with 0 and lists each city once, without the return to city 0.",
+    "WHOLE": "A tour starts at city 0 at time 0, visits every other city once and returns to city 0. Travelling from city i to city j takes D[i][j]. Service at city j starts at the arrival or, if the tour arrives early, at A[j]; a city reached after B[j] is late, and a late tour is infeasible. The tour must be back at city 0 by B[0]. A pair [p, q] in PAIRS requires p to be visited before q. Give the shortest feasible tour you can find, as a JSON list that starts with 0 and lists each city once, without the return to city 0.",
     "SEGMENT": "Part of a tour must be reordered. A vehicle leaves the start city at the given time, serves each of the cities to order once, in an order you choose, and then travels to the end city. Travel times are given in a matrix. Service at a city starts at the arrival or, if the vehicle arrives early, at the earliest time of the city's window; a city reached after the latest time of its window is late, and a late order is infeasible. The end city must be reached by the time given. A pair [p, q] requires p to be served before q. Give the order of the cities to order (without the start and end cities) as a JSON list.",
+    "RUIN": "A tour starts at city 0 at time 0, visits every other city once and returns to city 0. Service at a city starts at the arrival or, if the tour arrives early, at the earliest time of the city's window; a city reached after the latest time of its window is late, and a late tour is infeasible. A pair [p, q] requires p to be visited before q. A good tour is known, but some cities have been taken out of it. Put them back, each where it costs least and keeps every window (you may also move other cities if that helps), and give the whole tour as a JSON list that starts with 0 and lists each city once, without the return to city 0.",
     "D": [
       [
         0,
@@ -658,7 +661,7 @@
     "by": "HiGHS, proved optimal; not read by any specification"
   },
   "expect": {
-    "events": 41,
+    "events": 29,
     "states": {
       "start": "wait",
       "improve": "wait",
@@ -667,7 +670,7 @@
       "best": "wait"
     },
     "any_schedule": {
-      "note": "with the stand-in of llm-tour every answer is refused, and local search alone ends at 1036",
+      "note": "with the stand-in of llm-tour every answer is refused or not shorter; after STALL such answers the model is not asked again, and local search alone ends at 1036",
       "last": {
         "best": {
           "length": 1036

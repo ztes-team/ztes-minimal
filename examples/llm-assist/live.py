@@ -3,8 +3,9 @@
     python examples/llm-assist/live.py ZS --keys llm.env --out runs/zs-1 [--provider openai]
                                          [--model gpt-5.5] [--effort medium]
 
-Arms: Z (ZTES alone), ZS (ZTES, the model on segments where it is stuck), ZW (ZTES, the model on the
-whole instance where it is stuck), L (the model alone). The system is copied once into --out with
+Arms: Z (ZTES alone), ZS (ZTES, the model on segments where it is stuck), ZR (ZTES, the model puts
+back cities taken out of the best tour where it is stuck), ZW (ZTES, the model on the whole instance
+where it is stuck), L (the model alone). The system is copied once into --out with
 its arm set, and the record is kept in --out/record. If the process is stopped, the same command
 continues the record: answers already recorded are read from it, never asked again.
 
@@ -75,12 +76,13 @@ def report(C, ref):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("arm", choices=["Z", "ZS", "ZW", "L"])
+    p.add_argument("arm", choices=["Z", "ZS", "ZW", "ZR", "L"])
     p.add_argument("--keys", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--provider", default="openai", choices=sorted(PROVIDERS))
     p.add_argument("--model")
     p.add_argument("--effort", default="low")
+    p.add_argument("--instance", help="a JSON file with D, A, B, PAIRS and reference: this instance instead of the one in system.json")
     p.add_argument("--deadline", type=float, default=0, help="seconds after which no new call is started (0: none);"
                    " the run stops cleanly and the same command continues it")
     a = p.parse_args()
@@ -95,6 +97,15 @@ def main():
         shutil.copytree(HERE, system_dir, ignore=shutil.ignore_patterns("live.py", "__pycache__", "runs"))
         s = json.loads((system_dir / "system.json").read_text(encoding="utf8"))
         s["constants"]["ARM"] = a.arm
+        if a.instance:
+            inst = json.loads(Path(a.instance).read_text(encoding="utf8"))
+            for k in ("D", "A", "B", "PAIRS"):
+                s["constants"][k] = inst[k]
+            s["constants"]["OPT"] = inst["reference"]["length"]
+            s["reference"] = {"length": inst["reference"]["length"], "walk": inst["reference"]["walk"],
+                              "by": "HiGHS, proved optimal; not read by any specification"}
+            s["generator"] = inst.get("gen", {})
+            s.pop("expect", None)
         (system_dir / "system.json").write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
     s = json.loads((system_dir / "system.json").read_text(encoding="utf8"))
     ref = s["reference"]["length"]
@@ -139,7 +150,8 @@ def main():
     os.environ.pop("LLM_API_KEY")
     problems = verify(C)
     print("replay (R2) without the service:", problems or "OK")
-    result.update(arm=a.arm, model=a.model or model, effort=a.effort, events=len(C), replay=not problems)
+    result.update(arm=a.arm, model=a.model or model, effort=a.effort, events=len(C), replay=not problems,
+                  reference=ref, n=len(s["constants"]["D"]))
     (out / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     with open(out / "record.jsonl", "w", encoding="utf8") as f:
         for e in C:

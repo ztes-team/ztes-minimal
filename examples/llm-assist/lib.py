@@ -186,33 +186,78 @@ def last_verdict(asked, checks):
     return " Your previous answer was refused: " + last["reason"] + "."
 
 
-def request(ARM, asked, checks, best, CALLS, K, SYSTEM, WHOLE, SEGMENT, EFFORT_TOKENS, D, A, B, PAIRS):
+def stalled(asked, checks, STALL):
+    """Have the last STALL answers all failed to improve the best? (Then the model is not asked again.)"""
+    if asked < STALL:
+        return False
+    recent = [c for c in checks if c["call"] > asked - STALL]
+    return len(recent) == STALL and not any([c["improved"] for c in recent])
+
+
+def removal_order(w, D):
+    """The positions 1 … n-1 of the tour w, by what removing the city there saves in travel, most first
+    (ties by position)."""
+    n = len(w)
+    gains = [[D[w[i]][w[(i + 1) % n]] + D[w[i - 1]][w[i]] - D[w[i - 1]][w[(i + 1) % n]], i] for i in range(1, n)]
+    return [g[1] for g in sorted([[-g[0], g[1]] for g in gains])]
+
+
+def request(ARM, asked, checks, best, CALLS, STALL, K, R, SYSTEM, WHOLE, SEGMENT, RUIN, EFFORT_TOKENS, D, A, B, PAIRS):
     """The input of the language model for call asked + 1, or None (⊥).
 
     L  (the model alone): the whole instance, the best tour so far and the verdict on the last answer.
     ZW (ZTES, then the model on the whole): as L, but only when ZTES's local search is stuck at the best.
     ZS (ZTES, then the model on a segment): when stuck, only K consecutive cities of the best tour, with
-       the time the segment starts and the latest time its last city may be served so that the rest of
-       the tour stays feasible. The segment moves along the tour from call to call.
+       the time the segment starts and the latest time its end may be served. The segment moves along
+       the tour from call to call.
+    ZR (ZTES, then the model on a ruined tour): when stuck, R cities are taken out of the best tour (those
+       whose removal saves most, a different group at each call) and the model is asked to put them back:
+       it gets the rest of the tour with the earliest and latest service time at each of its cities, and
+       only the travel times from and to the removed cities.
     Z  (ZTES alone): never.
+    In every arm the model is not asked again after STALL answers in a row that did not improve the best.
     The field "task" says how the answer is read; the adapter sends only messages, temperature and
     max_tokens, and the whole input is recorded."""
-    if ARM == "Z" or asked >= CALLS or len(checks) < asked:
+    if ARM == "Z" or asked >= CALLS or len(checks) < asked or stalled(asked, checks, STALL):
         return None
     if ARM != "L":
         if best["walk"] == [] or improving(best["walk"], D, A, B, PAIRS) != []:
             return None
-    head = "Request " + text_of(asked + 1) + " of " + text_of(CALLS) + ". "
+    n = len(D)
+    head = "Request " + text_of(asked + 1) + " of at most " + text_of(CALLS) + ". "
+    tail = last_verdict(asked, checks)
     if ARM == "L" or ARM == "ZW":
-        user = head + WHOLE + " Data: " + instance_text(D, A, B, PAIRS)
+        user = head + "There are " + text_of(n) + " cities, numbered 0 to " + text_of(n - 1) + ". " + WHOLE \
+            + " Data: " + instance_text(D, A, B, PAIRS)
         if best["walk"] != []:
             user = user + " The best feasible tour found so far is " + json_of(best["walk"]) + ", of length " \
                 + text_of(best["length"]) + "; give a shorter feasible tour."
-        user = user + last_verdict(asked, checks)
+        user = user + tail
         task = {"kind": "whole", "best": best["length"]}
+    elif ARM == "ZR":
+        w = best["walk"]
+        order = removal_order(w, D)
+        start = (asked * (R // 2 + 1)) % max(1, len(order) - R + 1)
+        out = sorted([w[i] for i in order[start:start + R]])
+        rest = [c for c in w if c not in out]
+        st = starts(rest, D, A)
+        late = latest(rest, D, B)
+        timing = ", ".join(["city " + text_of(rest[i]) + " [" + text_of(st[i]) + ", " + text_of(late[i]) + "]"
+                            for i in range(1, len(rest))])
+        rows = "; ".join(["from " + text_of(c) + ": " + json_of(D[c]) for c in out])
+        cols = "; ".join(["to " + text_of(c) + ": " + json_of([D[x][c] for x in range(n)]) for c in out])
+        win = ", ".join(["city " + text_of(c) + " [" + text_of(A[c]) + ", " + text_of(B[c]) + "]" for c in out])
+        pairs = [q for q in PAIRS if q[0] in out or q[1] in out]
+        user = head + "There are " + text_of(n) + " cities, numbered 0 to " + text_of(n - 1) + ". " + RUIN \
+            + " Removed cities: " + json_of(out) + ". The rest of the tour: " + json_of(rest) \
+            + ". At each city of the rest, [service start, latest service start that keeps the rest of the tour feasible]: " \
+            + timing + ". Must be back at city 0 by " + text_of(B[0]) + ". Travel times from each removed city to cities 0 to " \
+            + text_of(n - 1) + ": " + rows + ". Travel times to each removed city from cities 0 to " + text_of(n - 1) + ": " + cols \
+            + ". Windows of the removed cities: " + win + ". Pairs [p, q] (p before q) that involve them: " + json_of2(pairs) \
+            + ". The full tour before the removal had length " + text_of(best["length"]) + "; give a full feasible tour shorter than that." + tail
+        task = {"kind": "ruin", "removed": out, "best": best["length"]}
     else:
         w = best["walk"]
-        n = len(w)
         p = 1 + (asked * 5) % (n - K)
         seg = w[p:p + K]
         prev = w[p - 1]
@@ -229,8 +274,7 @@ def request(ARM, asked, checks, best, CALLS, K, SYSTEM, WHOLE, SEGMENT, EFFORT_T
             + ". Travel times, rows and columns in the order " + json_of(cities) + ": " + json_of2(sub) \
             + ". Windows [earliest, latest] of the cities to order, in the order given: " + json_of2(win) \
             + ". Pairs [p, q] (p before q) among them: " + json_of2(inner) + ". The current order " + json_of(seg) \
-            + " takes " + text_of(sum([sub[i][i + 1] for i in range(K + 1)])) + "; give a shorter feasible order." \
-            + last_verdict(asked, checks)
+            + " takes " + text_of(sum([sub[i][i + 1] for i in range(K + 1)])) + "; give a shorter feasible order." + tail
         task = {"kind": "segment", "base": w, "p": p, "k": K, "best": best["length"]}
     return {"messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}],
             "temperature": "7/10", "max_tokens": EFFORT_TOKENS, "task": task}
