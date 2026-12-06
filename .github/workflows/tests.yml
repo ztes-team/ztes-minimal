@@ -14,4 +14,9 @@ jobs:
       - run: pip install -e ".[test]"
       - run: python -m pytest -q
       - run: python -m ztes defects
-      - run: for f in $(find examples -name system.json | sort); do e=$(dirname "$f"); python -m ztes run "$e" > /dev/null && python -m ztes run "$e" --workers > /dev/null || exit 1; done
+      - run: |
+          # the examples with a language model answer from the stand-in of llm-tour, as in the tests
+          python examples/llm-tour/stand_in.py 8765 > /dev/null &
+          sleep 1
+          export LLM_BASE_URL=http://127.0.0.1:8765/v1 LLM_MODEL=stand-in
+          for f in $(find examples -name system.json | sort); do e=$(dirname "$f"); python -m ztes run "$e" > /dev/null && python -m ztes run "$e" --workers > /dev/null || exit 1; done
