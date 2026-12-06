@@ -65,7 +65,7 @@ def report(C, ref):
                    "feasible, not shorter: " + str(v["length"]) if v.get("feasible") else
                    "refused: " + v.get("reason", "(no verdict yet)")) if v else "(no verdict yet)"
         print(f"{w['call']:>4} {kind:8} {w['provenance'].get('tokens', 0):>7}  {verdict[:110]}")
-    print("best:", " → ".join(f"{L} ({f})" for L, f, _ in bests))
+    print("best:", " -> ".join(f"{L} ({f})" for L, f, _ in bests))
     final = bests[-1][0] if bests else None
     print(f"reference {ref}; final {final}" + (f", gap {100 * (final - ref) / ref:.2f} %" if final else ""))
     print(f"local-search moves admitted: {len(of('improve'))}; calls: {len(asks)}; tokens: {spent}")

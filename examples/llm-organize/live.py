@@ -64,7 +64,7 @@ def report(C, ref):
     for r in exe("repair"):
         print(f"repair {r['call']}: out {r['out']} -> {r['length']} {'improves' if r['improved'] else ''} {r['reason']}")
     print("stalls:", [s["length"] for s in exe("stall")])
-    print("best:", " → ".join(f"{L} ({f})" for L, f in bests))
+    print("best:", " -> ".join(f"{L} ({f})" for L, f in bests))
     final = bests[-1][0] if bests else None
     print(f"reference {ref}; final {final}" + (f", gap {100 * (final - ref) / ref:.2f} %" if final else ""))
     print(f"calls {len(calls)}; tokens {tok}; local moves {len(exe('improve'))}")

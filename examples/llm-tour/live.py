@@ -57,7 +57,7 @@ def table(C):
         verdict = (f"{c['length']}" if c.get("feasible") else "infeasible") if c else "(none)"
         print(f"{w['call']:>4}  {w['provenance'].get('model', '')[:24]:24}  {str(c.get('walk', ''))[:26]:26} "
               f"{verdict:10} {c.get('reason', '')}")
-    print("best:", " → ".join(f"{b['length']} (call {b['call']})" for b in bests) or "none")
+    print("best:", " -> ".join(f"{b['length']} (call {b['call']})" for b in bests) or "none")
     if not asked:
         print("no answer was admitted; the service said:", last_error[0] or "(nothing)")
 
