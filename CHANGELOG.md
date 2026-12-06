@@ -41,7 +41,7 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 * **llm-organize and llm-assist: designs.** `examples/llm-organize/DESIGN.md` gives the design and
   arms and summarises what the study run with it found; the study itself (a series of twenty
   instances, the probes, the analysis that regenerates its tables from the records) is in OEE
-  Heuristic Agents, `examples/llm-proposer`. `examples/llm-assist/DESIGN.md` gives the pilot. Rows
+  Heuristic Agents, `examples/llm-repair`. `examples/llm-assist/DESIGN.md` gives the pilot. Rows
   for both in `examples/README.md`. `batch.py` expands `$ZTES` and `$STUDY` in the paths of instances.
 * The example `llm-tour` (outside the ten of Table 8): a language model is asked six times for a
   tour of a small instance with windows and precedence (eight cities; 8 of 5,040 tours feasible);

@@ -3,7 +3,7 @@
 *Paper: §5.2 (boundary abstractions), S1.4 and R2; external services in
 [docs/external-services.md](../../docs/external-services.md). Tags: [C] epistemic, [ω] ontological,
 [τ] eschatological (see the README of the examples). The study run with this example (192 runs,
-December 2026) is in OEE Heuristic Agents, `examples/llm-proposer`, and in Section 6.6 of the paper
+December 2026) is in OEE Heuristic Agents, `examples/llm-repair`, and in Section 6.6 of the paper
 "Observable, Governable, Cooperative".*
 
 **What this example adds.** In `llm-tour` the model is asked for whole tours. Here it is asked only
@@ -56,7 +56,7 @@ Models: gpt-6.2-astra (OpenAI), deepseek-v4-pro and deepseek-v4-flash (DeepSeek)
 
 ## 4. What the study found
 
-In short (the tables, the probes and the analysis are in `examples/llm-proposer` of OEE Heuristic
+In short (the tables, the probes and the analysis are in `examples/llm-repair` of OEE Heuristic
 Agents): at 30–40 cities the repair of ZTES carries the solution, and random sets through the same
 machinery (R6) reach the proved optimum as often as any model, more often than DeepSeek on a series
 of twenty instances (27/40 against 22/40); asked at the same stuck tour, no model proposes cities that
@@ -69,7 +69,7 @@ example shows.
 
 - `live.py ARM --keys FILE --out DIR [--instance FILE] [--provider P]`: one run (keys never written).
 - `batch.py JOBS --keys FILE --root DIR`: many runs side by side; continued from the records.
-- the probe and the analysis of the study: OEE Heuristic Agents, `examples/llm-proposer`.
+- the probe and the analysis of the study: OEE Heuristic Agents, `examples/llm-repair`.
 - With the stand-in of `llm-tour` (tests), the pinned record has 48 events; `tests/test_llm_organize.py`
   checks the repair, the memo and the control.
 
