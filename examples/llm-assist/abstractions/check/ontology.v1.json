@@ -1,0 +1,13 @@
+{
+  "note": "[ω] the verdict on the next answer: the tour it gives, feasibility, length, whether it improves the best when asked, and why not",
+  "inputs": {
+    "context": [
+      "k",
+      "ans"
+    ]
+  },
+  "returns": "Verdict",
+  "body": {
+    "result": "verdict(ans, D, A, B, PAIRS)"
+  }
+}

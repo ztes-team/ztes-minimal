@@ -1,0 +1,17 @@
+{
+  "note": "[ω] the shortest feasible tour among the first tour, the last move and the verdicts, if shorter than the best",
+  "inputs": {
+    "context": [
+      "first",
+      "step",
+      "checks",
+      "best"
+    ]
+  },
+  "returns": "Tour",
+  "body": {
+    "pool": "[first, step] + [{'walk': c['walk'], 'length': c['length'], 'from': 'model'} for c in checks if c['feasible']]",
+    "short": "sorted([[t['length'], i] for i, t in [[j, pool[j]] for j in range(len(pool))] if t['walk'] != []])",
+    "result": "None if short == [] or short[0][0] >= best['length'] else pool[short[0][1]]"
+  }
+}

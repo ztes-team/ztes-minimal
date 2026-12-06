@@ -1,0 +1,18 @@
+{
+  "note": "[τ] a recorded tour, feasible, recomputed, shorter than the best",
+  "inputs": {
+    "context": [
+      "first",
+      "step",
+      "checks",
+      "best"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Tour"
+    }
+  },
+  "body": {
+    "result": "w['length'] < best['length'] and evaluate(w['walk'], D, A, B, PAIRS) == [True, w['length'], ''] and (w in [first, step] or any([c['walk'] == w['walk'] and c['feasible'] for c in checks]))"
+  }
+}

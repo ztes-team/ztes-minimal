@@ -1,0 +1,17 @@
+{
+  "note": "[τ] the verdict is the one the recorded answer gives, recomputed from the data",
+  "inputs": {
+    "context": [
+      "k",
+      "answers"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Verdict"
+    }
+  },
+  "body": {
+    "found": "[x for x in answers if x['call'] == k + 1]",
+    "result": "len(found) == 1 and w['call'] == k + 1 and w == verdict(found[0], D, A, B, PAIRS)"
+  }
+}

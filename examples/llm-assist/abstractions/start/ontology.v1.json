@@ -1,0 +1,12 @@
+{
+  "note": "[ω] one tour built greedily (construct); never in arm L",
+  "inputs": {
+    "context": [
+      "started"
+    ]
+  },
+  "returns": "Tour",
+  "body": {
+    "result": "None if ARM == 'L' or started > 0 else {'walk': construct(D, A, B, PAIRS), 'length': evaluate(construct(D, A, B, PAIRS), D, A, B, PAIRS)[1], 'from': 'start'}"
+  }
+}

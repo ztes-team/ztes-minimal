@@ -1,0 +1,15 @@
+{
+  "note": "[τ] the answer of the next call, given without an error; whatever it says, once admitted it is evidence",
+  "inputs": {
+    "context": [
+      "asked"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Answer"
+    }
+  },
+  "body": {
+    "result": "asked < CALLS and w['call'] == asked + 1 and w['service'] == 'llm' and w['error'] == ''"
+  }
+}

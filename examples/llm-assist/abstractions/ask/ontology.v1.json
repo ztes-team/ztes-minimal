@@ -1,0 +1,16 @@
+{
+  "note": "[ω] external boundary (service llm): the answer to the request that the body writes from the record; ⊥ unless the arm and the record call for the model",
+  "boundary": true,
+  "external": {
+    "service": "llm",
+    "calls": "CALLS"
+  },
+  "inputs": {
+    "context": [
+      "asked",
+      "checks",
+      "best"
+    ]
+  },
+  "returns": "Answer"
+}
