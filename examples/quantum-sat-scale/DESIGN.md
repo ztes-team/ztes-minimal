@@ -98,4 +98,7 @@ events) replays without the processor (`results/ibm-1.records.json.gz`, checked 
 For a located call this means: up to about 16 variables (about 900 two-qubit gates) a processor
 still samples better than chance and can hit a model that uniform sampling would almost never
 produce, but it keeps a quarter of the advantage that the circuit has without noise. The provider
-reported no quantum seconds through the job.
+reported no quantum seconds through the job; the platform showed 0.10 RU for the plain job (8
+circuits, 16,000 shots) and 0.07 RU for the suppressed one (4 circuits, 8,000 shots), against 0.03 RU
+for each single-circuit job of 1,000 shots in `quantum-sat`: a batch costs about a fifth as much per
+circuit. After both examples 9.76 of the 10 RU of the window remained.

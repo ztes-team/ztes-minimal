@@ -204,5 +204,11 @@
     "14": 0.26,
     "16": 0.24
   },
-  "quantum_seconds": "not reported by the job"
+  "quantum_seconds": "not reported by the job; the platform reports RU",
+  "usage_RU": {
+    "dcbalhsaia7s73esln8g (plain, 8 circuits)": "0.10",
+    "dcbam5caia7s73esloc0 (suppressed, 4 circuits)": "0.07",
+    "window_remaining_after": "9.76 of 10 RU (98 %)",
+    "source": "IBM Quantum Platform, recent workloads, read by the user"
+  }
 }

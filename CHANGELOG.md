@@ -62,7 +62,8 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
   the version of the adapter `quantum`; its events and values do not. First run on IBM Fez: QAOA
   leaves fewer clauses unsatisfied than the control at every size (it keeps 62 % of the exact
   improvement at 10 variables and 24 % at 16), a model of every instance is admitted, and error
-  suppression did not help; archived in `examples/quantum-sat-scale/results`.
+  suppression did not help; archived in `examples/quantum-sat-scale/results`. The two jobs used
+  0.10 and 0.07 RU.
 * **llm-organize and llm-assist: designs.** `examples/llm-organize/DESIGN.md` gives the design and
   arms and summarises what the study run with it found; the study itself (a series of twenty
   instances, the probes, the analysis that regenerates its tables from the records) is in OEE
