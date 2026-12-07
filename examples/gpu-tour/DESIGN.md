@@ -191,3 +191,16 @@ own T4 as an open path between its own first and last city and is kept only if t
 (same ends, same cities once), so the tour can only improve and changes by exactly the gains, which
 the judge checks after every round. Round 1 shifts the stretches by half a part, so each window
 straddles one seam of the parts; round 2 takes the parts' own stretches again.
+
+**Two rounds on usa13509 (`results/windows-usa-1.*`; both rounds replayed from the recorded paths
+give the recorded tours exactly).** Round 1 (windows across the seams) kept 5 of 8 windows and gained
+82037: 2.81 % -> 2.40 %. Round 2 (the parts' own stretches) kept 5 of 8 and gained 34199: 2.23 %
+above the optimum (20428412 against 19982859). Every one of the 32 paths was admitted, but 13 were
+longer than the stretch they were to replace: cuOpt starts each window from nothing, so 200 s on
+1690 cities does not always reach a path that an earlier call already found. That is the limit of
+this loop as built: without a warm start a window can only win where the earlier path was weak.
+
+**What the example shows.** A GPU solver whose single route stops near 2200 cities on a T4 gives a
+tour of 13509 cities 2.23 % above the optimum when ZTES splits the work below the threshold, runs the
+parts in parallel and keeps only what the judge admits as shorter: 8 + 32 + 32 calls in all, every
+tour and path re-judged, every round reproducible from the record.

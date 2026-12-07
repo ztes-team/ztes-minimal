@@ -1,0 +1,2 @@
+round 1 (offset 844): windows kept [0, 2, 3, 5, 6], gain 82037, tour 20462611, 2.40% above the optimum 19982859
+round 2 (offset 0): windows kept [0, 3, 4, 5, 7], gain 34199, tour 20428412, 2.23% above the optimum 19982859
