@@ -20,6 +20,17 @@ events, the optimum 158 from every numbering. `live.py` runs the system on a GPU
 the series of `llm-repair` or of the TSPTW benchmark, with the call below, and replays the record
 without the GPU.
 
+**The first runs on a GPU (7 December 2026, `results/ztes-runs.records.json.gz`).** With `live.py`
+on a Modal T4:
+
+| Instance | Call | Tours (lengths, all feasible) | Admitted | Reference | On the clock |
+|---|---|---|---|---|---|
+| n30-s101 (LLM series, four pairs) | 4 numberings × 2 s | 1243, 1243, 1242, 1242 | 1242 | 1242, proved optimum | 72 s (a cold start) |
+| Dumas n200w40.003 | 6 numberings × 5 s | 943, 934, 937, 936, 937, 933 | 933 | 933, best known | 25 s |
+
+Both records (13 events each) replay without the GPU. The original numbering alone would have
+missed both references; the best of the numberings, chosen by the criterion, reached both.
+
 ## The probes that fixed the call
 
 **What was run.** `probe.py` sends the twenty instances of the series of `llm-repair` (OEE Heuristic

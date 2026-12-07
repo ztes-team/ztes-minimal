@@ -139,3 +139,18 @@ def test_the_gpu_stand_in_is_exact_and_without_modal_credentials_is_an_error(mon
     monkeypatch.delenv("MODAL_TOKEN_ID", raising=False)
     out, _, _, error = gpu.Adapter().invoke({"instance": inst, "time_limit": 1, "perms": [0]})
     assert out == {"results": []} and "MODAL_TOKEN_ID" in error
+
+
+def test_the_records_of_gpu_tour_on_a_gpu_replay():
+    import gzip
+    import json
+    from pathlib import Path
+    from ztes.substrate.replay import verify
+    path = Path(__file__).parent.parent / "examples" / "gpu-tour" / "results" / "ztes-runs.records.json.gz"
+    with gzip.open(path, "rt", encoding="utf8") as f:
+        runs = json.load(f)
+    lengths = {}
+    for name, C in runs.items():
+        assert verify(C) == []
+        lengths[name] = [e["payload"]["length"] for e in C if e["coord"].get("abstraction") == "best" and e["coord"].get("kind") == "exec"]
+    assert lengths == {"n30-s101": [1242], "n200w40.003": [933]}
