@@ -27,6 +27,22 @@ instances the local search of ZTES alone stops 2 to 9 % above the optimum by con
 series; in the LLM study the best arm with a model reached the optimum in 22 of 40 runs and random
 sets in 27 of 40.
 
+**A standard benchmark (7 December 2026, `results/bench-n100.json`).** `bench.py` runs the same
+function on every instance of 100 customers of the TSPTW benchmark compiled by López-Ibáñez and
+Blum: Dumas et al. (1995), windows of width 20, 40 and 60, and the extended set of Gendreau et al.,
+widths 80 to 160, five instances each, 20 s of solver time per instance, judged again against
+every window and compared with the best-known travel times:
+
+| Set and width | Feasible | At the best known | Largest gap |
+|---|---|---|---|
+| Dumas, 20 / 40 / 60 | 15 of 15 | 15 | 0 % |
+| Gendreau, 80 / 100 / 140 | 15 of 15 | 15 | 0 % |
+| Gendreau, 120 | 5 of 5 | 4 | 0.32 % |
+| Gendreau, 160 | 5 of 5 | 3 | 0.75 % |
+
+37 of 40 at the best-known value, none below it, a mean gap of 0.03 %; all 40 jobs in one call of
+about 14 minutes on one T4.
+
 **Next.** cuOpt as a rung of ZTES: an adapter that calls the function, its tour admitted as an
 occurrence and judged, a tour refused for a double visit handed to the repair of ZTES; and the
 ladder, in which a rung is asked only when the cheaper ones below it have stalled.

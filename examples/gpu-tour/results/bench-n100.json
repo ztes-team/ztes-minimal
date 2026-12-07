@@ -1,0 +1,802 @@
+[
+ {
+  "set": "Dumas",
+  "instance": "n100w20.001",
+  "seconds": 23.85,
+  "status": 0,
+  "objective": 738.0,
+  "feasible": true,
+  "length": 738,
+  "reason": "",
+  "best": 738.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n100w40.002",
+  "seconds": 20.2,
+  "status": 0,
+  "objective": 653.0,
+  "feasible": true,
+  "length": 653,
+  "reason": "",
+  "best": 653.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n100w60.004",
+  "seconds": 20.93,
+  "status": 0,
+  "objective": 764.0,
+  "feasible": true,
+  "length": 764,
+  "reason": "",
+  "best": 764.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n100w40.003",
+  "seconds": 20.19,
+  "status": 0,
+  "objective": 736.0,
+  "feasible": true,
+  "length": 736,
+  "reason": "",
+  "best": 736.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n100w40.005",
+  "seconds": 20.22,
+  "status": 0,
+  "objective": 699.0,
+  "feasible": true,
+  "length": 699,
+  "reason": "",
+  "best": 699.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n100w60.002",
+  "seconds": 20.26,
+  "status": 0,
+  "objective": 659.0,
+  "feasible": true,
+  "length": 659,
+  "reason": "",
+  "best": 659.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n100w40.004",
+  "seconds": 20.2,
+  "status": 0,
+  "objective": 651.0,
+  "feasible": true,
+  "length": 651,
+  "reason": "",
+  "best": 651.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n100w40.001",
+  "seconds": 20.23,
+  "status": 0,
+  "objective": 770.0,
+  "feasible": true,
+  "length": 770,
+  "reason": "",
+  "best": 770.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n100w20.005",
+  "seconds": 20.2,
+  "status": 0,
+  "objective": 774.0,
+  "feasible": true,
+  "length": 774,
+  "reason": "",
+  "best": 774.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n100w20.002",
+  "seconds": 20.3,
+  "status": 0,
+  "objective": 715.0,
+  "feasible": true,
+  "length": 715,
+  "reason": "",
+  "best": 715.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n100w60.001",
+  "seconds": 20.32,
+  "status": 0,
+  "objective": 655.0,
+  "feasible": true,
+  "length": 655,
+  "reason": "",
+  "best": 655.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n100w60.005",
+  "seconds": 20.22,
+  "status": 0,
+  "objective": 661.0,
+  "feasible": true,
+  "length": 661,
+  "reason": "",
+  "best": 661.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n100w60.003",
+  "seconds": 20.19,
+  "status": 0,
+  "objective": 744.0,
+  "feasible": true,
+  "length": 744,
+  "reason": "",
+  "best": 744.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n100w20.004",
+  "seconds": 20.21,
+  "status": 0,
+  "objective": 799.0,
+  "feasible": true,
+  "length": 799,
+  "reason": "",
+  "best": 799.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n100w20.003",
+  "seconds": 20.26,
+  "status": 0,
+  "objective": 762.0,
+  "feasible": true,
+  "length": 762,
+  "reason": "",
+  "best": 762.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w120.004",
+  "seconds": 20.21,
+  "status": 0,
+  "objective": 663.0,
+  "feasible": true,
+  "length": 663,
+  "reason": "",
+  "best": 663.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w80.004",
+  "seconds": 20.23,
+  "status": 0,
+  "objective": 700.0,
+  "feasible": true,
+  "length": 700,
+  "reason": "",
+  "best": 700.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w80.001",
+  "seconds": 20.18,
+  "status": 0,
+  "objective": 670.0,
+  "feasible": true,
+  "length": 670,
+  "reason": "",
+  "best": 670.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w140.002",
+  "seconds": 21.06,
+  "status": 0,
+  "objective": 615.0,
+  "feasible": true,
+  "length": 615,
+  "reason": "",
+  "best": 615.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w100.004",
+  "seconds": 20.31,
+  "status": 0,
+  "objective": 684.0,
+  "feasible": true,
+  "length": 684,
+  "reason": "",
+  "best": 684.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w120.005",
+  "seconds": 20.2,
+  "status": 0,
+  "objective": 537.0,
+  "feasible": true,
+  "length": 537,
+  "reason": "",
+  "best": 537.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w80.002",
+  "seconds": 20.19,
+  "status": 0,
+  "objective": 668.0,
+  "feasible": true,
+  "length": 668,
+  "reason": "",
+  "best": 668.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w80.005",
+  "seconds": 20.27,
+  "status": 0,
+  "objective": 603.0,
+  "feasible": true,
+  "length": 603,
+  "reason": "",
+  "best": 603.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w120.003",
+  "seconds": 20.22,
+  "status": 0,
+  "objective": 617.0,
+  "feasible": true,
+  "length": 617,
+  "reason": "",
+  "best": 617.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w160.005",
+  "seconds": 20.24,
+  "status": 0,
+  "objective": 587.0,
+  "feasible": true,
+  "length": 587,
+  "reason": "",
+  "best": 586.0,
+  "gap_percent": 0.17064846416382254,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w100.003",
+  "seconds": 20.71,
+  "status": 0,
+  "objective": 685.0,
+  "feasible": true,
+  "length": 685,
+  "reason": "",
+  "best": 685.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w100.005",
+  "seconds": 20.21,
+  "status": 0,
+  "objective": 572.0,
+  "feasible": true,
+  "length": 572,
+  "reason": "",
+  "best": 572.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w120.002",
+  "seconds": 20.45,
+  "status": 0,
+  "objective": 540.0,
+  "feasible": true,
+  "length": 540,
+  "reason": "",
+  "best": 540.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w140.005",
+  "seconds": 20.35,
+  "status": 0,
+  "objective": 509.0,
+  "feasible": true,
+  "length": 509,
+  "reason": "",
+  "best": 509.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w160.002",
+  "seconds": 21.52,
+  "status": 0,
+  "objective": 536.0,
+  "feasible": true,
+  "length": 536,
+  "reason": "",
+  "best": 532.0,
+  "gap_percent": 0.7518796992481203,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w160.003",
+  "seconds": 20.21,
+  "status": 0,
+  "objective": 495.0,
+  "feasible": true,
+  "length": 495,
+  "reason": "",
+  "best": 495.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w100.002",
+  "seconds": 20.19,
+  "status": 0,
+  "objective": 619.0,
+  "feasible": true,
+  "length": 619,
+  "reason": "",
+  "best": 619.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w140.001",
+  "seconds": 20.19,
+  "status": 0,
+  "objective": 604.0,
+  "feasible": true,
+  "length": 604,
+  "reason": "",
+  "best": 604.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w140.003",
+  "seconds": 20.27,
+  "status": 0,
+  "objective": 481.0,
+  "feasible": true,
+  "length": 481,
+  "reason": "",
+  "best": 481.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w140.004",
+  "seconds": 20.37,
+  "status": 0,
+  "objective": 533.0,
+  "feasible": true,
+  "length": 533,
+  "reason": "",
+  "best": 533.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w160.004",
+  "seconds": 20.94,
+  "status": 0,
+  "objective": 580.0,
+  "feasible": true,
+  "length": 580,
+  "reason": "",
+  "best": 580.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w80.003",
+  "seconds": 20.31,
+  "status": 0,
+  "objective": 691.0,
+  "feasible": true,
+  "length": 691,
+  "reason": "",
+  "best": 691.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w160.001",
+  "seconds": 20.19,
+  "status": 0,
+  "objective": 582.0,
+  "feasible": true,
+  "length": 582,
+  "reason": "",
+  "best": 582.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w100.001",
+  "seconds": 21.91,
+  "status": 0,
+  "objective": 643.0,
+  "feasible": true,
+  "length": 643,
+  "reason": "",
+  "best": 643.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "GendreauDumasExtended",
+  "instance": "n100w120.001",
+  "seconds": 20.19,
+  "status": 0,
+  "objective": 631.0,
+  "feasible": true,
+  "length": 631,
+  "reason": "",
+  "best": 629.0,
+  "gap_percent": 0.3179650238473768,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ }
+]
