@@ -109,8 +109,9 @@ satisfying shots (one-sided Fisher test, p = 0.0017) and fewer unsatisfied claus
 (one-sided Mann–Whitney test, p < 10⁻⁴⁵). About half of the exact advantage survived the noise of
 330 two-qubit gates, close to the prediction of the noise model of Fez (§2). The record (15 events)
 replays without the processor (`results/ibm-1.records.json.gz`, checked in
-`tests/test_quantum_sat.py`). The provider reported no quantum seconds through the job's metrics in
-this run; the adapter now reads them from `job.usage()`, and `live.py` counts a job without
+`tests/test_quantum_sat.py`). Both jobs together used 0.07 of the 10 RU of the free 28-day window
+(0.7 %), as the platform showed after the run. The provider reported no quantum seconds through the
+job's metrics in this run; the adapter now reads them from `job.usage()`, and `live.py` counts a job without
 reported seconds as half the budget. This is one run on one instance: it shows that the governed
 use works end to end and that the signal is above the control here, not a quantum advantage, which
 an exhaustive search over 1,024 assignments rules out at this size.

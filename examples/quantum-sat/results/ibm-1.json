@@ -60,5 +60,10 @@
   "tests": {
     "satisfying, QAOA against the control (Fisher, one-sided)": 0.0017,
     "unsatisfied clauses per shot, QAOA against the control (Mann-Whitney, one-sided)": "2.4e-46"
+  },
+  "usage": {
+    "both_jobs_RU": "0.07",
+    "window_RU": "10",
+    "note": "read by the user from the IBM Quantum Platform after the run (the Open Plan is stated as the RU equivalent of up to 10 minutes per 28-day window); the job metrics returned no quantum seconds"
   }
 }
