@@ -70,14 +70,14 @@ def best_known(path):
     return out
 
 
-def load(data):
+def load(data, prefixes=("n100",)):
     inst = []
     for set_name, (archive, best) in SETS.items():
         bk = best_known(data / best)
         with tarfile.open(data / archive) as tar:
             for member in tar.getmembers():
                 base = Path(member.name).name
-                if not member.isfile() or not base.startswith("n100"):
+                if not member.isfile() or not base.startswith(tuple(prefixes)):
                     continue
                 name = re.sub(r"\.txt$", "", base)
                 text = tar.extractfile(member).read().decode("utf8", errors="replace")
@@ -107,12 +107,13 @@ def main():
     p.add_argument("--data", required=True)
     p.add_argument("--time-limit", type=int, default=20)
     p.add_argument("--out", default="gpu-bench.json")
+    p.add_argument("--sizes", default="n100", help="instance name prefixes, comma separated, e.g. n150,n200")
     p.add_argument("--dry", action="store_true", help="download and parse only, no GPU")
     a = p.parse_args()
     data = Path(a.data)
     fetch(data)
-    inst = load(data)
-    print(f"{len(inst)} instances of 100 customers; best-known values for "
+    inst = load(data, a.sizes.split(","))
+    print(f"{len(inst)} instances ({a.sizes}); best-known values for "
           f"{sum(i['best'] is not None for i in inst)}")
     if a.dry or not inst:
         for i in inst[:5]:

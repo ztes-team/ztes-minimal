@@ -135,6 +135,14 @@ the noise took more than the layer gives. At the 35 stalls where an assignment o
 the stall, one layer found one at 27, two layers at 21, the control at 10. Every stall gave a learned
 clause (24 to 40 literals); all 20 records replay without the processors.
 
+**A fair classical control.** The uniform control is weak by construction. A classical sampler with
+the same budget is the fair one: greedy descent by single-bit flips from random restarts, 256
+evaluated assignments per stall, on the same 60 cores, reached the minimum at 46 (one layer of QAOA
+on the processors: 34, without noise 56.5). At this size the noisy processor samples better than
+chance and worse than the simplest classical local search with the same number of samples, which
+costs microseconds; the example shows a governed, budgeted, replayable call to a noisy proposer,
+not a gain in quality.
+
 **What the run showed about the design.** At 52 stalls the one-layer circuit had 142 to 600
 two-qubit gates, and there it reached the minimum at 31. At 8 stalls a clause learned at an earlier
 stall lay inside the core; its reduction keeps many core literals, and the cost then has a phase term
