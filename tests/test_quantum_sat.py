@@ -158,7 +158,7 @@ def test_the_core_circuit_encodes_the_reduced_clauses_and_the_learned_clauses_ar
 
 def test_qaoa_reaches_the_core_minimum_at_every_stall_of_the_pinned_run():
     r = core_run()
-    assert [c["qaoa"][1] for c in r["check"]] == [x["exact_unsat"] for x in r["resolve"]]
+    assert [c["samples"][0][2] for c in r["check"]] == [x["exact_unsat"] for x in r["resolve"]]
     assert r["walk"][-1]["unsat"] == 0
 
 

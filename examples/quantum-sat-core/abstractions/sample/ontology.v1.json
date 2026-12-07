@@ -1,5 +1,5 @@
 {
-  "note": "[ω] external boundary: the samples of a quantum service for the next stall, QAOA on its reduced clauses and the uniform control in one batch; ⊥ until a stall without an answer is recorded",
+  "note": "[ω] external boundary: the samples of a quantum service for the next stall, one circuit per entry of CIRCUITS (QAOA, the uniform control) in one batch; ⊥ until a stall without an answer is recorded",
   "boundary": true,
   "external": {"service": "quantum", "calls": "STALLS"},
   "inputs": {"context": ["asked", "stalls"]},

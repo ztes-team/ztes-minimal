@@ -54,8 +54,7 @@
     "Check": {
       "record": {
         "stall": "integer",
-        "qaoa": "json",
-        "uniform": "json"
+        "samples": "json"
       }
     },
     "Resolve": {
@@ -1346,16 +1345,25 @@
     "STALLS": 4,
     "SEGS": 30,
     "CORE": 12,
-    "LAYERS": [
-      [
-        "-1/5",
-        "1/8"
-      ]
-    ],
     "SHOTS": 256,
     "SEED": 7,
     "ARM": "qaoa",
-    "LEARN": true
+    "LEARN": true,
+    "CIRCUITS": [
+      {
+        "name": "qaoa",
+        "layers": [
+          [
+            "-1/5",
+            "1/8"
+          ]
+        ]
+      },
+      {
+        "name": "uniform",
+        "layers": []
+      }
+    ]
   },
   "bindings": {
     "walks": {
@@ -1417,41 +1425,53 @@
       "check": [
         {
           "stall": 0,
-          "qaoa": [
-            "100100001001",
-            2,
-            3
-          ],
-          "uniform": [
-            "000001010001",
-            3,
-            1
+          "samples": [
+            [
+              "qaoa",
+              "100100001001",
+              2,
+              3
+            ],
+            [
+              "uniform",
+              "000001010001",
+              3,
+              1
+            ]
           ]
         },
         {
           "stall": 1,
-          "qaoa": [
-            "010001110100",
-            2,
-            5
-          ],
-          "uniform": [
-            "011011111001",
-            3,
-            1
+          "samples": [
+            [
+              "qaoa",
+              "010001110100",
+              2,
+              5
+            ],
+            [
+              "uniform",
+              "011011111001",
+              3,
+              1
+            ]
           ]
         },
         {
           "stall": 2,
-          "qaoa": [
-            "110011100100",
-            2,
-            6
-          ],
-          "uniform": [
-            "010111100100",
-            2,
-            1
+          "samples": [
+            [
+              "qaoa",
+              "110011100100",
+              2,
+              6
+            ],
+            [
+              "uniform",
+              "010111100100",
+              2,
+              1
+            ]
           ]
         }
       ],

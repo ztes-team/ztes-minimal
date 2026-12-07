@@ -220,11 +220,11 @@ def core_bits(a, core):
     return "".join(["1" if a[core[k - 1 - j] - 1] == 1 else "0" for j in range(k)])
 
 
-def sample_request(stall, LAYERS, SHOTS, SEED):
-    """The batch for one stall: QAOA on the reduced clauses of its core and the uniform control."""
+def sample_request(stall, CIRCUITS, SHOTS, SEED):
+    """The batch for one stall: one circuit per entry of CIRCUITS on the reduced clauses of its core,
+    QAOA with the layers of the entry, or H only (the uniform control) when it has none."""
     k = len(stall["core"])
-    return {"batch": [{"qubits": k, "gates": circuit(k, stall["reduced"], LAYERS)},
-                      {"qubits": k, "gates": circuit(k, stall["reduced"], [])}],
+    return {"batch": [{"qubits": k, "gates": circuit(k, stall["reduced"], c["layers"])} for c in CIRCUITS],
             "shots": SHOTS, "seed": SEED + 1000 * stall["stall"], "options": {}}
 
 
@@ -241,19 +241,29 @@ def best_sample(counts, clauses, a, core):
 
 def exact_core(clauses, a, core):
     """Every assignment of the core, in order: [the fewest reduced clauses left unsatisfied, the
-    first core bit string that reaches it]. 2^k assignments, each checked on the reduced clauses."""
+    first core bit string that reaches it]. A reduced clause is unsatisfied by x exactly when the
+    bits of its variables in x equal its false pattern, so each of the 2^k assignments is checked
+    with one mask per clause."""
     rc = reduced(clauses, a, core)[0]
     k = len(core)
-    best = [len(rc) + 1, ""]
+    masks = []
+    for c in rc:
+        m = 0
+        v = 0
+        for l in c:
+            m = m | (1 << (abs(l) - 1))
+            if l < 0:
+                v = v | (1 << (abs(l) - 1))
+        masks.append([m, v])
+    best = [len(rc) + 1, 0]
     for x in range(2 ** k):
-        u = 0
-        for c in rc:
-            if not any([((x >> (abs(l) - 1)) & 1) == (1 if l > 0 else 0) for l in c]):
-                u += 1
+        u = len([1 for mv in masks if (x & mv[0]) == mv[1]])
         if u < best[0]:
-            bits = "".join(["1" if (x >> (k - 1 - j)) & 1 else "0" for j in range(k)])
-            best = [u, bits]
-    return best
+            best = [u, x]
+            if u == 0:
+                break
+    bits = "".join(["1" if (best[1] >> (k - 1 - j)) & 1 else "0" for j in range(k)])
+    return [best[0], bits]
 
 
 def stall_due(walks, stalls, STALL, STALLS):
@@ -294,22 +304,23 @@ def next_stall(walks, stalls, resolves, CLAUSES, CORE):
             "reduced": rc[0], "boundary": rc[1]}
 
 
-def stall_check(ans, stalls, walks, resolves, CLAUSES):
-    """The verdict on the samples of one stall: the best QAOA sample and the best uniform sample,
-    each [bits, unsatisfied clauses of the whole formula, how often sampled]."""
+def stall_check(ans, stalls, walks, resolves, CLAUSES, CIRCUITS):
+    """The verdict on the samples of one stall: for each circuit, by name, the best sample
+    [bits, unsatisfied clauses of the whole formula, how often sampled]."""
     st = stalls[ans["call"] - 1]
     a = [w for w in walks if w["segment"] == st["segment"]][0]["bits"]
     clauses = all_clauses(CLAUSES, [r for r in resolves if r["stall"] < st["stall"]])
     res = ans["output"]["results"]
-    return {"stall": st["stall"], "qaoa": best_sample(res[0]["counts"], clauses, a, st["core"]),
-            "uniform": best_sample(res[1]["counts"], clauses, a, st["core"])}
+    return {"stall": st["stall"],
+            "samples": [[CIRCUITS[i]["name"]] + best_sample(res[i]["counts"], clauses, a, st["core"])
+                        for i in range(len(CIRCUITS))]}
 
 
 def resolution(chk, stalls, walks, resolves, CLAUSES, ARM, LEARN):
     """What a stall resolves to. The exact minimum over the core; if it leaves a reduced clause
     unsatisfied and LEARN is set, the disjunction of the boundary literals is learned (implied by the
     formula). The
-    proposal of ARM ("qaoa", "uniform", "exact" or "none") is applied if it leaves fewer clauses
+    proposal of ARM (the name of a circuit, "exact" or "none") is applied if it leaves fewer clauses
     unsatisfied than the stall; otherwise the walk goes on from where it stalled."""
     st = stalls[chk["stall"]]
     a = [w for w in walks if w["segment"] == st["segment"]][0]["bits"]
@@ -318,8 +329,9 @@ def resolution(chk, stalls, walks, resolves, CLAUSES, ARM, LEARN):
     exact_unsat = len(unsat(clauses, with_core(a, st["core"], ex[1])))
     learned = st["boundary"] if ex[0] > 0 and LEARN else []
     pick = ["", st["unsat"] + 1]
-    if ARM == "qaoa" or ARM == "uniform":
-        pick = chk[ARM]
+    named = [x for x in chk["samples"] if x[0] == ARM]
+    if len(named) > 0:
+        pick = [named[0][1], named[0][2]]
     if ARM == "exact":
         pick = [ex[1], exact_unsat]
     applied = pick[1] < st["unsat"]

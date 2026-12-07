@@ -3,6 +3,6 @@
   "inputs": {"context": ["k", "answers", "stalls", "walks", "resolves"], "candidate": {"name": "w", "type": "Check"}},
   "body": {
     "found": "[x for x in answers if x['call'] == k + 1]",
-    "result": "len(found) == 1 and w['stall'] == k and w == stall_check(found[0], stalls, walks, resolves, CLAUSES)"
+    "result": "len(found) == 1 and w['stall'] == k and w == stall_check(found[0], stalls, walks, resolves, CLAUSES, CIRCUITS)"
   }
 }

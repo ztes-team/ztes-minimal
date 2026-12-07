@@ -145,7 +145,9 @@ def main(here=None, show=None, default_seconds=6.0, configure=None, tweak=None):
         assert not any(os.environ[n] in text for n in SECRETS), "a credential is in the record"
         for n in SECRETS:
             os.environ.pop(n)
-    print(f"\n2. replay (R2) of {len(C)} events without the service:", verify(C) or "OK")
+    problems = verify(C)
+    print(f"\n2. replay (R2) of {len(C)} events without the service:", problems or "OK")
+    (out / "DONE.txt").write_text(f"{len(C)} events, replay {'OK' if not problems else problems}\n", encoding="utf8")
 
 
 if __name__ == "__main__":

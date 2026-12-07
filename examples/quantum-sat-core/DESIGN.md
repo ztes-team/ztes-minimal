@@ -104,7 +104,21 @@ unsatisfied after 30 segments); with one run each, the difference says how much 
 sample changes a walk, not that the processor makes it faster. Eight jobs, about 0.03 RU each, 0.25
 RU in all. Both records replay without the processors (`results/*.records.json.gz`).
 
-## 6. Files
+## 6. The main experiment (cores of 16 variables)
+
+The first runs give 8 stalls. The main experiment gives about a hundred: the first 20 satisfiable
+instances of the generator (seeds 1 to 29), cores of CORE = 16 variables, at most 5 stalls each, and
+three circuits per stall in one job: QAOA with one layer (γ = −7/40, β = 7/40), QAOA with two layers
+(γ = −21/160 and −21/80, β = 7/32 and 7/80) and the uniform control, 256 shots each. The angles
+were chosen with an exact simulation on 25 cores of six other instances (seeds 30 and above), for
+the probability that the best of 256 samples reaches the core minimum: 0.97 with one layer, 0.9996
+with two, 0.03 for uniform sampling. At 16 variables 256 uniform samples cover under 0.4 % of the
+core, so the control is weak by construction, while the enumeration of 65,536 assignments still
+proves the minimum. The measure is, per stall, whether the best sample of each circuit reaches the
+exact minimum; QAOA against the control on the same stalls is compared by McNemar's test. Run by
+`POKRENI_KVANT_KAMPANJA.bat`: `live.py ibm --instance s --core 16 --three --stalls 5`.
+
+## 7. Files
 
 `system.json`, `lib.py`, `abstractions/`; `generate.py` (the instances of all three quantum
 examples); `live.py`.
