@@ -1,0 +1,6 @@
+{
+  "note": "[ω] the verdict on the next recorded answer: how many shots it holds, how many of them satisfy every clause, the mean number of unsatisfied clauses, and the best sample",
+  "inputs": {"context": ["k", "ans"]},
+  "returns": "Check",
+  "body": {"result": "verdict(ans, PLAN, CLAUSES, N, SHOTS)"}
+}

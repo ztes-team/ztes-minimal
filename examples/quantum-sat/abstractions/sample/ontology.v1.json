@@ -1,0 +1,7 @@
+{
+  "note": "[ω] external boundary: the samples of a quantum service (the simulator quantum, or an IBM processor) for the circuit the body writes from PLAN; ⊥ until the previous answer has its verdict, and after CALLS answers",
+  "boundary": true,
+  "external": {"service": "quantum", "calls": "CALLS"},
+  "inputs": {"context": ["asked", "checks"]},
+  "returns": "Answer"
+}

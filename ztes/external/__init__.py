@@ -28,9 +28,9 @@ import os
 from ..model import SpecError, types
 from ..model.ontological import calls, external_input
 from ..substrate.store import read
-from . import emulator, llm, quantum
+from . import emulator, ibm, llm, quantum
 
-ADAPTERS = {"llm": llm.Adapter(), "emulator": emulator.Adapter(), "quantum": quantum.Adapter()}
+ADAPTERS = {"llm": llm.Adapter(), "emulator": emulator.Adapter(), "quantum": quantum.Adapter(), "ibm": ibm.Adapter()}
 
 
 def digest(x):

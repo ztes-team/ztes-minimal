@@ -1,0 +1,6 @@
+{
+  "note": "[ω] a model: the most frequent satisfying sample of the first answer that holds one; ⊥ if none does, and after a model is recorded",
+  "requires": {"check": 1},
+  "inputs": {"context": ["answers", "checks", "models"]},
+  "returns": "Model"
+}

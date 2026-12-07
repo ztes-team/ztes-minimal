@@ -38,6 +38,18 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
   is to be used as an external service (located calls, a budget of quantum seconds, τ judging every
   decoded sample, replay without the device) and the first example, `examples/quantum-repair` (step 0,
   not yet a system).
+* **Quantum processors: the adapter `ibm` and the example `quantum-sat`.** The adapter `quantum`
+  (version 2) adds the rotations `rx`, `rz` and `rzn` (exp(−iθπ/2·Z⊗…⊗Z)), angles as rationals of π,
+  and up to 16 qubits; the new adapter `ibm` runs the same gate list on an IBM Quantum processor
+  through Qiskit Runtime (Sampler, job mode), with the key and the instance read from the
+  environment, and records the back end, the job, the depth, the two-qubit gates and the quantum
+  seconds. `examples/quantum-sat` samples a ten-variable 3-CNF with one QAOA layer and with a uniform
+  control on the same service; every sample is judged clause by clause and a model is admitted only
+  when every clause votes for it (the evolutive consensus of the FUEE paper). The seeded-simulator
+  record is pinned (15 events); `live.py` runs it on a processor within a budget of quantum seconds
+  and replays the record without it. Tests: `tests/test_quantum_sat.py` (the encoding against the
+  count of unsatisfied clauses on every assignment, the rotations, agreement with the Qiskit circuit
+  when Qiskit is installed).
 * **llm-organize and llm-assist: designs.** `examples/llm-organize/DESIGN.md` gives the design and
   arms and summarises what the study run with it found; the study itself (a series of twenty
   instances, the probes, the analysis that regenerates its tables from the records) is in OEE

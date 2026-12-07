@@ -1,9 +1,11 @@
 # Quantum processors as external services: design note (draft)
 
-*Status: preparation. Nothing here runs on a quantum processor yet. The adapter `quantum` of
-[external services](external-services.md) is a state-vector simulator; this note fixes what a back
-end on a real device must do, and the first example that will use one,
-[`examples/quantum-repair`](../examples/quantum-repair/DESIGN.md).*
+*Status: step 0 done. The adapter `quantum` of [external services](external-services.md) is a
+state-vector simulator (version 2: rotations, up to 16 qubits); the adapter `ibm` runs the same gate
+list on an IBM Quantum processor. The first example,
+[`examples/quantum-sat`](../examples/quantum-sat/DESIGN.md), runs on the seeded simulator and is
+pinned; its device run waits for an Open Plan account. The second,
+[`examples/quantum-repair`](../examples/quantum-repair/DESIGN.md), is a design.*
 
 ## 1. What ZTES offers a quantum processor, and what it does not
 
@@ -38,12 +40,27 @@ processor inside a search, measured against a classical control, not about speed
 | D-Wave Leap, self sign-up trial | one minute of solver access per month | **no**: self sign-up trial accounts get no API token, only demos; programmatic access needs a paid plan or the Leap Quantum LaunchPad (3-month trial by application) |
 | Simulators (`quantum` adapter, Qiskit Aer) | unlimited | yes; the control arm |
 
+An IBM account: sign up at quantum.cloud.ibm.com, create (or keep) an instance of the Open Plan in
+the region us-east, copy its CRN, create an API key on the dashboard, and put both in a keys file
+outside every repository (`IBM_QUANTUM_TOKEN=…`, `IBM_QUANTUM_INSTANCE=…`).
+
 Free minutes are small: a sampler job with a few thousand shots of a shallow circuit takes on the
 order of seconds of runtime, so one percent of a monthly Open Plan window (6 s) is one or two such
 jobs. The design therefore asks the processor rarely and only for a subproblem that a stall has
 located.
 
-## 3. The first example: a located quantum repair
+## 3. The examples
+
+**First: `quantum-sat` (step 0 done).** A ten-variable 3-CNF with two models, sampled with one QAOA
+layer and with a uniform control on the same service; every sample is judged clause by clause, and a
+model is admitted only when every clause votes for it. The problem maps to n qubits (one per
+variable), not k² as the tour below, so its circuit is the shallowest that carries a real search:
+about 330 two-qubit gates after transpilation for an IBM Heron. Two jobs of 1,000 shots are about
+1 % of the free window. Design, exact values and the noisy prediction:
+[DESIGN.md](../examples/quantum-sat/DESIGN.md). Its next step locates the core by a stall of a SAT
+search, as in `ksat` of OEE Heuristic Agents.
+
+**Second: a located quantum repair of a tour (`quantum-repair`, design).**
 
 The setting is that of `examples/llm-organize`: a tour with time windows and precedence, stuck at
 a local optimum that the repair of ZTES (take cities out, put them back, local search) does not
@@ -73,13 +90,15 @@ Arms: classical exhaustive window (control), simulator (`quantum` adapter, seede
 
 ## 4. Steps
 
-1. Adapter `qiskit` (same input and output as `quantum`, a Sampler on a named IBM back end, key from
-   the environment, never recorded; the provenance holds back end, shots, job id and reported
-   runtime).
-2. `examples/quantum-repair`: system, QUBO builder, decoder, criterion; the simulator arm first,
-   with its record pinned in `tests/test_records.py`.
-3. A budget constant and a KPI of quantum seconds; τ refuses a call past the budget.
-4. The device arm, run by the user with his key.
+1. Done: adapter `ibm` (same input and output as `quantum`, a Sampler on a named or the least busy
+   IBM back end, key from the environment, never recorded; the provenance holds back end, shots, job
+   id, depth, two-qubit gates and reported quantum seconds).
+2. Done: `examples/quantum-sat` on the seeded simulator, pinned in `tests/test_records.py`;
+   `live.py` stops sending jobs past a budget of quantum seconds (6 s by default).
+3. Next: the device run of `quantum-sat` (`live.py ibm`), with the account of the user.
+4. Then: the k-SAT core located by a stall; `examples/quantum-repair` (system, QUBO builder,
+   decoder, criterion), simulator arm first; a budget constant and a KPI of quantum seconds in the
+   system, so that τ itself refuses a call past the budget.
 
 ## 5. Ideas kept for later
 

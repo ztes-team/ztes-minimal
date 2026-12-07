@@ -6,13 +6,23 @@ fresh outcomes, as a processor would (stochastic); with a seed the outcomes are 
 (deterministic). A back end on a real device (IonQ, IBM) is another adapter with the same input and
 output.
 
-Input:  {"qubits": n (1-10), "gates": [{"gate": "h"|"x"|"z"|"cx", "qubits": [...]}, …],
+Input:  {"qubits": n (1-16), "gates": [{"gate": g, "qubits": [...], "angle": "p/q"}, …],
          "shots": integer, "seed": integer (-1: none)}
+         g is "h", "x", "z", "cx" (no angle), or a rotation by angle·π, the angle a rational as text:
+         "rx" exp(-i angle·π/2 X), "rz" exp(-i angle·π/2 Z), and "rzn" exp(-i angle·π/2 Z⊗…⊗Z) on
+         all its qubits (on a device: a ladder of CX, one RZ, the ladder reversed).
 Output: {"counts": [{"bits": "q_{n-1} … q_0", "count": integer}, …]}, sorted by bits.
 """
+import bisect
 import math
 import os
 import random
+from fractions import Fraction
+
+
+def turns(text):
+    """The angle "p/q" (in units of π) as a float of radians."""
+    return float(Fraction(text)) * math.pi
 
 
 def simulate(n, gates):
@@ -37,6 +47,19 @@ def simulate(n, gates):
         elif name == "cx":
             c, t = 1 << q[0], 1 << q[1]
             new = [amp[i ^ t] if i & c else amp[i] for i in range(1 << n)]
+        elif name == "rx":
+            b, th = 1 << q[0], turns(g["angle"]) / 2
+            c, s = math.cos(th), -1j * math.sin(th)
+            for i in range(1 << n):
+                if not i & b:
+                    a0, a1 = amp[i], amp[i | b]
+                    new[i], new[i | b] = c * a0 + s * a1, s * a0 + c * a1
+        elif name in ("rz", "rzn"):
+            if name == "rz" and len(q) != 1:
+                raise ValueError("rz acts on one qubit")
+            mask, th = sum(1 << k for k in set(q)), turns(g["angle"]) / 2
+            minus, plus = complex(math.cos(th), -math.sin(th)), complex(math.cos(th), math.sin(th))
+            new = [amp[i] * (plus if bin(i & mask).count("1") % 2 else minus) for i in range(1 << n)]
         else:
             raise ValueError(f"unknown gate {name}")
         amp = new
@@ -44,13 +67,14 @@ def simulate(n, gates):
 
 
 class Adapter:
-    VERSION = "1"
+    VERSION = "2"
     EMPTY = {"counts": []}
 
     def describe(self):
         return {"service": "quantum", "version": self.VERSION, "behaviour": "stochastic",
                 "input": {"record": {"qubits": "integer",
-                                     "gates": {"list": {"record": {"gate": "text", "qubits": {"list": "integer"}}}},
+                                     "gates": {"list": {"record": {"gate": "text", "qubits": {"list": "integer"},
+                                                                    "angle": "text"}}},
                                      "shots": "integer", "seed": "integer"}},
                 "output": {"record": {"counts": {"list": {"record": {"bits": "text", "count": "integer"}}}}},
                 "provenance": ["backend", "seed"], "empty": self.EMPTY,
@@ -60,22 +84,20 @@ class Adapter:
         n, seed = x.get("qubits", 1), x.get("seed", -1)
         behaviour = "deterministic" if seed is not None and seed >= 0 else "stochastic"
         prov = {"backend": "state-vector simulator (software stand-in for a quantum processor)", "seed": seed}
-        if not 1 <= n <= 10:
-            return self.EMPTY, behaviour, prov, "qubits must be between 1 and 10"
+        if not 1 <= n <= 16:
+            return self.EMPTY, behaviour, prov, "qubits must be between 1 and 16"
         try:
             p = simulate(n, x.get("gates", []))
-        except (ValueError, IndexError, KeyError, TypeError) as e:
+        except (ValueError, IndexError, KeyError, TypeError, ZeroDivisionError) as e:
             return self.EMPTY, behaviour, prov, f"{type(e).__name__}: {e}"[:300]
         rnd = random.Random(seed if behaviour == "deterministic" else int.from_bytes(os.urandom(8), "big"))
+        cum, acc = [], 0.0
+        for pi in p:
+            acc += pi
+            cum.append(acc)
         counts = {}
         for _ in range(x.get("shots", 1)):
-            r, acc = rnd.random(), 0.0
-            k = len(p) - 1
-            for i, pi in enumerate(p):
-                acc += pi
-                if r < acc:
-                    k = i
-                    break
+            k = min(bisect.bisect_right(cum, rnd.random()), len(p) - 1)
             bits = format(k, f"0{n}b")
             counts[bits] = counts.get(bits, 0) + 1
         return {"counts": [{"bits": b, "count": c} for b, c in sorted(counts.items())]}, behaviour, prov, ""

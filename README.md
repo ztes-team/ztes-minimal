@@ -21,7 +21,7 @@ problem → binary relations → abstractions: ω proposes, τ admits → one re
 | Write your own system | [Specification guide](docs/writing-a-system.md) |
 | See how the substrate works inside | [The substrate](docs/substrate.md) |
 | Explore reuse, pruning, changes of rules and halting | [Computability guide](examples/computability/README.md) · [Experiments E1–E7](experiments/README.md) · [Physics models](examples/physics/README.md) |
-| Call an outside service, such as a language model | [External services](docs/external-services.md) · [quantum processors (design)](docs/quantum-services.md) |
+| Call an outside service, such as a language model | [External services](docs/external-services.md) · [quantum processors](docs/quantum-services.md) |
 | Read the papers behind it | [The base paper, the FUEE journal paper and the companion paper](#the-papers) |
 | Look up a term or a change | [Glossary](docs/glossary.md) · [Changelog](CHANGELOG.md) · [Tests](docs/tests.md) |
 | Study heuristic agents on this substrate | [**OEE Heuristic Agents**](https://github.com/ztes-team/oee-heuristic-agents): cooperative VNS, clause learning, agents that start from zero, preregistered experiments |
@@ -188,7 +188,7 @@ Expect  OK
 | [docs/specifications-in-execution.md](docs/specifications-in-execution.md) | specifications carried by a candidate: design and mechanism |
 | [docs/distribution.md](docs/distribution.md) | local or distributed execution as an option of the configuration |
 | [docs/external-services.md](docs/external-services.md) | external services as boundary abstractions; replay without the service |
-| [docs/quantum-services.md](docs/quantum-services.md) | a quantum processor as an external service (design) |
+| [docs/quantum-services.md](docs/quantum-services.md) | a quantum processor as an external service: access, budget, the examples `quantum-sat` and `quantum-repair` |
 | [docs/glossary.md](docs/glossary.md) | the terms of the papers next to those of the repository |
 | [docs/tests.md](docs/tests.md) | the main tests and what each shows |
 | [examples/README.md](examples/README.md) | every example, in reading order |
@@ -260,7 +260,7 @@ docs/specifications-in-execution.md  specifications carried by a candidate: desi
 docs/distribution.md      local or distributed execution as an option of the configuration
 docs/substrate.md         how the substrate works, and the eight conditions broken one at a time
 docs/external-services.md external services as boundary abstractions
-docs/quantum-services.md  a quantum processor as an external service (design)
+docs/quantum-services.md  a quantum processor as an external service
 docs/tests.md             the main tests of the model, the substrate and the tooling
 examples/README.md        the examples, described separately
 examples/<name>/          one directory per example: system.json, DESIGN.md, abstractions/, lib.py

@@ -1,0 +1,90 @@
+"""Adapter ibm: the circuits of the adapter quantum, run on an IBM Quantum processor (stochastic).
+
+Same input and output as `quantum` (a list of gates on n qubits, measured `shots` times; the seed is
+ignored, since a processor has none). The circuit is built in Qiskit (`circuit`), transpiled for the
+back end and run once by the Sampler primitive of Qiskit Runtime, in job mode (the Open Plan has no
+sessions).
+
+Credentials come from the environment of this process and never enter an input, an answer or the
+record: IBM_QUANTUM_TOKEN (the API key) and IBM_QUANTUM_INSTANCE (the CRN of the instance). The back
+end is IBM_QUANTUM_BACKEND, or the least busy operational one. The provenance holds the back end, the
+job id, the shots, the depth and two-qubit gate count after transpilation, and the quantum seconds
+the provider reports for the job, so that a criterion or a KPI can account for every second used.
+
+Requires `qiskit` and `qiskit-ibm-runtime`; they are imported only when this adapter is called.
+"""
+import math
+import os
+from fractions import Fraction
+
+
+def circuit(n, gates):
+    """The Qiskit circuit of a gate list of the adapter quantum, with every qubit measured.
+    rzn on qubits q0 … qk is a ladder of CX into qk, RZ on qk, and the ladder reversed."""
+    from qiskit import QuantumCircuit
+    qc = QuantumCircuit(n)
+    for g in gates:
+        name, q = g["gate"], g["qubits"]
+        if name == "h":
+            qc.h(q[0])
+        elif name == "x":
+            qc.x(q[0])
+        elif name == "z":
+            qc.z(q[0])
+        elif name == "cx":
+            qc.cx(q[0], q[1])
+        elif name == "rx":
+            qc.rx(float(Fraction(g["angle"])) * math.pi, q[0])
+        elif name in ("rz", "rzn"):
+            qs = sorted(set(q))
+            for a, b in zip(qs, qs[1:]):
+                qc.cx(a, b)
+            qc.rz(float(Fraction(g["angle"])) * math.pi, qs[-1])
+            for a, b in reversed(list(zip(qs, qs[1:]))):
+                qc.cx(a, b)
+        else:
+            raise ValueError(f"unknown gate {name}")
+    qc.measure_all()
+    return qc
+
+
+class Adapter:
+    VERSION = "1"
+    EMPTY = {"counts": []}
+
+    def describe(self):
+        return {"service": "ibm", "version": self.VERSION, "behaviour": "stochastic",
+                "input": "the input of the adapter quantum (the seed is ignored)",
+                "output": {"record": {"counts": {"list": {"record": {"bits": "text", "count": "integer"}}}}},
+                "provenance": ["backend", "job", "shots", "depth", "two_qubit_gates", "quantum_seconds"],
+                "empty": self.EMPTY,
+                "note": "an IBM Quantum processor through Qiskit Runtime (Sampler, job mode)"}
+
+    def invoke(self, x):
+        prov = {"backend": "", "job": "", "shots": x.get("shots", 0)}
+        token, instance = os.environ.get("IBM_QUANTUM_TOKEN"), os.environ.get("IBM_QUANTUM_INSTANCE")
+        if not token or not instance:
+            return self.EMPTY, "stochastic", prov, "IBM_QUANTUM_TOKEN and IBM_QUANTUM_INSTANCE are not set"
+        try:
+            from qiskit.transpiler import generate_preset_pass_manager
+            from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2
+            n = x.get("qubits", 1)
+            qc = circuit(n, x.get("gates", []))
+            service = QiskitRuntimeService(channel="ibm_quantum_platform", token=token, instance=instance)
+            name = os.environ.get("IBM_QUANTUM_BACKEND")
+            backend = service.backend(name) if name else service.least_busy(operational=True, simulator=False)
+            isa = generate_preset_pass_manager(backend=backend, optimization_level=2).run(qc)
+            ops = isa.count_ops()
+            prov.update(backend=backend.name, depth=isa.depth(),
+                        two_qubit_gates=sum(ops.get(g, 0) for g in ("cx", "cz", "ecr", "rzz")))
+            job = SamplerV2(mode=backend).run([isa], shots=x.get("shots", 1))
+            prov["job"] = job.job_id()
+            counts = job.result()[0].data.meas.get_counts()
+            try:
+                prov["quantum_seconds"] = job.metrics().get("usage", {}).get("quantum_seconds")
+            except Exception:                                    # the counts stand without the metrics
+                prov["quantum_seconds"] = None
+            return ({"counts": [{"bits": b, "count": c} for b, c in sorted(counts.items())]},
+                    "stochastic", prov, "")
+        except Exception as e:                                   # any failure is an error the criterion refuses
+            return self.EMPTY, "stochastic", prov, f"{type(e).__name__}: {e}"[:300]

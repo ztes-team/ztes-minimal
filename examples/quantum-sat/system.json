@@ -1,0 +1,370 @@
+{
+  "system": "quantum-sat",
+  "title": "A quantum service, called once by located request, samples assignments of a small 3-CNF; every sample is judged clause by clause, a uniform control is sampled by the same service, and replay reads the samples in C",
+  "abstractions": [
+    "sample",
+    "check",
+    "model"
+  ],
+  "types": {
+    "Answer": {
+      "record": {
+        "call": "integer",
+        "input": "json",
+        "input_sha256": "text",
+        "output": "json",
+        "service": "text",
+        "version": "text",
+        "behaviour": "text",
+        "provenance": "json",
+        "error": "text"
+      }
+    },
+    "Check": {
+      "record": {
+        "call": "integer",
+        "circuit": "text",
+        "complete": "boolean",
+        "shots": "integer",
+        "satisfying": "integer",
+        "mean_unsat": "text",
+        "best_bits": "text",
+        "best_unsat": "integer"
+      }
+    },
+    "Model": {
+      "record": {
+        "call": "integer",
+        "bits": "text",
+        "assignment": {
+          "list": "integer"
+        }
+      }
+    }
+  },
+  "constants": {
+    "N": 10,
+    "CLAUSES": [
+      [
+        3,
+        -4,
+        -9
+      ],
+      [
+        1,
+        2,
+        -8
+      ],
+      [
+        8,
+        -9,
+        10
+      ],
+      [
+        -3,
+        -7,
+        9
+      ],
+      [
+        -1,
+        -5,
+        10
+      ],
+      [
+        7,
+        -9,
+        10
+      ],
+      [
+        2,
+        3,
+        6
+      ],
+      [
+        -5,
+        7,
+        10
+      ],
+      [
+        -4,
+        -7,
+        -10
+      ],
+      [
+        -3,
+        -5,
+        -6
+      ],
+      [
+        4,
+        5,
+        -9
+      ],
+      [
+        -2,
+        6,
+        8
+      ],
+      [
+        -5,
+        7,
+        -9
+      ],
+      [
+        -1,
+        -6,
+        7
+      ],
+      [
+        1,
+        4,
+        -5
+      ],
+      [
+        -4,
+        5,
+        7
+      ],
+      [
+        -6,
+        -9,
+        10
+      ],
+      [
+        -7,
+        -8,
+        -9
+      ],
+      [
+        5,
+        -9,
+        10
+      ],
+      [
+        -5,
+        -7,
+        10
+      ],
+      [
+        1,
+        -6,
+        7
+      ],
+      [
+        -6,
+        8,
+        -10
+      ],
+      [
+        -1,
+        8,
+        9
+      ],
+      [
+        5,
+        6,
+        -8
+      ],
+      [
+        -5,
+        9,
+        -10
+      ],
+      [
+        -3,
+        -5,
+        10
+      ],
+      [
+        -3,
+        6,
+        -7
+      ],
+      [
+        -4,
+        -6,
+        8
+      ],
+      [
+        4,
+        5,
+        -8
+      ],
+      [
+        -3,
+        4,
+        -6
+      ],
+      [
+        2,
+        -3,
+        -6
+      ],
+      [
+        6,
+        -7,
+        8
+      ],
+      [
+        3,
+        -4,
+        -7
+      ],
+      [
+        4,
+        7,
+        -9
+      ],
+      [
+        -5,
+        -6,
+        -9
+      ],
+      [
+        2,
+        -4,
+        -5
+      ],
+      [
+        1,
+        -4,
+        7
+      ],
+      [
+        -1,
+        4,
+        -5
+      ],
+      [
+        2,
+        -6,
+        -10
+      ],
+      [
+        1,
+        -4,
+        -6
+      ],
+      [
+        -3,
+        -4,
+        -5
+      ],
+      [
+        1,
+        7,
+        8
+      ]
+    ],
+    "PLAN": [
+      {
+        "name": "QAOA, one layer",
+        "layers": [
+          [
+            "3/20",
+            "-1/8"
+          ]
+        ]
+      },
+      {
+        "name": "uniform control (H only)",
+        "layers": []
+      }
+    ],
+    "CALLS": 2,
+    "SHOTS": 1000,
+    "SEED": 1
+  },
+  "bindings": {
+    "asked": {
+      "from": "sample",
+      "select": "count",
+      "note": "answers already admitted"
+    },
+    "answers": {
+      "from": "sample",
+      "select": "all",
+      "type": "Answer"
+    },
+    "k": {
+      "from": "$self",
+      "select": "count"
+    },
+    "checks": {
+      "from": "check",
+      "select": "all",
+      "type": "Check",
+      "note": "every verdict so far"
+    },
+    "models": {
+      "from": "model",
+      "select": "count"
+    }
+  },
+  "plan": [
+    {
+      "phase": 1
+    },
+    {
+      "phase": 2
+    },
+    {
+      "phase": 3,
+      "note": "CALLS answers of the service, a verdict on each, and a model if a sample satisfies every clause"
+    },
+    {
+      "kpi": true,
+      "note": "execution indicators, once, at the end"
+    }
+  ],
+  "expect": {
+    "events": 15,
+    "states": {
+      "sample": "wait",
+      "check": "wait",
+      "model": "wait"
+    },
+    "values": {
+      "check": [
+        {
+          "call": 1,
+          "circuit": "QAOA, one layer",
+          "complete": true,
+          "shots": 1000,
+          "satisfying": 24,
+          "mean_unsat": "137/50",
+          "best_bits": "0001100010",
+          "best_unsat": 0
+        },
+        {
+          "call": 2,
+          "circuit": "uniform control (H only)",
+          "complete": true,
+          "shots": 1000,
+          "satisfying": 5,
+          "mean_unsat": "521/100",
+          "best_bits": "0001100010",
+          "best_unsat": 0
+        }
+      ],
+      "model": [
+        {
+          "call": 1,
+          "bits": "0001100010",
+          "assignment": [
+            -1,
+            2,
+            -3,
+            -4,
+            -5,
+            6,
+            7,
+            -8,
+            -9,
+            -10
+          ]
+        }
+      ]
+    }
+  }
+}

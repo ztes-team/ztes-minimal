@@ -1,0 +1,9 @@
+{
+  "note": "[τ] evolutive consensus: the assignment is voted by every clause (each clause holds a true literal), it is the one written by its bit string, and that bit string was sampled in the recorded answer it names",
+  "inputs": {"context": ["answers", "models"], "candidate": {"name": "w", "type": "Model"}},
+  "body": {
+    "found": "[x for x in answers if x['call'] == w['call']]",
+    "sampled": "len(found) == 1 and any([c['bits'] == w['bits'] for c in found[0]['output']['counts']])",
+    "result": "models == 0 and sampled and w['assignment'] == assignment(w['bits'], N) and unsat_count(w['bits'], CLAUSES, N) == 0"
+  }
+}
