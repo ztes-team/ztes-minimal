@@ -55,7 +55,17 @@ def _solve(D, A, B, PAIRS, time_limit, pairs, windows=True):
         dm.set_vehicle_time_windows(cudf.Series([0], dtype="int32"), cudf.Series([B[0]], dtype="int32"))
     settings = routing.SolverSettings()
     settings.set_time_limit(time_limit)
+    import os, tempfile
+    curve_file = os.path.join(tempfile.gettempdir(), "best.csv")
+    try:                                    # the anytime curve: best objective found so far, every 0.5 s
+        settings.dump_best_results(curve_file, 0.5)
+    except Exception:
+        curve_file = None
     sol = routing.Solve(dm, settings)
+    curve = ""
+    if curve_file and os.path.exists(curve_file):
+        curve = open(curve_file).read()[-4000:]
+        os.remove(curve_file)
     status = int(sol.get_status())
     message = ""
     for getter in ("get_error_message", "get_message"):
@@ -72,7 +82,7 @@ def _solve(D, A, B, PAIRS, time_limit, pairs, windows=True):
                 walk.append(int(x))
         if len(walk) > 1 and walk[-1] == 0:
             walk = walk[:-1]
-    return {"walk": walk, "status": status, "message": message,
+    return {"walk": walk, "status": status, "message": message, "curve": curve,
             "objective": float(sol.get_total_objective()) if status == 0 else None}
 
 
