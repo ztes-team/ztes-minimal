@@ -151,6 +151,15 @@ reachability. [Absorbing walk](../physics/absorbing-walk/DESIGN.md)
 
 </details>
 
+## The designs of each model
+
+| Model | Design | Its systems |
+|---|---|---|
+| Halting | [halting/DESIGN.md](halting/DESIGN.md) | in the table above |
+| Structural memoization | [structural-memoization/DESIGN.md](structural-memoization/DESIGN.md) | [native: reuse](structural-memoization/native/reuse/DESIGN.md) · [native: governance](structural-memoization/native/governance/DESIGN.md) · thread: [regions](structural-memoization/thread/regions/DESIGN.md), [scaling](structural-memoization/thread/scaling/DESIGN.md), [scaling-pruned](structural-memoization/thread/scaling-pruned/DESIGN.md), [governed](structural-memoization/thread/governed/DESIGN.md) |
+| Factorization patterns | [factorization-patterns/DESIGN.md](factorization-patterns/DESIGN.md) | [native](factorization-patterns/native/DESIGN.md) |
+| Goldbach representations | [goldbach-governed-convolution/DESIGN.md](goldbach-governed-convolution/DESIGN.md) | [native](goldbach-governed-convolution/native/DESIGN.md) |
+
 The [record tests](../../tests/test_records.py) check the archived lengths and digests. Other tests
 exercise [both replay modes](../../tests/test_replay_modes.py), [store configurations](../../tests/test_config.py)
 and [workers under different schedules](../../tests/test_workers.py).

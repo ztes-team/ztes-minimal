@@ -45,6 +45,12 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
   for both in `examples/README.md`. `batch.py` expands `$ZTES` and `$STUDY` in the paths of instances.
 * **Documentation.** A row for external services in the table "Start here" of the README; the tests of
   external services and of llm-organize in `docs/tests.md`.
+* **README as an entrance.** The README opens with one sentence, the flow of execution in one line and
+  the table "Start here", and gives a map of the documentation; how the substrate works
+  (components, phase 3, carried specifications, atomic append, failures, the agenda, deployment,
+  configuration, distribution, KPI, performance, the Python API) and the eight conditions broken one
+  at a time move, unchanged, to `docs/substrate.md`. Every document is at most three clicks from the
+  README, and `tests/test_docs.py` checks this and that every relative link and heading resolves.
 * The example `llm-tour` (outside the ten of Table 8): a language model is asked six times for a
   tour of a small instance with windows and precedence (eight cities; 8 of 5,040 tours feasible);
   each request carries, read from the record, the verdict on the previous answer with its reason and

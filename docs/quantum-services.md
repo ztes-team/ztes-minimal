@@ -2,7 +2,8 @@
 
 *Status: preparation. Nothing here runs on a quantum processor yet. The adapter `quantum` of
 [external services](external-services.md) is a state-vector simulator; this note fixes what a back
-end on a real device must do, and the first example that will use one.*
+end on a real device must do, and the first example that will use one,
+[`examples/quantum-repair`](../examples/quantum-repair/DESIGN.md).*
 
 ## 1. What ZTES offers a quantum processor, and what it does not
 
