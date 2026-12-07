@@ -43,6 +43,9 @@ every window and compared with the best-known travel times:
 37 of 40 at the best-known value, none below it, a mean gap of 0.03 %; all 40 jobs in one call of
 about 14 minutes on one T4.
 
+**150 and 200 customers (Dumas, `results/bench-n150-n200.json`, 30 s per instance).** All 25 feasible,
+23 at the best-known value, none below it; the two others 0.12 % and 0.10 % above.
+
 **Next.** cuOpt as a rung of ZTES: an adapter that calls the function, its tour admitted as an
 occurrence and judged, a tour refused for a double visit handed to the repair of ZTES; and the
 ladder, in which a rung is asked only when the cheaper ones below it have stalled.

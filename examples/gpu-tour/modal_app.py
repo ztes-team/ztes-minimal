@@ -87,7 +87,7 @@ def _solve(D, A, B, PAIRS, time_limit, pairs, windows=True):
 
 
 @app.function(gpu="T4", image=image, timeout=1200, scaledown_window=2)
-def solve_many(instances, time_limit=10):
+def solve_many(instances, time_limit=10, perm=0):
     """Each instance {"D", "A", "B", "PAIRS"}: with the pairs as pickup and delivery, and if cuOpt
     refuses that, without them. Returns per instance the walk, cuOpt's status and objective, which
     mode was used, the seconds, and any error."""
@@ -95,8 +95,19 @@ def solve_many(instances, time_limit=10):
     gpu = subprocess.run(["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"],
                          capture_output=True, text=True).stdout.strip()
     out = []
+    import random
     for inst in instances:
         t0 = time.time()
+        relabel = None
+        if perm:                                   # the same problem, its cities numbered anew (0 stays the depot)
+            n = len(inst["D"])
+            order = list(range(1, n))
+            random.Random(perm).shuffle(order)
+            relabel = [0] + order                   # new label j is old city relabel[j]
+            pos = {c: j for j, c in enumerate(relabel)}
+            inst = {"D": [[inst["D"][relabel[i]][relabel[j]] for j in range(n)] for i in range(n)],
+                    "A": [inst["A"][c] for c in relabel], "B": [inst["B"][c] for c in relabel],
+                    "PAIRS": [[pos[a], pos[b]] for a, b in inst.get("PAIRS", [])]}
         r, err, tried = None, "", []
         for pairs, windows in ((True, True), (False, True), (False, False)):
             try:
@@ -112,6 +123,9 @@ def solve_many(instances, time_limit=10):
         if r and not r["walk"]:
             r = None
         r = r or {"walk": [], "status": -1, "objective": None, "pairs": False, "windows": False}
-        r.update(seconds=round(time.time() - t0, 2), error=err if not r["walk"] else "", gpu=gpu, tried=tried)
+        if relabel and r["walk"]:
+            r["walk"] = [relabel[j] for j in r["walk"]]
+        r.update(seconds=round(time.time() - t0, 2), error=err if not r["walk"] else "", gpu=gpu, tried=tried,
+                 perm=perm, time_limit=time_limit)
         out.append(r)
     return out

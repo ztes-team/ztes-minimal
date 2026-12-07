@@ -1,0 +1,502 @@
+[
+ {
+  "set": "Dumas",
+  "instance": "n200w20.003",
+  "seconds": 34.07,
+  "status": 0,
+  "objective": 1050.0,
+  "feasible": true,
+  "length": 1050,
+  "reason": "",
+  "best": 1050.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n150w40.001",
+  "seconds": 30.38,
+  "status": 0,
+  "objective": 918.0,
+  "feasible": true,
+  "length": 918,
+  "reason": "",
+  "best": 918.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n200w20.005",
+  "seconds": 31.43,
+  "status": 0,
+  "objective": 1020.0,
+  "feasible": true,
+  "length": 1020,
+  "reason": "",
+  "best": 1020.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n200w40.005",
+  "seconds": 30.4,
+  "status": 0,
+  "objective": 1037.0,
+  "feasible": true,
+  "length": 1037,
+  "reason": "",
+  "best": 1037.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n200w20.004",
+  "seconds": 30.42,
+  "status": 0,
+  "objective": 984.0,
+  "feasible": true,
+  "length": 984,
+  "reason": "",
+  "best": 984.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n150w20.004",
+  "seconds": 30.34,
+  "status": 0,
+  "objective": 873.0,
+  "feasible": true,
+  "length": 873,
+  "reason": "",
+  "best": 873.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n200w40.002",
+  "seconds": 30.35,
+  "status": 0,
+  "objective": 948.0,
+  "feasible": true,
+  "length": 948,
+  "reason": "",
+  "best": 948.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n150w40.002",
+  "seconds": 30.34,
+  "status": 0,
+  "objective": 941.0,
+  "feasible": true,
+  "length": 941,
+  "reason": "",
+  "best": 941.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n150w40.004",
+  "seconds": 30.42,
+  "status": 0,
+  "objective": 764.0,
+  "feasible": true,
+  "length": 764,
+  "reason": "",
+  "best": 764.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n200w40.001",
+  "seconds": 30.36,
+  "status": 0,
+  "objective": 1024.0,
+  "feasible": true,
+  "length": 1024,
+  "reason": "",
+  "best": 1023.0,
+  "gap_percent": 0.09775171065493646,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n150w60.001",
+  "seconds": 30.27,
+  "status": 0,
+  "objective": 859.0,
+  "feasible": true,
+  "length": 859,
+  "reason": "",
+  "best": 859.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n150w60.005",
+  "seconds": 30.41,
+  "status": 0,
+  "objective": 841.0,
+  "feasible": true,
+  "length": 841,
+  "reason": "",
+  "best": 840.0,
+  "gap_percent": 0.11904761904761905,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n150w20.005",
+  "seconds": 30.4,
+  "status": 0,
+  "objective": 846.0,
+  "feasible": true,
+  "length": 846,
+  "reason": "",
+  "best": 846.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n150w60.002",
+  "seconds": 30.27,
+  "status": 0,
+  "objective": 782.0,
+  "feasible": true,
+  "length": 782,
+  "reason": "",
+  "best": 782.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n150w20.003",
+  "seconds": 30.35,
+  "status": 0,
+  "objective": 834.0,
+  "feasible": true,
+  "length": 834,
+  "reason": "",
+  "best": 834.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n150w20.001",
+  "seconds": 30.27,
+  "status": 0,
+  "objective": 925.0,
+  "feasible": true,
+  "length": 925,
+  "reason": "",
+  "best": 925.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n150w20.002",
+  "seconds": 30.33,
+  "status": 0,
+  "objective": 864.0,
+  "feasible": true,
+  "length": 864,
+  "reason": "",
+  "best": 864.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n200w40.003",
+  "seconds": 30.34,
+  "status": 0,
+  "objective": 933.0,
+  "feasible": true,
+  "length": 933,
+  "reason": "",
+  "best": 933.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n200w20.001",
+  "seconds": 30.32,
+  "status": 0,
+  "objective": 1019.0,
+  "feasible": true,
+  "length": 1019,
+  "reason": "",
+  "best": 1019.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n200w40.004",
+  "seconds": 30.45,
+  "status": 0,
+  "objective": 980.0,
+  "feasible": true,
+  "length": 980,
+  "reason": "",
+  "best": 980.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n150w40.005",
+  "seconds": 30.26,
+  "status": 0,
+  "objective": 824.0,
+  "feasible": true,
+  "length": 824,
+  "reason": "",
+  "best": 824.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n150w60.003",
+  "seconds": 30.46,
+  "status": 0,
+  "objective": 793.0,
+  "feasible": true,
+  "length": 793,
+  "reason": "",
+  "best": 793.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n200w20.002",
+  "seconds": 30.32,
+  "status": 0,
+  "objective": 972.0,
+  "feasible": true,
+  "length": 972,
+  "reason": "",
+  "best": 972.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n150w60.004",
+  "seconds": 30.42,
+  "status": 0,
+  "objective": 819.0,
+  "feasible": true,
+  "length": 819,
+  "reason": "",
+  "best": 819.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ },
+ {
+  "set": "Dumas",
+  "instance": "n150w40.003",
+  "seconds": 30.73,
+  "status": 0,
+  "objective": 727.0,
+  "feasible": true,
+  "length": 727,
+  "reason": "",
+  "best": 727.0,
+  "gap_percent": 0.0,
+  "tried": [
+   {
+    "pairs": true,
+    "windows": true,
+    "status": 0,
+    "message": "b''"
+   }
+  ]
+ }
+]
