@@ -74,7 +74,9 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
   proposal and every learned clause against the whole formula. Pinned on the seeded simulator (37
   events, solved at segment 10). On 89 stalls of 20 instances the best of 256 ideal QAOA samples
   reached the core minimum at every stall, the uniform control at 16. `generate.py` reproduces the
-  instances of all three quantum examples.
+  instances of all three quantum examples. First runs on IBM Kingston and Marrakesh, two instances,
+  8 stalls: the best QAOA sample reached the exact core minimum at all 8, the uniform control at 4;
+  both walks solved their formula; 0.25 RU; archived in `examples/quantum-sat-core/results`.
 * **llm-organize and llm-assist: designs.** `examples/llm-organize/DESIGN.md` gives the design and
   arms and summarises what the study run with it found; the study itself (a series of twenty
   instances, the probes, the analysis that regenerates its tables from the records) is in OEE

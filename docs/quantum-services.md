@@ -101,7 +101,8 @@ Arms: classical exhaustive window (control), simulator (`quantum` adapter, seede
    suppression did not help.
 5. Done on the simulator: [`examples/quantum-sat-core`](../examples/quantum-sat-core/DESIGN.md), the
    k-SAT core located by a stall of WalkSAT, with an exact enumeration that proves the minimum and
-   learns a clause; the processor run is next.
+   learns a clause; on IBM Kingston and Marrakesh QAOA reached the core minimum at all 8 stalls of
+   two runs, the uniform control at 4.
 6. Then: `examples/quantum-repair` (system, QUBO builder,
    decoder, criterion), simulator arm first; a budget constant and a KPI of quantum seconds in the
    system, so that τ itself refuses a call past the budget.

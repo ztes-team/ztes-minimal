@@ -81,6 +81,29 @@ One job per stall (two circuits of 256 shots), so the jobs are sequential, each 
 an RU. The table reports per stall the unsatisfied clauses at the stall, the best QAOA and uniform
 samples, the exact minimum, whether the proposal was applied and the length of the learned clause.
 
+**The first runs on processors (7 December 2026, `results/ibm-1.json`).** The pinned instance and
+instance 1 (up to 8 stalls), ARM = qaoa, each job on the least busy of IBM Kingston, Marrakesh and
+Fez:
+
+| Run | Stall | Unsatisfied at the stall | Processor | Two-qubit gates | QAOA best | Uniform best | Exact | Applied |
+|---|---|---|---|---|---|---|---|---|
+| instance 7 | 0 | 2 | Kingston | 161 | 2 | 3 | 2 | no |
+| instance 7 | 1 | 3 | Kingston | 161 | 2 | 2 | 2 | yes |
+| instance 1 | 0 | 7 | Kingston | 190 | 3 | 4 | 3 | yes |
+| instance 1 | 1 | 4 | Marrakesh | 145 | 3 | 4 | 3 | yes |
+| instance 1 | 2 | 5 | Marrakesh | 92 | 4 | 4 | 4 | yes |
+| instance 1 | 3 | 4 | Marrakesh | 126 | 3 | 5 | 3 | yes |
+| instance 1 | 4 | 3 | Marrakesh | 95 | 2 | 2 | 2 | yes |
+| instance 1 | 5 | 1 | Marrakesh | 79 | 1 | 1 | 1 | no |
+
+On the processors, as on the simulator, the best of 256 QAOA samples reached the exact minimum of
+the core at every stall (8 of 8); the best of 256 uniform samples at 4. Every stall gave a learned
+clause (18 to 29 literals). Both walks solved their formula: the pinned instance at segment 8 (on
+the simulator at 11), instance 1 at segment 21 (on the simulator, with 8 stalls, it had 4 clauses
+unsatisfied after 30 segments); with one run each, the difference says how much a different
+sample changes a walk, not that the processor makes it faster. Eight jobs, about 0.03 RU each, 0.25
+RU in all. Both records replay without the processors (`results/*.records.json.gz`).
+
 ## 6. Files
 
 `system.json`, `lib.py`, `abstractions/`; `generate.py` (the instances of all three quantum

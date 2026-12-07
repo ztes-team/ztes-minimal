@@ -168,3 +168,14 @@ def test_the_records_of_the_three_processors_replay():
     for b in ("marrakesh", "kingston", "fez"):
         with gzip.open(HERE.parent / "quantum-sat-scale" / "results" / f"{b}-1.records.json.gz", "rt", encoding="utf8") as f:
             assert verify(json.load(f)) == []
+
+
+def test_the_core_records_of_the_processor_runs_replay():
+    import gzip
+    from ztes.substrate.replay import verify
+    for name in ("ibm-1", "ibm-instance1"):
+        with gzip.open(CORE_DIR / "results" / f"{name}.records.json.gz", "rt", encoding="utf8") as f:
+            C = json.load(f)
+        assert verify(C) == []
+        of = lambda a: [e["payload"] for e in C if e["coord"].get("kind") == "exec" and e["coord"].get("abstraction") == a]
+        assert [c["qaoa"][1] for c in of("check")] == [x["exact_unsat"] for x in of("resolve")]

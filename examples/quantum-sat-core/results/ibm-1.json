@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-07",
+  "runs": [
+    {
+      "record": "ibm-1",
+      "instance_seed": 7,
+      "events": 30,
+      "replay": "OK",
+      "segments": 8,
+      "solved": true,
+      "stalls": [
+        {
+          "stall": 0,
+          "segment": 3,
+          "unsat": 2,
+          "backend": "ibm_kingston",
+          "job": "dcbbk2a47qes73bmf170",
+          "two_qubit_gates": 161,
+          "qaoa_best": 2,
+          "uniform_best": 3,
+          "exact": 2,
+          "applied": false,
+          "learned_literals": 29
+        },
+        {
+          "stall": 1,
+          "segment": 6,
+          "unsat": 3,
+          "backend": "ibm_kingston",
+          "job": "dcbbk5so36ts73d5f6h0",
+          "two_qubit_gates": 161,
+          "qaoa_best": 2,
+          "uniform_best": 2,
+          "exact": 2,
+          "applied": true,
+          "learned_literals": 24
+        }
+      ]
+    },
+    {
+      "record": "ibm-instance1",
+      "instance_seed": 1,
+      "events": 59,
+      "replay": "OK",
+      "segments": 21,
+      "solved": true,
+      "stalls": [
+        {
+          "stall": 0,
+          "segment": 2,
+          "unsat": 7,
+          "backend": "ibm_kingston",
+          "job": "dcbbkc247qes73bmf1j0",
+          "two_qubit_gates": 190,
+          "qaoa_best": 3,
+          "uniform_best": 4,
+          "exact": 3,
+          "applied": true,
+          "learned_literals": 29
+        },
+        {
+          "stall": 1,
+          "segment": 5,
+          "unsat": 4,
+          "backend": "ibm_marrakesh",
+          "job": "dcbbkfo6hquc73a8rrbg",
+          "two_qubit_gates": 145,
+          "qaoa_best": 3,
+          "uniform_best": 4,
+          "exact": 3,
+          "applied": true,
+          "learned_literals": 26
+        },
+        {
+          "stall": 2,
+          "segment": 8,
+          "unsat": 5,
+          "backend": "ibm_marrakesh",
+          "job": "dcbbkng6hquc73a8rrl0",
+          "two_qubit_gates": 92,
+          "qaoa_best": 4,
+          "uniform_best": 4,
+          "exact": 4,
+          "applied": true,
+          "learned_literals": 28
+        },
+        {
+          "stall": 3,
+          "segment": 11,
+          "unsat": 4,
+          "backend": "ibm_marrakesh",
+          "job": "dcbbkrco36ts73d5f7b0",
+          "two_qubit_gates": 126,
+          "qaoa_best": 3,
+          "uniform_best": 5,
+          "exact": 3,
+          "applied": true,
+          "learned_literals": 27
+        },
+        {
+          "stall": 4,
+          "segment": 16,
+          "unsat": 3,
+          "backend": "ibm_marrakesh",
+          "job": "dcbbkv247qes73bmf2dg",
+          "two_qubit_gates": 95,
+          "qaoa_best": 2,
+          "uniform_best": 2,
+          "exact": 2,
+          "applied": true,
+          "learned_literals": 23
+        },
+        {
+          "stall": 5,
+          "segment": 19,
+          "unsat": 1,
+          "backend": "ibm_marrakesh",
+          "job": "dcbbl2g6hquc73a8rs3g",
+          "two_qubit_gates": 79,
+          "qaoa_best": 1,
+          "uniform_best": 1,
+          "exact": 1,
+          "applied": false,
+          "learned_literals": 18
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "stalls": 8,
+    "qaoa_reached_exact": 8,
+    "uniform_reached_exact": 4,
+    "jobs": 8,
+    "RU": "about 0.03 per job, 0.25 in all (9.45 to 9.20 of 10)"
+  }
+}
