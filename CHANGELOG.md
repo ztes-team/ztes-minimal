@@ -63,7 +63,9 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
   leaves fewer clauses unsatisfied than the control at every size (it keeps 62 % of the exact
   improvement at 10 variables and 24 % at 16), a model of every instance is admitted, and error
   suppression did not help; archived in `examples/quantum-sat-scale/results`. The two jobs used
-  0.10 and 0.07 RU.
+  0.10 and 0.07 RU. The plain job repeated on Marrakesh, Kingston and Fez: the signal stays above
+  the control everywhere and falls with size on every processor, with a spread between processors
+  (0.15 to 0.38 of the exact improvement at 14 and 16 variables) as large as the effect of size.
 * **`quantum-sat-core`: a located call.** WalkSAT on a 60-variable 3-CNF, every segment recomputed
   from a generator whose state is in the record; at each stall a core of 12 variables is located
   and reduced, a quantum service samples it with QAOA and a uniform control in one batch, an exact

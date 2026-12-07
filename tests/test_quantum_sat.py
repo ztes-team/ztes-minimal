@@ -160,3 +160,11 @@ def test_qaoa_reaches_the_core_minimum_at_every_stall_of_the_pinned_run():
     r = core_run()
     assert [c["qaoa"][1] for c in r["check"]] == [x["exact_unsat"] for x in r["resolve"]]
     assert r["walk"][-1]["unsat"] == 0
+
+
+def test_the_records_of_the_three_processors_replay():
+    import gzip
+    from ztes.substrate.replay import verify
+    for b in ("marrakesh", "kingston", "fez"):
+        with gzip.open(HERE.parent / "quantum-sat-scale" / "results" / f"{b}-1.records.json.gz", "rt", encoding="utf8") as f:
+            assert verify(json.load(f)) == []

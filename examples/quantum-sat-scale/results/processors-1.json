@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-07",
+  "job": "plain (QAOA and the uniform control, 8 circuits, 2,000 shots each)",
+  "note": "ibm_torino was not available to the Open Plan; its run recorded no samples",
+  "runs": [
+    {
+      "backend": "ibm_marrakesh",
+      "job": "dcbbgu06hquc73a8rnpg",
+      "RU": "0.11",
+      "rows": [
+        {
+          "n": 10,
+          "two_qubit_gates": 340,
+          "qaoa_satisfying": 26,
+          "control_satisfying": 2,
+          "qaoa_mean_unsat": 3.744,
+          "control_mean_unsat": 5.324,
+          "retained_share": 0.63
+        },
+        {
+          "n": 12,
+          "two_qubit_gates": 469,
+          "qaoa_satisfying": 2,
+          "control_satisfying": 0,
+          "qaoa_mean_unsat": 4.95,
+          "control_mean_unsat": 6.31,
+          "retained_share": 0.5
+        },
+        {
+          "n": 14,
+          "two_qubit_gates": 729,
+          "qaoa_satisfying": 3,
+          "control_satisfying": 2,
+          "qaoa_mean_unsat": 6.084,
+          "control_mean_unsat": 7.325,
+          "retained_share": 0.36
+        },
+        {
+          "n": 16,
+          "two_qubit_gates": 914,
+          "qaoa_satisfying": 0,
+          "control_satisfying": 0,
+          "qaoa_mean_unsat": 7.349,
+          "control_mean_unsat": 8.39,
+          "retained_share": 0.29
+        }
+      ]
+    },
+    {
+      "backend": "ibm_kingston",
+      "job": "dcbbh7247qes73bmeua0",
+      "RU": "0.10",
+      "rows": [
+        {
+          "n": 10,
+          "two_qubit_gates": 333,
+          "qaoa_satisfying": 42,
+          "control_satisfying": 2,
+          "qaoa_mean_unsat": 3.675,
+          "control_mean_unsat": 5.236,
+          "retained_share": 0.63
+        },
+        {
+          "n": 12,
+          "two_qubit_gates": 476,
+          "qaoa_satisfying": 2,
+          "control_satisfying": 0,
+          "qaoa_mean_unsat": 4.828,
+          "control_mean_unsat": 6.298,
+          "retained_share": 0.54
+        },
+        {
+          "n": 14,
+          "two_qubit_gates": 723,
+          "qaoa_satisfying": 0,
+          "control_satisfying": 0,
+          "qaoa_mean_unsat": 6.702,
+          "control_mean_unsat": 7.21,
+          "retained_share": 0.15
+        },
+        {
+          "n": 16,
+          "two_qubit_gates": 883,
+          "qaoa_satisfying": 1,
+          "control_satisfying": 0,
+          "qaoa_mean_unsat": 6.829,
+          "control_mean_unsat": 8.204,
+          "retained_share": 0.38
+        }
+      ]
+    },
+    {
+      "backend": "ibm_fez",
+      "job": "dcbbhikaia7s73esmok0",
+      "RU": "0.10",
+      "rows": [
+        {
+          "n": 10,
+          "two_qubit_gates": 338,
+          "qaoa_satisfying": 17,
+          "control_satisfying": 5,
+          "qaoa_mean_unsat": 3.88,
+          "control_mean_unsat": 5.269,
+          "retained_share": 0.56
+        },
+        {
+          "n": 12,
+          "two_qubit_gates": 490,
+          "qaoa_satisfying": 0,
+          "control_satisfying": 0,
+          "qaoa_mean_unsat": 4.977,
+          "control_mean_unsat": 6.266,
+          "retained_share": 0.47
+        },
+        {
+          "n": 14,
+          "two_qubit_gates": 748,
+          "qaoa_satisfying": 0,
+          "control_satisfying": 0,
+          "qaoa_mean_unsat": 6.792,
+          "control_mean_unsat": 7.375,
+          "retained_share": 0.17
+        },
+        {
+          "n": 16,
+          "two_qubit_gates": 849,
+          "qaoa_satisfying": 1,
+          "control_satisfying": 0,
+          "qaoa_mean_unsat": 7.794,
+          "control_mean_unsat": 8.48,
+          "retained_share": 0.19
+        }
+      ]
+    }
+  ]
+}

@@ -102,3 +102,22 @@ reported no quantum seconds through the job; the platform showed 0.10 RU for the
 circuits, 16,000 shots) and 0.07 RU for the suppressed one (4 circuits, 8,000 shots), against 0.03 RU
 for each single-circuit job of 1,000 shots in `quantum-sat`: a batch costs about a fifth as much per
 circuit. After both examples 9.76 of the 10 RU of the window remained.
+
+**The plain job on three processors (7 December 2026, `results/processors-1.json`).** The same job,
+an hour later, on IBM Marrakesh, Kingston and Fez (Torino was not available to the Open Plan). Share
+of the exact improvement over uniform sampling that plain QAOA kept, with the earlier Fez run:
+
+| n | Marrakesh | Kingston | Fez | Fez, earlier |
+|---|---|---|---|---|
+| 10 | 0.63 | 0.63 | 0.56 | 0.62 |
+| 12 | 0.50 | 0.54 | 0.47 | 0.35 |
+| 14 | 0.36 | 0.15 | 0.17 | 0.26 |
+| 16 | 0.29 | 0.38 | 0.19 | 0.24 |
+
+QAOA left fewer clauses unsatisfied than the control at every size on every processor (one-sided
+Mann–Whitney, p from 10⁻¹⁰⁴ to 10⁻¹¹). The signal falls with size on every processor, but not
+evenly: from about 0.6 at 10 variables to between 0.15 and 0.4 at 14 and 16, and the spread between
+processors, and between two runs on the same one, is as large as the step from 14 to 16 variables.
+Satisfying shots at 10 variables: 26, 42 and 17 of 2,000 (control 2 to 5); at 16 variables a model
+was sampled on Kingston and Fez, none on Marrakesh. Each job used 0.10 to 0.11 RU; the records
+replay without the processors (`results/*-1.records.json.gz`).
