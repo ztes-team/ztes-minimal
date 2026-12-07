@@ -51,6 +51,10 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
   configuration, distribution, KPI, performance, the Python API) and the eight conditions broken one
   at a time move, unchanged, to `docs/substrate.md`. Every document is at most three clicks from the
   README, and `tests/test_docs.py` checks this and that every relative link and heading resolves.
+* **The FUEE paper.** The README names the paper in *Facta Universitatis, Series: Electronics and
+  Energetics* (2026), where a large part of the calculus is published, with what executes it: k-SAT
+  as evolutive consensus in OEE Heuristic Agents, and the number-theoretic transform in
+  `goldbach-governed-convolution` (reference 5).
 * The example `llm-tour` (outside the ten of Table 8): a language model is asked six times for a
   tour of a small instance with windows and precedence (eight cities; 8 of 5,040 tours feasible);
   each request carries, read from the record, the verdict on the previous answer with its reason and

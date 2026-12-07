@@ -22,7 +22,7 @@ problem → binary relations → abstractions: ω proposes, τ admits → one re
 | See how the substrate works inside | [The substrate](docs/substrate.md) |
 | Explore reuse, pruning, changes of rules and halting | [Computability guide](examples/computability/README.md) · [Experiments E1–E7](experiments/README.md) · [Physics models](examples/physics/README.md) |
 | Call an outside service, such as a language model | [External services](docs/external-services.md) · [quantum processors (design)](docs/quantum-services.md) |
-| Read the papers behind it | [The base paper and the companion paper](#the-papers) |
+| Read the papers behind it | [The base paper, the FUEE journal paper and the companion paper](#the-papers) |
 | Look up a term or a change | [Glossary](docs/glossary.md) · [Changelog](CHANGELOG.md) · [Tests](docs/tests.md) |
 | Study heuristic agents on this substrate | [**OEE Heuristic Agents**](https://github.com/ztes-team/oee-heuristic-agents): cooperative VNS, clause learning, agents that start from zero, preregistered experiments |
 
@@ -212,6 +212,17 @@ purpose: it shows the ideas of the paper, not every case.
   in [oee-heuristic-agents](https://github.com/ztes-team/oee-heuristic-agents), and uses the
   execution indicators (KPI) of [the substrate](docs/substrate.md#execution-indicators-kpi-abstractions-above-the-substrate).
 
+A large part of the calculus is published in a peer-reviewed journal, after the paper in *Systems*:
+
+* **The FUEE paper** [5]: *Evolutive consensus for agentic AI: OEE incompleteness of external
+  guardrails and the execution calculus for safe evolutive agents*, *Facta Universitatis, Series:
+  Electronics and Energetics* 39(4), 2026 ([the article on the journal's site](https://casopisi.junis.ni.ac.rs/index.php/FUElectEnerg/article/view/14966)).
+  Its evolutive consensus, a composite criterion τ = τ₁ ∧ … ∧ τₘ that grows under governance, is
+  executed by k-SAT in OEE Heuristic Agents, where every clause is an abstraction
+  ([`ksat`](https://github.com/ztes-team/oee-heuristic-agents/blob/main/examples/ksat/DESIGN.md));
+  the number-theoretic transform and the use of spectra in the analysis that it describes are
+  executed here by [`goldbach-governed-convolution`](examples/computability/goldbach-governed-convolution/README.md).
+
 ## Tests
 
 ```bash
@@ -305,6 +316,10 @@ tests/                    test_model, test_substrate, test_system, test_cli, tes
    https://doi.org/10.3390/systems14050547
 4. Radenković, M.; Prokhorov, S.; Labus, A.; Radenković, B. *Observable, Governable, Cooperative:
    Execution Analytics and Adaptive Heuristic Agents in the OEE Calculus*. Manuscript, 2026.
+5. Radenković, M.; Radosavljević, N.; Labus, A.; Prokhorov, S.; Radenković, B. Evolutive consensus
+   for agentic AI: OEE incompleteness of external guardrails and the execution calculus for safe
+   evolutive agents. *Facta Universitatis, Series: Electronics and Energetics* **2026**, 39(4),
+   723–765. https://doi.org/10.2298/FUEE2604723R
 
 Section, theorem, corollary and table numbers in this repository refer to version 6 of [2].
 
