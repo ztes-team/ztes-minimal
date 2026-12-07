@@ -202,5 +202,5 @@ this loop as built: without a warm start a window can only win where the earlier
 
 **What the example shows.** A GPU solver whose single route stops near 2200 cities on a T4 gives a
 tour of 13509 cities 2.23 % above the optimum when ZTES splits the work below the threshold, runs the
-parts in parallel and keeps only what the judge admits as shorter: 8 + 32 + 32 calls in all, every
+parts in parallel and keeps only what the judge admits as shorter: 16 + 32 calls in all, every
 tour and path re-judged, every round reproducible from the record.
