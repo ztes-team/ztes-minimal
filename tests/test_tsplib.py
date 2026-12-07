@@ -96,3 +96,31 @@ def test_nearest_neighbour_is_a_tour_and_greedy():
     xy = [(0, 0), (10, 0), (1, 0), (2, 0), (9, 0)]
     t = tsplib.nearest_neighbour(xy, "EUC_2D")
     assert t == [0, 2, 3, 4, 1] and tsplib.judge(t, xy, "EUC_2D")[0]
+
+
+def test_decomposition_joins_open_paths_into_one_tour():
+    import decompose
+    rng = random.Random(3)
+    xy = [(rng.uniform(0, 100), rng.uniform(0, 100)) for _ in range(203)]
+    for k in (2, 4, 8):
+        parts = decompose.order(decompose.split(range(len(xy)), xy, k), xy)
+        assert sorted(c for p in parts for c in p) == list(range(len(xy)))
+        assert max(map(len, parts)) - min(map(len, parts)) <= 1
+        sm = decompose.seams(parts, xy, "EUC_2D")
+        paths = []
+        for part, (e, x) in zip(parts, sm):
+            assert e != x and e in part and x in part
+            path = [e] + [c for c in part if c not in (e, x)] + [x]
+            assert decompose.path_ok(path, part, e, x) and not decompose.path_ok(path[::-1], part, e, x)
+            paths.append(path)
+        tour = decompose.join(paths)
+        ok, length, _ = tsplib.judge(tour, xy, "EUC_2D")
+        inner = sum(decompose.path_length(xy, p, "EUC_2D") for p in paths)
+        seam = sum(tsplib.dist(xy[paths[i][-1]], xy[paths[(i + 1) % k][0]], "EUC_2D") for i in range(k))
+        assert ok and length == inner + seam
+
+
+def test_open_path_route_maps_back():
+    order = tsplib.shuffled(6, 4)
+    assert sorted(order) == list(range(6)) and tsplib.shuffled(6, 0) == list(range(6))
+    assert tsplib.path_from_route([2, 2, 0, 5, 1, 4, 3], order) == [order[j] for j in [2, 0, 5, 1, 4, 3]]

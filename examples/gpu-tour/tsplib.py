@@ -157,3 +157,22 @@ def nearest_neighbour(xy, kind, start=0):
         left.remove(nxt)
         tour.append(nxt)
     return tour
+
+
+def path_from_route(locations, order):
+    """cuOpt's route of an open path (labels of the renumbered part) as a path of the part's own cities."""
+    walk = []
+    for x in locations:
+        x = int(x)
+        if not walk or walk[-1] != x:
+            walk.append(x)
+    return [order[j] for j in walk]
+
+
+def shuffled(n, perm):
+    """A renumbering of all n locations (an open path has no city that must stay first)."""
+    import random
+    order = list(range(n))
+    if perm:
+        random.Random(perm).shuffle(order)
+    return order

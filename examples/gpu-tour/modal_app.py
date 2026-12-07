@@ -223,3 +223,57 @@ def solve_tsplib(name, xy, kind, limits, perm=0):
                  init_seconds=init_seconds, matrix_seconds=matrix_seconds)
         out.append(r)
     return out
+
+
+# --- Open paths: a part of a large tour, from a given entry city to a given exit city ---------------
+def _solve_path(M, start, end, time_limit):
+    """One open path through all locations from start to end: one vehicle with start and end set."""
+    import cudf
+    import numpy as np
+    from cuopt import routing
+    n = len(M)
+    dm = routing.DataModel(n, 1, n - 2)
+    dm.add_cost_matrix(cudf.DataFrame(M.astype(np.float32)))
+    dm.set_order_locations(cudf.Series([c for c in range(n) if c not in (start, end)], dtype="int32"))
+    dm.set_vehicle_locations(cudf.Series([start], dtype="int32"), cudf.Series([end], dtype="int32"))
+    settings = routing.SolverSettings()
+    settings.set_time_limit(time_limit)
+    sol = routing.Solve(dm, settings)
+    status = int(sol.get_status())
+    message = ""
+    for getter in ("get_error_message", "get_message"):
+        try:
+            message = str(getattr(sol, getter)())[:300]
+            break
+        except Exception:                               # noqa: BLE001
+            pass
+    route = sol.get_route().to_pandas()["location"].tolist() if status == 0 else []
+    return {"route": route, "status": status, "message": message,
+            "objective": float(sol.get_total_objective()) if status == 0 else None}
+
+
+@app.function(gpu="T4", image=tsp_image, timeout=3600, memory=8192, scaledown_window=2)
+def solve_part(name, xy, kind, start, end, limits, perm=0):
+    """A part of a tour as an open path from xy[start] to xy[end], once per time limit; the locations
+    renumbered by perm. Returns per limit the path in the part's own indices, status, objective, seconds."""
+    import tsplib
+    t_start = time.time()
+    from cuopt import routing  # noqa: F401
+    init_seconds = round(time.time() - t_start, 2)
+    order = tsplib.shuffled(len(xy), perm)
+    pos = {c: j for j, c in enumerate(order)}
+    M = tsplib.matrix([xy[c] for c in order], kind)
+    out = []
+    for lim in limits:
+        t1 = time.time()
+        try:
+            r = _solve_path(M, pos[start], pos[end], lim)
+            err = ""
+        except Exception as e:                          # noqa: BLE001
+            r = {"route": [], "status": -1, "message": "", "objective": None}
+            err = f"{type(e).__name__}: {e}"[:300]
+        route = r.pop("route")
+        r.update(name=name, perm=perm, time_limit=lim, path=tsplib.path_from_route(route, order) if route else [],
+                 seconds=round(time.time() - t1, 2), error=err, init_seconds=init_seconds)
+        out.append(r)
+    return out

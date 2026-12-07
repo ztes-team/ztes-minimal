@@ -156,3 +156,12 @@ not a confirmed one: cuOpt's sources were not read.
 
 **Consequence for the call.** One cuOpt route holds at most about 2200 cities on a T4 (about 3500 on
 an L4, 5800 on an A100); a larger tour has to be assembled from parts below that size.
+
+**Tours from parts (`decompose.py`, `tsplib_split.py`, `modal_app.solve_part`).** The cities are split
+by recursive median bisection into k balanced parts, the parts ordered by the shortest tour of their
+centroids, and between consecutive parts the closest pair of cities chosen as a seam (the exit of one,
+the entry of the next; never the same city for a part's entry and exit). Each part goes to its own T4
+as an open path (one vehicle, start at the entry, end at the exit); a path is admitted only if it runs
+from the entry to the exit through every city of the part once, and the joined tour is judged whole.
+The first test is pr1002 in 2 and 4 parts, where the loss of the seams can be read against the
+optimum and the whole-tour runs.
