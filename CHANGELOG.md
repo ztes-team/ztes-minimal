@@ -59,7 +59,10 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
   `examples/quantum-sat-scale` asks how the signal of a processor changes with size: four 3-CNFs of
   10, 12, 14 and 16 variables, QAOA and a uniform control in one job and QAOA with error suppression
   in a second; pinned on the seeded simulator (18 events). The digest of `quantum-sat` changes with
-  the version of the adapter `quantum`; its events and values do not.
+  the version of the adapter `quantum`; its events and values do not. First run on IBM Fez: QAOA
+  leaves fewer clauses unsatisfied than the control at every size (it keeps 62 % of the exact
+  improvement at 10 variables and 24 % at 16), a model of every instance is admitted, and error
+  suppression did not help; archived in `examples/quantum-sat-scale/results`.
 * **llm-organize and llm-assist: designs.** `examples/llm-organize/DESIGN.md` gives the design and
   arms and summarises what the study run with it found; the study itself (a series of twenty
   instances, the probes, the analysis that regenerates its tables from the records) is in OEE

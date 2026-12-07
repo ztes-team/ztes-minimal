@@ -92,3 +92,13 @@ def test_the_scale_instances_have_few_models_and_qaoa_beats_chance_on_each():
         assert len(models) == inst["models"]
         p = quantum.simulate(n, lib["circuit"](n, cl, inst["layers"]))
         assert sum(p[a] for a in models) > 10 * len(models) / 2 ** n
+
+
+def test_the_record_of_the_scale_run_replays_without_the_processor():
+    import gzip
+    from ztes.substrate.replay import verify
+    with gzip.open(HERE.parent / "quantum-sat-scale" / "results" / "ibm-1.records.json.gz", "rt", encoding="utf8") as f:
+        C = json.load(f)
+    assert verify(C) == []
+    models = [e["payload"]["n"] for e in C if e["coord"].get("kind") == "exec" and e["coord"].get("abstraction") == "model"]
+    assert models == [10, 12, 14, 16]

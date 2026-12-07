@@ -68,3 +68,34 @@ seconds and the RU used are recorded.
 
 Two jobs, budget 60 quantum seconds (a job whose seconds the provider does not report counts as half
 of it).
+
+**The first run (7 December 2026, IBM Fez, `results/ibm-1.json`).** Both jobs ran; the record (18
+events) replays without the processor (`results/ibm-1.records.json.gz`, checked in
+`tests/test_quantum_sat.py`).
+
+| n | Two-qubit gates | Plain QAOA: satisfying of 2,000 | Control | Uniform expected | Plain QAOA: mean unsatisfied | Control | Exact QAOA | Suppressed QAOA: satisfying, mean |
+|---|---|---|---|---|---|---|---|---|
+| 10 | 337 | 9 | 4 | 3.9 | 3.79 | 5.34 | 2.76 | 15, 4.07 |
+| 12 | 478 | 2 | 0 | 0.5 | 5.35 | 6.31 | 3.51 | 0, 5.08 |
+| 14 | 711 | 2 | 0 | 0.5 | 6.48 | 7.37 | 3.95 | 2, 6.77 |
+| 16 | 868 | 3 | 0 | 0.12 | 7.47 | 8.35 | 4.77 | 0, 7.83 |
+
+- **The signal is there at every size, and it falls with the gates.** Plain QAOA leaves fewer clauses
+  unsatisfied per shot than the control on the same processor at every size (one-sided Mann–Whitney,
+  p from 10⁻¹⁰⁶ at 10 variables to 10⁻²⁷ at 16; all four stand after Holm's adjustment). Of the
+  exact improvement over uniform sampling it kept 62 % at 10 variables, 35 % at 12, 26 % at 14 and
+  24 % at 16.
+- **A model of every instance was sampled and admitted**, each by the vote of every clause, all from
+  the plain job; at 16 variables 3 satisfying shots against 0.12 expected from uniform sampling
+  (binomial, p = 0.0003). Satisfying shots are too rare at this number of shots for the Fisher test
+  against the control to be significant at any single size (p = 0.13 to 0.25).
+- **Error suppression did not help.** With dynamical decoupling and twirling the mean was worse at
+  10, 14 and 16 variables and better at 12; at 10 variables it gave more satisfying shots (15 against
+  9). One run on one processor: what suppression does here is not settled.
+- **Against the first run**, the same instance of 10 variables gave 1.2 % satisfying shots on IBM
+  Marrakesh and 0.45 % here on Fez: the processor matters as much as the circuit.
+
+For a located call this means: up to about 16 variables (about 900 two-qubit gates) a processor
+still samples better than chance and can hit a model that uniform sampling would almost never
+produce, but it keeps a quarter of the advantage that the circuit has without noise. The provider
+reported no quantum seconds through the job.
