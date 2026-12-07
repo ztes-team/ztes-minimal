@@ -45,6 +45,7 @@ Each example adds one thing to the one before it; the first line of every `DESIG
 | — | [`llm-tour`](llm-tour/DESIGN.md) | §5.2, S1.4, R2 | — | 3 | 24 | outside the ten of Table 8: a language model as an external service, asked from the horizon with the best tour so far; only tours that the criterion recomputes as feasible are admitted, and replay reads the answers in C |
 | — | [`llm-assist`](llm-assist/DESIGN.md) | §5.2, S1.4, R2 | — | 5 | 29 | outside the ten of Table 8: a pilot in which ZTES asks a language model only where its own local search is stuck, in four forms of request |
 | — | [`llm-organize`](llm-organize/DESIGN.md) | §5.2, S1.4, R2 | — | 8 | 48 | outside the ten of Table 8: a language model as two abstractions (a look at the instance, a diagnosis at each stall) while ZTES builds, repairs, remembers and judges; a control with random sets through the same machinery measures what the model adds (the study, 192 runs: OEE Heuristic Agents, `examples/llm-repair`) |
+| — | [`quantum-repair`](quantum-repair/DESIGN.md) | §5.2, R2 | — | — | — | outside the ten of Table 8: a design (step 0, not yet a system) for a located repair of a stuck tour by a quantum processor, judged by the criterion and replayed without the device; see [docs/quantum-services.md](../docs/quantum-services.md) |
 
 The event counts include the KPI step with which every plan ends. The column Table 10 names the contributions of the paper that the example confirms; one Z₀ executes all ten (C5).
 
