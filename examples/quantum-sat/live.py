@@ -13,7 +13,8 @@ What the script does:
   1. copies the system into --out/system, with the service of `sample` set to the one chosen and
      CALLS to --calls, and runs it (the record is in --out/record);
   2. stops calling the processor once the quantum seconds reported in this run reach --max-seconds
-     (an answer past the budget is an error, which the criterion refuses: no event);
+     (an answer past the budget is an error, which the criterion refuses: no event); a job whose
+     seconds the provider does not report counts as half the budget;
   3. prints every call: the circuit, the back end, the job, the quantum seconds, how many of the shots
      satisfy every clause, the mean number of unsatisfied clauses, and the model if one was found;
   4. replays the record (R2) with the credentials removed: the processor is not called.
@@ -111,7 +112,11 @@ def main():
         if used[0] >= a.max_seconds:
             return self.EMPTY, "stochastic", {}, f"budget of {a.max_seconds} quantum seconds spent"
         r = call(self, x)
-        used[0] += r[2].get("quantum_seconds") or 0
+        sec = r[2].get("quantum_seconds")
+        if sec is None and not r[3]:                       # not reported: counted as half the budget
+            sec = a.max_seconds / 2
+            print("the provider reported no quantum seconds for this job; counted as", sec)
+        used[0] += sec or 0
         if r[3]:
             print("the service said:", r[3])
         return r

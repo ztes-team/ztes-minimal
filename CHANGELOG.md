@@ -49,7 +49,9 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
   record is pinned (15 events); `live.py` runs it on a processor within a budget of quantum seconds
   and replays the record without it. Tests: `tests/test_quantum_sat.py` (the encoding against the
   count of unsatisfied clauses on every assignment, the rotations, agreement with the Qiskit circuit
-  when Qiskit is installed).
+  when Qiskit is installed). First device run on IBM Marrakesh (Open Plan): QAOA 12 of 1,000 shots
+  satisfying against 1 of 1,000 for the control, 3.74 against 5.12 unsatisfied clauses on average;
+  the record is archived in `examples/quantum-sat/results` and replays without the processor.
 * **llm-organize and llm-assist: designs.** `examples/llm-organize/DESIGN.md` gives the design and
   arms and summarises what the study run with it found; the study itself (a series of twenty
   instances, the probes, the analysis that regenerates its tables from the records) is in OEE

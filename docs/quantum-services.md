@@ -4,7 +4,7 @@
 state-vector simulator (version 2: rotations, up to 16 qubits); the adapter `ibm` runs the same gate
 list on an IBM Quantum processor. The first example,
 [`examples/quantum-sat`](../examples/quantum-sat/DESIGN.md), runs on the seeded simulator and is
-pinned; its device run waits for an Open Plan account. The second,
+pinned; its first device run (IBM Marrakesh, 7 December 2026) is archived with the example. The second,
 [`examples/quantum-repair`](../examples/quantum-repair/DESIGN.md), is a design.*
 
 ## 1. What ZTES offers a quantum processor, and what it does not
@@ -95,7 +95,7 @@ Arms: classical exhaustive window (control), simulator (`quantum` adapter, seede
    id, depth, two-qubit gates and reported quantum seconds).
 2. Done: `examples/quantum-sat` on the seeded simulator, pinned in `tests/test_records.py`;
    `live.py` stops sending jobs past a budget of quantum seconds (6 s by default).
-3. Next: the device run of `quantum-sat` (`live.py ibm`), with the account of the user.
+3. Done: the first device run of `quantum-sat` (`live.py ibm`): QAOA 12 of 1,000 satisfying shots against 1 for the control on the same processor.
 4. Then: the k-SAT core located by a stall; `examples/quantum-repair` (system, QUBO builder,
    decoder, criterion), simulator arm first; a budget constant and a KPI of quantum seconds in the
    system, so that τ itself refuses a call past the budget.

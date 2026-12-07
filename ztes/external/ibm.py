@@ -48,6 +48,20 @@ def circuit(n, gates):
     return qc
 
 
+def seconds(job):
+    """The quantum seconds the provider reports for a finished job, or None if it reports none yet."""
+    for read in (lambda: job.usage(),
+                 lambda: job.metrics().get("usage", {}).get("quantum_seconds"),
+                 lambda: job.metrics().get("usage", {}).get("seconds")):
+        try:
+            v = read()
+        except Exception:                                        # the counts stand without the metrics
+            continue
+        if isinstance(v, (int, float)) and v > 0:
+            return v
+    return None
+
+
 class Adapter:
     VERSION = "1"
     EMPTY = {"counts": []}
@@ -80,10 +94,7 @@ class Adapter:
             job = SamplerV2(mode=backend).run([isa], shots=x.get("shots", 1))
             prov["job"] = job.job_id()
             counts = job.result()[0].data.meas.get_counts()
-            try:
-                prov["quantum_seconds"] = job.metrics().get("usage", {}).get("quantum_seconds")
-            except Exception:                                    # the counts stand without the metrics
-                prov["quantum_seconds"] = None
+            prov["quantum_seconds"] = seconds(job)
             return ({"counts": [{"bits": b, "count": c} for b, c in sorted(counts.items())]},
                     "stochastic", prov, "")
         except Exception as e:                                   # any failure is an error the criterion refuses

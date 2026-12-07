@@ -62,3 +62,13 @@ def test_ibm_without_credentials_is_an_error(monkeypatch):
     monkeypatch.delenv("IBM_QUANTUM_TOKEN", raising=False)
     out, behaviour, _, error = ibm.Adapter().invoke({"qubits": 1, "gates": [], "shots": 1})
     assert out == {"counts": []} and behaviour == "stochastic" and "IBM_QUANTUM_TOKEN" in error
+
+
+def test_the_record_of_the_ibm_run_replays_without_the_processor():
+    import gzip
+    from ztes.substrate.replay import verify
+    with gzip.open(HERE / "results" / "ibm-1.records.json.gz", "rt", encoding="utf8") as f:
+        C = json.load(f)
+    assert verify(C) == []
+    checks = [e["payload"] for e in C if e["coord"].get("kind") == "exec" and e["coord"].get("abstraction") == "check"]
+    assert [(c["satisfying"], c["mean_unsat"]) for c in checks] == [(12, "468/125"), (1, "5123/1000")]

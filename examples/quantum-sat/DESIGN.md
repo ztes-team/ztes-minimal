@@ -95,6 +95,26 @@ against the control and against the exact values above, the quantum seconds, the
 two-qubit gates, and whether a model was admitted. A device run is stochastic: it is a new record
 each time, and its evidence is its record.
 
+**The first device run (7 December 2026, `results/ibm-1.json`).** On IBM Marrakesh (Heron, Open
+Plan), each job a few seconds after the previous one:
+
+| Call | Circuit after transpilation | Satisfying shots | Mean unsatisfied | Exact (no noise) |
+|---|---|---|---|---|
+| 1, QAOA | depth 640, 330 two-qubit gates | 12 of 1,000 | 3.74 | 24 of 1,000 expected, 2.76 |
+| 2, control | depth 4, none | 1 of 1,000 | 5.12 | 2 of 1,024, 5.25 |
+
+The model −1, −2, −3, −4, −5, 6, 7, −8, −9, −10, one of the two, was sampled 12 times in call 1 and
+admitted by the vote of every clause. Against the control on the same processor, QAOA gave more
+satisfying shots (one-sided Fisher test, p = 0.0017) and fewer unsatisfied clauses per shot
+(one-sided Mann–Whitney test, p < 10⁻⁴⁵). About half of the exact advantage survived the noise of
+330 two-qubit gates, close to the prediction of the noise model of Fez (§2). The record (15 events)
+replays without the processor (`results/ibm-1.records.json.gz`, checked in
+`tests/test_quantum_sat.py`). The provider reported no quantum seconds through the job's metrics in
+this run; the adapter now reads them from `job.usage()`, and `live.py` counts a job without
+reported seconds as half the budget. This is one run on one instance: it shows that the governed
+use works end to end and that the signal is above the control here, not a quantum advantage, which
+an exhaustive search over 1,024 assignments rules out at this size.
+
 ## 7. Files
 
 `system.json`, `lib.py`, `abstractions/` (the system); `live.py` (simulator or IBM, budget, table,

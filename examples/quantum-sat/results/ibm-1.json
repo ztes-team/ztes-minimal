@@ -1,0 +1,64 @@
+{
+  "run": "ibm-1",
+  "date": "2026-12-07",
+  "events": 15,
+  "replay": "OK",
+  "calls": [
+    {
+      "call": 1,
+      "circuit": "QAOA, one layer",
+      "complete": true,
+      "shots": 1000,
+      "satisfying": 12,
+      "mean_unsat": "468/125",
+      "best_bits": "0001100000",
+      "best_unsat": 0,
+      "backend": "ibm_marrakesh",
+      "job": "dcba2fi47qes73bmcu6g",
+      "depth": 640,
+      "two_qubit_gates": 330,
+      "quantum_seconds": null
+    },
+    {
+      "call": 2,
+      "circuit": "uniform control (H only)",
+      "complete": true,
+      "shots": 1000,
+      "satisfying": 1,
+      "mean_unsat": "5123/1000",
+      "best_bits": "0001100000",
+      "best_unsat": 0,
+      "backend": "ibm_marrakesh",
+      "job": "dcba2jco36ts73d5d6ag",
+      "depth": 4,
+      "two_qubit_gates": 0,
+      "quantum_seconds": null
+    }
+  ],
+  "model": {
+    "call": 1,
+    "bits": "0001100000",
+    "assignment": [
+      -1,
+      -2,
+      -3,
+      -4,
+      -5,
+      6,
+      7,
+      -8,
+      -9,
+      -10
+    ]
+  },
+  "exact": {
+    "qaoa_satisfying": "0.024",
+    "qaoa_mean_unsat": "2.76",
+    "uniform_satisfying": "2/1024",
+    "uniform_mean_unsat": "21/4"
+  },
+  "tests": {
+    "satisfying, QAOA against the control (Fisher, one-sided)": 0.0017,
+    "unsatisfied clauses per shot, QAOA against the control (Mann-Whitney, one-sided)": "2.4e-46"
+  }
+}
