@@ -66,8 +66,8 @@ seconds and the RU used are recorded.
 
     python examples/quantum-sat-scale/live.py ibm --keys C:\oee\keys\quantum.env --out runs/scale-ibm-1
 
-Two jobs, budget 60 quantum seconds (a job whose seconds the provider does not report counts as half
-of it).
+Two jobs, budget 60 quantum seconds (a job whose seconds the provider does not report counts as 5 s,
+`--assume-seconds`).
 
 **The first run (7 December 2026, IBM Fez, `results/ibm-1.json`).** Both jobs ran; the record (18
 events) replays without the processor (`results/ibm-1.records.json.gz`, checked in
