@@ -100,8 +100,8 @@ still samples better than chance and can hit a model that uniform sampling would
 produce, but it keeps a quarter of the advantage that the circuit has without noise. The provider
 reported no quantum seconds through the job; the platform showed 0.10 RU for the plain job (8
 circuits, 16,000 shots) and 0.07 RU for the suppressed one (4 circuits, 8,000 shots), against 0.03 RU
-for each single-circuit job of 1,000 shots in `quantum-sat`: a batch costs about a fifth as much per
-circuit. After both examples 9.76 of the 10 RU of the window remained.
+for each single-circuit job of 1,000 shots in `quantum-sat`: a circuit in a batch, with twice the
+shots, cost about 0.4 of a circuit sent alone, a shot about a fifth. After both examples 9.76 of the 10 RU of the window remained.
 
 **The plain job on three processors (7 December 2026, `results/processors-1.json`).** The same job,
 an hour later, on IBM Marrakesh, Kingston and Fez (Torino was not available to the Open Plan). Share
