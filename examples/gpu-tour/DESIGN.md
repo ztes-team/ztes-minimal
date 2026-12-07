@@ -165,3 +165,14 @@ as an open path (one vehicle, start at the entry, end at the exit); a path is ad
 from the entry to the exit through every city of the part once, and the joined tour is judged whole.
 The first test is pr1002 in 2 and 4 parts, where the loss of the seams can be read against the
 optimum and the whole-tour runs.
+
+**pr1002 from parts (`results/split-pr1002-1.*`, tours rebuilt from the paths and judged again).**
+All 24 open paths were admitted: cuOpt keeps the given entry and exit, and its objective equals the
+judged length of the path. In 2 parts the tour is 1.33 % above the optimum at 25 s (numbering 0;
+the whole tour in one call: 1.76 %) and 0.94 % at 100 s as the best of two (whole: 0.72 % for one
+call, 0.36 % for the best of four). In 4 parts of about 250 cities it is 2.08 % at both limits: the
+paths no longer improve, so what is left is the price of the decomposition (every part visited in
+one stretch, between fixed seams), not of the seam edges, which add only 621. The price falls as the
+parts grow relative to their border; for usa13509 in 8 parts of about 1690 cities it should be
+smaller than here, and the paths themselves are expected near 1-1.5 % (u1817 as a whole: 1.42 % at
+182 s).

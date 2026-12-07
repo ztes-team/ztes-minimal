@@ -1,0 +1,9 @@
+pr1002: optimum 259045; whole-tour runs for comparison are in tsplib-1
+k=2 limit   25 s perm 0    : 262504  gap 1.33%  (paths 262213 + seam edges 291)
+k=2 limit   25 s best of 2 : 262314  gap 1.26%  (paths 262023 + seam edges 291)
+k=2 limit  100 s perm 0    : 261678  gap 1.02%  (paths 261387 + seam edges 291)
+k=2 limit  100 s best of 2 : 261473  gap 0.94%  (paths 261182 + seam edges 291)
+k=4 limit   25 s perm 0    : 264457  gap 2.09%  (paths 263836 + seam edges 621)
+k=4 limit   25 s best of 2 : 264441  gap 2.08%  (paths 263820 + seam edges 621)
+k=4 limit  100 s perm 0    : 264441  gap 2.08%  (paths 263820 + seam edges 621)
+k=4 limit  100 s best of 2 : 264441  gap 2.08%  (paths 263820 + seam edges 621)
