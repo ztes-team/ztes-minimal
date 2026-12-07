@@ -118,6 +118,32 @@ proves the minimum. The measure is, per stall, whether the best sample of each c
 exact minimum; QAOA against the control on the same stalls is compared by McNemar's test. Run by
 `POKRENI_KVANT_KAMPANJA.bat`: `live.py ibm --instance s --core 16 --three --stalls 5`.
 
+**Result (7 December 2026, IBM Marrakesh, Kingston and Fez, `results/core16-ibm.json`).** Five
+instances were solved before any stall; the other 15 gave 60 stalls. At each stall, whether the best
+of 256 samples reached the exact minimum of the core:
+
+| Circuit | On the processors | Expected without noise, same cores |
+|---|---|---|
+| QAOA, one layer | 34 of 60 | 56.5 |
+| QAOA, two layers | 26 of 60 | 59.6 |
+| uniform control | 1 of 60 | 2.2 |
+
+QAOA with one layer against the control on the same stalls: 34 discordant stalls against 1 (one-sided
+McNemar, p = 10⁻⁹); two layers against the control 25 against 0 (p = 3·10⁻⁸). On the processors one
+layer beat two, 13 discordant stalls against 5 (p = 0.048): the second layer doubles the gates, and
+the noise took more than the layer gives. At the 35 stalls where an assignment of the core improved
+the stall, one layer found one at 27, two layers at 21, the control at 10. Every stall gave a learned
+clause (24 to 40 literals); all 20 records replay without the processors.
+
+**What the run showed about the design.** At 52 stalls the one-layer circuit had 142 to 600
+two-qubit gates, and there it reached the minimum at 31. At 8 stalls a clause learned at an earlier
+stall lay inside the core; its reduction keeps many core literals, and the cost then has a phase term
+for every subset of them, up to 11,921 two-qubit gates, where one layer reached the minimum at 3 and
+two layers at none. The circuit need not encode every clause: the criterion judges each sample
+against all of them. Since this run the stall records the reduced clauses of the formula alone
+(`encoded`) and the circuit encodes those; learned clauses stay in the enumeration, the boundary and
+the judgement. A circuit is then bounded by the clauses of the formula.
+
 ## 7. Files
 
 `system.json`, `lib.py`, `abstractions/`; `generate.py` (the instances of all three quantum

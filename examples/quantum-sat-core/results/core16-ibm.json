@@ -1,0 +1,1077 @@
+{
+ "date": "2026-12-07",
+ "design": "DESIGN.md section 6: 20 instances (seeds 1-29), cores of 16, at most 5 stalls, three circuits per stall (qaoa, qaoa2, uniform), 256 shots",
+ "stalls": 60,
+ "instances_without_stall": [
+  2,
+  10,
+  22,
+  24,
+  25
+ ],
+ "hits": {
+  "qaoa": 34,
+  "qaoa2": 26,
+  "uniform": 1
+ },
+ "ideal_expected_hits_same_cores": {
+  "qaoa": 56.5,
+  "qaoa2": 59.6,
+  "uniform": 2.2
+ },
+ "mcnemar_one_sided": {
+  "qaoa vs uniform": "34 against 1 discordant, p = 1.0e-9",
+  "qaoa2 vs uniform": "25 against 0, p = 3.0e-8",
+  "qaoa vs qaoa2": "13 against 5, p = 0.048"
+ },
+ "stalls_where_an_improvement_existed": {
+  "stalls": 35,
+  "found_by_qaoa": 27,
+  "qaoa2": 21,
+  "uniform": 10
+ },
+ "circuit_size": {
+  "stalls_up_to_600_two_qubit_gates": {
+   "stalls": 52,
+   "qaoa": 31,
+   "qaoa2": 26,
+   "uniform": 1
+  },
+  "stalls_above_600": {
+   "stalls": 8,
+   "qaoa": 3,
+   "qaoa2": 0,
+   "uniform": 0,
+   "why": "a learned clause inside the core adds a phase term for every subset of its core literals, up to 11,921 two-qubit gates"
+  }
+ },
+ "backends": {
+  "ibm_marrakesh": 25,
+  "ibm_kingston": 23,
+  "ibm_fez": 12
+ },
+ "learned_clauses": "every stall, 24 to 40 literals",
+ "rows": [
+  {
+   "seed": 1,
+   "stall": 0,
+   "unsat": 7,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    373,
+    801,
+    0
+   ],
+   "q1": 3,
+   "q2": 3,
+   "u": 4,
+   "exact": 3,
+   "learned": 31,
+   "applied": true
+  },
+  {
+   "seed": 1,
+   "stall": 1,
+   "unsat": 5,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    236,
+    532,
+    0
+   ],
+   "q1": 2,
+   "q2": 2,
+   "u": 5,
+   "exact": 2,
+   "learned": 28,
+   "applied": true
+  },
+  {
+   "seed": 1,
+   "stall": 2,
+   "unsat": 4,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    219,
+    479,
+    0
+   ],
+   "q1": 2,
+   "q2": 2,
+   "u": 5,
+   "exact": 2,
+   "learned": 29,
+   "applied": true
+  },
+  {
+   "seed": 1,
+   "stall": 3,
+   "unsat": 2,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    315,
+    675,
+    0
+   ],
+   "q1": 2,
+   "q2": 2,
+   "u": 4,
+   "exact": 2,
+   "learned": 28,
+   "applied": false
+  },
+  {
+   "seed": 1,
+   "stall": 4,
+   "unsat": 3,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    271,
+    602,
+    0
+   ],
+   "q1": 2,
+   "q2": 3,
+   "u": 5,
+   "exact": 2,
+   "learned": 30,
+   "applied": true
+  },
+  {
+   "seed": 3,
+   "stall": 0,
+   "unsat": 3,
+   "backend": "ibm_fez",
+   "gates": [
+    377,
+    805,
+    0
+   ],
+   "q1": 2,
+   "q2": 3,
+   "u": 4,
+   "exact": 2,
+   "learned": 36,
+   "applied": true
+  },
+  {
+   "seed": 4,
+   "stall": 0,
+   "unsat": 1,
+   "backend": "ibm_kingston",
+   "gates": [
+    315,
+    707,
+    0
+   ],
+   "q1": 1,
+   "q2": 1,
+   "u": 3,
+   "exact": 1,
+   "learned": 29,
+   "applied": false
+  },
+  {
+   "seed": 4,
+   "stall": 1,
+   "unsat": 3,
+   "backend": "ibm_kingston",
+   "gates": [
+    269,
+    640,
+    0
+   ],
+   "q1": 2,
+   "q2": 1,
+   "u": 5,
+   "exact": 1,
+   "learned": 25,
+   "applied": true
+  },
+  {
+   "seed": 4,
+   "stall": 2,
+   "unsat": 1,
+   "backend": "ibm_kingston",
+   "gates": [
+    396,
+    926,
+    0
+   ],
+   "q1": 2,
+   "q2": 2,
+   "u": 4,
+   "exact": 1,
+   "learned": 26,
+   "applied": false
+  },
+  {
+   "seed": 4,
+   "stall": 3,
+   "unsat": 2,
+   "backend": "ibm_kingston",
+   "gates": [
+    366,
+    798,
+    0
+   ],
+   "q1": 3,
+   "q2": 2,
+   "u": 3,
+   "exact": 1,
+   "learned": 28,
+   "applied": false
+  },
+  {
+   "seed": 4,
+   "stall": 4,
+   "unsat": 1,
+   "backend": "ibm_kingston",
+   "gates": [
+    6681,
+    13603,
+    0
+   ],
+   "q1": 3,
+   "q2": 4,
+   "u": 2,
+   "exact": 1,
+   "learned": 40,
+   "applied": false
+  },
+  {
+   "seed": 5,
+   "stall": 0,
+   "unsat": 9,
+   "backend": "ibm_kingston",
+   "gates": [
+    253,
+    598,
+    0
+   ],
+   "q1": 6,
+   "q2": 4,
+   "u": 4,
+   "exact": 4,
+   "learned": 33,
+   "applied": true
+  },
+  {
+   "seed": 5,
+   "stall": 1,
+   "unsat": 3,
+   "backend": "ibm_kingston",
+   "gates": [
+    374,
+    877,
+    0
+   ],
+   "q1": 3,
+   "q2": 2,
+   "u": 6,
+   "exact": 1,
+   "learned": 31,
+   "applied": false
+  },
+  {
+   "seed": 5,
+   "stall": 2,
+   "unsat": 5,
+   "backend": "ibm_kingston",
+   "gates": [
+    212,
+    457,
+    0
+   ],
+   "q1": 3,
+   "q2": 3,
+   "u": 4,
+   "exact": 3,
+   "learned": 27,
+   "applied": true
+  },
+  {
+   "seed": 5,
+   "stall": 3,
+   "unsat": 5,
+   "backend": "ibm_kingston",
+   "gates": [
+    290,
+    658,
+    0
+   ],
+   "q1": 3,
+   "q2": 4,
+   "u": 4,
+   "exact": 3,
+   "learned": 35,
+   "applied": true
+  },
+  {
+   "seed": 5,
+   "stall": 4,
+   "unsat": 2,
+   "backend": "ibm_kingston",
+   "gates": [
+    239,
+    566,
+    0
+   ],
+   "q1": 2,
+   "q2": 2,
+   "u": 5,
+   "exact": 2,
+   "learned": 33,
+   "applied": false
+  },
+  {
+   "seed": 6,
+   "stall": 0,
+   "unsat": 2,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    318,
+    713,
+    0
+   ],
+   "q1": 2,
+   "q2": 2,
+   "u": 6,
+   "exact": 1,
+   "learned": 33,
+   "applied": false
+  },
+  {
+   "seed": 6,
+   "stall": 1,
+   "unsat": 1,
+   "backend": "ibm_kingston",
+   "gates": [
+    11714,
+    23948,
+    0
+   ],
+   "q1": 1,
+   "q2": 3,
+   "u": 3,
+   "exact": 1,
+   "learned": 37,
+   "applied": false
+  },
+  {
+   "seed": 6,
+   "stall": 2,
+   "unsat": 4,
+   "backend": "ibm_kingston",
+   "gates": [
+    311,
+    701,
+    0
+   ],
+   "q1": 3,
+   "q2": 4,
+   "u": 5,
+   "exact": 2,
+   "learned": 31,
+   "applied": true
+  },
+  {
+   "seed": 6,
+   "stall": 3,
+   "unsat": 1,
+   "backend": "ibm_kingston",
+   "gates": [
+    285,
+    658,
+    0
+   ],
+   "q1": 2,
+   "q2": 1,
+   "u": 4,
+   "exact": 1,
+   "learned": 27,
+   "applied": false
+  },
+  {
+   "seed": 6,
+   "stall": 4,
+   "unsat": 4,
+   "backend": "ibm_kingston",
+   "gates": [
+    11623,
+    23813,
+    0
+   ],
+   "q1": 3,
+   "q2": 4,
+   "u": 5,
+   "exact": 1,
+   "learned": 38,
+   "applied": true
+  },
+  {
+   "seed": 7,
+   "stall": 0,
+   "unsat": 2,
+   "backend": "ibm_kingston",
+   "gates": [
+    364,
+    802,
+    0
+   ],
+   "q1": 3,
+   "q2": 2,
+   "u": 5,
+   "exact": 1,
+   "learned": 32,
+   "applied": false
+  },
+  {
+   "seed": 7,
+   "stall": 1,
+   "unsat": 3,
+   "backend": "ibm_kingston",
+   "gates": [
+    363,
+    837,
+    0
+   ],
+   "q1": 2,
+   "q2": 3,
+   "u": 4,
+   "exact": 2,
+   "learned": 29,
+   "applied": true
+  },
+  {
+   "seed": 9,
+   "stall": 0,
+   "unsat": 7,
+   "backend": "ibm_kingston",
+   "gates": [
+    294,
+    681,
+    0
+   ],
+   "q1": 5,
+   "q2": 6,
+   "u": 6,
+   "exact": 5,
+   "learned": 32,
+   "applied": true
+  },
+  {
+   "seed": 9,
+   "stall": 1,
+   "unsat": 4,
+   "backend": "ibm_kingston",
+   "gates": [
+    306,
+    723,
+    0
+   ],
+   "q1": 3,
+   "q2": 3,
+   "u": 4,
+   "exact": 3,
+   "learned": 33,
+   "applied": true
+  },
+  {
+   "seed": 9,
+   "stall": 2,
+   "unsat": 2,
+   "backend": "ibm_kingston",
+   "gates": [
+    399,
+    852,
+    0
+   ],
+   "q1": 2,
+   "q2": 3,
+   "u": 4,
+   "exact": 1,
+   "learned": 25,
+   "applied": false
+  },
+  {
+   "seed": 9,
+   "stall": 3,
+   "unsat": 1,
+   "backend": "ibm_kingston",
+   "gates": [
+    257,
+    576,
+    0
+   ],
+   "q1": 1,
+   "q2": 1,
+   "u": 4,
+   "exact": 1,
+   "learned": 30,
+   "applied": false
+  },
+  {
+   "seed": 9,
+   "stall": 4,
+   "unsat": 1,
+   "backend": "ibm_kingston",
+   "gates": [
+    142,
+    326,
+    0
+   ],
+   "q1": 1,
+   "q2": 1,
+   "u": 4,
+   "exact": 1,
+   "learned": 33,
+   "applied": false
+  },
+  {
+   "seed": 12,
+   "stall": 0,
+   "unsat": 7,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    331,
+    762,
+    0
+   ],
+   "q1": 3,
+   "q2": 3,
+   "u": 4,
+   "exact": 3,
+   "learned": 28,
+   "applied": true
+  },
+  {
+   "seed": 12,
+   "stall": 1,
+   "unsat": 3,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    316,
+    763,
+    0
+   ],
+   "q1": 2,
+   "q2": 3,
+   "u": 4,
+   "exact": 2,
+   "learned": 33,
+   "applied": true
+  },
+  {
+   "seed": 12,
+   "stall": 2,
+   "unsat": 2,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    296,
+    634,
+    0
+   ],
+   "q1": 3,
+   "q2": 3,
+   "u": 4,
+   "exact": 1,
+   "learned": 29,
+   "applied": false
+  },
+  {
+   "seed": 12,
+   "stall": 3,
+   "unsat": 1,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    285,
+    629,
+    0
+   ],
+   "q1": 1,
+   "q2": 1,
+   "u": 4,
+   "exact": 1,
+   "learned": 30,
+   "applied": false
+  },
+  {
+   "seed": 12,
+   "stall": 4,
+   "unsat": 1,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    285,
+    636,
+    0
+   ],
+   "q1": 3,
+   "q2": 1,
+   "u": 5,
+   "exact": 1,
+   "learned": 32,
+   "applied": false
+  },
+  {
+   "seed": 16,
+   "stall": 0,
+   "unsat": 5,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    467,
+    1031,
+    0
+   ],
+   "q1": 3,
+   "q2": 4,
+   "u": 5,
+   "exact": 1,
+   "learned": 29,
+   "applied": true
+  },
+  {
+   "seed": 16,
+   "stall": 1,
+   "unsat": 2,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    358,
+    768,
+    0
+   ],
+   "q1": 3,
+   "q2": 2,
+   "u": 3,
+   "exact": 2,
+   "learned": 24,
+   "applied": false
+  },
+  {
+   "seed": 16,
+   "stall": 2,
+   "unsat": 3,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    285,
+    626,
+    0
+   ],
+   "q1": 3,
+   "q2": 3,
+   "u": 7,
+   "exact": 3,
+   "learned": 30,
+   "applied": false
+  },
+  {
+   "seed": 16,
+   "stall": 3,
+   "unsat": 2,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    407,
+    893,
+    0
+   ],
+   "q1": 3,
+   "q2": 3,
+   "u": 3,
+   "exact": 2,
+   "learned": 32,
+   "applied": false
+  },
+  {
+   "seed": 16,
+   "stall": 4,
+   "unsat": 4,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    326,
+    732,
+    0
+   ],
+   "q1": 3,
+   "q2": 3,
+   "u": 3,
+   "exact": 2,
+   "learned": 25,
+   "applied": true
+  },
+  {
+   "seed": 18,
+   "stall": 0,
+   "unsat": 1,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    309,
+    682,
+    0
+   ],
+   "q1": 1,
+   "q2": 1,
+   "u": 2,
+   "exact": 1,
+   "learned": 28,
+   "applied": false
+  },
+  {
+   "seed": 20,
+   "stall": 0,
+   "unsat": 1,
+   "backend": "ibm_kingston",
+   "gates": [
+    297,
+    716,
+    0
+   ],
+   "q1": 1,
+   "q2": 1,
+   "u": 5,
+   "exact": 1,
+   "learned": 34,
+   "applied": false
+  },
+  {
+   "seed": 20,
+   "stall": 1,
+   "unsat": 1,
+   "backend": "ibm_kingston",
+   "gates": [
+    355,
+    788,
+    0
+   ],
+   "q1": 1,
+   "q2": 3,
+   "u": 2,
+   "exact": 1,
+   "learned": 33,
+   "applied": false
+  },
+  {
+   "seed": 20,
+   "stall": 2,
+   "unsat": 1,
+   "backend": "ibm_fez",
+   "gates": [
+    514,
+    1133,
+    0
+   ],
+   "q1": 2,
+   "q2": 3,
+   "u": 3,
+   "exact": 1,
+   "learned": 34,
+   "applied": false
+  },
+  {
+   "seed": 20,
+   "stall": 3,
+   "unsat": 1,
+   "backend": "ibm_fez",
+   "gates": [
+    266,
+    600,
+    0
+   ],
+   "q1": 1,
+   "q2": 1,
+   "u": 3,
+   "exact": 1,
+   "learned": 27,
+   "applied": false
+  },
+  {
+   "seed": 20,
+   "stall": 4,
+   "unsat": 1,
+   "backend": "ibm_fez",
+   "gates": [
+    292,
+    654,
+    0
+   ],
+   "q1": 1,
+   "q2": 2,
+   "u": 2,
+   "exact": 1,
+   "learned": 32,
+   "applied": false
+  },
+  {
+   "seed": 26,
+   "stall": 0,
+   "unsat": 1,
+   "backend": "ibm_fez",
+   "gates": [
+    371,
+    842,
+    0
+   ],
+   "q1": 1,
+   "q2": 3,
+   "u": 5,
+   "exact": 1,
+   "learned": 28,
+   "applied": false
+  },
+  {
+   "seed": 26,
+   "stall": 1,
+   "unsat": 2,
+   "backend": "ibm_fez",
+   "gates": [
+    11921,
+    23581,
+    0
+   ],
+   "q1": 3,
+   "q2": 3,
+   "u": 5,
+   "exact": 2,
+   "learned": 35,
+   "applied": false
+  },
+  {
+   "seed": 26,
+   "stall": 2,
+   "unsat": 3,
+   "backend": "ibm_fez",
+   "gates": [
+    912,
+    1914,
+    0
+   ],
+   "q1": 6,
+   "q2": 4,
+   "u": 7,
+   "exact": 2,
+   "learned": 36,
+   "applied": false
+  },
+  {
+   "seed": 26,
+   "stall": 3,
+   "unsat": 6,
+   "backend": "ibm_fez",
+   "gates": [
+    291,
+    645,
+    0
+   ],
+   "q1": 2,
+   "q2": 2,
+   "u": 4,
+   "exact": 2,
+   "learned": 29,
+   "applied": true
+  },
+  {
+   "seed": 26,
+   "stall": 4,
+   "unsat": 4,
+   "backend": "ibm_fez",
+   "gates": [
+    300,
+    725,
+    0
+   ],
+   "q1": 3,
+   "q2": 3,
+   "u": 5,
+   "exact": 3,
+   "learned": 31,
+   "applied": true
+  },
+  {
+   "seed": 27,
+   "stall": 0,
+   "unsat": 10,
+   "backend": "ibm_fez",
+   "gates": [
+    195,
+    440,
+    0
+   ],
+   "q1": 8,
+   "q2": 8,
+   "u": 9,
+   "exact": 7,
+   "learned": 31,
+   "applied": true
+  },
+  {
+   "seed": 27,
+   "stall": 1,
+   "unsat": 4,
+   "backend": "ibm_fez",
+   "gates": [
+    291,
+    714,
+    0
+   ],
+   "q1": 3,
+   "q2": 4,
+   "u": 5,
+   "exact": 3,
+   "learned": 31,
+   "applied": true
+  },
+  {
+   "seed": 27,
+   "stall": 2,
+   "unsat": 4,
+   "backend": "ibm_fez",
+   "gates": [
+    211,
+    505,
+    0
+   ],
+   "q1": 3,
+   "q2": 3,
+   "u": 5,
+   "exact": 3,
+   "learned": 26,
+   "applied": true
+  },
+  {
+   "seed": 27,
+   "stall": 3,
+   "unsat": 5,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    370,
+    828,
+    0
+   ],
+   "q1": 3,
+   "q2": 3,
+   "u": 4,
+   "exact": 2,
+   "learned": 33,
+   "applied": true
+  },
+  {
+   "seed": 27,
+   "stall": 4,
+   "unsat": 5,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    353,
+    771,
+    0
+   ],
+   "q1": 3,
+   "q2": 3,
+   "u": 5,
+   "exact": 2,
+   "learned": 31,
+   "applied": true
+  },
+  {
+   "seed": 28,
+   "stall": 0,
+   "unsat": 4,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    271,
+    628,
+    0
+   ],
+   "q1": 3,
+   "q2": 3,
+   "u": 5,
+   "exact": 3,
+   "learned": 30,
+   "applied": true
+  },
+  {
+   "seed": 29,
+   "stall": 0,
+   "unsat": 2,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    404,
+    961,
+    0
+   ],
+   "q1": 5,
+   "q2": 4,
+   "u": 5,
+   "exact": 2,
+   "learned": 30,
+   "applied": false
+  },
+  {
+   "seed": 29,
+   "stall": 1,
+   "unsat": 2,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    606,
+    1340,
+    0
+   ],
+   "q1": 2,
+   "q2": 5,
+   "u": 4,
+   "exact": 2,
+   "learned": 31,
+   "applied": false
+  },
+  {
+   "seed": 29,
+   "stall": 2,
+   "unsat": 3,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    897,
+    1800,
+    0
+   ],
+   "q1": 3,
+   "q2": 5,
+   "u": 5,
+   "exact": 3,
+   "learned": 36,
+   "applied": false
+  },
+  {
+   "seed": 29,
+   "stall": 3,
+   "unsat": 3,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    2901,
+    5872,
+    0
+   ],
+   "q1": 4,
+   "q2": 4,
+   "u": 6,
+   "exact": 2,
+   "learned": 35,
+   "applied": false
+  },
+  {
+   "seed": 29,
+   "stall": 4,
+   "unsat": 3,
+   "backend": "ibm_marrakesh",
+   "gates": [
+    269,
+    580,
+    0
+   ],
+   "q1": 2,
+   "q2": 2,
+   "u": 5,
+   "exact": 2,
+   "learned": 30,
+   "applied": true
+  }
+ ],
+ "RU": "about 2 (the window went from 9.20 to a little over 7 of 10)"
+}

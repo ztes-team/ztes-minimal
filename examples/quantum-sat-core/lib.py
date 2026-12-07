@@ -221,10 +221,10 @@ def core_bits(a, core):
 
 
 def sample_request(stall, CIRCUITS, SHOTS, SEED):
-    """The batch for one stall: one circuit per entry of CIRCUITS on the reduced clauses of its core,
+    """The batch for one stall: one circuit per entry of CIRCUITS on the encoded clauses of its core,
     QAOA with the layers of the entry, or H only (the uniform control) when it has none."""
     k = len(stall["core"])
-    return {"batch": [{"qubits": k, "gates": circuit(k, stall["reduced"], c["layers"])} for c in CIRCUITS],
+    return {"batch": [{"qubits": k, "gates": circuit(k, stall["encoded"], c["layers"])} for c in CIRCUITS],
             "shots": SHOTS, "seed": SEED + 1000 * stall["stall"], "options": {}}
 
 
@@ -295,13 +295,17 @@ def next_segment(walks, resolves, CLAUSES, N, K, NOISE, SEED):
 
 
 def next_stall(walks, stalls, resolves, CLAUSES, CORE):
-    """The stall at the last segment: its core and the reduced clauses sent to the processor."""
+    """The stall at the last segment: its core, the reduced clauses (learned ones included), from
+    which the enumeration proves the minimum and the boundary gives the learned clause, and the
+    reduced clauses of the formula alone, which the circuit encodes: a learned clause inside the
+    core would add a phase term for every subset of its core literals, and the criterion judges
+    every sample against all clauses anyway."""
     w = walks[len(walks) - 1]
     clauses = all_clauses(CLAUSES, resolves)
     core = core_of(clauses, w["bits"], CORE)
     rc = reduced(clauses, w["bits"], core)
     return {"stall": len(stalls), "segment": w["segment"], "unsat": w["unsat"], "core": core,
-            "reduced": rc[0], "boundary": rc[1]}
+            "reduced": rc[0], "boundary": rc[1], "encoded": reduced(CLAUSES, w["bits"], core)[0]}
 
 
 def stall_check(ans, stalls, walks, resolves, CLAUSES, CIRCUITS):

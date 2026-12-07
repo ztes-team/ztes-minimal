@@ -147,6 +147,7 @@ def test_the_core_circuit_encodes_the_reduced_clauses_and_the_learned_clauses_ar
             assert cost == u
             counts.append(u)
         assert res["touch_min"] == min(counts) > 0               # the core cannot satisfy its clauses
+        assert all(len(c) <= 3 for c in st["encoded"])           # the circuit encodes the formula's clauses only
         a = [w for w in r["walk"] if w["segment"] == st["segment"]][0]["bits"]
         assert not any(lib["holds"](l, a) for l in res["learned"])   # the learned clause is new at the stall
     pysat = pytest.importorskip("pysat.solvers")
@@ -179,3 +180,18 @@ def test_the_core_records_of_the_processor_runs_replay():
         assert verify(C) == []
         of = lambda a: [e["payload"] for e in C if e["coord"].get("kind") == "exec" and e["coord"].get("abstraction") == a]
         assert [c["qaoa"][1] for c in of("check")] == [x["exact_unsat"] for x in of("resolve")]
+
+
+def test_the_main_experiment_replays_and_gives_its_counts():
+    import gzip
+    from ztes.substrate.replay import verify
+    with gzip.open(CORE_DIR / "results" / "core16-ibm.records.json.gz", "rt", encoding="utf8") as f:
+        records = json.load(f)
+    hits = [0, 0, 0]
+    for C in records.values():
+        assert verify(C) == []
+        of = lambda a: [e["payload"] for e in C if e["coord"].get("kind") == "exec" and e["coord"].get("abstraction") == a]
+        for c, r in zip(of("check"), of("resolve")):
+            for i in range(3):
+                hits[i] += c["samples"][i][2] == r["exact_unsat"]
+    assert hits == [34, 26, 1]

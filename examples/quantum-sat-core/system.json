@@ -48,6 +48,11 @@
         },
         "boundary": {
           "list": "integer"
+        },
+        "encoded": {
+          "list": {
+            "list": "integer"
+          }
         }
       }
     },

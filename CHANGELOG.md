@@ -77,6 +77,10 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
   instances of all three quantum examples. First runs on IBM Kingston and Marrakesh, two instances,
   8 stalls: the best QAOA sample reached the exact core minimum at all 8, the uniform control at 4;
   both walks solved their formula; 0.25 RU; archived in `examples/quantum-sat-core/results`.
+  The main experiment, 20 instances with cores of 16 and three circuits per stall on Marrakesh,
+  Kingston and Fez: at 60 stalls the best sample reached the core minimum for QAOA with one layer at
+  34, with two layers at 26, for the uniform control at 1 (McNemar p = 10⁻⁹); about 2 RU. Learned
+  clauses inside a core made 8 circuits very large (up to 11,921 two-qubit gates).
 * **llm-organize and llm-assist: designs.** `examples/llm-organize/DESIGN.md` gives the design and
   arms and summarises what the study run with it found; the study itself (a series of twenty
   instances, the probes, the analysis that regenerates its tables from the records) is in OEE
