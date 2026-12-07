@@ -92,6 +92,9 @@ def solve_many(instances, time_limit=10, perm=0):
     refuses that, without them. Returns per instance the walk, cuOpt's status and objective, which
     mode was used, the seconds, and any error."""
     import subprocess
+    t_start = time.time()
+    from cuopt import routing  # noqa: F401 — loaded once here, so its cost is measured apart
+    init_seconds = round(time.time() - t_start, 2)
     gpu = subprocess.run(["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"],
                          capture_output=True, text=True).stdout.strip()
     out = []
@@ -126,6 +129,6 @@ def solve_many(instances, time_limit=10, perm=0):
         if relabel and r["walk"]:
             r["walk"] = [relabel[j] for j in r["walk"]]
         r.update(seconds=round(time.time() - t0, 2), error=err if not r["walk"] else "", gpu=gpu, tried=tried,
-                 perm=perm, time_limit=time_limit)
+                 perm=perm, time_limit=time_limit, init_seconds=init_seconds)
         out.append(r)
     return out
