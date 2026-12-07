@@ -1,0 +1,7 @@
+{
+  "note": "[ω] the verdict on every proposed tour: every city once, every pair, every window, back at city 0 in time; and which feasible tour is shortest",
+  "requires": {"solve": 1},
+  "inputs": {"context": ["answers", "checks"]},
+  "returns": "Check",
+  "body": {"result": "verdict(answers[0], INSTANCE) if len(checks) == 0 else None"}
+}

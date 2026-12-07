@@ -1,0 +1,253 @@
+{
+  "system": "gpu-tour",
+  "title": "A routing solver on a GPU, called as an external service, proposes tours for one instance in several numberings at once; the criterion judges every tour and admits the shortest feasible one, and replay reads the answer in C",
+  "abstractions": [
+    "solve",
+    "check",
+    "best"
+  ],
+  "types": {
+    "Answer": {
+      "record": {
+        "call": "integer",
+        "input": "json",
+        "input_sha256": "text",
+        "output": "json",
+        "service": "text",
+        "version": "text",
+        "behaviour": "text",
+        "provenance": "json",
+        "error": "text"
+      }
+    },
+    "Check": {
+      "record": {
+        "tours": "json",
+        "best_perm": "integer",
+        "best_length": "integer"
+      }
+    },
+    "Tour": {
+      "record": {
+        "perm": "integer",
+        "walk": {
+          "list": "integer"
+        },
+        "length": "integer"
+      }
+    }
+  },
+  "constants": {
+    "INSTANCE": {
+      "D": [
+        [
+          0,
+          39,
+          10,
+          20,
+          8,
+          51,
+          37,
+          23
+        ],
+        [
+          36,
+          0,
+          43,
+          22,
+          32,
+          23,
+          22,
+          24
+        ],
+        [
+          15,
+          42,
+          0,
+          29,
+          18,
+          60,
+          40,
+          35
+        ],
+        [
+          24,
+          25,
+          29,
+          0,
+          17,
+          42,
+          33,
+          5
+        ],
+        [
+          11,
+          30,
+          14,
+          19,
+          0,
+          47,
+          35,
+          22
+        ],
+        [
+          54,
+          20,
+          58,
+          44,
+          46,
+          0,
+          24,
+          43
+        ],
+        [
+          35,
+          21,
+          43,
+          35,
+          35,
+          20,
+          0,
+          36
+        ],
+        [
+          25,
+          24,
+          33,
+          6,
+          22,
+          44,
+          32,
+          0
+        ]
+      ],
+      "A": [
+        0,
+        104,
+        152,
+        91,
+        0,
+        45,
+        51,
+        190
+      ],
+      "B": [
+        276,
+        181,
+        223,
+        144,
+        34,
+        98,
+        115,
+        257
+      ],
+      "PAIRS": [
+        [
+          5,
+          1
+        ]
+      ]
+    },
+    "TIME_LIMIT": 2,
+    "PERMS": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "bindings": {
+    "asked": {
+      "from": "solve",
+      "select": "count"
+    },
+    "answers": {
+      "from": "solve",
+      "select": "all",
+      "type": "Answer"
+    },
+    "checks": {
+      "from": "check",
+      "select": "all",
+      "type": "Check"
+    },
+    "tours": {
+      "from": "best",
+      "select": "count"
+    }
+  },
+  "plan": [
+    {
+      "phase": 1
+    },
+    {
+      "phase": 2
+    },
+    {
+      "phase": 3,
+      "note": "one call of the GPU service, the verdict on every tour, the shortest feasible tour"
+    },
+    {
+      "kpi": true,
+      "note": "execution indicators, once, at the end"
+    }
+  ],
+  "expect": {
+    "events": 13,
+    "states": {
+      "solve": "wait",
+      "check": "wait",
+      "best": "wait"
+    },
+    "values": {
+      "check": [
+        {
+          "tours": [
+            [
+              0,
+              true,
+              158,
+              ""
+            ],
+            [
+              1,
+              true,
+              158,
+              ""
+            ],
+            [
+              2,
+              true,
+              158,
+              ""
+            ],
+            [
+              3,
+              true,
+              158,
+              ""
+            ]
+          ],
+          "best_perm": 0,
+          "best_length": 158
+        }
+      ],
+      "best": [
+        {
+          "perm": 0,
+          "walk": [
+            0,
+            4,
+            6,
+            5,
+            1,
+            3,
+            7,
+            2
+          ],
+          "length": 158
+        }
+      ]
+    }
+  }
+}

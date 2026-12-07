@@ -1,8 +1,26 @@
-# NVIDIA cuOpt on a GPU as an external service: design (step 0, a probe)
+# NVIDIA cuOpt on a GPU as an external service: design
 
-*The GPU rung of the ladder of proposers (local repair of ZTES, a GPU solver, a language model, a
-quantum processor), each an external service whose answers the criterion judges and replay reads
-without the service. Here only the probe: what cuOpt proposes for the instances of the LLM study.*
+*Paper: §5.2 (boundary abstractions), S1.4 and R2. The GPU rung of the ladder of proposers (local
+repair of ZTES, a GPU solver, a language model, a quantum processor), each an external service whose
+answers the criterion judges and replay reads without the service.*
+
+## The system
+
+| Abstraction | [ω] candidate | [τ] criterion |
+|---|---|---|
+| `solve` | external boundary (service `gpu`): the tours of one call for INSTANCE, one per numbering in PERMS, all at once, TIME_LIMIT seconds each | the one call, without an error, one result per numbering |
+| `check` | every tour judged: every city once, every pair, every window, back at city 0 in time; the shortest feasible | the verdict recomputed from the recorded tours |
+| `best` | the shortest feasible tour proposed | it keeps every window and pair, it was proposed, no feasible proposal is shorter |
+
+The adapter `gpu` (`ztes/external/gpu.py`) runs NVIDIA cuOpt through Modal when `ZTES_GPU=modal`
+(the app is `modal_app.py`, the credentials come from the environment and never enter the record);
+otherwise it is a stand-in on the CPU, an exact enumeration for at most nine cities, labelled as such
+in the provenance. The pinned record uses the stand-in on the eight-city instance of `llm-tour`: 13
+events, the optimum 158 from every numbering. `live.py` runs the system on a GPU for an instance of
+the series of `llm-repair` or of the TSPTW benchmark, with the call below, and replays the record
+without the GPU.
+
+## The probes that fixed the call
 
 **What was run.** `probe.py` sends the twenty instances of the series of `llm-repair` (OEE Heuristic
 Agents: tours with time windows and four precedence pairs, 30 cities, optima proved by HiGHS) in one
@@ -70,6 +88,5 @@ came back empty in this version; the load time of cuOpt in a warm container was 
 2 s), four to six renumbered calls in parallel (Modal's Starter plan runs ten GPUs at once), as many
 instances per call as fit, and every tour judged by the criterion before it is admitted.
 
-**Next.** cuOpt as a rung of ZTES: an adapter that calls the function, its tour admitted as an
-occurrence and judged, a tour refused for a double visit handed to the repair of ZTES; and the
-ladder, in which a rung is asked only when the cheaper ones below it have stalled.
+**Next.** A tour refused for a double visit handed to the repair of ZTES; and the ladder, in which a
+rung is asked only when the cheaper ones below it have stalled.

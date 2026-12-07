@@ -1,0 +1,7 @@
+{
+  "note": "[ω] the tour admitted: the shortest feasible tour proposed; ⊥ if none was feasible, and after it is recorded",
+  "requires": {"check": 1},
+  "inputs": {"context": ["answers", "checks", "tours"]},
+  "returns": "Tour",
+  "body": {"result": "best_tour(answers, checks) if tours == 0 else None"}
+}

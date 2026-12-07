@@ -1,0 +1,5 @@
+{
+  "note": "[τ] the verdict is the one the recorded tours give, every tour judged again",
+  "inputs": {"context": ["answers", "checks"], "candidate": {"name": "w", "type": "Check"}},
+  "body": {"result": "len(answers) == 1 and len(checks) == 0 and w == verdict(answers[0], INSTANCE)"}
+}

@@ -127,3 +127,15 @@ def test_recheck_asks_again_only_deterministic_answers():
     noisy = dict(good, behaviour="stochastic", output="anything")
     C = [{"coord": {"kind": "exec", "abstraction": "f"}, "payload": p} for p in (good, bad, noisy)]
     assert external.recheck(C) == [(1, "f", 1)]
+
+
+def test_the_gpu_stand_in_is_exact_and_without_modal_credentials_is_an_error(monkeypatch):
+    from ztes.external import gpu
+    inst = {"D": [[0, 2, 9], [2, 0, 3], [9, 3, 0]], "A": [0, 0, 0], "B": [100, 100, 100], "PAIRS": [[2, 1]]}
+    out, behaviour, prov, error = gpu.Adapter().invoke({"instance": inst, "time_limit": 1, "perms": [0, 3]})
+    assert error == "" and [r["walk"] for r in out["results"]] == [[0, 2, 1], [0, 2, 1]]
+    assert prov["backend"].startswith("stand-in")
+    monkeypatch.setenv("ZTES_GPU", "modal")
+    monkeypatch.delenv("MODAL_TOKEN_ID", raising=False)
+    out, _, _, error = gpu.Adapter().invoke({"instance": inst, "time_limit": 1, "perms": [0]})
+    assert out == {"results": []} and "MODAL_TOKEN_ID" in error

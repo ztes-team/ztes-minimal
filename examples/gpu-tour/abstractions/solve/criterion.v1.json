@@ -1,0 +1,5 @@
+{
+  "note": "[τ] the answer of the one call, without an error, one result per numbering; whatever the tours are, once admitted they are evidence (S1.4)",
+  "inputs": {"context": ["asked"], "candidate": {"name": "w", "type": "Answer"}},
+  "body": {"result": "asked == 0 and w['call'] == 1 and w['service'] == 'gpu' and w['error'] == '' and [r['perm'] for r in w['output']['results']] == PERMS"}
+}

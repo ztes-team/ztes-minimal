@@ -53,6 +53,13 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
   satisfying against 1 of 1,000 for the control, 3.74 against 5.12 unsatisfied clauses on average;
   the record is archived in `examples/quantum-sat/results` and replays without the processor. Both
   jobs used 0.07 of the 10 RU of the free window.
+* **A GPU routing solver: the adapter `gpu` and the example `gpu-tour`.** NVIDIA cuOpt on a Modal T4
+  as an external service; one call proposes a tour for every numbering of the cities at once, and
+  the criterion judges every tour. Probes: on the twenty instances of the LLM series (precedence
+  as pickup and delivery pairs) 18 tours at the proved optimum; on the TSPTW benchmark of
+  López-Ibáñez and Blum 37 of 40 instances of 100 customers and 23 of 25 of 150 and 200 at the
+  best-known value; six renumbered calls of 5 s in parallel put 22 of 25 hard instances at the
+  best known against 17 for one call of 10 s. Pinned with an exact CPU stand-in (13 events).
 * **Batches of circuits and `quantum-sat-scale`.** The adapters `quantum` (version 3) and `ibm`
   (version 2) accept a batch: one call, on a device one job, carries several circuits with the same
   shots, and the options of an `ibm` job may switch on dynamical decoupling and Pauli twirling.

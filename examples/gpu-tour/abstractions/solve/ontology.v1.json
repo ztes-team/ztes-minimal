@@ -1,0 +1,7 @@
+{
+  "note": "[ω] external boundary: the tours that a routing solver on a GPU proposes for INSTANCE, one call with every numbering of PERMS in parallel; once",
+  "boundary": true,
+  "external": {"service": "gpu", "calls": 1},
+  "inputs": {"context": ["asked"]},
+  "returns": "Answer"
+}

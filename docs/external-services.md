@@ -117,6 +117,7 @@ the process it runs in, and never appear in an input, an answer or the record.
 | `llm` | stochastic | an OpenAI-compatible chat completion (`POST $LLM_BASE_URL/chat/completions`, model `$LLM_MODEL`, key `$LLM_API_KEY`); input `{"messages", "temperature", "max_tokens"}`, output `{"content"}` |
 | `emulator` | deterministic | functions in software (`two_opt`) standing in for an HTTP service or an FPGA, labelled as such in every answer |
 | `quantum` | stochastic, or deterministic with a seed | a state-vector simulator of up to 16 qubits (gates h, x, z, cx and the rotations rx, rz, rzn, angles as rationals of π) measured `shots` times, labelled as a stand-in |
+| `gpu` | stochastic | NVIDIA cuOpt on a Modal GPU (`ZTES_GPU=modal`, credentials `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET` from the environment), one call for several numberings of the cities at once; otherwise an exact CPU stand-in for at most nine cities, labelled as such |
 | `ibm` | stochastic | the same gate list on an IBM Quantum processor (Qiskit Runtime, Sampler); key and instance from `IBM_QUANTUM_TOKEN` and `IBM_QUANTUM_INSTANCE`; the provenance holds the back end, the job, the depth, the two-qubit gates and the quantum seconds |
 
 How a quantum processor on a real device is used, and the examples: [quantum-services.md](quantum-services.md) and [`examples/quantum-sat`](../examples/quantum-sat/DESIGN.md).

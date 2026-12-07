@@ -1,0 +1,10 @@
+{
+  "note": "[τ] the tour keeps every window and pair, it was proposed, and no proposed tour that keeps them is shorter",
+  "inputs": {"context": ["answers", "checks", "tours"], "candidate": {"name": "w", "type": "Tour"}},
+  "body": {
+    "v": "evaluate(w['walk'], INSTANCE['D'], INSTANCE['A'], INSTANCE['B'], INSTANCE['PAIRS'])",
+    "proposed": "len(answers) == 1 and any([r['walk'] == w['walk'] for r in answers[0]['output']['results']])",
+    "shorter": "[c for c in checks[0]['tours'] if c[1] and c[2] < w['length']] if len(checks) == 1 else [1]",
+    "result": "tours == 0 and v[0] and v[1] == w['length'] and proposed and len(shorter) == 0"
+  }
+}
