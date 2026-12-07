@@ -132,3 +132,77 @@ def solve_many(instances, time_limit=10, perm=0):
                  perm=perm, time_limit=time_limit, init_seconds=init_seconds)
         out.append(r)
     return out
+
+
+# --- TSPLIB: a plain symmetric tour from coordinates (tsplib_bench.py) -------------------------------
+# The caller sends coordinates, not a matrix (35 million entries for rl5915); the matrix is built here
+# by tsplib.matrix, TSPLIB's metric in float64 by blocks, and given to cuOpt as float32 (exact: every
+# entry of the ladder is under 2**24). The caller judges every tour again by tsplib.length.
+tsp_image = image.add_local_python_source("tsplib")
+
+
+def _solve_tsp(M, time_limit):
+    """One tour through all cities from city 0: one vehicle, every other city an order, no windows."""
+    import cudf
+    import numpy as np
+    from cuopt import routing
+    n = len(M)
+    dm = routing.DataModel(n, 1, n - 1)
+    Mf = M.astype(np.float32)
+    how = "cupy"
+    try:
+        import cupy as cp
+        dm.add_cost_matrix(cp.asarray(Mf))
+    except Exception:                                   # noqa: BLE001 — releases that take only a DataFrame
+        how = "cudf"
+        dm.add_cost_matrix(cudf.DataFrame(Mf))
+    dm.set_order_locations(cudf.Series(np.arange(1, n, dtype=np.int32)))
+    settings = routing.SolverSettings()
+    settings.set_time_limit(time_limit)
+    sol = routing.Solve(dm, settings)
+    status = int(sol.get_status())
+    message = ""
+    for getter in ("get_error_message", "get_message"):
+        try:
+            message = str(getattr(sol, getter)())[:300]
+            break
+        except Exception:                               # noqa: BLE001
+            pass
+    route = sol.get_route().to_pandas()["location"].tolist() if status == 0 else []
+    return {"route": route, "status": status, "message": message, "matrix_as": how,
+            "objective": float(sol.get_total_objective()) if status == 0 else None}
+
+
+@app.function(gpu="T4", image=tsp_image, timeout=3600, memory=8192, scaledown_window=2)
+def solve_coords(name, xy, kind, limits, perm=0):
+    """One TSPLIB instance, its cities numbered anew by perm (0: as given), solved once per time limit.
+    Returns per limit the tour (original cities), cuOpt's status and objective, the seconds, the GPU's
+    memory in use after the solve, and the seconds to load cuOpt and to build the matrix."""
+    import subprocess
+    import tsplib
+    t_start = time.time()
+    from cuopt import routing  # noqa: F401
+    init_seconds = round(time.time() - t_start, 2)
+    smi = lambda q: subprocess.run(["nvidia-smi", f"--query-gpu={q}", "--format=csv,noheader"],
+                                   capture_output=True, text=True).stdout.strip()
+    gpu = smi("name")
+    order = tsplib.relabel(len(xy), perm)
+    t0 = time.time()
+    M = tsplib.matrix([xy[c] for c in order], kind)
+    matrix_seconds = round(time.time() - t0, 2)
+    out = []
+    for lim in limits:
+        t1 = time.time()
+        try:
+            r = _solve_tsp(M, lim)
+            err = ""
+        except Exception as e:                          # noqa: BLE001 — reported to the caller
+            r = {"route": [], "status": -1, "message": "", "objective": None, "matrix_as": ""}
+            err = f"{type(e).__name__}: {e}"[:300]
+        route = r.pop("route")
+        tour = tsplib.tour_from_route(route, order) if route else []
+        r.update(name=name, perm=perm, time_limit=lim, tour=tour, seconds=round(time.time() - t1, 2),
+                 error=err, gpu=gpu, gpu_memory=smi("memory.used,memory.total"),
+                 init_seconds=init_seconds, matrix_seconds=matrix_seconds)
+        out.append(r)
+    return out

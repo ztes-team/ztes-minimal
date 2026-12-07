@@ -1,0 +1,92 @@
+"""examples/gpu-tour/tsplib.py: the parser, TSPLIB's metric on its two code paths, the judge and the
+renumbering that the GPU calls use. The checks against tsplib95 and TSPLIB's optimal tours need the
+TSPLIB files and are recorded in examples/gpu-tour/DESIGN.md; these tests need nothing."""
+import random
+import sys
+
+import pytest
+
+from conftest import ROOT
+
+sys.path.insert(0, str(ROOT / "examples" / "gpu-tour"))
+import tsplib  # noqa: E402
+
+SMALL = """NAME : tiny5
+COMMENT : real coordinates, as in u1817
+TYPE : TSP
+DIMENSION : 5
+EDGE_WEIGHT_TYPE : EUC_2D
+NODE_COORD_SECTION
+1 0.0 0.0
+2 2.5 0
+3 2.5 1.5e0
+4 -0.25 1.5
+5 1.0 0.75
+EOF
+"""
+
+
+def test_parse_reads_real_coordinates_and_header():
+    p = tsplib.parse(SMALL)
+    assert (p["name"], p["kind"], p["n"]) == ("tiny5", "EUC_2D", 5)
+    assert p["xy"][2] == (2.5, 1.5) and p["xy"][3] == (-0.25, 1.5)
+
+
+@pytest.mark.parametrize("bad, why", [
+    (SMALL.replace("EUC_2D", "ATT"), "not supported"),
+    (SMALL.replace("TYPE : TSP", "TYPE : ATSP"), "not a symmetric"),
+    (SMALL.replace("3 2.5 1.5e0", "4 2.5 1.5"), "where 3 was expected"),
+    (SMALL.replace("DIMENSION : 5", "DIMENSION : 6"), "for dimension 6"),
+    (SMALL.replace("NODE_COORD_SECTION", "EDGE_WEIGHT_SECTION"), "not supported"),
+])
+def test_parse_refuses_what_it_does_not_read(bad, why):
+    with pytest.raises(ValueError, match=why):
+        tsplib.parse(bad)
+
+
+def test_nint_rounds_halves_up_and_ceil_rounds_up():
+    assert tsplib.dist((0, 0), (2.5, 0), "EUC_2D") == 3          # TSPLIB's nint, not Python's round (2)
+    assert tsplib.dist((0, 0), (0.5, 0), "EUC_2D") == 1
+    assert tsplib.dist((0, 0), (2.4, 0), "EUC_2D") == 2
+    assert tsplib.dist((0, 0), (2.1, 0), "CEIL_2D") == 3
+    assert tsplib.dist((0, 0), (3, 4), "EUC_2D") == 5
+
+
+@pytest.mark.parametrize("kind", tsplib.KINDS)
+def test_matrix_and_judge_agree_on_random_instances(kind):
+    pytest.importorskip("numpy")
+    rng = random.Random(7)
+    xy = [(rng.uniform(0, 1000), rng.uniform(0, 1000)) for _ in range(60)] + [(10.5, 0), (13.0, 0)]
+    M = tsplib.matrix(xy, kind, block=7)                  # blocks that do not divide n
+    assert all(M[i][j] == tsplib.dist(xy[i], xy[j], kind) for i in range(len(xy)) for j in range(len(xy)))
+    tour = list(range(len(xy)))
+    rng.shuffle(tour)
+    assert tsplib.length(xy, tour, kind) == sum(int(M[tour[i - 1]][tour[i]]) for i in range(len(tour)))
+
+
+def test_judge_refuses_a_tour_that_is_not_a_permutation():
+    xy = tsplib.parse(SMALL)["xy"]
+    assert tsplib.judge([0, 1, 2, 3, 4], xy, "EUC_2D")[0]
+    assert tsplib.judge([0, 1, 2, 3], xy, "EUC_2D")[2] == "4 cities for 5"
+    assert "not a permutation" in tsplib.judge([0, 1, 2, 3, 3], xy, "EUC_2D")[2]
+
+
+def test_renumbering_keeps_city_zero_and_maps_back():
+    n = 9
+    for perm in (0, 1, 5):
+        order = tsplib.relabel(n, perm)
+        assert order[0] == 0 and sorted(order) == list(range(n))
+        route = [0, 3, 3, 1, 8, 2, 7, 4, 6, 5, 0]           # cuOpt's route in new labels, a repeat included
+        tour = tsplib.tour_from_route(route, order)
+        assert tour == [order[j] for j in [0, 3, 1, 8, 2, 7, 4, 6, 5]]
+    assert tsplib.relabel(n, 1) != tsplib.relabel(n, 2)
+
+
+def test_parse_tour_and_sha_ignore_line_ends():
+    assert tsplib.parse_tour("NAME : x\nTYPE : TOUR\nTOUR_SECTION\n1\n3 2\n-1\nEOF\n") == [0, 2, 1]
+    assert tsplib.sha256(SMALL) == tsplib.sha256(SMALL.replace("\n", "\r\n"))
+
+
+def test_ladder_is_sorted_and_checked():
+    sizes = [v[0] for v in tsplib.LADDER.values()]
+    assert sizes == sorted(sizes) and all(len(v[2]) == 64 for v in tsplib.LADDER.values())

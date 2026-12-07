@@ -101,3 +101,32 @@ instances per call as fit, and every tour judged by the criterion before it is a
 
 **Next.** A tour refused for a double visit handed to the repair of ZTES; and the ladder, in which a
 rung is asked only when the cheaper ones below it have stalled.
+
+## TSPLIB: plain tours of 200 to 13509 cities
+
+The question: how close to the optimum does cuOpt come on the symmetric instances of TSPLIB as they
+grow, at about n/40 s and n/10 s per call, alone and as the best of four renumbered calls? No time
+windows here: one vehicle, every other city an order. The ladder (`tsplib.LADDER`): kroA200, pr439,
+rat783, pr1002, u1817, pcb3038, fnl4461, rl5915, and usa13509 on request; all EUC_2D, all solved to
+optimality (optima of the larger ones as in the DIMACS TSP Challenge table, of all of them as in the
+TSPLIB list of best solutions).
+
+**The data and the metric.** The library tsplib95 is not used (`tsplib.py` says why). Coordinates
+are read as real numbers, the metric is TSPLIB's nint in float64, and it is computed on two code
+paths: `tsplib.matrix` (numpy by blocks, in the Modal container, so the caller sends coordinates,
+not a matrix of up to 182 million entries) and `tsplib.length` (edge by edge, the judge on the
+caller's side). Checked before any GPU call, on two GitHub copies of TSPLIB that agree byte for byte
+on every file of the ladder:
+
+* the full matrix of kroA200, pr439, rat783, u1817 and d2103 (the last two with real coordinates)
+  equals the one of tsplib95 0.7.1 in every entry, taken through `get_nodes()`; the judge equals the
+  matrix on a random tour of each; tsplib95 needed 7.8 s for d2103 (about five minutes for usa13509),
+  `tsplib.matrix` 4.3 s for usa13509;
+* the judge gives TSPLIB's optimum exactly on its optimal tours of pcb442 (50778), pr1002 (259045) and
+  pr2392 (378032); `tsplib_bench.py` repeats this check and the SHA-256 of every file before each run;
+* every entry of the ladder is below 2²⁴ (largest 575461, in usa13509), so float32 holds the matrix
+  exactly.
+
+**The call.** `modal_app.solve_coords(name, xy, kind, limits, perm)`: the cities renumbered by perm
+(city 0 kept), the matrix built, one solve per time limit; the GPU's memory in use is reported after
+each. One call per instance and numbering, the largest first, ten at once.

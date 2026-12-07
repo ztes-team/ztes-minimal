@@ -60,6 +60,9 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
   López-Ibáñez and Blum 37 of 40 instances of 100 customers and 23 of 25 of 150 and 200 at the
   best-known value; six renumbered calls of 5 s in parallel put 22 of 25 hard instances at the
   best known against 17 for one call of 10 s. Pinned with an exact CPU stand-in (13 events).
+  `tsplib.py` and `tsplib_bench.py`: the TSPLIB ladder (200 to 13509 cities), coordinates sent and
+  the matrix built on the GPU side, TSPLIB's metric checked against tsplib95 and TSPLIB's optimal
+  tours before any call (`tests/test_tsplib.py`).
 * **Batches of circuits and `quantum-sat-scale`.** The adapters `quantum` (version 3) and `ibm`
   (version 2) accept a batch: one call, on a device one job, carries several circuits with the same
   shots, and the options of an `ibm` job may switch on dynamical decoupling and Pauli twirling.
