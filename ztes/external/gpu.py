@@ -80,9 +80,15 @@ class Adapter:
             if not os.environ.get("MODAL_TOKEN_ID") or not os.environ.get("MODAL_TOKEN_SECRET"):
                 return self.EMPTY, "stochastic", prov, "MODAL_TOKEN_ID and MODAL_TOKEN_SECRET are not set"
             path = os.environ.get("ZTES_GPU_APP") or str(ROOT / "examples" / "gpu-tour" / "modal_app.py")
-            spec = importlib.util.spec_from_file_location("modal_app", path)
-            mod = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(mod)
+            import sys
+            if str(Path(path).parent) not in sys.path:        # Modal imports the app by its module name
+                sys.path.insert(0, str(Path(path).parent))
+            mod = sys.modules.get("modal_app")
+            if mod is None:
+                spec = importlib.util.spec_from_file_location("modal_app", path)
+                mod = importlib.util.module_from_spec(spec)
+                sys.modules["modal_app"] = mod
+                spec.loader.exec_module(mod)
             inst = {k: x["instance"][k] for k in ("D", "A", "B")}
             inst["PAIRS"] = x["instance"].get("PAIRS", [])
             with mod.app.run():

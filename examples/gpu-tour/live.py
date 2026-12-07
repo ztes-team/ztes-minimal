@@ -52,6 +52,14 @@ def main():
     os.environ["ZTES_GPU"] = "modal"
     os.environ["ZTES_GPU_APP"] = str(HERE / "modal_app.py")
 
+    from ztes.external import gpu
+    call = gpu.Adapter.invoke
+    def reported(self, x):                                 # an error of the service is shown, not only refused
+        r = call(self, x)
+        if r[3]:
+            print("the service said:", r[3])
+        return r
+    gpu.Adapter.invoke = reported
     from ztes.substrate.replay import verify
     from ztes.substrate.store import DiskStore, read
     from ztes.system.system import System
