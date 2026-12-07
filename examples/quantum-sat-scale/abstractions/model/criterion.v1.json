@@ -1,0 +1,11 @@
+{
+  "note": "[τ] evolutive consensus: the assignment is voted by every clause of its instance, it is the one written by its bit string, that bit string was sampled for a circuit of that instance in the answer it names, and the instance had no model",
+  "inputs": {"context": ["answers", "models"], "candidate": {"name": "w", "type": "Model"}},
+  "body": {
+    "inst": "INSTANCES[w['instance']]",
+    "found": "[x for x in answers if x['call'] == w['call']]",
+    "circuits": "JOBS[w['call'] - 1]['circuits']",
+    "sampled": "len(found) == 1 and w['circuit'] < len(circuits) and circuits[w['circuit']]['instance'] == w['instance'] and any([c['bits'] == w['bits'] for c in found[0]['output']['results'][w['circuit']]['counts']])",
+    "result": "w['instance'] not in [m['instance'] for m in models] and sampled and w['n'] == inst['n'] and w['assignment'] == assignment(w['bits'], inst['n']) and unsat_count(w['bits'], inst['clauses'], inst['n']) == 0"
+  }
+}

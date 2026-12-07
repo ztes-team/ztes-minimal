@@ -1,0 +1,8 @@
+{
+  "note": "[τ] the verdict is the one the recorded answer gives: every clause of every instance is evaluated again on every sampled bit string",
+  "inputs": {"context": ["k", "answers"], "candidate": {"name": "w", "type": "Check"}},
+  "body": {
+    "found": "[x for x in answers if x['call'] == k + 1]",
+    "result": "len(found) == 1 and w['call'] == k + 1 and w == batch_verdict(found[0], INSTANCES, JOBS, SHOTS)"
+  }
+}

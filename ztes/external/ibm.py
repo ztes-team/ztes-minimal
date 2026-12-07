@@ -11,6 +11,12 @@ end is IBM_QUANTUM_BACKEND, or the least busy operational one. The provenance ho
 job id, the shots, the depth and two-qubit gate count after transpilation, and the quantum seconds
 the provider reports for the job, so that a criterion or a KPI can account for every second used.
 
+A batch (see the adapter quantum) is one job with one circuit per PUB, every PUB with the same
+shots; its options may switch on error suppression for the whole job: {"dd": true} dynamical
+decoupling (XY4), {"twirling": true} Pauli twirling of the gates and of the measurements. The
+answer is {"results": [{"counts": …}, …]} in order, and the provenance lists per circuit the depth
+and two-qubit gates after transpilation.
+
 Requires `qiskit` and `qiskit-ibm-runtime`; they are imported only when this adapter is called.
 """
 import math
@@ -63,7 +69,7 @@ def seconds(job):
 
 
 class Adapter:
-    VERSION = "1"
+    VERSION = "2"
     EMPTY = {"counts": []}
 
     def describe(self):
@@ -82,20 +88,39 @@ class Adapter:
         try:
             from qiskit.transpiler import generate_preset_pass_manager
             from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2
-            n = x.get("qubits", 1)
-            qc = circuit(n, x.get("gates", []))
             service = QiskitRuntimeService(channel="ibm_quantum_platform", token=token, instance=instance)
             name = os.environ.get("IBM_QUANTUM_BACKEND")
             backend = service.backend(name) if name else service.least_busy(operational=True, simulator=False)
-            isa = generate_preset_pass_manager(backend=backend, optimization_level=2).run(qc)
-            ops = isa.count_ops()
-            prov.update(backend=backend.name, depth=isa.depth(),
-                        two_qubit_gates=sum(ops.get(g, 0) for g in ("cx", "cz", "ecr", "rzz")))
-            job = SamplerV2(mode=backend).run([isa], shots=x.get("shots", 1))
+            pm = generate_preset_pass_manager(backend=backend, optimization_level=2)
+            batch = x["batch"] if "batch" in x else [x]
+            isas = [pm.run(circuit(c.get("qubits", 1), c.get("gates", []))) for c in batch]
+            shape = []
+            for isa in isas:
+                ops = isa.count_ops()
+                shape.append({"depth": isa.depth(),
+                              "two_qubit_gates": sum(ops.get(g, 0) for g in ("cx", "cz", "ecr", "rzz"))})
+            prov["backend"] = backend.name
+            if "batch" in x:
+                prov["circuits"] = shape
+            else:
+                prov.update(shape[0])
+            sampler = SamplerV2(mode=backend)
+            opts = x.get("options", {}) or {}
+            if opts.get("dd"):
+                sampler.options.dynamical_decoupling.enable = True
+                sampler.options.dynamical_decoupling.sequence_type = "XY4"
+            if opts.get("twirling"):
+                sampler.options.twirling.enable_gates = True
+                sampler.options.twirling.enable_measure = True
+            prov["options"] = opts
+            job = sampler.run(isas, shots=x.get("shots", 1))
             prov["job"] = job.job_id()
-            counts = job.result()[0].data.meas.get_counts()
+            res = job.result()
+            outs = []
+            for i in range(len(isas)):
+                counts = res[i].data.meas.get_counts()
+                outs.append({"counts": [{"bits": b, "count": c} for b, c in sorted(counts.items())]})
             prov["quantum_seconds"] = seconds(job)
-            return ({"counts": [{"bits": b, "count": c} for b, c in sorted(counts.items())]},
-                    "stochastic", prov, "")
+            return ({"results": outs} if "batch" in x else outs[0]), "stochastic", prov, ""
         except Exception as e:                                   # any failure is an error the criterion refuses
             return self.EMPTY, "stochastic", prov, f"{type(e).__name__}: {e}"[:300]

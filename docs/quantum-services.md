@@ -96,7 +96,9 @@ Arms: classical exhaustive window (control), simulator (`quantum` adapter, seede
 2. Done: `examples/quantum-sat` on the seeded simulator, pinned in `tests/test_records.py`;
    `live.py` stops sending jobs past a budget of quantum seconds (6 s by default).
 3. Done: the first device run of `quantum-sat` (`live.py ibm`): QAOA 12 of 1,000 satisfying shots against 1 for the control on the same processor.
-4. Then: the k-SAT core located by a stall; `examples/quantum-repair` (system, QUBO builder,
+4. Next: `examples/quantum-sat-scale` on a processor, 10 to 16 variables in two batch jobs, plain and
+   with error suppression, to find the size at which the signal falls to the control.
+5. Then: the k-SAT core located by a stall; `examples/quantum-repair` (system, QUBO builder,
    decoder, criterion), simulator arm first; a budget constant and a KPI of quantum seconds in the
    system, so that τ itself refuses a call past the budget.
 

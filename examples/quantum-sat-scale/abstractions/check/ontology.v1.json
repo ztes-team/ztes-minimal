@@ -1,0 +1,6 @@
+{
+  "note": "[ω] the verdict on the next recorded answer: for every circuit of its job, the shots, how many satisfy every clause of its instance, the mean number of unsatisfied clauses and the best sample",
+  "inputs": {"context": ["k", "ans"]},
+  "returns": "Check",
+  "body": {"result": "batch_verdict(ans, INSTANCES, JOBS, SHOTS)"}
+}

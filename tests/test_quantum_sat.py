@@ -72,3 +72,23 @@ def test_the_record_of_the_ibm_run_replays_without_the_processor():
     assert verify(C) == []
     checks = [e["payload"] for e in C if e["coord"].get("kind") == "exec" and e["coord"].get("abstraction") == "check"]
     assert [(c["satisfying"], c["mean_unsat"]) for c in checks] == [(12, "468/125"), (1, "5123/1000")]
+
+
+def test_a_batch_is_the_circuits_one_by_one():
+    q = quantum.Adapter()
+    a = {"qubits": 2, "gates": [{"gate": "h", "qubits": [0]}, {"gate": "cx", "qubits": [0, 1]}]}
+    b = {"qubits": 1, "gates": [{"gate": "rx", "qubits": [0], "angle": "1/3"}]}
+    out, behaviour, prov, error = q.invoke({"batch": [a, b], "shots": 50, "seed": 4, "options": {"dd": True}})
+    assert error == "" and behaviour == "deterministic" and prov["circuits"] == 2
+    assert out["results"] == [q.invoke(dict(a, shots=50, seed=4))[0], q.invoke(dict(b, shots=50, seed=5))[0]]
+
+
+def test_the_scale_instances_have_few_models_and_qaoa_beats_chance_on_each():
+    S = json.loads((HERE.parent / "quantum-sat-scale" / "system.json").read_text(encoding="utf8"))["constants"]
+    lib = library((HERE.parent / "quantum-sat-scale" / "lib.py").read_text(encoding="utf8"), SAFE)
+    for inst in S["INSTANCES"][:2]:                     # 10 and 12 variables: enumeration is quick
+        n, cl = inst["n"], inst["clauses"]
+        models = [a for a in range(2 ** n) if lib["unsat_count"](format(a, f"0{n}b"), cl, n) == 0]
+        assert len(models) == inst["models"]
+        p = quantum.simulate(n, lib["circuit"](n, cl, inst["layers"]))
+        assert sum(p[a] for a in models) > 10 * len(models) / 2 ** n

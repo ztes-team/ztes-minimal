@@ -31,7 +31,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parent      # another example may pass its own (quantum-sat-scale)
 SECRETS = ("IBM_QUANTUM_TOKEN", "IBM_QUANTUM_INSTANCE")
 
 
@@ -67,13 +67,15 @@ def table(C, N):
     print("model:", models[0]["assignment"] if models else "none sampled")
 
 
-def main():
+def main(here=None, show=None, default_seconds=6.0):
+    here = here or HERE
+    show = show or (lambda C, S: table(C, S["constants"]["N"]))
     p = argparse.ArgumentParser()
     p.add_argument("service", choices=["simulator", "ibm"])
     p.add_argument("--keys", help="keys file (needed for ibm)")
     p.add_argument("--out", required=True, help="directory for the system copy and the record (must not exist)")
-    p.add_argument("--calls", type=int, choices=[1, 2], default=2, help="2: QAOA and the uniform control")
-    p.add_argument("--max-seconds", type=float, default=6.0, help="quantum seconds this run may use")
+    p.add_argument("--calls", type=int, choices=[1, 2], default=2, help="how many calls (jobs) of the plan")
+    p.add_argument("--max-seconds", type=float, default=default_seconds, help="quantum seconds this run may use")
     a = p.parse_args()
 
     from ztes.substrate.replay import verify
@@ -93,8 +95,8 @@ def main():
         os.environ.update({n: v for n, v in k.items() if n.startswith("IBM_QUANTUM_")})
 
     system = out / "system"
-    shutil.copytree(HERE, system, ignore=shutil.ignore_patterns("__pycache__", "live.py", "results", "*.md"))
-    (system / "DESIGN.md").write_text("A copy of examples/quantum-sat made by live.py; see the original.\n")
+    shutil.copytree(here, system, ignore=shutil.ignore_patterns("__pycache__", "live.py", "results", "*.md"))
+    (system / "DESIGN.md").write_text(f"A copy of examples/{here.name} made by live.py; see the original.\n")
     onto = system / "abstractions" / "sample" / "ontology.v1.json"
     spec = json.loads(onto.read_text(encoding="utf8"))
     spec["external"]["service"] = "quantum" if a.service == "simulator" else "ibm"
@@ -125,7 +127,7 @@ def main():
     print(f"1. run with {a.service}, {a.calls} call(s); record in {out / 'record'}")
     System(system).run(DiskStore(out / "record"), log=lambda *x: None)
     C = list(read(DiskStore(out / "record")))
-    table(C, S["constants"]["N"])
+    show(C, S)
     print(f"quantum seconds reported in this run: {used[0]:g} (budget {a.max_seconds:g})")
     if a.service == "ibm":
         text = "".join(f.read_bytes().decode("latin1") for f in (out / "record").rglob("*") if f.is_file())

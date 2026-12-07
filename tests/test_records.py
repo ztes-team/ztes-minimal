@@ -45,7 +45,8 @@ PINNED = {                      # example: (events, digest of the record)
     "physics/path-sums/checkerboard": (50,  "ea260db8d38fef00"),   # added in 0.1.3
     "physics/path-sums/two-slits":    (89,  "3f029aeb116dc81a"),   # added in 0.1.3
     "prime-witnesses": (26,  "912bd79788754d47"),
-    "quantum-sat":     (15,  "bbc8632614434491"),   # added after 0.1.3: a quantum service (the seeded simulator) samples a 3-CNF
+    "quantum-sat":     (15,  "e3fb001adc730912"),   # added after 0.1.3: a quantum service (the seeded simulator) samples a 3-CNF
+    "quantum-sat-scale": (18, "6804e3c2173742e4"),   # added after 0.1.3: four instances of 10 to 16 variables, two batches of the seeded simulator
     "sqrt2":           (16,  "2ac1e04d3a666ca2"),
     "tsp":             (468, "2f197520f400df1c"),
     "tsp-bnb":         (71,  "0ac6d3fa72f98c17"),

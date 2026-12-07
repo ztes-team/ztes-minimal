@@ -53,6 +53,13 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
   satisfying against 1 of 1,000 for the control, 3.74 against 5.12 unsatisfied clauses on average;
   the record is archived in `examples/quantum-sat/results` and replays without the processor. Both
   jobs used 0.07 of the 10 RU of the free window.
+* **Batches of circuits and `quantum-sat-scale`.** The adapters `quantum` (version 3) and `ibm`
+  (version 2) accept a batch: one call, on a device one job, carries several circuits with the same
+  shots, and the options of an `ibm` job may switch on dynamical decoupling and Pauli twirling.
+  `examples/quantum-sat-scale` asks how the signal of a processor changes with size: four 3-CNFs of
+  10, 12, 14 and 16 variables, QAOA and a uniform control in one job and QAOA with error suppression
+  in a second; pinned on the seeded simulator (18 events). The digest of `quantum-sat` changes with
+  the version of the adapter `quantum`; its events and values do not.
 * **llm-organize and llm-assist: designs.** `examples/llm-organize/DESIGN.md` gives the design and
   arms and summarises what the study run with it found; the study itself (a series of twenty
   instances, the probes, the analysis that regenerates its tables from the records) is in OEE

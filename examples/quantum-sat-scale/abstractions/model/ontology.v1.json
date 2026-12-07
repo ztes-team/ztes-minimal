@@ -1,0 +1,6 @@
+{
+  "note": "[ω] a model of the next instance that has none: its most frequent satisfying sample in the first complete answer that holds one; ⊥ when no instance without a model has a satisfying sample",
+  "requires": {"check": 1},
+  "inputs": {"context": ["answers", "checks", "models"]},
+  "returns": "Model"
+}

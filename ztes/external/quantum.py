@@ -12,6 +12,11 @@ Input:  {"qubits": n (1-16), "gates": [{"gate": g, "qubits": [...], "angle": "p/
          "rx" exp(-i angle·π/2 X), "rz" exp(-i angle·π/2 Z), and "rzn" exp(-i angle·π/2 Z⊗…⊗Z) on
          all its qubits (on a device: a ladder of CX, one RZ, the ladder reversed).
 Output: {"counts": [{"bits": "q_{n-1} … q_0", "count": integer}, …]}, sorted by bits.
+
+A batch, {"batch": [{"qubits", "gates"}, …], "shots", "seed", "options"}, runs every circuit with
+the same shots (circuit i with seed + i) and answers {"results": [{"counts": …}, …]} in order; on a
+device one job carries the whole batch, which costs far less than one job per circuit. The options
+(error suppression on a device) are ignored by the simulator.
 """
 import bisect
 import math
@@ -67,7 +72,7 @@ def simulate(n, gates):
 
 
 class Adapter:
-    VERSION = "2"
+    VERSION = "3"
     EMPTY = {"counts": []}
 
     def describe(self):
@@ -81,6 +86,18 @@ class Adapter:
                 "note": "state-vector simulator; deterministic when a seed is given"}
 
     def invoke(self, x):
+        if "batch" in x:
+            seed = x.get("seed", -1)
+            out = []
+            for i, c in enumerate(x["batch"]):
+                one = {"qubits": c.get("qubits", 1), "gates": c.get("gates", []), "shots": x.get("shots", 1),
+                       "seed": seed + i if seed is not None and seed >= 0 else -1}
+                r, behaviour, prov, error = self.invoke(one)
+                if error:
+                    return {"results": []}, behaviour, prov, f"circuit {i}: {error}"
+                out.append(r)
+            behaviour = "deterministic" if seed is not None and seed >= 0 else "stochastic"
+            return {"results": out}, behaviour, dict(prov, circuits=len(out)), ""
         n, seed = x.get("qubits", 1), x.get("seed", -1)
         behaviour = "deterministic" if seed is not None and seed >= 0 else "stochastic"
         prov = {"backend": "state-vector simulator (software stand-in for a quantum processor)", "seed": seed}
