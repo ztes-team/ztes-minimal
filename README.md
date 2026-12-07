@@ -219,9 +219,12 @@ A large part of the calculus is published in a peer-reviewed journal, after the 
   Electronics and Energetics* 39(4), 2026 ([the article on the journal's site](https://casopisi.junis.ni.ac.rs/index.php/FUElectEnerg/article/view/14966)).
   Its evolutive consensus, a composite criterion τ = τ₁ ∧ … ∧ τₘ that grows under governance, is
   executed by k-SAT in OEE Heuristic Agents, where every clause is an abstraction
-  ([`ksat`](https://github.com/ztes-team/oee-heuristic-agents/blob/main/examples/ksat/DESIGN.md));
-  the number-theoretic transform and the use of spectra in the analysis that it describes are
-  executed here by [`goldbach-governed-convolution`](examples/computability/goldbach-governed-convolution/README.md).
+  ([`ksat`](https://github.com/ztes-team/oee-heuristic-agents/blob/main/examples/ksat/DESIGN.md)).
+  Its Section 7.5 and Appendix C treat the execution context as a K-dimensional binary tensor
+  Φ_K(C), whose spectrum, computed by a sparse K-dimensional FFT, points to candidate patterns
+  that replay then confirms. [`goldbach-governed-convolution`](examples/computability/goldbach-governed-convolution/README.md)
+  executes a one-dimensional integer variant of such a transform, the number-theoretic transform
+  (NTT), with every spectrum an admitted event that governed changes can reuse or invalidate.
 
 ## Tests
 

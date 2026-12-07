@@ -1,6 +1,6 @@
 # Trace governed changes in Goldbach representations
 
-Why does the same query for 20 have four witnesses at one prefix and three at another? In this finite Goldbach example, two independently governed sources supply the eligible prime addends. A number-theoretic transform (NTT) computes the counts for every sum; the transform and the use of spectra in the analysis are described in the FUEE paper ([README, reference 5](../../../README.md#references)). One admitted change restricts the second addend to at most 13. Each query answer records all its ordered witnesses and can be checked against the rules that governed it.
+Why does the same query for 20 have four witnesses at one prefix and three at another? In this finite Goldbach example, two independently governed sources supply the eligible prime addends. A number-theoretic transform (NTT) computes the counts for every sum; the FUEE paper ([README, reference 5](../../../README.md#references)) treats the spectrum of an execution context in its Section 7.5 and Appendix C, as a sparse K-dimensional FFT of the execution tensor Φ_K(C), and this example executes a one-dimensional integer variant of that transform. One admitted change restricts the second addend to at most 13. Each query answer records all its ordered witnesses and can be checked against the rules that governed it.
 
 ## Follow the answer for 20
 
