@@ -175,6 +175,23 @@ def _solve_tsp(M, time_limit):
 
 @app.function(gpu="T4", image=tsp_image, timeout=3600, memory=8192, scaledown_window=2)
 def solve_coords(name, xy, kind, limits, perm=0):
+    """solve_tsplib on a T4."""
+    return solve_tsplib(name, xy, kind, limits, perm)
+
+
+@app.function(gpu="L4", image=tsp_image, timeout=3600, memory=8192, scaledown_window=2)
+def solve_coords_l4(name, xy, kind, limits, perm=0):
+    """solve_tsplib on an L4 (more shared memory per multiprocessor than a T4)."""
+    return solve_tsplib(name, xy, kind, limits, perm)
+
+
+@app.function(gpu="A100", image=tsp_image, timeout=3600, memory=8192, scaledown_window=2)
+def solve_coords_a100(name, xy, kind, limits, perm=0):
+    """solve_tsplib on an A100 (the most shared memory of the three)."""
+    return solve_tsplib(name, xy, kind, limits, perm)
+
+
+def solve_tsplib(name, xy, kind, limits, perm=0):
     """One TSPLIB instance, its cities numbered anew by perm (0: as given), solved once per time limit.
     Returns per limit the tour (original cities), cuOpt's status and objective, the seconds, the GPU's
     memory in use after the solve, and the seconds to load cuOpt and to build the matrix."""

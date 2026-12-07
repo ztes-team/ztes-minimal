@@ -1,0 +1,12 @@
+instance       n   optimum        40: one  best of 4        10: one  best of 4
+kroA200      200     29368       5s 0.00%      0.00% (5s)      20s 0.00%      0.00% (20s) 
+pr439        439    107217      11s 0.45%      0.19% (12s)      44s 0.10%      0.00% (45s) 
+rat783       783      8806      20s 1.39%      1.39% (21s)      78s 0.81%      0.16% (79s) 
+pr1002      1002    259045      25s 1.76%      1.30% (26s)     100s 0.72%      0.36% (101s) 
+u1817       1817     57201      45s 4.31%      3.12% (48s)     182s 1.42%      0.98% (185s) 
+pcb3038     3038    137694   76s 3707.82%   3644.74% (82s)  304s 3622.38%   3568.43% (309s) 
+fnl4461     4461    182566  112s 4441.10%   4384.46% (122s)  446s 4412.75%   4353.10% (454s) 
+rl5915      5915    565530  148s 7375.74%   7299.67% (160s)  592s 7352.78%   7270.90% (603s) 
+
+gap to TSPLIB's optimum; one = numbering 0 alone, best = best of the 4 numberings; in brackets the longest call at that limit; refused tours: 0
+cuOpt's objective differs from the judged length in 0 of 64 tours

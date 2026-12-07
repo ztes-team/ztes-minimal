@@ -130,3 +130,17 @@ on every file of the ladder:
 **The call.** `modal_app.solve_coords(name, xy, kind, limits, perm)`: the cities renumbered by perm
 (city 0 kept), the matrix built, one solve per time limit; the GPU's memory in use is reported after
 each. One call per instance and numbering, the largest first, ten at once.
+
+**First run (T4, four numberings, n/40 s and n/10 s).** Up to 1817 cities cuOpt is close to the optimum:
+kroA200 at it in 5 s, pr439 at it as the best of four in 44 s, pr1002 0.36 % and u1817 0.98 % above
+it as the best of four at n/10 s (one numbering: 0.72 % and 1.42 %). From pcb3038 on, every tour is
+practically random (37 to 74 times the optimum), whatever the limit: cuOpt reports status 0 and an
+objective equal to the judged length, so the metric is the same on both sides (64 of 64 tours), and
+the tour is simply not improved. All 64 tours were permutations. Archived in
+`results/tsplib-1.json` and `.txt`, the tours in `results/tsplib-1.raw.jsonl.gz` (all 64 judged again: same lengths).
+
+**The question it leaves.** The improvement phase of cuOpt keeps route data in shared memory while
+it searches for moves (NVIDIA's description of the algorithm); a TSP is one route of n cities. If the
+route of 3000 cities does not fit the shared memory of a T4, the search would not run and only the
+initial solution would come back. `tsplib_diag.py` looks for the threshold on a T4 (prefixes of
+pcb3038, against the nearest-neighbour tour) and asks the same instances on an L4 and an A100.

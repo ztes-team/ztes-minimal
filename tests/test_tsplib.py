@@ -90,3 +90,9 @@ def test_parse_tour_and_sha_ignore_line_ends():
 def test_ladder_is_sorted_and_checked():
     sizes = [v[0] for v in tsplib.LADDER.values()]
     assert sizes == sorted(sizes) and all(len(v[2]) == 64 for v in tsplib.LADDER.values())
+
+
+def test_nearest_neighbour_is_a_tour_and_greedy():
+    xy = [(0, 0), (10, 0), (1, 0), (2, 0), (9, 0)]
+    t = tsplib.nearest_neighbour(xy, "EUC_2D")
+    assert t == [0, 2, 3, 4, 1] and tsplib.judge(t, xy, "EUC_2D")[0]

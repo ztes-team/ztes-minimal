@@ -144,3 +144,16 @@ def tour_from_route(locations, order):
     if len(walk) > 1 and walk[-1] == walk[0]:
         walk = walk[:-1]
     return [order[j] for j in walk]
+
+
+def nearest_neighbour(xy, kind, start=0):
+    """The nearest-neighbour tour from start: a cheap reference (usually some 20-25 % above the optimum)."""
+    n = len(xy)
+    left = set(range(n)) - {start}
+    tour = [start]
+    while left:
+        here = xy[tour[-1]]
+        nxt = min(left, key=lambda c: (dist(here, xy[c], kind), c))
+        left.remove(nxt)
+        tour.append(nxt)
+    return tour
