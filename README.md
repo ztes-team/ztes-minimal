@@ -32,6 +32,7 @@ purpose: it shows the ideas of the paper, not every case.
 | Call an outside service, such as a language model, and replay without it | [External services](docs/external-services.md) · [`llm-tour`](examples/llm-tour/DESIGN.md), [`llm-organize`](examples/llm-organize/DESIGN.md) · [quantum processors (design)](docs/quantum-services.md) |
 | Write a system | [Specification guide](docs/writing-a-system.md) |
 | Look up a term or a change between versions | [Glossary](docs/glossary.md) · [Changelog](CHANGELOG.md) |
+| Study heuristic agents built on this substrate: cooperative VNS, clause learning, agents that start from zero, a language model as proposer | [**OEE Heuristic Agents**](https://github.com/ztes-team/oee-heuristic-agents), the executable supplement of the companion paper: metaheuristics as systems of abstractions over one record, with preregistered experiments |
 
 **The two papers.** This repository is the executable supplement of two papers. The base paper [2]
 defines the calculus. Its Section 8 and Table 8 describe the worked examples. Every section,
