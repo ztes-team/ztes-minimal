@@ -1,0 +1,5 @@
+usa13509: optimum 19982859; whole-tour runs for comparison are in tsplib-1
+k=8 limit   45 s perm 0    : 20896566  gap 4.57%  (paths 20800199 + seam edges 96367)
+k=8 limit   45 s best of 2 : 20877379  gap 4.48%  (paths 20781012 + seam edges 96367)
+k=8 limit  170 s perm 0    : 20562519  gap 2.90%  (paths 20466152 + seam edges 96367)
+k=8 limit  170 s best of 2 : 20544648  gap 2.81%  (paths 20448281 + seam edges 96367)

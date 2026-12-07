@@ -176,3 +176,11 @@ one stretch, between fixed seams), not of the seam edges, which add only 621. Th
 parts grow relative to their border; for usa13509 in 8 parts of about 1690 cities it should be
 smaller than here, and the paths themselves are expected near 1-1.5 % (u1817 as a whole: 1.42 % at
 182 s).
+
+**usa13509 from 8 parts (`results/split-usa-1.*`, tours rebuilt and judged again).** All 32 open
+paths admitted. The joined tour is 4.57 % above the optimum at 45 s per part (one numbering), 2.90 %
+at 170 s, 2.81 % as the best of two at 170 s (20544648 against 19982859); the seam edges add 96367,
+0.48 % of the optimum. The paths still improved by about 1.6 % between 45 and 170 s, so neither the
+parts nor the price of the decomposition is settled yet. Sixteen calls of about 3.6 minutes each on
+T4s, ten at a time: a tour of 13509 cities from a solver whose single route stops near 2200 on that
+GPU.
