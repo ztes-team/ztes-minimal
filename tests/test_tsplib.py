@@ -124,3 +124,15 @@ def test_open_path_route_maps_back():
     order = tsplib.shuffled(6, 4)
     assert sorted(order) == list(range(6)) and tsplib.shuffled(6, 0) == list(range(6))
     assert tsplib.path_from_route([2, 2, 0, 5, 1, 4, 3], order) == [order[j] for j in [2, 0, 5, 1, 4, 3]]
+
+
+def test_windows_cover_the_tour_and_keep_their_ends():
+    import decompose
+    tour = list(range(103))
+    random.Random(5).shuffle(tour)
+    for off in (0, 13, 103 + 7):
+        rotated, spans = decompose.windows(tour, 8, off)
+        assert sorted(rotated) == sorted(tour) and spans[0][0] == 0 and spans[-1][1] == len(tour)
+        assert all(b > a for a, b in spans) and all(spans[i][1] == spans[i + 1][0] for i in range(7))
+        n, o = len(tour), off % len(tour)
+        assert rotated[n - o:] + rotated[:n - o] == tour            # the rotation undone, as tsplib_windows does

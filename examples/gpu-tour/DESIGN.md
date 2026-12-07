@@ -184,3 +184,10 @@ at 170 s, 2.81 % as the best of two at 170 s (20544648 against 19982859); the se
 parts nor the price of the decomposition is settled yet. Sixteen calls of about 3.6 minutes each on
 T4s, ten at a time: a tour of 13509 cities from a solver whose single route stops near 2200 on that
 GPU.
+
+**Rounds of windows (`tsplib_windows.py`).** From the tour of parts (`results/usa13509-round0.json`,
+the best of two at 170 s), the tour is cut into 8 stretches of consecutive cities; each goes to its
+own T4 as an open path between its own first and last city and is kept only if the path is shorter
+(same ends, same cities once), so the tour can only improve and changes by exactly the gains, which
+the judge checks after every round. Round 1 shifts the stretches by half a part, so each window
+straddles one seam of the parts; round 2 takes the parts' own stretches again.

@@ -72,3 +72,14 @@ def path_length(xy, path, kind):
 def join(paths):
     """The closed tour: the paths one after another (each from its entry to its exit)."""
     return [c for p in paths for c in p]
+
+
+def windows(tour, k, offset):
+    """The tour rotated by offset and cut into k consecutive stretches: (rotated, [(a, b)]) with the
+    stretch rotated[a:b]. A stretch keeps its first and last city; whatever path between them is put
+    back, the tour stays a tour and changes in length exactly by the change of the stretch."""
+    n = len(tour)
+    offset %= n
+    rotated = tour[offset:] + tour[:offset]
+    bounds = [round(i * n / k) for i in range(k + 1)]
+    return rotated, list(zip(bounds[:-1], bounds[1:]))
