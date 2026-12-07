@@ -144,3 +144,15 @@ it searches for moves (NVIDIA's description of the algorithm); a TSP is one rout
 route of 3000 cities does not fit the shared memory of a T4, the search would not run and only the
 initial solution would come back. `tsplib_diag.py` looks for the threshold on a T4 (prefixes of
 pcb3038, against the nearest-neighbour tour) and asks the same instances on an L4 and an A100.
+
+**Diagnosis (`results/tsplib-diag-1.*`, all 9 tours judged again).** On a T4 the first 2000 and 2200
+cities of pcb3038 are solved well in 60 s (17 % below the nearest-neighbour tour); from 2400 cities
+the tour is random (27 times the nearest-neighbour tour). The threshold moves with the GPU: pcb3038
+(3038 cities) comes out 5.88 % above the optimum on an L4 and 4.03 % on an A100 in 76 s, while rl5915
+stays random on both. The threshold grows with the shared memory a block may use (64 KB on a T4,
+99 KB on an L4, 163 KB on an A100): about 28 bytes per city of the route would put it near 2300,
+3500 and 5800 cities, consistent with all thirteen observations. This is a consistent explanation,
+not a confirmed one: cuOpt's sources were not read.
+
+**Consequence for the call.** One cuOpt route holds at most about 2200 cities on a T4 (about 3500 on
+an L4, 5800 on an A100); a larger tour has to be assembled from parts below that size.

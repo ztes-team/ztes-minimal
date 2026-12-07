@@ -1,0 +1,10 @@
+GPU    instance           n limit    length  reference  difference
+T4     pcb3038[:2000]  2000    60     96497     115915     -16.75%  (nearest neighbour)
+T4     pcb3038[:2200]  2200    60    107147     129036     -16.96%  (nearest neighbour)
+T4     pcb3038[:2400]  2400    60   3916933     141712   +2664.01%  (nearest neighbour)
+T4     pcb3038[:2600]  2600    60   4285479     155139   +2662.35%  (nearest neighbour)
+T4     pcb3038[:2800]  2800    60   4710266     161930   +2808.83%  (nearest neighbour)
+L4     pcb3038         3038    76    145785     137694      +5.88%  (optimum)
+L4     rl5915          5915   148  42223050     565530   +7366.10%  (optimum)
+A100   pcb3038         3038    76    143246     137694      +4.03%  (optimum)
+A100   rl5915          5915   148  27404114     565530   +4745.74%  (optimum)
