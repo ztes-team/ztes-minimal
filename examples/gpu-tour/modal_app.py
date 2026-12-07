@@ -1,0 +1,107 @@
+"""NVIDIA cuOpt on a Modal GPU: the service that examples/gpu-tour calls (step 0: a probe).
+
+The app is run from probe.py (`app.run()`, nothing stays deployed). The image installs cuOpt from
+NVIDIA's package index; the function solves a tour with time windows from city 0 by cuOpt's routing
+solver: one vehicle, every other city an order with its window, and, when cuOpt accepts them, each
+precedence pair [p, q] as a pickup at p and a delivery at q. Whatever cuOpt returns is only a
+proposal: the caller judges it again against the windows and the pairs.
+"""
+import time
+
+import modal
+
+app = modal.App("ztes-gpu")
+image = (modal.Image.debian_slim(python_version="3.12")
+         .pip_install("cuopt-cu12==26.10.*", "nvidia-cuda-runtime-cu12==12.9.*",
+                      extra_index_url="https://pypi.nvidia.com"))
+
+
+def _solve(D, A, B, PAIRS, time_limit, pairs, windows=True):
+    """One tour by cuOpt. With pairs, every order is a pickup and delivery pair, as cuOpt requires:
+    a precedence pair [p, q] is a pickup at p and a delivery at q, and every other city c is a
+    pickup and a delivery both at c (cost 0 between them). Without pairs, every city is one order
+    and the precedence is left to the caller's check."""
+    import cudf
+    import numpy as np
+    from cuopt import routing
+    n = len(D)
+    if pairs and PAIRS:
+        firsts = [p for p, _ in PAIRS] + [q for _, q in PAIRS]
+        if len(set(firsts)) != len(firsts) or 0 in firsts:
+            raise ValueError("a city in more than one pair, or the depot in a pair")
+        free = [c for c in range(1, n) if c not in firsts]
+        pick = [p for p, _ in PAIRS] + free
+        drop = [q for _, q in PAIRS] + free
+        locs = pick + drop
+    else:
+        locs = list(range(1, n))
+    dm = routing.DataModel(n, 1, len(locs))
+    M = cudf.DataFrame(np.array(D, dtype=np.float32))
+    dm.add_cost_matrix(M)
+    try:
+        dm.add_transit_time_matrix(M)
+    except Exception:                       # older releases take the cost matrix as time
+        pass
+    dm.set_order_locations(cudf.Series(locs, dtype="int32"))
+    if pairs and PAIRS:
+        m = len(pick)
+        dm.set_pickup_delivery_pairs(cudf.Series(list(range(m)), dtype="int32"),
+                                     cudf.Series(list(range(m, 2 * m)), dtype="int32"))
+        dm.add_capacity_dimension("load", cudf.Series([1] * m + [-1] * m, dtype="int32"),
+                                  cudf.Series([2 * n], dtype="int32"))
+    if windows:
+        dm.set_order_time_windows(cudf.Series([A[c] for c in locs], dtype="int32"),
+                                  cudf.Series([B[c] for c in locs], dtype="int32"))
+        dm.set_vehicle_time_windows(cudf.Series([0], dtype="int32"), cudf.Series([B[0]], dtype="int32"))
+    settings = routing.SolverSettings()
+    settings.set_time_limit(time_limit)
+    sol = routing.Solve(dm, settings)
+    status = int(sol.get_status())
+    message = ""
+    for getter in ("get_error_message", "get_message"):
+        try:
+            message = str(getattr(sol, getter)())[:300]
+            break
+        except Exception:
+            pass
+    walk = []
+    if status == 0:
+        route = sol.get_route().to_pandas()
+        for x in route["location"].tolist():
+            if not walk or walk[-1] != int(x):           # a city visited twice in a row is one visit
+                walk.append(int(x))
+        if len(walk) > 1 and walk[-1] == 0:
+            walk = walk[:-1]
+    return {"walk": walk, "status": status, "message": message,
+            "objective": float(sol.get_total_objective()) if status == 0 else None}
+
+
+@app.function(gpu="T4", image=image, timeout=1200, scaledown_window=2)
+def solve_many(instances, time_limit=10):
+    """Each instance {"D", "A", "B", "PAIRS"}: with the pairs as pickup and delivery, and if cuOpt
+    refuses that, without them. Returns per instance the walk, cuOpt's status and objective, which
+    mode was used, the seconds, and any error."""
+    import subprocess
+    gpu = subprocess.run(["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"],
+                         capture_output=True, text=True).stdout.strip()
+    out = []
+    for inst in instances:
+        t0 = time.time()
+        r, err, tried = None, "", []
+        for pairs, windows in ((True, True), (False, True), (False, False)):
+            try:
+                r = _solve(inst["D"], inst["A"], inst["B"], inst.get("PAIRS", []), time_limit, pairs, windows)
+            except Exception as e:                      # noqa: BLE001 — reported, then the next mode
+                r = None
+                err = f"{type(e).__name__}: {e}"[:300]
+            tried.append({"pairs": pairs, "windows": windows,
+                          "status": r["status"] if r else None, "message": r["message"] if r else err})
+            if r and r["walk"]:
+                r["pairs"], r["windows"] = pairs and bool(inst.get("PAIRS")), windows
+                break
+        if r and not r["walk"]:
+            r = None
+        r = r or {"walk": [], "status": -1, "objective": None, "pairs": False, "windows": False}
+        r.update(seconds=round(time.time() - t0, 2), error=err if not r["walk"] else "", gpu=gpu, tried=tried)
+        out.append(r)
+    return out
