@@ -75,6 +75,7 @@ def main(here=None, show=None, default_seconds=6.0):
     p.add_argument("--keys", help="keys file (needed for ibm)")
     p.add_argument("--out", required=True, help="directory for the system copy and the record (must not exist)")
     p.add_argument("--calls", type=int, choices=[1, 2], default=2, help="how many calls (jobs) of the plan")
+    p.add_argument("--backend", help="an IBM back end by name (default: the least busy one)")
     p.add_argument("--max-seconds", type=float, default=default_seconds, help="quantum seconds this run may use")
     a = p.parse_args()
 
@@ -93,6 +94,8 @@ def main(here=None, show=None, default_seconds=6.0):
         if missing:
             sys.exit(f"{', '.join(missing)} not in {a.keys}")
         os.environ.update({n: v for n, v in k.items() if n.startswith("IBM_QUANTUM_")})
+        if a.backend:
+            os.environ["IBM_QUANTUM_BACKEND"] = a.backend
 
     system = out / "system"
     shutil.copytree(here, system, ignore=shutil.ignore_patterns("__pycache__", "live.py", "results", "*.md"))
