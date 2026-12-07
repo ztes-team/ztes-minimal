@@ -1,0 +1,6 @@
+{
+  "note": "[ω] the verdict on the samples of one stall: the sampled core assignment of each circuit that leaves fewest clauses of the whole formula unsatisfied",
+  "inputs": {"context": ["k", "ans", "stalls", "walks", "resolves"]},
+  "returns": "Check",
+  "body": {"result": "stall_check(ans, stalls, walks, resolves, CLAUSES)"}
+}

@@ -1,0 +1,8 @@
+{
+  "note": "[τ] the verdict is the one the recorded samples give: every sampled core assignment is put into the stalled assignment and every clause counted again",
+  "inputs": {"context": ["k", "answers", "stalls", "walks", "resolves"], "candidate": {"name": "w", "type": "Check"}},
+  "body": {
+    "found": "[x for x in answers if x['call'] == k + 1]",
+    "result": "len(found) == 1 and w['stall'] == k and w == stall_check(found[0], stalls, walks, resolves, CLAUSES)"
+  }
+}

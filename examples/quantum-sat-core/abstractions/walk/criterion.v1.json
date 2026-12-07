@@ -1,0 +1,5 @@
+{
+  "note": "[τ] the segment is the one the record determines: the flips are recomputed from the start, the generator state and the clauses, learned ones included",
+  "inputs": {"context": ["walks", "stalls", "resolves"], "candidate": {"name": "w", "type": "Walk"}},
+  "body": {"result": "walk_due(walks, stalls, resolves, STALL, STALLS, SEGS) and w == next_segment(walks, resolves, CLAUSES, N, K, NOISE, SEED)"}
+}

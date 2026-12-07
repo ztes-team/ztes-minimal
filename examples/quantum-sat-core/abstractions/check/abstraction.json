@@ -1,0 +1,15 @@
+{
+  "bindings": {
+    "ans": {
+      "from": "sample",
+      "select": "one",
+      "type": "Answer",
+      "where": "x['call'] == k + 1",
+      "note": "the answer for stall k; without a default the check waits for it"
+    },
+    "k": {
+      "from": "$self",
+      "select": "count"
+    }
+  }
+}

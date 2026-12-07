@@ -67,7 +67,7 @@ def table(C, N):
     print("model:", models[0]["assignment"] if models else "none sampled")
 
 
-def main(here=None, show=None, default_seconds=6.0):
+def main(here=None, show=None, default_seconds=6.0, configure=None, tweak=None):
     here = here or HERE
     show = show or (lambda C, S: table(C, S["constants"]["N"]))
     p = argparse.ArgumentParser()
@@ -77,6 +77,8 @@ def main(here=None, show=None, default_seconds=6.0):
     p.add_argument("--calls", type=int, choices=[1, 2], default=2, help="how many calls (jobs) of the plan")
     p.add_argument("--backend", help="an IBM back end by name (default: the least busy one)")
     p.add_argument("--max-seconds", type=float, default=default_seconds, help="quantum seconds this run may use")
+    if configure:
+        configure(p)
     a = p.parse_args()
 
     from ztes.substrate.replay import verify
@@ -106,7 +108,10 @@ def main(here=None, show=None, default_seconds=6.0):
     onto.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
     sj = system / "system.json"
     S = json.loads(sj.read_text(encoding="utf8"))
-    S["constants"]["CALLS"] = a.calls
+    if "CALLS" in S["constants"]:
+        S["constants"]["CALLS"] = a.calls
+    if tweak:
+        tweak(S, a)
     S.pop("expect", None)
     sj.write_text(json.dumps(S, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
 
@@ -127,7 +132,7 @@ def main(here=None, show=None, default_seconds=6.0):
         return r
     ibm.Adapter.invoke = budgeted
 
-    print(f"1. run with {a.service}, {a.calls} call(s); record in {out / 'record'}")
+    print(f"1. run with {a.service}, at most {S['constants'].get('CALLS', S['constants'].get('STALLS'))} call(s); record in {out / 'record'}")
     System(system).run(DiskStore(out / "record"), log=lambda *x: None)
     C = list(read(DiskStore(out / "record")))
     show(C, S)

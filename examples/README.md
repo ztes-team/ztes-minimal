@@ -46,6 +46,7 @@ Each example adds one thing to the one before it; the first line of every `DESIG
 | — | [`llm-assist`](llm-assist/DESIGN.md) | §5.2, S1.4, R2 | — | 5 | 29 | outside the ten of Table 8: a pilot in which ZTES asks a language model only where its own local search is stuck, in four forms of request |
 | — | [`llm-organize`](llm-organize/DESIGN.md) | §5.2, S1.4, R2 | — | 8 | 48 | outside the ten of Table 8: a language model as two abstractions (a look at the instance, a diagnosis at each stall) while ZTES builds, repairs, remembers and judges; a control with random sets through the same machinery measures what the model adds (the study, 192 runs: OEE Heuristic Agents, `examples/llm-repair`) |
 | — | [`quantum-sat`](quantum-sat/DESIGN.md) | §5.2, S1.4, R2 | — | 3 | 15 | outside the ten of Table 8: a quantum service (the seeded simulator; an IBM processor with `live.py`) samples a ten-variable 3-CNF with a QAOA circuit and with a uniform control; every sample is judged clause by clause, a model is admitted only by the vote of every clause, and the quantum seconds are in the record |
+| — | [`quantum-sat-core`](quantum-sat-core/DESIGN.md) | §5.2, S1.4, R2 | — | 5 | 37 | outside the ten of Table 8: a located call; WalkSAT on 60 variables stalls, the stall locates a core of 12, a quantum service samples it (QAOA and a uniform control), an exact enumeration gives the minimum and a learned clause; every proposal and clause judged against the whole formula |
 | — | [`quantum-sat-scale`](quantum-sat-scale/DESIGN.md) | §5.2, S1.4, R2 | — | 3 | 18 | outside the ten of Table 8: how the signal of a processor changes with size, four 3-CNFs of 10 to 16 variables in two batch jobs (plain, and with error suppression) |
 | — | [`quantum-repair`](quantum-repair/DESIGN.md) | §5.2, R2 | — | — | — | outside the ten of Table 8: a design (step 0, not yet a system) for a located repair of a stuck tour by a quantum processor, judged by the criterion and replayed without the device; see [docs/quantum-services.md](../docs/quantum-services.md) |
 
@@ -65,7 +66,7 @@ The event counts include the KPI step with which every plan ends. The column Tab
 | equal payloads distinguished only by evidence | `payment` |
 | reuse of earlier results | `factorization`, `tsp`, `tsp-bnb` |
 | a datum that is not computed from the record | `aco-draw` (`draw`), `llm-tour` (`ask`), and the KPI `profile` in every example |
-| an external service (a language model, a quantum processor) as evidence: replay without the service, re-execution with it | `llm-tour`, `llm-assist`, `llm-organize`, `quantum-sat`, `quantum-sat-scale` |
+| an external service (a language model, a quantum processor) as evidence: replay without the service, re-execution with it | `llm-tour`, `llm-assist`, `llm-organize`, `quantum-sat`, `quantum-sat-scale`, `quantum-sat-core` |
 | what a model adds, measured against a control through the same machinery | `llm-organize` (arm R6, `random_sets.py`) |
 | forgetting without changing the record | `aco` (the window of `trail`) |
 | indicators computed from the record (KPI) | `tsp`, `tsp-bnb`, `aco` |

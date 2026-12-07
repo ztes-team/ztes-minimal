@@ -1,0 +1,6 @@
+{
+  "note": "[ω] a stall at the last segment, after STALL segments without improvement: the core (the variables of the unsatisfied clauses and their nearest neighbours, at most CORE) and the clauses that touch it, reduced by the variables outside it; ⊥ when no stall is due",
+  "inputs": {"context": ["walks", "stalls", "resolves"]},
+  "returns": "Stall",
+  "body": {"result": "next_stall(walks, stalls, resolves, CLAUSES, CORE) if stall_due(walks, stalls, STALL, STALLS) else None"}
+}

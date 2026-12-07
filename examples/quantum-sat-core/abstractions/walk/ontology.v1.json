@@ -1,0 +1,6 @@
+{
+  "note": "[ω] the next segment of K WalkSAT flips, on the formula and every learned clause, from where the last segment ended or where the last stall resolved; ⊥ when solved, after SEGS segments, while a stall is unresolved, or when a stall is due",
+  "inputs": {"context": ["walks", "stalls", "resolves"]},
+  "returns": "Walk",
+  "body": {"result": "next_segment(walks, resolves, CLAUSES, N, K, NOISE, SEED) if walk_due(walks, stalls, resolves, STALL, STALLS, SEGS) else None"}
+}

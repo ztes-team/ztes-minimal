@@ -1,0 +1,8 @@
+{
+  "note": "[τ] evolutive consensus: the minimum is recomputed over every assignment of the core; a learned clause is admitted only with that refutation (no core assignment satisfies the reduced clauses, so one boundary literal is true in every model); the applied proposal leaves fewer clauses unsatisfied, every clause counted again",
+  "inputs": {"context": ["r", "checks", "stalls", "walks", "resolves"], "candidate": {"name": "w", "type": "Resolve"}},
+  "body": {
+    "found": "[x for x in checks if x['stall'] == r]",
+    "result": "len(found) == 1 and w['stall'] == r and w == resolution(found[0], stalls, walks, resolves, CLAUSES, ARM, LEARN)"
+  }
+}

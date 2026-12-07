@@ -1,0 +1,5 @@
+{
+  "note": "[τ] the samples for the next stall, given by a quantum service without an error; whatever they are, once admitted they are evidence (S1.4)",
+  "inputs": {"context": ["asked", "stalls"], "candidate": {"name": "w", "type": "Answer"}},
+  "body": {"result": "asked < len(stalls) and w['call'] == asked + 1 and w['service'] in ['quantum', 'ibm'] and w['error'] == '' and len(w['output']['results']) == 2"}
+}

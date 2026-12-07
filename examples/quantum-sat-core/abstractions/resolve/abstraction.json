@@ -1,0 +1,15 @@
+{
+  "bindings": {
+    "chk": {
+      "from": "check",
+      "select": "one",
+      "type": "Check",
+      "where": "x['stall'] == r",
+      "note": "the verdict on the samples of stall r; without a default the resolution waits for it"
+    },
+    "r": {
+      "from": "$self",
+      "select": "count"
+    }
+  }
+}

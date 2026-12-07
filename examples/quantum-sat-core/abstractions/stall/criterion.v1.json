@@ -1,0 +1,5 @@
+{
+  "note": "[τ] the stall is due, and its core and reduced clauses are recomputed from the last segment",
+  "inputs": {"context": ["walks", "stalls", "resolves"], "candidate": {"name": "w", "type": "Stall"}},
+  "body": {"result": "stall_due(walks, stalls, STALL, STALLS) and w == next_stall(walks, stalls, resolves, CLAUSES, CORE)"}
+}

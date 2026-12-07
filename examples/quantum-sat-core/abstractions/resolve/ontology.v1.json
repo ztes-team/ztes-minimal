@@ -1,0 +1,6 @@
+{
+  "note": "[ω] the resolution of the next stall: the exact minimum over its core, a learned clause when the core cannot satisfy its clauses, and the proposal of ARM applied if it leaves fewer clauses unsatisfied",
+  "inputs": {"context": ["r", "chk", "stalls", "walks", "resolves"]},
+  "returns": "Resolve",
+  "body": {"result": "resolution(chk, stalls, walks, resolves, CLAUSES, ARM, LEARN)"}
+}

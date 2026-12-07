@@ -99,7 +99,10 @@ Arms: classical exhaustive window (control), simulator (`quantum` adapter, seede
 4. Done: `examples/quantum-sat-scale` on IBM Fez, 10 to 16 variables in two batch jobs: the signal
    stays above the control at every size and falls from 62 % to 24 % of the exact improvement; error
    suppression did not help.
-5. Then: the k-SAT core located by a stall; `examples/quantum-repair` (system, QUBO builder,
+5. Done on the simulator: [`examples/quantum-sat-core`](../examples/quantum-sat-core/DESIGN.md), the
+   k-SAT core located by a stall of WalkSAT, with an exact enumeration that proves the minimum and
+   learns a clause; the processor run is next.
+6. Then: `examples/quantum-repair` (system, QUBO builder,
    decoder, criterion), simulator arm first; a budget constant and a KPI of quantum seconds in the
    system, so that τ itself refuses a call past the budget.
 

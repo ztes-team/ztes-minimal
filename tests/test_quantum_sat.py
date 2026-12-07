@@ -102,3 +102,61 @@ def test_the_record_of_the_scale_run_replays_without_the_processor():
     assert verify(C) == []
     models = [e["payload"]["n"] for e in C if e["coord"].get("kind") == "exec" and e["coord"].get("abstraction") == "model"]
     assert models == [10, 12, 14, 16]
+
+
+CORE_DIR = HERE.parent / "quantum-sat-core"
+
+
+def core_run():
+    from ztes.substrate.store import MemoryStore, read
+    from ztes.system.system import System
+    store = MemoryStore()
+    System(CORE_DIR).run(store, log=lambda *a: None)
+    C = list(read(store))
+    return {a: [e["payload"] for e in C if e["coord"].get("kind") == "exec" and e["coord"].get("abstraction") == a]
+            for a in ("walk", "stall", "check", "resolve")}
+
+
+def test_the_generator_gives_every_instance_of_the_quantum_examples():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("generate", CORE_DIR / "generate.py")
+    g = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(g)
+    assert g.instance(3, 10, 42) == CLAUSES
+    core = json.loads((CORE_DIR / "system.json").read_text(encoding="utf8"))["constants"]
+    assert g.instance(core["SEED"], core["N"], len(core["CLAUSES"])) == core["CLAUSES"]
+
+
+def test_the_core_circuit_encodes_the_reduced_clauses_and_the_learned_clauses_are_implied():
+    lib = library((CORE_DIR / "lib.py").read_text(encoding="utf8"), SAFE)
+    r = core_run()
+    for st, res in zip(r["stall"], r["resolve"]):
+        k, rc = len(st["core"]), st["reduced"]
+        terms = lib["phase_terms"](rc)
+        const = sum(Fraction(1, 2 ** len(c)) for c in rc)
+        counts = []
+        for x in range(2 ** k):
+            z = [1 - 2 * ((x >> q) & 1) for q in range(k)]
+            cost = const
+            for qs, w in terms:
+                p = 1
+                for q in qs:
+                    p *= z[q]
+                cost += w * p
+            u = sum(1 for c in rc if not any(((x >> (abs(l) - 1)) & 1) == (l > 0) for l in c))
+            assert cost == u
+            counts.append(u)
+        assert res["touch_min"] == min(counts) > 0               # the core cannot satisfy its clauses
+        a = [w for w in r["walk"] if w["segment"] == st["segment"]][0]["bits"]
+        assert not any(lib["holds"](l, a) for l in res["learned"])   # the learned clause is new at the stall
+    pysat = pytest.importorskip("pysat.solvers")
+    clauses = json.loads((CORE_DIR / "system.json").read_text(encoding="utf8"))["constants"]["CLAUSES"]
+    for res in r["resolve"]:
+        with pysat.Minisat22(bootstrap_with=clauses + [[-l] for l in res["learned"]]) as s:
+            assert not s.solve()                                  # the formula implies the learned clause
+
+
+def test_qaoa_reaches_the_core_minimum_at_every_stall_of_the_pinned_run():
+    r = core_run()
+    assert [c["qaoa"][1] for c in r["check"]] == [x["exact_unsat"] for x in r["resolve"]]
+    assert r["walk"][-1]["unsat"] == 0

@@ -64,6 +64,15 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
   improvement at 10 variables and 24 % at 16), a model of every instance is admitted, and error
   suppression did not help; archived in `examples/quantum-sat-scale/results`. The two jobs used
   0.10 and 0.07 RU.
+* **`quantum-sat-core`: a located call.** WalkSAT on a 60-variable 3-CNF, every segment recomputed
+  from a generator whose state is in the record; at each stall a core of 12 variables is located
+  and reduced, a quantum service samples it with QAOA and a uniform control in one batch, an exact
+  enumeration of the core gives its minimum and, when the core cannot satisfy its clauses, a learned
+  clause (the disjunction of the boundary literals) that the walk then counts; τ judges every
+  proposal and every learned clause against the whole formula. Pinned on the seeded simulator (37
+  events, solved at segment 10). On 89 stalls of 20 instances the best of 256 ideal QAOA samples
+  reached the core minimum at every stall, the uniform control at 16. `generate.py` reproduces the
+  instances of all three quantum examples.
 * **llm-organize and llm-assist: designs.** `examples/llm-organize/DESIGN.md` gives the design and
   arms and summarises what the study run with it found; the study itself (a series of twenty
   instances, the probes, the analysis that regenerates its tables from the records) is in OEE
