@@ -46,6 +46,30 @@ about 14 minutes on one T4.
 **150 and 200 customers (Dumas, `results/bench-n150-n200.json`, 30 s per instance).** All 25 feasible,
 23 at the best-known value, none below it; the two others 0.12 % and 0.10 % above.
 
+**How much time, and what parallel calls give (`results/portfolio-1.json`).** 25 instances (all of
+200 customers and n150w60 of Dumas, n100w120 and n100w160 of Gendreau), time limits 1, 2, 5 and
+10 s, six numberings of the cities each (the original and five shuffled), 24 calls in parallel, 600
+runs, every tour judged again:
+
+| Limit | One run (original numbering): at the best known | mean gap | Best of six: at the best known | mean gap |
+|---|---|---|---|---|
+| 1 s | 1 of 25 | 3.99 % | 2 of 25 | 1.62 % |
+| 2 s | 6 of 25 | 2.62 % | 8 of 25 | 0.85 % |
+| 5 s | 13 of 25 | 0.29 % | 22 of 25 | 0.017 % |
+| 10 s | 17 of 25 | 0.11 % | 23 of 25 | 0.009 % |
+
+All 600 tours but one (1 s) were feasible. cuOpt runs to the limit it is given; at 1 to 2 s the
+tours of 150 to 200 customers are 1 to 4 % above the best known, at 5 s within a few tenths. Six
+renumbered calls of 5 s in parallel (the same 5 s on the clock, 30 GPU-seconds) beat one call of
+10 s (22 against 17 instances at the best known), and in the earlier single runs of 20 to 30 s 20 of
+these 25 were at the best known. The renumbered runs differ enough to be worth combining, and
+the criterion of ZTES picks the best of them. cuOpt's curve of best results (`dump_best_results`)
+came back empty in this version; the load time of cuOpt in a warm container was under 3 s.
+
+**The call for the example.** A time limit of about n/40 s (5 s for 200 customers, never under
+2 s), four to six renumbered calls in parallel (Modal's Starter plan runs ten GPUs at once), as many
+instances per call as fit, and every tour judged by the criterion before it is admitted.
+
 **Next.** cuOpt as a rung of ZTES: an adapter that calls the function, its tour admitted as an
 occurrence and judged, a tour refused for a double visit handed to the repair of ZTES; and the
 ladder, in which a rung is asked only when the cheaper ones below it have stalled.
