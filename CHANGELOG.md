@@ -63,6 +63,11 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
   `tsplib.py` and `tsplib_bench.py`: the TSPLIB ladder (200 to 13509 cities), coordinates sent and
   the matrix built on the GPU side, TSPLIB's metric checked against tsplib95 and TSPLIB's optimal
   tours before any call (`tests/test_tsplib.py`).
+  Results: up to 1817 cities within 1 % of the optimum on a T4, from about 2,300 cities the tour
+  unimproved (the limit moves with the GPU: L4 and A100 solve pcb3038); `decompose.py`,
+  `tsplib_split.py` and `tsplib_windows.py` split a tour into open paths below the limit and refine it by
+  windows kept only if shorter: usa13509 2.81 %, then 2.40 % and 2.23 % above the optimum, every tour
+  judged again and every round replayed from the record (`examples/gpu-tour/results`).
 * **Batches of circuits and `quantum-sat-scale`.** The adapters `quantum` (version 3) and `ibm`
   (version 2) accept a batch: one call, on a device one job, carries several circuits with the same
   shots, and the options of an `ibm` job may switch on dynamical decoupling and Pauli twirling.
