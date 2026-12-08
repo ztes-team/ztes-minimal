@@ -3,6 +3,9 @@
 *Paper: §5.2 (boundary abstractions), S1.4, R2. Z₀ and the calculus are unchanged: an external
 service is reached from the abstraction service, and Z₀ sees an occurrence like any other.*
 
+The convention is the same for every kind of service; how the kinds differ (cloud-native services, FPGA
+services, language models, GPU solvers, quantum processors) is in [service-classes.md](service-classes.md).
+
 ## 1. Purpose
 
 Some computation is done outside the substrate: by a cloud service, an FPGA, a language model, a

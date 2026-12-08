@@ -154,3 +154,44 @@ def test_the_records_of_gpu_tour_on_a_gpu_replay():
         assert verify(C) == []
         lengths[name] = [e["payload"]["length"] for e in C if e["coord"].get("abstraction") == "best" and e["coord"].get("kind") == "exec"]
     assert lengths == {"n30-s101": [1242], "n200w40.003": [933]}
+
+
+def test_the_hypothetical_service_specifications_are_well_formed():
+    """docs/specs: a cloud-native service and an FPGA service that do not exist yet. Each describes
+    itself as the HTTP convention requires, its boundary passes the validator, its example has the
+    declared fields and a digest, and the example's answer is right by an independent computation."""
+    import json
+    from ztes.model import types, validation
+    from ztes.model.ontological import OCCURRENCE
+    specs = {p.stem: json.loads(p.read_text(encoding="utf8")) for p in sorted((ROOT / "docs" / "specs").glob("*.json"))}
+    assert set(specs) == {"tour-check", "fpga-two-opt"}
+    for name, s in specs.items():
+        d = s["describe"]
+        assert {"service", "version", "behaviour", "input", "output", "provenance", "empty", "note"} <= set(d)
+        assert d["service"] == name and d["behaviour"] == "deterministic" and s["status"].startswith("hypothetical")
+        assert all(types.valid(t) for t in list(d["input"].values()) + list(d["output"].values()))
+        assert set(s["example"]["input"]) == set(d["input"]) and set(s["example"]["output"]) == set(d["output"]) == set(d["empty"])
+        assert len(external.digest(s["example"]["input"])) == 64
+        compiled = {"role": "ontology", "abstraction": s["abstraction"], "version": 1, "partial": True,
+                    "criterion": s["abstraction"] + "/criterion.v1", "boundary": True, "inputs": {"context": {}},
+                    "constants": {"CALLS": 4}, "external": s["ontology"]["external"], "body": {"result": "None"},
+                    "returns": OCCURRENCE}
+        assert validation.problems(compiled) == [] and s["ontology"]["external"]["service"] == name
+
+    x, y = specs["tour-check"]["example"]["input"], specs["tour-check"]["example"]["output"]
+    D, w = x["D"], x["walk"]
+    t, late = 0, []
+    for a, b in zip(w, w[1:] + [0]):
+        t = max(t + D[a][b], x["A"][b])
+        late += [b] if t > x["B"][b] else []
+    pos = {c: k for k, c in enumerate(w)}
+    assert y == {"feasible": not late and all(pos[p] < pos[q] for p, q in x["PAIRS"]),
+                 "length": sum(D[a][b] for a, b in zip(w, w[1:] + [0])), "late": late,
+                 "broken_pairs": [[p, q] for p, q in x["PAIRS"] if pos[p] > pos[q]]}
+
+    x, y = specs["fpga-two-opt"]["example"]["input"], specs["fpga-two-opt"]["example"]["output"]
+    D, w = x["D"], x["walk"]
+    L = lambda v: sum(D[a][b] for a, b in zip(v, v[1:] + [v[0]]))
+    moved = w[:y["i"]] + w[y["i"]:y["j"] + 1][::-1] + w[y["j"] + 1:]
+    best = min(L(w[:i] + w[i:j + 1][::-1] + w[j + 1:]) - L(w) for i in range(1, len(w) - 1) for j in range(i + 1, len(w)))
+    assert L(moved) - L(w) == y["delta"] == best

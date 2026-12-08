@@ -1,0 +1,87 @@
+{
+  "class": "FPGA service over HTTP",
+  "status": "hypothetical: a specification that ZTES accepts, for a device that does not exist yet; the adapter emulator stands in for it in software",
+  "describe": {
+    "service": "fpga-two-opt",
+    "version": 1,
+    "behaviour": "deterministic",
+    "input": {
+      "D": "json",
+      "walk": "json"
+    },
+    "output": {
+      "i": "integer",
+      "j": "integer",
+      "delta": "integer"
+    },
+    "provenance": [
+      "device",
+      "bitstream_sha256",
+      "clock_mhz",
+      "cycles"
+    ],
+    "empty": {
+      "i": -1,
+      "j": -1,
+      "delta": 0
+    },
+    "note": "the best 2-opt move of a tour, every pair evaluated in parallel on the device; preparation is slow (synthesis, placement and routing of the bitstream take hours and are versioned with the service), execution fast (microseconds per call); the bitstream digest is part of the provenance"
+  },
+  "ontology": {
+    "note": "[ω] external boundary: the best 2-opt move that the device finds for the incumbent; the criterion admits it only if the move, applied by the criterion's own code, gives the stated delta",
+    "boundary": true,
+    "external": {
+      "service": "fpga-two-opt",
+      "calls": "CALLS"
+    },
+    "inputs": {
+      "context": [
+        "incumbent"
+      ]
+    },
+    "returns": "Occurrence"
+  },
+  "example": {
+    "input": {
+      "D": [
+        [
+          0,
+          1,
+          9,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          9
+        ],
+        [
+          9,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          9,
+          1,
+          0
+        ]
+      ],
+      "walk": [
+        0,
+        2,
+        1,
+        3
+      ]
+    },
+    "output": {
+      "i": 1,
+      "j": 2,
+      "delta": -16
+    }
+  },
+  "environment": "ZTES_EXTERNAL_FPGA_TWO_OPT=http://fpga-host:8790",
+  "abstraction": "improve_fpga"
+}

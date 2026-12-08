@@ -1,0 +1,98 @@
+{
+  "class": "cloud-native HTTP service",
+  "status": "hypothetical: a specification that ZTES accepts, for a service that does not exist yet",
+  "describe": {
+    "service": "tour-check",
+    "version": 1,
+    "behaviour": "deterministic",
+    "input": {
+      "D": "json",
+      "A": "json",
+      "B": "json",
+      "PAIRS": "json",
+      "walk": "json"
+    },
+    "output": {
+      "feasible": "boolean",
+      "length": "integer",
+      "late": "json",
+      "broken_pairs": "json"
+    },
+    "provenance": [
+      "image",
+      "image_sha256",
+      "region"
+    ],
+    "empty": {
+      "feasible": false,
+      "length": -1,
+      "late": [],
+      "broken_pairs": []
+    },
+    "note": "a stateless container behind HTTP: judges a tour against time windows and precedence; the same input gives the same output, so a re-execution check may ask it again"
+  },
+  "ontology": {
+    "note": "[ω] external boundary: the verdict of the service tour-check on the newest tour of construct, with the instance from the constants; the body writes the input, the criterion admits the verdict only for the next call and an empty error",
+    "boundary": true,
+    "external": {
+      "service": "tour-check",
+      "calls": "CALLS"
+    },
+    "inputs": {
+      "context": [
+        "construct"
+      ]
+    },
+    "returns": "Occurrence"
+  },
+  "example": {
+    "input": {
+      "D": [
+        [
+          0,
+          2,
+          9
+        ],
+        [
+          2,
+          0,
+          3
+        ],
+        [
+          9,
+          3,
+          0
+        ]
+      ],
+      "A": [
+        0,
+        0,
+        0
+      ],
+      "B": [
+        100,
+        100,
+        100
+      ],
+      "PAIRS": [
+        [
+          2,
+          1
+        ]
+      ],
+      "walk": [
+        0,
+        2,
+        1
+      ]
+    },
+    "output": {
+      "feasible": true,
+      "length": 14,
+      "late": [],
+      "broken_pairs": []
+    }
+  },
+  "environment": "ZTES_EXTERNAL_TOUR_CHECK=https://tour-check.example.org",
+  "abstraction": "check_remote"
+}

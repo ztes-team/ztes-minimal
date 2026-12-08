@@ -5,6 +5,12 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 
 ## Unreleased
 
+* **Classes of external services** ([`docs/service-classes.md`](docs/service-classes.md)): cloud-native
+  HTTP services, FPGA services over HTTP, language models, GPU solvers and quantum processors, each
+  with its behaviour, cost profile, what ZTES gives it, strengths, anomalies, status and examples
+  (the LLM study linked in oee-heuristic-agents). The two classes not yet implemented have
+  hypothetical specifications in `docs/specs` (`tour-check`, `fpga-two-opt`) that the validator
+  accepts and a test checks, with example answers computed independently.
 * **External services.** A boundary abstraction (§5.2) can be bound to the answer of a service
   outside the substrate: an HTTP (cloud-native) service, an FPGA, a language model, a quantum
   processor or simulator. Its ontology declares `"external": {"service": …, "calls": …}` and has a
