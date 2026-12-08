@@ -230,6 +230,13 @@ for tests and stand-ins.
 
 Access, budget and steps are in [quantum-services.md](quantum-services.md).
 
+## In the companion paper
+
+The companion paper (*Observable, Governable, Cooperative*, in preparation) names these classes in
+its summary of ZTES (§2) and in the introduction to its laboratories (§5). Its exploratory studies
+cover the three stochastic classes: language models in §6.6, a quantum processor and a GPU solver in
+§6.7. The FPGA class, slow to prepare and fast to call, is further work in §7.2.
+
 ## Adding a class
 
 A new kind of machine needs one adapter class in `ztes/external` (`VERSION`, `describe()`,
