@@ -5,6 +5,11 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 
 ## Unreleased
 
+* The language reference is linked to what a user sees. Every message of `check`, the validator and
+  τ_root ends with the rule it breaks (`[rule L3-1]`, `ztes/model/rules.py`), and the rules of the
+  reference are numbered to match. `.vscode/settings.json` applies the schemas in the editor, with one
+  schema per role (`tools/editor_schemas.py`). `docs/constructs.md`, written by
+  `tools/constructs_index.py`, lists the systems that use each construct.
 * `tests/systems/grammar`: a test system that executes the constructs of the language reference no
   example uses (`select` first and exists, annotated assignment, `for … else`, `:=`); a test checks
   that every construct of the grammar is executed by some system.

@@ -214,3 +214,81 @@ def test_every_construct_of_the_grammar_is_executed_somewhere():
     assert selects == set(epistemic.SELECT)
     assert set(types.BASIC) <= basics
     assert {"AnnAssign", "For-else", "NamedExpr", "AugAssign", "Break", "Continue"} <= nodes
+
+
+def test_every_rule_named_by_the_code_is_in_the_reference():
+    from ztes.model.rules import RULES
+    for _, rule in RULES:
+        anchor = f'<a id="{rule}"></a>' if "-" in rule else f"## Layer {rule[1]}."
+        assert anchor in DOC, rule
+
+
+def _specs():
+    from ztes.system.system import System
+    s = System(ROOT / "examples" / "sqrt2").specs
+    return dict(s["lower/criterion.v1"]), dict(s["lower/ontology.v1"])
+
+
+def _broken():
+    """Malformed specifications, each with the rule its first message must name."""
+    c, o = _specs()
+    b = c["inputs"]["context"]["lower"]
+    cases = [
+        ({**c, "body": {"result": "(lambda t: t)(1)"}}, "L4"),
+        ({**c, "body": {"result": "w.__class__"}}, "L4-2"),
+        ({**c, "body": {"result": "w +"}}, "L4"),
+        ({**c, "body": {"result": "nothing"}}, "L3-10"),
+        ({**c, "body": {"x": "1"}}, "L3-10"),
+        ({**c, "inputs": {**c["inputs"], "context": {"lower": {k: v for k, v in b.items() if k != "default"}}}}, "L3-1"),
+        ({**c, "inputs": {"context": c["inputs"]["context"]}}, "L3-1"),
+        ({**c, "inputs": {**c["inputs"], "context": {"m": {"from": "lower", "select": "map"}}}}, "L3-5"),
+        ({**c, "inputs": {**c["inputs"], "context": {"m": {"from": "lower", "select": "last", "window": 2,
+                                                            "default": "1"}}}}, "L3-5"),
+        ({**c, "inputs": {**c["inputs"], "context": {"m": {"from": "lower", "select": "all",
+                                                            "where": "x > y"}}}}, "L3-4"),
+        ({**c, "inputs": {**c["inputs"], "context": {"m": {"from": [], "select": "all"}}}}, "L3"),
+        ({**c, "requires": {"lower": 1}}, "L3-6"),
+        ({**c, "version": 0}, "L3-9"),
+        ({**o, "partial": False}, "L3-2"),
+        ({**o, "external": {"service": "s"}}, "L3-7"),
+        ({**o, "boundary": True}, "L3-7"),
+        ({k: v for k, v in o.items() if k != "criterion"}, "L3-9"),
+        ({**o, "returns": {"tuple": "integer"}}, "L3"),
+        ({**o, "body": "def f(lower, upper):\n    while lower:\n        pass\n    return None"}, "L4"),
+        ({**o, "body": "def f(lower, upper):\n    return f(lower, upper)"}, "L4-3"),
+        ({**o, "body": "def f(lower, upper):\n    return print(lower)"}, "L4-1"),
+    ]
+    return cases
+
+
+@pytest.mark.parametrize("spec, rule", _broken())
+def test_a_message_names_the_rule_it_breaks(spec, rule):
+    from ztes.model.validation import problems
+    found = problems(spec)
+    assert found, spec
+    assert all("[rule " in m for m in found), found
+    assert any(m.endswith(f"[rule {rule}]") for m in found), found
+
+
+def test_the_index_of_constructs_is_up_to_date():
+    """docs/constructs.md is what tools/constructs_index.py writes from the systems as they are."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("constructs_index", ROOT / "tools" / "constructs_index.py")
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+    assert (ROOT / "docs" / "constructs.md").read_text(encoding="utf8") == tool.render(), \
+        "run python tools/constructs_index.py"
+    assert "| —" not in tool.render(), "a construct of the index is used by no system"
+
+
+def test_the_editor_schemas_are_up_to_date_and_mapped():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("editor_schemas", ROOT / "tools" / "editor_schemas.py")
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+    for role in ("criterion", "ontology"):
+        assert (ROOT / "docs" / "schema" / f"{role}.schema.json").read_text(encoding="utf8") == tool.render(role), \
+            "run python tools/editor_schemas.py"
+    mapped = json.loads((ROOT / ".vscode" / "settings.json").read_text(encoding="utf8"))["json.schemas"]
+    for entry in mapped:
+        assert (ROOT / entry["url"]).exists(), entry

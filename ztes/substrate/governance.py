@@ -33,6 +33,7 @@ A carried ontology is bound by Z₀ to the criterion active at its place in the 
 binds an ontology in phase 2: its proposer cannot know the address of a criterion, and need not.
 """
 from ..model import types, validation
+from ..model.rules import ruled
 from . import events
 from .lookups import active, specs
 
@@ -45,13 +46,13 @@ def refusal(C, s):
     a, role, v = s["abstraction"], s["role"], s["version"]
     expected = len(specs(C, a, role)) + 1
     if v != expected:
-        return f"version {v}: the next version of {a}/{role} is {expected}"
+        return ruled(f"version {v}: the next version of {a}/{role} is {expected}")
     if role == "ontology":
         current = active(C, a, "criterion")
         if current is None:
-            return "phase 2 requires phase 1: no criterion of this abstraction is recorded"
+            return ruled("phase 2 requires phase 1: no criterion of this abstraction is recorded")
         if s["criterion"] != current:
-            return f"lineage: bound to criterion {s['criterion']}, but the active criterion is {current}"
+            return ruled(f"lineage: bound to criterion {s['criterion']}, but the active criterion is {current}")
     return None
 
 

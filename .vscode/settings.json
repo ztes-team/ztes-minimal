@@ -1,0 +1,8 @@
+{
+  "json.schemas": [
+    {"fileMatch": ["**/system.json"], "url": "./docs/schema/system.schema.json"},
+    {"fileMatch": ["**/abstractions/*/abstraction.json"], "url": "./docs/schema/abstraction.schema.json"},
+    {"fileMatch": ["**/abstractions/*/criterion.v*.json"], "url": "./docs/schema/criterion.schema.json"},
+    {"fileMatch": ["**/abstractions/*/ontology.v*.json"], "url": "./docs/schema/ontology.schema.json"}
+  ]
+}

@@ -133,7 +133,7 @@ def problems(src, allowed):
     try:
         fn = parse(src)
     except (SyntaxError, ValueError) as x:
-        return [str(x)]
+        return [f"syntax error: {x}"]
     return _fn_problems(fn, allowed)
 
 
@@ -193,7 +193,7 @@ def library_problems(src, allowed):
     try:
         defs = library_defs(src)
     except (SyntaxError, ValueError) as x:
-        return [str(x)]
+        return [f"syntax error: {x}"]
     out, earlier = [], set()
     names = [n for n, _ in defs]
     if len(set(names)) != len(names):

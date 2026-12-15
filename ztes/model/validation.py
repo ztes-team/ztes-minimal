@@ -29,16 +29,16 @@ refused by τ_root (substrate/governance.py) and found by `check`, never at exec
 What the specification means for its domain is not checked here: that is the role of its
 criterion in phase 3.
 """
-from . import language, types
+from . import language, rules, types
 from .epistemic import SELECT
 
 
 def problems(s):
     """The rule violations of a specification, as located messages (empty: well formed)."""
     try:
-        return _problems(s)
+        return [rules.ruled(m) for m in _problems(s)]
     except (KeyError, TypeError, ValueError, AttributeError, SyntaxError) as x:
-        return [f"malformed specification: {type(x).__name__}: {x}"]
+        return [rules.ruled(f"malformed specification: {type(x).__name__}: {x}")]
 
 
 def _compiles(expr, what):
@@ -48,7 +48,7 @@ def _compiles(expr, what):
     try:
         compile(expr, f"<{what}>", "eval")
     except SyntaxError as x:
-        return [f"{what}: {x.msg}"]
+        return [f"{what}: syntax error: {x.msg}"]
     return [f"{what}: {p}" for p in language.expression_problems(expr)]
 
 

@@ -59,6 +59,15 @@ The files are JSON, so the grammar is written over JSON values rather than chara
 
 The Python grammar in Layer 4 uses the same signs over Python text.
 
+**In an editor.** The schemas in [`docs/schema/`](schema) give completion and errors while a file is
+typed. VS Code applies them to every `system.json`, `abstraction.json` and specification file of this
+repository by itself (`.vscode/settings.json`); other editors take the same mapping by file name.
+
+**Rules and messages.** The rows of each table "Rules beyond the grammar" are numbered: L2-1 is the
+first rule of Layer 2. A message of `python -m ztes check`, of the validator or of τ_root ends with
+the rule it breaks, for example `… needs a default (τ is total) [rule L3-1]`; `[rule L3]` alone
+means the grammar of Layer 3 itself (`ztes/model/rules.py`).
+
 ---
 
 # Part I. The ZTES core
@@ -147,6 +156,8 @@ expect         ::= { events?: integer,
 
 ### Example
 
+The systems that use each construct of this layer: [the index](constructs.md#layer-2).
+
 [`examples/sqrt2/system.json`](../examples/sqrt2/system.json), shortened:
 
 ```json
@@ -165,16 +176,16 @@ expect         ::= { events?: integer,
 
 ### Rules beyond the grammar
 
-| Rule | Checked by |
-|---|---|
-| Every name in `abstractions` has a directory `abstractions/<name>/` with `criterion.v1` and `ontology.v1`, and the system has a `DESIGN.md`. | `python -m ztes check` (`system/checks.py`) |
-| Declarations in `abstraction.json` override those of the same name in `system.json`, for that abstraction only. | `authoring.py` |
-| A `derived` expression uses only constants, the library and earlier derived values. It is computed once per specification version. | `validation.py` |
-| Without a `plan` the plan is `[{phase: 1}, {phase: 2}, {phase: 3}]`. | `system/system.py` |
-| `govern` names files that exist and are the next version of their lineage. | τ_root (`substrate/governance.py`) |
-| A `sources` entry names a boundary abstraction (Layer 3). Its seed belongs to the run, not to a specification. Replay reads the recorded draws. | `system/sources.py` |
-| `admission_limit` (default 10,000) bounds one phase-3 step. | `system/agenda.py` |
-| Other keys are left to the system, for example reference data of an experiment. The substrate does not read them. | — |
+| | Rule | Checked by |
+|---|---|---|
+| <a id="L2-1"></a>L2-1 | Every name in `abstractions` has a directory `abstractions/<name>/` with `criterion.v1` and `ontology.v1`, and the system has a `DESIGN.md`. | `python -m ztes check` (`system/checks.py`) |
+| <a id="L2-2"></a>L2-2 | Declarations in `abstraction.json` override those of the same name in `system.json`, for that abstraction only. | `authoring.py` |
+| <a id="L2-3"></a>L2-3 | A `derived` expression uses only constants, the library and earlier derived values. It is computed once per specification version. | `validation.py` |
+| <a id="L2-4"></a>L2-4 | Without a `plan` the plan is `[{phase: 1}, {phase: 2}, {phase: 3}]`. | `system/system.py` |
+| <a id="L2-5"></a>L2-5 | `govern` names files that exist and are the next version of their lineage. | τ_root (`substrate/governance.py`) |
+| <a id="L2-6"></a>L2-6 | A `sources` entry names a boundary abstraction (Layer 3). Its seed belongs to the run, not to a specification. Replay reads the recorded draws. | `system/sources.py` |
+| <a id="L2-7"></a>L2-7 | `admission_limit` (default 10,000) bounds one phase-3 step. | `system/agenda.py` |
+| <a id="L2-8"></a>L2-8 | Other keys are left to the system, for example reference data of an experiment. The substrate does not read them. | — |
 
 ---
 
@@ -240,6 +251,8 @@ body           ::= { name: expr }*                             (* in order; one 
 
 ### Example
 
+The systems that use each construct of this layer: [the index](constructs.md#layer-3).
+
 [`examples/sqrt2/abstractions/lower`](../examples/sqrt2/abstractions/lower):
 
 ```json
@@ -261,18 +274,18 @@ body           ::= { name: expr }*                             (* in order; one 
 
 ### Rules beyond the grammar
 
-| Rule | Checked by |
-|---|---|
-| A criterion is total: every binding with `select` `last`, `first` or `one` has a `default`. | `validation.py` |
-| An ontology's body yields its candidate or `None` (⊥). A criterion's body yields `True` or `False`. | `model/ontological.py`, `model/epistemic.py` |
-| The union of `from` over both specifications of an abstraction is its **event horizon**. A lineage that is not an abstraction of the system is external. | `model/epistemic.py` |
-| A `where` uses `x`, constants and bindings declared before it. For a `map` or a `frozen` binding, `key`, `value` and `where` use no other binding, because the result is kept in the index. | `validation.py` |
-| `key` is required for `map`. `window` and `frozen` belong to `all`. Two events with the same key are an error. | `validation.py`, `model/epistemic.py` |
-| `requires` belongs to a computed ontology. | `validation.py` |
-| A boundary ontology has no body unless it is external. An external one has a body that computes the input of the service, and it returns the record of an occurrence. | `validation.py` |
-| A record type has at most one field of type `{ list: "specification" }`: the field in which a candidate carries specifications. | `validation.py`, `substrate/governance.py` |
-| Version k+1 follows version k. An ontology is bound to the criterion active when it is recorded. | τ_root (`substrate/governance.py`) |
-| Each body name used is an input, a constant, a derived value, a library function, an earlier body name or a SAFE function. | `validation.py` |
+| | Rule | Checked by |
+|---|---|---|
+| <a id="L3-1"></a>L3-1 | A criterion is total: every binding with `select` `last`, `first` or `one` has a `default`. | `validation.py` |
+| <a id="L3-2"></a>L3-2 | An ontology's body yields its candidate or `None` (⊥). A criterion's body yields `True` or `False`. | `model/ontological.py`, `model/epistemic.py` |
+| <a id="L3-3"></a>L3-3 | The union of `from` over both specifications of an abstraction is its **event horizon**. A lineage that is not an abstraction of the system is external. | `model/epistemic.py` |
+| <a id="L3-4"></a>L3-4 | A `where` uses `x`, constants and bindings declared before it. For a `map` or a `frozen` binding, `key`, `value` and `where` use no other binding, because the result is kept in the index. | `validation.py` |
+| <a id="L3-5"></a>L3-5 | `key` is required for `map`. `window` and `frozen` belong to `all`. Two events with the same key are an error. | `validation.py`, `model/epistemic.py` |
+| <a id="L3-6"></a>L3-6 | `requires` belongs to a computed ontology. | `validation.py` |
+| <a id="L3-7"></a>L3-7 | A boundary ontology has no body unless it is external. An external one has a body that computes the input of the service, and it returns the record of an occurrence. | `validation.py` |
+| <a id="L3-8"></a>L3-8 | A record type has at most one field of type `{ list: "specification" }`: the field in which a candidate carries specifications. | `validation.py`, `substrate/governance.py` |
+| <a id="L3-9"></a>L3-9 | Version k+1 follows version k. An ontology is bound to the criterion active when it is recorded. | τ_root (`substrate/governance.py`) |
+| <a id="L3-10"></a>L3-10 | Each body name used is an input, a constant, a derived value, a library function, an earlier body name or a SAFE function. | `validation.py` |
 
 **The recorded form.** Before phase 1 every file is expanded into a self-contained form, and only
 that form is recorded, addressed and replayed. The substrate fills in `abstraction`, `role` and
@@ -329,6 +342,8 @@ a nested `def`, `lambda`, `yield`, `await`, `del`, `assert`, `match`.
 
 ### Example
 
+The systems that use each construct of this layer: [the index](constructs.md#layer-4).
+
 [`examples/factorization/abstractions/factor`](../examples/factorization/abstractions/factor),
 `ontology.v1.py`, shortened:
 
@@ -344,14 +359,14 @@ def omega(n, primes, prev):
 
 ### Rules beyond the grammar
 
-| Rule | Why | Checked by |
-|---|---|---|
-| Every name read is a parameter, a local variable, a SAFE function, a library function, or `None`, `True`, `False`. | No I/O, clock or randomness: the result depends only on the record (S1.2). | `language.problems` |
-| No name or attribute begins with `_`. | No way into the interpreter. | `language.problems` |
-| A function does not call itself. A library function calls only those written before it. | Every body terminates. Together with `for` over finite values, there is no unbounded loop. | `language.problems`, `language.library_problems` |
-| Iterate over `sorted(…)`, not over a set of strings. | The order of a set of strings changes between processes. | the author |
-| `a / b` on integers is a float, which is no ZTES type. Write `Fraction(a, b)` or `a // b`. | Exact, platform-independent values. | the type check of the result |
-| A specification receives a copy of the library functions it uses, and of those they use. | The recorded form is self-contained and R2 replays it unchanged. | `authoring.py` |
+| | Rule | Why | Checked by |
+|---|---|---|---|
+| <a id="L4-1"></a>L4-1 | Every name read is a parameter, a local variable, a SAFE function, a library function, or `None`, `True`, `False`. | No I/O, clock or randomness: the result depends only on the record (S1.2). | `language.problems` |
+| <a id="L4-2"></a>L4-2 | No name or attribute begins with `_`. | No way into the interpreter. | `language.problems` |
+| <a id="L4-3"></a>L4-3 | A function does not call itself. A library function calls only those written before it. | Every body terminates. Together with `for` over finite values, there is no unbounded loop. | `language.problems`, `language.library_problems` |
+| <a id="L4-4"></a>L4-4 | Iterate over `sorted(…)`, not over a set of strings. | The order of a set of strings changes between processes. | the author |
+| <a id="L4-5"></a>L4-5 | `a / b` on integers is a float, which is no ZTES type. Write `Fraction(a, b)` or `a // b`. | Exact, platform-independent values. | the type check of the result |
+| <a id="L4-6"></a>L4-6 | A specification receives a copy of the library functions it uses, and of those they use. | The recorded form is self-contained and R2 replays it unchanged. | `authoring.py` |
 
 These are rules of discipline, checked before a specification is recorded. They are not a
 security sandbox (`language.py`).
@@ -504,3 +519,4 @@ that a value of each decodes.
 * [The glossary](glossary.md): the terms of the papers (Axiom 0, horizon, Pending, τ_root, R2).
 * [`docs/schema/`](schema): the grammars of Layers 2 and 3 as JSON Schema, for editors and tools, and
   the types of Part II.
+* [The index of constructs](constructs.md): the systems that use each construct of Part I.

@@ -5,6 +5,7 @@ versions and lineage), so a system that passes `check` has no specification that
 """
 from ..model import validation
 from ..model.epistemic import lineages
+from ..model.rules import ruled
 from ..substrate.governance import refusal
 from ..substrate.lookups import active
 from ..substrate.store import MemoryStore, read
@@ -78,6 +79,7 @@ def check(system, log=print):
         f"{len(system.plan)} plan steps")
     if external:
         log(f"   external lineages (readers will wait on them): {external}")
+    problems = [ruled(p) for p in problems]
     for p in problems:
         log(f"   problem: {p}")
     log("   OK" if not problems else f"   {len(problems)} problem(s)")
