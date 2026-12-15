@@ -9,6 +9,7 @@ import time
 
 import fakeredis
 import pytest
+from pathlib import Path
 
 from conftest import EXAMPLES, ROOT, SQRT2, make_system, quiet
 from ztes.service import AbstractionService, ServiceUnavailable
@@ -37,9 +38,22 @@ def by_agenda(name):
     return system, read(store)
 
 
+def diagnosis(C, central):
+    """What differs from the run by the agenda, and where the record is kept: for a failure that
+    occurs only under load (aco by workers once gave 72 events for 73), so that it leaves evidence."""
+    import collections, json, tempfile, time as clock
+    count = lambda R: collections.Counter((e["coord"]["kind"], e["coord"].get("abstraction")) for e in R)
+    here, there = count(C), count(central[1])
+    diff = {f"{k}/{a}": (here[(k, a)], there[(k, a)]) for k, a in set(here) | set(there) if here[(k, a)] != there[(k, a)]}
+    path = Path(tempfile.gettempdir()) / f"ztes-worker-failure-{clock.strftime('%Y%m%d-%H%M%S')}.json"
+    path.write_text(json.dumps(list(C), ensure_ascii=False), encoding="utf8")
+    return f"events by kind/abstraction, by workers vs by the agenda: {diff}; record kept in {path}"
+
+
 def holds_under_any_schedule(system, C, central):
     assert verify(list(C)) == []                                    # R2
-    assert check_expect(system, C, log=quiet, any_schedule=True) == []
+    found = check_expect(system, C, log=quiet, any_schedule=True)
+    assert found == [], (found, diagnosis(C, central))
     assert system.states(C) == central[0].states(central[1])        # every abstraction ends the same way
     for row in histories(C).get("profile", [[]])[-1]:               # the recorded counts are consistent
         assert row["I"] == row["A"] + row["U"] + row["F"] and 0 <= row["H"] <= row["U"]

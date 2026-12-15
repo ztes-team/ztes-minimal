@@ -5,6 +5,10 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 
 ## Unreleased
 
+* `tests/test_workers.py`: a run by workers that does not meet the expected end now says which
+  lineage differs from the run by the agenda and keeps its record; CI uploads it. aco by workers once
+  gave 72 events for 73 under the load of the full suite, and could not be reproduced in about a
+  thousand runs under load since.
 * `pytest -m "not slow"`: a fast subset of the tests (`tests/conftest.py`); the full suite and CI run all.
 * The CPU stand-in of the GPU service no longer records its wall time (`seconds` is 0.0): a timed
   stand-in gave a record that depended on the speed of the machine, which made
