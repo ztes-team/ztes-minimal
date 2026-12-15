@@ -48,6 +48,17 @@ make no claim of speed. Where an execution shows an infinite object, it shows a 
 `python -m ztes verify DIR` replays a kept record. Positions are numbered from zero here and from one
 in the paper (§4.1.2): position k in the output is position k + 1 in the paper.
 
+Stop writers before verifying an archive. The CLI checks all event keys for gaps on disk or
+in Redis (which requires `SCAN`), skips worker notes, and rejects missing or empty records.
+The in-memory replay API still accepts the empty mathematical prefix. Both replay modes run
+their checks under `python -O` as well.
+
+On a trusted copy, record the count and the final event's SHA-256 printed by `verify`.
+Publish them separately. On a second copy, use
+`python -m ztes verify DIR --expect-count N --expect-tip HASH` with those values.
+Either option detects a missing suffix. A count alone cannot distinguish two histories of
+equal length. Without an independent reference, a valid shorter prefix can pass replay.
+
 ## The examples of §5.4, §6.5, §8.3, §8.7 and §9.3
 
 These results come from the models under `examples/computability/` and `examples/physics/`. The

@@ -9,7 +9,7 @@
     python -m ztes run     examples/sqrt2 --workers       phase 3 by one worker per abstraction (workers.py)
     python -m ztes work    examples/sqrt2 lower (--record DIR | --redis URL)
                                                          one worker as a separate process
-    python -m ztes verify  DIR | --redis URL [--judgments]
+    python -m ztes verify  (DIR | --redis URL) [--judgments] [--expect-count N] [--expect-tip HASH]
                                                          R2 replay of an existing record; --judgments:
                                                          re-judge the recorded candidates only (replay.py)
     python -m ztes defects                                the eight defective mechanisms of Table 5
@@ -23,12 +23,14 @@ Where the record is kept and how services are reached is configured in ztes.yaml
 override the file.
 """
 import argparse
+import sqlite3
 import sys
 
 from . import config
 from .model import SpecError
 from .service import ServiceUnavailable
-from .substrate.store import CorruptRecord, NotDurable, read
+from .substrate import events
+from .substrate.store import CorruptRecord, DiskStore, NotDurable, read, read_complete
 from .system.resume import DifferentRecord
 from .system.report import check_expect, explain_event, report_kpi, report_verification, show, summary
 from .system.system import System
@@ -93,6 +95,8 @@ def main(argv=None):
     v = sub.add_parser("verify", help="replay an existing record (R2)")
     v.add_argument("record", nargs="?")
     v.add_argument("--redis")
+    v.add_argument("--expect-count", type=int, help="require the published number of events")
+    v.add_argument("--expect-tip", help="require the SHA-256 address of the final event")
     v.add_argument("--judgments", action="store_true",
                    help="judge the recorded candidates without re-deriving them: faster, but a candidate "
                         "that does not follow from the record is not found (see replay.py)")
@@ -203,9 +207,28 @@ def main(argv=None):
     if args.cmd == "verify":
         if cfg["store"]["backend"] == "memory" or (cfg["store"]["backend"] == "disk" and not cfg["store"]["path"]):
             ap.error("verify needs a record: a directory, --redis URL, or a store in ztes.yaml")
-        C = read(config.open_store(cfg), check=False)             # the verifier says where a record fails
+        settings = cfg["store"]
+        if settings["backend"] == "disk" and not DiskStore.exists(settings["path"]):
+            print(f"verification failed: no existing record in {settings['path']}")
+            return 1
+        # Verification never asks Redis to change its persistence configuration.
+        settings.update(durability=None, replicas=0)
+        store = None
+        try:
+            store = config.open_store(cfg)
+            C = read_complete(store, args.expect_count, args.expect_tip)
+        except (CorruptRecord, ValueError, OSError, TypeError, sqlite3.Error) as x:
+            print(f"verification failed: {x}")
+            return 1
+        finally:
+            if isinstance(store, DiskStore):
+                store.c.close()
+        # Render only checked coordinates. A malformed trace must yield a diagnosis.
+        if report_verification(C, judgments_only=args.judgments):
+            return 1
         show(C)
-        return 1 if report_verification(C, judgments_only=args.judgments) else 0
+        print(f"record: {len(C)} events, tip {events.link(C)}")
+        return 0
 
 
 if __name__ == "__main__":

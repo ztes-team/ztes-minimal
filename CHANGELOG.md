@@ -5,6 +5,11 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 
 ## Unreleased
 
+* Full and judgments-only replay validate genesis and coordinates before indexing each event
+  and keep checking under `python -O`. The verification CLI checks archive continuity and
+  accepts optional `--expect-count` and `--expect-tip` values.
+* Keep admitted events read-only in memory and disable diskcache eviction on open.
+  The coordinator reports a local worker failure once. A standalone worker still raises.
 * aco by workers: under load the run sometimes ended with 72 events for 73. The cause is the system,
   not the substrate: `best` reads the tours as they stand, without waiting for all of them, so how
   often it is invoked between two tours decides how many improvements it records (found by clearing

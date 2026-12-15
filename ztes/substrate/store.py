@@ -29,6 +29,37 @@ class CorruptRecord(Exception):
     """The stored record is not a chain of events: a position or a hash link is wrong (S1.1, S1.5)."""
 
 
+def _read_only(*args, **kwargs):
+    raise TypeError("an admitted event is read-only")
+
+
+class _Object(dict):
+    """JSON-compatible snapshot. A deep copy or a serialization gives ordinary JSON containers."""
+    __setitem__ = __delitem__ = __ior__ = clear = pop = popitem = setdefault = update = _read_only
+
+    def __reduce__(self):
+        return dict, (dict(self),)
+
+
+class _Array(list):
+    __setitem__ = __delitem__ = __iadd__ = __imul__ = append = clear = extend = _read_only
+    insert = pop = remove = reverse = sort = _read_only
+
+    def __reduce__(self):
+        return list, (list(self),)
+
+
+def _snapshot(value):
+    """Take ownership once. Readers, prefixes and their indexes can share the result."""
+    if isinstance(value, (_Object, _Array)):
+        return value
+    if isinstance(value, dict):
+        return _Object({k: _snapshot(v) for k, v in value.items()})
+    if isinstance(value, list):
+        return _Array(_snapshot(v) for v in value)
+    return value
+
+
 class MemoryStore:
     """In-memory backend: for static checks and tests; the record disappears with the process."""
 
@@ -46,7 +77,7 @@ class MemoryStore:
         with self.lock:                                        # atomic among the threads of this process
             if n in self.c:
                 return False
-            self.c[n] = event
+            self.c[n] = _snapshot(event)
             return True
 
     def get_note(self, name):
@@ -80,7 +111,18 @@ class DiskStore:
     def __init__(self, path):
         """Open the record in the directory `path`, creating it if it does not exist."""
         import diskcache
-        self.c = diskcache.Cache(path)
+        # A record is not a replaceable cache. Override legacy settings on every open.
+        self.c = diskcache.Cache(path, eviction_policy="none", cull_limit=0)
+
+    @staticmethod
+    def exists(path):
+        """Check before opening so a mistaken verification path creates no storage."""
+        from pathlib import Path
+        from diskcache.core import DBNAME
+        return (Path(path) / DBNAME).is_file()
+
+    def event_positions(self):
+        return _positions(self.c.iterkeys(), "C|")
 
     def get(self, n):
         """Read the event at position n, or None if C is shorter."""
@@ -141,6 +183,12 @@ class RedisStore:
         if durability is not None:
             self._require(durability)
 
+    def event_positions(self):
+        prefix = f"{{{self.record}}}|"
+        # Redis MATCH uses glob syntax. A record name is literal, even with wildcards.
+        pattern = "".join("\\" + c if c in r"\[*?]" else c for c in prefix)
+        return _positions(self.r.scan_iter(match=pattern + "*"), prefix)
+
     def _require(self, durability):
         """Check, and where the server allows it set, the settings that `durability` asks for; NotDurable
         if the server neither has them nor lets them be set.
@@ -199,13 +247,62 @@ class RedisStore:
                           replica_timeout_ms=self.replica_timeout_ms, batch=self.batch)
 
 
+def _positions(keys, prefix):
+    """Keys of events only. Ignore worker notes and distinct records."""
+    for name in keys:
+        if isinstance(name, bytes):
+            name = name.decode()
+        if isinstance(name, str) and name.startswith(prefix):
+            suffix = name[len(prefix):]
+            if suffix.startswith("note|"):
+                continue
+            if not suffix.isascii() or not suffix.isdecimal() or str(int(suffix)) != suffix:
+                raise CorruptRecord(f"invalid event key {name!r}")
+            yield int(suffix)
+
+
+def read_complete(store, expected_count=None, expected_tip=None):
+    """Read an existing, quiescent archive for verification. A gap is not the end.
+
+    Check the physical extent independently of the incremental reader and its cache.
+    An optional published count or final hash also detects a missing suffix.
+    """
+    positions = set(store.event_positions())                 # SCAN can repeat keys
+    if not positions:
+        raise CorruptRecord("no events in record")
+    # The first missing key is at most len(positions), even for a very large stray key.
+    if max(positions) != len(positions) - 1:
+        missing = next(i for i in range(len(positions)) if i not in positions)
+        raise CorruptRecord(f"missing event {missing} before the end of the record")
+    n = len(positions)
+    del positions
+    if expected_count is not None and expected_count != n:
+        raise CorruptRecord(f"expected {expected_count} events, found {n}")
+    record = []
+    batch = getattr(store, "batch", 1)
+    if batch < 1:
+        raise CorruptRecord("invalid batch size")
+    while len(record) < n:
+        start = len(record)
+        if hasattr(store, "get_many"):
+            chunk = store.get_many(start, min(n - start, batch))
+        else:
+            chunk = [store.get(start)]
+        if not chunk or chunk[0] is None:
+            raise CorruptRecord(f"missing event {start}")
+        record.extend(chunk)
+    if expected_tip is not None and events.link(record) != expected_tip:
+        raise CorruptRecord("final event hash does not match the expected tip")
+    return record
+
+
 def read(store, n=None, check=True):
     """[C] The recorded prefix Cⁿ as a view (model.view.Record); without n, the whole record so far.
 
     Every event is checked once, when it is first read: it must stand at its position and carry
     the hash of the event before it. A record that fails is not executed on (CorruptRecord): Z₀
-    never judges on a prefix that is not a chain. The verifier reads with check=False, because
-    its task is to say where and why a record fails.
+    never judges on a prefix that is not a chain. Use read_complete for offline verification
+    of the physical archive, including keys beyond a gap.
 
     C is append-only (S1.1), so events already read never change: they are kept in a cache on
     the store object, together with their index, and only events not yet read are fetched.
@@ -235,6 +332,7 @@ def _keep(store, e, check=True):
     last = store.__dict__.setdefault("_last", [events.GENESIS])       # hash of the last event read
     if check and (e["coord"].get("n") != len(cache) or e["coord"].get("prev") != last[0]):
         raise CorruptRecord(f"event {len(cache)} is not linked to the event before it")
+    e = _snapshot(e)  # isolate the index and all cached prefixes from producer mutations
     last[0] = events.addr(e)
     ix.add(len(cache), e)
     cache.append(e)

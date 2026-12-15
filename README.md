@@ -112,6 +112,7 @@ python -m ztes run    examples/sqrt2 --trace            # also show bindings and
 python -m ztes run    examples/sqrt2 --metrics [FILE]   # the latest execution indicators (KPI); FILE: also as JSON
 python -m ztes run    examples/sqrt2 --record DIR       # keep the record, e.g. to archive it
 python -m ztes verify DIR                               # replay an existing record
+python -m ztes verify DIR --expect-count N --expect-tip HASH  # check the published extent too
 python -m ztes explain DIR 5                            # why event 5 is in the record
 python -m ztes run    examples/sqrt2 --http             # each abstraction as an HTTP microservice (threads)
 python -m ztes run    examples/sqrt2 --redis URL        # distributed record (Redis)
@@ -283,6 +284,10 @@ tests/                    test_model, test_substrate, test_system, test_cli, tes
 * A body should not depend on the iteration order of a `set` of strings, which varies between
   processes: iterate over `sorted(...)` instead, so that replay in another process gives the same
   result.
+* Use `verify` on a stopped run. It rejects empty records and missing positions, then reports
+  the count and final event hash. Keep the hash independently to detect a lost suffix
+  ([reproduction instructions](REPRODUCING.md)). Disk records have automatic eviction disabled.
+  Allow space for the entire history and worker notes.
 * diskcache is atomic across processes on one machine. Redis gives atomic conditional writes from
   many machines through one primary; `durability: always` and `replicas: k` bound what a failure
   of the primary can lose, but Redis failover is not consensus. A system that must keep every

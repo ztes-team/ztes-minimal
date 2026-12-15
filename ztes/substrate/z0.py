@@ -83,12 +83,14 @@ class Z0:
 
     def admit_criterion(self, s):
         """Phase 1 [τ]: record the criterion API Sτ of an abstraction."""
-        assert s["role"] == "criterion"
+        if s["role"] != "criterion":
+            raise AssertionError("expected a criterion specification")
         return self._admit_specification(s)
 
     def admit_ontology(self, s):
         """Phase 2 [ω]: record the ontology API Sω; its lineage must name the active criterion."""
-        assert s["role"] == "ontology"
+        if s["role"] != "ontology":
+            raise AssertionError("expected an ontology specification")
         return self._admit_specification(s)
 
     # ---- phase 3: execution, one invocation of Axiom 0 ----

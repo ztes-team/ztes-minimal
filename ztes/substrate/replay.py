@@ -23,7 +23,7 @@ order, and its coordinate must list exactly that.
 import hashlib
 
 from ..model import SpecError, judge, realize, types
-from ..model.view import Record
+from ..model.view import Index, Record
 from . import events, lookups
 from .governance import carry, refusal
 
@@ -43,61 +43,74 @@ def lost(reason):
     return "R2"                                                 # a specification that cannot be loaded or evaluated
 
 
+def _require(condition, reason):
+    """Replay is part of the protocol, including under python -O."""
+    if not condition:
+        raise AssertionError(reason)
+
+
 def check(P, e, judgments_only=False):
-    """Verify one event e against its prefix P = Cⁿ. Raises AssertionError on failure.
-    judgments_only: judge the recorded candidate without re-deriving it (see the module docstring).
-    """
-    c = e["coord"]
-    assert c["n"] == len(P), "S1.1 position in the shared order"
-    assert c["prev"] == events.link(P), "S1.5 hash link to the preceding event"
+    """Verify one event against its prefix. A failed check raises AssertionError."""
+    _require(isinstance(e, dict) and e.keys() == {"coord", "payload"}, "malformed event")
+    c, payload = e["coord"], e["payload"]
+    _require(isinstance(c, dict), "malformed coordinate")
+    _require(type(c.get("n")) is int and c["n"] == len(P), "S1.1 position in the shared order")
+    _require(c["prev"] == events.link(P), "S1.5 hash link to the preceding event")
 
-    if c["kind"] == "genesis":
-        assert len(P) == 0, "genesis must be the first event"
+    if not P or c["kind"] == "genesis":
+        _require(not P and e == events.genesis(), "genesis must be the fixed first event")
+        return
 
-    elif c["kind"] == "spec":                                          # phases 1 and 2
-        assert c["addr"] == events.addr(e["payload"]), "S1.3 specification address"
-        why = refusal(P, e["payload"])
-        assert why is None, f"S1.3 specification not admissible under τ_root: {why}"
+    if c["kind"] == "spec":
+        expected = events.spec_event(P, payload, prev=c["prev"])["coord"]
+        _require(c["addr"] == expected["addr"], "S1.3 specification address")
+        # Canonical JSON distinguishes true and 1, unlike Python equality.
+        _require(types.canon(c) == types.canon(expected), "S1.3 specification coordinate differs from its payload")
+        why = refusal(P, payload)
+        _require(why is None, f"S1.3 specification not admissible under τ_root: {why}")
+        return
 
-    elif c["kind"] == "exec":                                          # phase 3
-        a = c["abstraction"]
-        assert c["ontology"] == lookups.active(P, a, "ontology"), "S1.3 ontology version not active in Cⁿ"
-        assert c["criterion"] == lookups.active(P, a, "criterion"), "S1.3 criterion version not active in Cⁿ"
-        o = lookups.load(P, c["ontology"])
-        if o.get("boundary"):                                          # §5.2: the occurrence is the evidence
-            w = realize(P, o, types.decode(o["returns"], e["payload"]))
-            assert w == e["payload"], "S1.4 boundary occurrence does not have its declared type"
-            if "external" in o:                                        # the question asked is the horizon's
-                from ..model.ontological import external_input
-                assert e["payload"]["input"] == external_input(P, o), "S1.4 external input is not the one its body gives"
-                assert e["payload"]["input_sha256"] == hashlib.sha256(types.canon(e["payload"]["input"]).encode()).hexdigest(), \
-                    "S1.4 external input digest"
-        elif judgments_only:
-            w = e["payload"]                                           # the recorded candidate, as it stands
-        else:
-            w = realize(P, o)                                          # replay of 3a [ω]
-            if w is not None:
-                w = carry(P, o, w)[0]                                  # with its carried ontologies bound
-            assert w == e["payload"], f"S1.2/S1.4 realization gives {w}, record has {e['payload']}"
-        assert judge(P, lookups.load(P, c["criterion"]), w), "S1.2 criterion is false on replay"   # 3b [τ]
-        _, carries, why = carry(P, o, e["payload"], bind=False)       # what it carries, as recorded, under τ_root
-        assert why is None, f"S1.3 carried specification not admissible under τ_root: {why}"
-        assert c.get("carries") == carries, "S1.3 the coordinate does not list what the payload carries"
-
+    _require(c["kind"] == "exec", "unknown event kind")
+    a = c["abstraction"]
+    _require(c["ontology"] == lookups.active(P, a, "ontology"), "S1.3 ontology version not active in Cⁿ")
+    _require(c["criterion"] == lookups.active(P, a, "criterion"), "S1.3 criterion version not active in Cⁿ")
+    o = lookups.load(P, c["ontology"])
+    if o.get("boundary"):                                           # §5.2: the occurrence is the evidence
+        w = realize(P, o, types.decode(o["returns"], payload))
+        _require(types.canon(w) == types.canon(payload), "S1.4 boundary occurrence does not have its declared type")
+        if "external" in o:
+            from ..model.ontological import external_input
+            given = types.canon(payload["input"])
+            _require(given == types.canon(external_input(P, o)), "S1.4 external input is not the one its body gives")
+            _require(payload["input_sha256"] == hashlib.sha256(given.encode()).hexdigest(), "S1.4 external input digest")
+    elif judgments_only:
+        w = payload                                                # no re-derivation of this candidate
     else:
-        raise AssertionError("unknown event kind")
+        w = realize(P, o)                                          # 3a [ω]
+        if w is not None:
+            w = carry(P, o, w)[0]
+        if w is None or types.canon(w) != types.canon(payload):
+            raise AssertionError(f"S1.2/S1.4 realization gives {w}, record has {payload}")
+    _require(w is not None and judge(P, lookups.load(P, c["criterion"]), w),
+             "S1.2 criterion is false on replay")                    # 3b [τ]
+    _, carries, why = carry(P, o, payload, bind=False)
+    _require(why is None, f"S1.3 carried specification not admissible under τ_root: {why}")
+    expected = events.exec_event(P, a, c["ontology"], c["criterion"], payload, c["prev"], carries)["coord"]
+    _require(types.canon(c) == types.canon(expected), "S1.3 the coordinate does not list what the payload carries")
 
 
 def verify(C, judgments_only=False):
-    """[R2] Replay the whole record; returns [(n, reason)] for every event that fails (empty: R2 holds).
-    judgments_only: the faster mode of the module docstring, which does not re-derive candidates.
+    """[R2] Replay a prefix and return (position, reason) for every failed check.
+
+    Build the index only after checking each event. Later coordinates cannot shadow a
+    specification in an earlier prefix. Keep the original positions and links for diagnostics.
     """
-    if not isinstance(C, Record):
-        C = Record.of(C)                                       # one index for all prefixes
-    errors = []
+    prefix, index, errors = [], Index(), []
     for n, e in enumerate(C):
         try:
-            check(C[:n], e, judgments_only)
-        except (AssertionError, KeyError, SpecError) as x:
+            check(Record(prefix, n, index), e, judgments_only)
+            index.add(n, e)
+        except (AssertionError, KeyError, SpecError, TypeError, ValueError, IndexError, AttributeError) as x:
             errors.append((n, str(x)))
+        prefix.append(e)
     return errors

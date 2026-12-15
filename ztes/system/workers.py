@@ -100,16 +100,17 @@ class Worker:
         for _ in range(own if self.source else 0):
             self.source.next()
 
-    def run(self):
-        """Step until the coordinator stops the run. A failure is written to the worker's note, where
-        the coordinator finds it, and then raised.
+    def run(self, *, local=False):
+        """Report failures to the coordinator. A standalone worker also fails its caller.
+        Local threads leave the error to the coordinator once it is recorded.
         """
         try:
             while self.step():
                 pass
         except Exception as x:                           # the coordinator stops the run and says why
             self.notes.put_note(f"worker|{self.name}", {"state": "failed", "error": f"{type(x).__name__}: {x}"})
-            raise
+            if not local:
+                raise
 
     def step(self):
         """Look at the record once, and invoke the abstraction if that could add an event."""
@@ -264,7 +265,7 @@ def run(system, store, local=True, poll=0.002, timeout=60.0, log=print, plan=Non
     def start(a):
         """A worker for abstraction a, in a thread of this process."""
         worker = Worker(system, a, store.again(), poll, hesitate)
-        threads.append(threading.Thread(target=worker.run, name=f"worker {a}", daemon=True))
+        threads.append(threading.Thread(target=worker.run, kwargs={"local": True}, name=f"worker {a}", daemon=True))
         threads[-1].start()
 
     coordinator = Coordinator(store, poll, timeout, start if local else None)
