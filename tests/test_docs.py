@@ -25,7 +25,8 @@ def slug(heading):
 
 def anchors(path):
     text = CODE.sub("", path.read_text(encoding="utf8"))
-    return {slug(m.group(1)) for m in re.finditer(r"(?m)^#{1,6}\s+(.*?)\s*$", text)}
+    return ({slug(m.group(1)) for m in re.finditer(r"(?m)^#{1,6}\s+(.*?)\s*$", text)}
+            | set(re.findall(r'<a id="([^"]+)"></a>', text)))          # explicit anchors, e.g. the rules
 
 
 def links(path):

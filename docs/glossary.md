@@ -16,6 +16,11 @@ Two papers use this repository:
   [oee-heuristic-agents](https://github.com/ztes-team/oee-heuristic-agents), which uses this
   substrate.
 
+The same terms as a grammar, with the rules they obey, are Layer 1 of the
+[language reference](language.md#layer-1-the-semantics-what-every-system-means); the files that
+realize them are Layers 2–4 there. Patterns, matches, analogies and adaptive transformations, which
+are not terms of the core, are in its [Part II](language.md#part-ii-proposed-constructs-for-adaptive-programs).
+
 ## The record and the two relations
 
 | In the base paper | In this repository | In the code |

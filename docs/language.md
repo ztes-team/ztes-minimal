@@ -99,15 +99,15 @@ outcome            ::= admitted                            (* one exec event is 
 
 | Rule | Statement | Realized by |
 |---|---|---|
-| **Axiom 0** | Cⁿ⁺¹ = Cⁿ · exec(A) exactly when ω = Sω(Cⁿ) ≠ ⊥ and Sτ(Cⁿ, ω) = true, with the versions active in Cⁿ. Nothing else extends the record. | `substrate/z0.py` |
-| **τ_root** | Every specification is judged before it is recorded: well formed (Layers 3–4), the next version of its lineage, an ontology bound to the active criterion. | `substrate/governance.py` |
-| **R1, governed revision** | A new version becomes active only by an admitted event: a `govern` step, or specifications carried by a candidate that the proposer's criterion admits. Earlier judgments keep their versions. | `govern` (Layer 2), `{ list: "specification" }` (Layer 3) |
-| **R2, verification replay** | For every exec event at position n, the criterion active at Cⁿ⁻¹ judges the recorded payload true again. | `python -m ztes verify` (`substrate/replay.py`) |
-| **Boundary** | An occurrence from the environment becomes a fact only by admission. Replay reads the record, never the source. | `"boundary": true`, `sources`, `external` |
-| **Theorem K** | Fair executions with complete horizons give the same history of each lineage under every schedule. | `requires`, bindings without defaults (Layer 3) |
+| [**Axiom 0**](glossary.md#the-record-and-the-two-relations) | Cⁿ⁺¹ = Cⁿ · exec(A) exactly when ω = Sω(Cⁿ) ≠ ⊥ and Sτ(Cⁿ, ω) = true, with the versions active in Cⁿ. Nothing else extends the record. | `substrate/z0.py` |
+| [**τ_root**](glossary.md#the-record-and-the-two-relations) | Every specification is judged before it is recorded: well formed (Layers 3–4), the next version of its lineage, an ontology bound to the active criterion. | `substrate/governance.py` |
+| [**R1, governed revision**](glossary.md#the-record-and-the-two-relations) | A new version becomes active only by an admitted event: a `govern` step, or specifications carried by a candidate that the proposer's criterion admits. Earlier judgments keep their versions. | `govern` (Layer 2), `{ list: "specification" }` (Layer 3) |
+| [**R2, verification replay**](glossary.md#the-record-and-the-two-relations) | For every exec event at position n, the criterion active at Cⁿ⁻¹ judges the recorded payload true again. | `python -m ztes verify` (`substrate/replay.py`) |
+| [**Boundary**](glossary.md#the-record-and-the-two-relations) | An occurrence from the environment becomes a fact only by admission. Replay reads the record, never the source. | `"boundary": true`, `sources`, `external` |
+| [**Theorem K**](glossary.md#execution-order-and-termination) | Fair executions with complete horizons give the same history of each lineage under every schedule. | `requires`, bindings without defaults (Layer 3) |
 
 The code prints the outcome `pending` as `Not Yet` (counted as U); the base paper reserves *Not Yet*
-for the status of a goal ([glossary](glossary.md)).
+for the status of a goal ([the outcome of one invocation](glossary.md#the-outcome-of-one-invocation)).
 
 ---
 

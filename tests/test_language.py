@@ -292,3 +292,14 @@ def test_the_editor_schemas_are_up_to_date_and_mapped():
     mapped = json.loads((ROOT / ".vscode" / "settings.json").read_text(encoding="utf8"))["json.schemas"]
     for entry in mapped:
         assert (ROOT / entry["url"]).exists(), entry
+
+
+def test_the_guide_names_the_same_lists_as_the_code():
+    """writing-a-system.md explains the same parts with their reasons; its lists must not drift."""
+    guide = (ROOT / "docs" / "writing-a-system.md").read_text(encoding="utf8")
+    safe = re.search(r"only these functions:\n`([^`]*)`", guide).group(1)
+    assert {x.strip() for x in safe.split(",")} == set(language.SAFE)
+    for name in epistemic.SELECT:
+        assert f"`{name}`" in guide, name
+    for name in types.BASIC:
+        assert f"`{name}`" in guide, name

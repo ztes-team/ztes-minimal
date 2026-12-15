@@ -74,6 +74,8 @@ sections, in this order (see [`examples/sqrt2/DESIGN.md`](../examples/sqrt2/DESI
 
 ## 3. system.json
 
+Grammar and rules: [Layer 2](language.md#layer-2-the-system-systemjson).
+
 ```json
 {
   "system": "dedekind-cut",
@@ -132,6 +134,8 @@ Any step may carry `"note"`, printed when the step starts.
 
 ## 4. A specification
 
+Grammar and rules: [Layer 3](language.md#layer-3-a-specification-criterionvkjson-ontologyvkjson).
+
 In the authoring form a criterion and an ontology look like this
 ([`examples/dedekind-cut`](../examples/dedekind-cut)):
 
@@ -175,6 +179,8 @@ examples begin each note with the axis the specification belongs to, `[τ]` for 
 
 ### Context bindings
 
+Grammar: `binding` in [Layer 3](language.md#layer-3-a-specification-criterionvkjson-ontologyvkjson); rules [L3-1](language.md#L3-1), [L3-4](language.md#L3-4), [L3-5](language.md#L3-5).
+
 Every name the body uses, other than the candidate, the constants, and the names the body defines
 itself, is a binding. `context` is either an object of bindings or a list of declared binding names
 (`["k", "den"]`). A binding is written in place or names a declared one (`"k": "k"`):
@@ -198,6 +204,8 @@ Without a default, `last`/`first`/`one` with no qualifying event make the realiz
 default, because τ must be total.
 
 ### The complete horizon comes first: `requires`
+
+Rule: [L3-6](language.md#L3-6).
 
 An ontology is evaluated only on a complete horizon: if an event it needs is not in Cⁿ, the result
 is Not Yet and nothing is computed. A binding without a default says this for one event. When the
@@ -281,6 +289,8 @@ against a list).
 
 ### Types
 
+Grammar: `type` in [Layer 2](language.md#layer-2-the-system-systemjson).
+
 | Type | Payload in C | Value in the body |
 |---|---|---|
 | `integer` | `5` | `5` |
@@ -298,6 +308,8 @@ A result of the wrong type stops execution with an error that names the specific
 `Fraction(a, b)` or `a // b`.
 
 ### Body
+
+Grammar and rules: [Layer 4](language.md#layer-4-the-body-language-a-subset-of-python).
 
 `body` is an ordered object of named expressions. Each is one Python expression and may use the
 bindings, the candidate, the constants, the names defined before it, and only these functions:
@@ -340,6 +352,8 @@ A later version that changes only constants can reuse the body of an earlier one
 Iterate over `sorted(...)` rather than over a set of strings, whose order varies between processes.
 
 ### Helper functions (lib.py) and derived values
+
+Rules: [L2-3](language.md#L2-3), [L4-3](language.md#L4-3), [L4-6](language.md#L4-6).
 
 Logic used by several specifications (a distance, the children of a search node, a bitmask) goes
 into `lib.py` next to `system.json`, as plain functions under the same rules as a function body. A
@@ -399,6 +413,8 @@ for few admissions (U against A) suggests a horizon wider than the abstraction n
 agent reads the `kpi` lineage and adapts; `run --metrics` prints the latest indicators.
 
 ### Specifications carried by a candidate
+
+Grammar: `{ list: "specification" }` in [Layer 3](language.md#layer-3-a-specification-criterionvkjson-ontologyvkjson); rule [L3-8](language.md#L3-8); [R1](language.md#layer-1-the-semantics-what-every-system-means) in Layer 1.
 
 An abstraction may propose new versions of specifications, of other abstractions or of its own, and
 bring new abstractions into being. Its ontology returns a record with one field of type
