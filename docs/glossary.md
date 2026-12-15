@@ -14,7 +14,8 @@ Two papers use this repository:
   Heuristic Agents in the OEE Calculus* (M. Radenković, Prokhorov, Labus, B. Radenković), in
   preparation. Its examples are in
   [oee-heuristic-agents](https://github.com/ztes-team/oee-heuristic-agents), which uses this
-  substrate.
+  substrate. Its terms (warrant, certificate, anomaly, fresh report, the arms Z0–Z5) are in
+  [the glossary there](https://github.com/ztes-team/oee-heuristic-agents/blob/main/docs/glossary.md).
 
 The same terms as a grammar, with the rules they obey, are Layer 1 of the
 [language reference](language.md#layer-1-the-semantics-what-every-system-means); the files that
