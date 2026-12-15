@@ -5,10 +5,13 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 
 ## Unreleased
 
-* `tests/test_workers.py`: a run by workers that does not meet the expected end now says which
-  lineage differs from the run by the agenda and keeps its record; CI uploads it. aco by workers once
-  gave 72 events for 73 under the load of the full suite, and could not be reproduced in about a
-  thousand runs under load since.
+* aco by workers: under load the run sometimes ended with 72 events for 73. The cause is the system,
+  not the substrate: `best` reads the tours as they stand, without waiting for all of them, so how
+  often it is invoked between two tours decides how many improvements it records (found by clearing
+  caches during a run, which slows the workers down). Its `expect` now states what holds under every
+  schedule, the last best, as aco-draw already did; a test slows `best` down and checks it. A run by
+  workers that does not meet its end now names the differing lineages and keeps its record, which CI
+  uploads. A scan of every example under slower random schedules finds no other such case.
 * `pytest -m "not slow"`: a fast subset of the tests (`tests/conftest.py`); the full suite and CI run all.
 * The CPU stand-in of the GPU service no longer records its wall time (`seconds` is 0.0): a timed
   stand-in gave a record that depended on the speed of the machine, which made

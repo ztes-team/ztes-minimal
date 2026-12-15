@@ -316,3 +316,21 @@ def test_a_worker_that_is_down_only_delays_the_run(system):
     workers.run(system, store, local=False, log=quiet)
     assert time.monotonic() - started >= 0.3
     assert histories(read(store))["upper"] == ["3/2", "23/16", "91/64"] and verify(list(read(store))) == []
+
+
+def test_a_slow_best_records_no_more_improvements_and_aco_still_ends_as_stated(tmp_path):
+    """best reads the tours as they stand, without waiting for all of them, so how often it is
+    invoked between two tours decides how many improvements it records: the count of events depends
+    on the schedule, the last best does not. Slowed down, best usually skips the intermediate
+    improvement that the agenda records (under load the tours may be slow too, so it need not), and
+    the end stated for any schedule holds."""
+    import threading
+    slow = lambda: time.sleep(0.05) if threading.current_thread().name == "worker best" else None
+    system, store = System(ROOT / "examples" / "aco"), DiskStore(tmp_path)
+    workers.run(system, store, log=quiet, hesitate=slow)
+    C = read(store)
+    central = by_agenda("aco")
+    best = lambda R: [e for e in R if e["coord"].get("abstraction") == "best"]
+    assert len(best(C)) <= len(best(central[1]))
+    assert best(C)[-1]["payload"] == best(central[1])[-1]["payload"]
+    holds_under_any_schedule(system, C, central)

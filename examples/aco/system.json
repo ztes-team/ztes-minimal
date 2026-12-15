@@ -35,6 +35,10 @@
   "expect": {
     "events": 73,
     "states": {"tour": "closed", "best": "wait"},
-    "values": {"kpi": [{"profile": 1, "tours": 60, "distinct": 58, "best": 52, "found_by_ant": 36, "optimum": 50, "gap_permille": 40, "tour_invocations": 61, "best_not_yet": 30}]}
+    "values": {"kpi": [{"profile": 1, "tours": 60, "distinct": 58, "best": 52, "found_by_ant": 36, "optimum": 50, "gap_permille": 40, "tour_invocations": 61, "best_not_yet": 30}]},
+    "any_schedule": {
+      "note": "how often best is invoked between two tours decides how many improvements it records",
+      "last": {"best": {"length": 52}}
+    }
   }
 }
