@@ -21,6 +21,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24634452"
     description: "Version 0.1.3"
+  - type: doi
+    value: "10.5281/zenodo.25256193"
+    description: "Version 0.1.4"
 license:
   - MIT
   - CC-BY-4.0
