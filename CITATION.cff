@@ -21,7 +21,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24634452"
     description: "Version 0.1.3"
-license: MIT
+license:
+  - MIT
+  - CC-BY-4.0
 repository-code: "https://github.com/ztes-team/ztes-minimal"
 authors:
   - family-names: "Radenković"

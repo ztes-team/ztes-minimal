@@ -340,7 +340,9 @@ ChatGPT); the authors reviewed all changes and are responsible for them.
 
 ## License
 
-MIT, see `LICENSE`.
+Code: MIT, see [LICENSE](LICENSE). Records, results and documentation: CC BY 4.0, see
+[LICENSE-DATA.md](LICENSE-DATA.md), which also lists the third-party inputs and service answers that
+keep their own terms.
 
 ## Notice
 

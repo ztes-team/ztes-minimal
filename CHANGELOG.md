@@ -5,6 +5,8 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 
 ## Unreleased
 
+* Records, results and documentation are licensed under CC BY 4.0 (`LICENSE-DATA.md`); the code stays
+  under MIT. Third-party instances and the answers of external services keep their own terms.
 * Full and judgments-only replay validate genesis and coordinates before indexing each event
   and keep checking under `python -O`. The verification CLI checks archive continuity and
   accepts optional `--expect-count` and `--expect-tip` values.
