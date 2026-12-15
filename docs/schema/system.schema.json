@@ -1,0 +1,373 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "system.schema.json",
+ "title": "system.json (docs/language.md, Layer 2)",
+ "type": "object",
+ "properties": {
+  "system": {
+   "$ref": "#/$defs/name"
+  },
+  "title": {
+   "type": "string"
+  },
+  "abstractions": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/name"
+   },
+   "minItems": 1
+  },
+  "types": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/type"
+   }
+  },
+  "constants": {
+   "type": "object"
+  },
+  "derived": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/expr"
+   }
+  },
+  "bindings": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/binding"
+   }
+  },
+  "kpi": {
+   "$ref": "#/$defs/name"
+  },
+  "sources": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "random": {
+      "type": "object",
+      "properties": {
+       "seed": {
+        "type": "integer"
+       },
+       "size": {
+        "type": "integer"
+       },
+       "below": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "seed",
+       "size",
+       "below"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "random"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "plan": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/step"
+   }
+  },
+  "expect": {
+   "$ref": "#/$defs/expect"
+  },
+  "admission_limit": {
+   "type": "integer",
+   "minimum": 1
+  }
+ },
+ "required": [
+  "system",
+  "abstractions"
+ ],
+ "additionalProperties": true,
+ "$comment": "other keys are left to the system (for example reference data); the substrate does not read them",
+ "$defs": {
+  "name": {
+   "type": "string",
+   "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+  },
+  "note": {
+   "type": "string"
+  },
+  "expr": {
+   "type": "string",
+   "description": "one expression of the body language (docs/language.md, Layer 4)"
+  },
+  "type": {
+   "anyOf": [
+    {
+     "enum": [
+      "integer",
+      "rational",
+      "boolean",
+      "text",
+      "json",
+      "specification"
+     ]
+    },
+    {
+     "$ref": "#/$defs/name"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "list": {
+       "$ref": "#/$defs/type"
+      }
+     },
+     "required": [
+      "list"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "record": {
+       "type": "object",
+       "additionalProperties": {
+        "$ref": "#/$defs/type"
+       }
+      }
+     },
+     "required": [
+      "record"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "lineage": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/name"
+    },
+    {
+     "const": "$self"
+    }
+   ]
+  },
+  "binding": {
+   "type": "object",
+   "properties": {
+    "from": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/lineage"
+      },
+      {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/lineage"
+       },
+       "minItems": 1
+      }
+     ]
+    },
+    "select": {
+     "enum": [
+      "last",
+      "first",
+      "one",
+      "all",
+      "count",
+      "exists",
+      "map"
+     ]
+    },
+    "type": {
+     "$ref": "#/$defs/type"
+    },
+    "where": {
+     "$ref": "#/$defs/expr"
+    },
+    "default": {},
+    "key": {
+     "$ref": "#/$defs/expr"
+    },
+    "value": {
+     "$ref": "#/$defs/expr"
+    },
+    "window": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 1
+      },
+      {
+       "$ref": "#/$defs/name"
+      }
+     ]
+    },
+    "frozen": {
+     "type": "boolean"
+    },
+    "note": {
+     "$ref": "#/$defs/note"
+    }
+   },
+   "required": [
+    "from",
+    "select"
+   ],
+   "additionalProperties": false
+  },
+  "spec_ref": {
+   "type": "string",
+   "pattern": "^[A-Za-z][A-Za-z0-9_-]*/(criterion|ontology)\\.v[1-9][0-9]*$"
+  },
+  "step": {
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {
+      "phase": {
+       "enum": [
+        1,
+        2
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "phase"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "phase": {
+       "const": 3
+      },
+      "max_admissions": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "phase"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "govern": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/spec_ref"
+       },
+       "minItems": 1
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "govern"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "kpi": {
+       "const": true
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "kpi"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "outcome": {
+   "type": "object",
+   "properties": {
+    "events": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "states": {
+     "type": "object",
+     "additionalProperties": {
+      "enum": [
+       "closed",
+       "wait",
+       "wait-external"
+      ]
+     }
+    },
+    "values": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "array"
+     }
+    },
+    "last": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object"
+     }
+    }
+   }
+  },
+  "expect": {
+   "allOf": [
+    {
+     "$ref": "#/$defs/outcome"
+    }
+   ],
+   "type": "object",
+   "properties": {
+    "events": {},
+    "states": {},
+    "values": {},
+    "last": {},
+    "any_schedule": {
+     "allOf": [
+      {
+       "$ref": "#/$defs/outcome"
+      }
+     ],
+     "properties": {
+      "events": {},
+      "values": {},
+      "last": {},
+      "note": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "note": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  }
+ }
+}

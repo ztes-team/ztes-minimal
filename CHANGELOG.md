@@ -5,6 +5,10 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 
 ## Unreleased
 
+* **Language reference** ([`docs/language.md`](docs/language.md)): the system, the specification and the
+  body language as a grammar on one page, each with an example, the rules the grammar cannot express
+  and who checks them; the same grammars as JSON Schema in `docs/schema/`; `tests/test_language.py`
+  keeps the page, the schemas, the examples and the code in agreement.
 * `experiments/time_modes.py`: the times of `central` and `workers` on ten examples, 30 repetitions
   each, with medians and ranges; `docs/distribution.md` reports them (the small examples as before,
   the larger ones slower with workers on two cores).

@@ -18,7 +18,7 @@ problem → binary relations → abstractions: ω proposes, τ admits → one re
 | See one step from proposal to admission | [Guided tour](docs/tour.md) |
 | Run the examples of the paper | [Examples in reading order](examples/README.md) |
 | Check a result of the paper | [Commands, expected results and tests](REPRODUCING.md) |
-| Write your own system | [Specification guide](docs/writing-a-system.md) |
+| Write your own system | [Specification guide](docs/writing-a-system.md) · [Language reference](docs/language.md) (the grammar on one page) |
 | See how the substrate works inside | [The substrate](docs/substrate.md) |
 | Explore reuse, pruning, changes of rules and halting | [Computability guide](examples/computability/README.md) · [Experiments E1–E7](experiments/README.md) · [Physics models](examples/physics/README.md) |
 | Call an outside service, such as a language model | [External services](docs/external-services.md) · [classes of services](docs/service-classes.md) · [quantum processors](docs/quantum-services.md) |

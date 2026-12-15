@@ -1,0 +1,156 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "abstraction.schema.json",
+ "title": "abstractions/<name>/abstraction.json (docs/language.md, Layer 2)",
+ "type": "object",
+ "properties": {
+  "types": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/type"
+   }
+  },
+  "constants": {
+   "type": "object"
+  },
+  "bindings": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/$defs/binding"
+   }
+  }
+ },
+ "additionalProperties": false,
+ "$defs": {
+  "name": {
+   "type": "string",
+   "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+  },
+  "note": {
+   "type": "string"
+  },
+  "expr": {
+   "type": "string",
+   "description": "one expression of the body language (docs/language.md, Layer 4)"
+  },
+  "type": {
+   "anyOf": [
+    {
+     "enum": [
+      "integer",
+      "rational",
+      "boolean",
+      "text",
+      "json",
+      "specification"
+     ]
+    },
+    {
+     "$ref": "#/$defs/name"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "list": {
+       "$ref": "#/$defs/type"
+      }
+     },
+     "required": [
+      "list"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "record": {
+       "type": "object",
+       "additionalProperties": {
+        "$ref": "#/$defs/type"
+       }
+      }
+     },
+     "required": [
+      "record"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "lineage": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/name"
+    },
+    {
+     "const": "$self"
+    }
+   ]
+  },
+  "binding": {
+   "type": "object",
+   "properties": {
+    "from": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/lineage"
+      },
+      {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/lineage"
+       },
+       "minItems": 1
+      }
+     ]
+    },
+    "select": {
+     "enum": [
+      "last",
+      "first",
+      "one",
+      "all",
+      "count",
+      "exists",
+      "map"
+     ]
+    },
+    "type": {
+     "$ref": "#/$defs/type"
+    },
+    "where": {
+     "$ref": "#/$defs/expr"
+    },
+    "default": {},
+    "key": {
+     "$ref": "#/$defs/expr"
+    },
+    "value": {
+     "$ref": "#/$defs/expr"
+    },
+    "window": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 1
+      },
+      {
+       "$ref": "#/$defs/name"
+      }
+     ]
+    },
+    "frozen": {
+     "type": "boolean"
+    },
+    "note": {
+     "$ref": "#/$defs/note"
+    }
+   },
+   "required": [
+    "from",
+    "select"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

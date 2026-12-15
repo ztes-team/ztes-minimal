@@ -108,6 +108,7 @@ the finite convolution records and check the admitted evidence under a change of
 | `test_validation_of_an_external_ontology` | an external boundary needs a body and an occurrence as its result |
 | `test_several_sets_and_the_memo`, `test_one_set_reads_the_last_list`, `test_parse_lists_reads_every_inner_list` | llm-organize: several sets from one answer; a set named again at the same tour is a known outcome and is not repaired twice |
 | `test_the_random_control_is_seeded_by_the_request_and_the_run` | the control `random_sets.py` answers the same request the same way in one run and differently in another |
+| `tests/test_language.py` | the language reference agrees with the files and the code: every `system.json`, `abstraction.json` and specification of the examples is valid under `docs/schema/`; the schema refuses a phase 4, an unknown select, an unknown type, an empty system; the lists of the grammar (select, basic types, SAFE) are those of the code; every row of the table "Is this body allowed?" gets its verdict from the checker |
 
 ## Experiments (`tests/test_experiments.py`)
 

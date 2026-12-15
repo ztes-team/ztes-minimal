@@ -1,5 +1,7 @@
 # Writing a system for the substrate
 
+The same parts as a grammar on one page, with what each rule requires and who checks it: [the language reference](language.md).
+
 This document belongs to the substrate. The examples that follow it are described separately in
 [`examples/README.md`](../examples/README.md).
 

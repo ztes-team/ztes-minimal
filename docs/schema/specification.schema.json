@@ -1,0 +1,390 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "specification.schema.json",
+ "title": "criterion.v<k>.json and ontology.v<k>.json (docs/language.md, Layer 3)",
+ "$comment": "the role comes from the file name; tests/test_language.py applies #/$defs/criterion or #/$defs/ontology",
+ "oneOf": [
+  {
+   "$ref": "#/$defs/criterion"
+  },
+  {
+   "$ref": "#/$defs/ontology"
+  }
+ ],
+ "$defs": {
+  "name": {
+   "type": "string",
+   "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+  },
+  "note": {
+   "type": "string"
+  },
+  "expr": {
+   "type": "string",
+   "description": "one expression of the body language (docs/language.md, Layer 4)"
+  },
+  "type": {
+   "anyOf": [
+    {
+     "enum": [
+      "integer",
+      "rational",
+      "boolean",
+      "text",
+      "json",
+      "specification"
+     ]
+    },
+    {
+     "$ref": "#/$defs/name"
+    },
+    {
+     "type": "object",
+     "properties": {
+      "list": {
+       "$ref": "#/$defs/type"
+      }
+     },
+     "required": [
+      "list"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "record": {
+       "type": "object",
+       "additionalProperties": {
+        "$ref": "#/$defs/type"
+       }
+      }
+     },
+     "required": [
+      "record"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  },
+  "lineage": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/name"
+    },
+    {
+     "const": "$self"
+    }
+   ]
+  },
+  "binding": {
+   "type": "object",
+   "properties": {
+    "from": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/lineage"
+      },
+      {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/lineage"
+       },
+       "minItems": 1
+      }
+     ]
+    },
+    "select": {
+     "enum": [
+      "last",
+      "first",
+      "one",
+      "all",
+      "count",
+      "exists",
+      "map"
+     ]
+    },
+    "type": {
+     "$ref": "#/$defs/type"
+    },
+    "where": {
+     "$ref": "#/$defs/expr"
+    },
+    "default": {},
+    "key": {
+     "$ref": "#/$defs/expr"
+    },
+    "value": {
+     "$ref": "#/$defs/expr"
+    },
+    "window": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 1
+      },
+      {
+       "$ref": "#/$defs/name"
+      }
+     ]
+    },
+    "frozen": {
+     "type": "boolean"
+    },
+    "note": {
+     "$ref": "#/$defs/note"
+    }
+   },
+   "required": [
+    "from",
+    "select"
+   ],
+   "additionalProperties": false
+  },
+  "criterion": {
+   "type": "object",
+   "properties": {
+    "note": {
+     "$ref": "#/$defs/note"
+    },
+    "constants": {
+     "type": "object"
+    },
+    "body": {
+     "anyOf": [
+      {
+       "type": "object",
+       "additionalProperties": {
+        "$ref": "#/$defs/expr"
+       },
+       "required": [
+        "result"
+       ]
+      },
+      {
+       "type": "string",
+       "description": "recorded form: the source of one function"
+      }
+     ]
+    },
+    "body_file": {
+     "type": "string",
+     "pattern": "^(criterion|ontology)\\.v[1-9][0-9]*\\.py$"
+    },
+    "abstraction": {
+     "$ref": "#/$defs/name"
+    },
+    "version": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "library": {
+     "type": "string"
+    },
+    "derived": {
+     "type": "object"
+    },
+    "role": {
+     "const": "criterion"
+    },
+    "inputs": {
+     "type": "object",
+     "properties": {
+      "context": {
+       "anyOf": [
+        {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/name"
+         }
+        },
+        {
+         "type": "object",
+         "additionalProperties": {
+          "anyOf": [
+           {
+            "$ref": "#/$defs/binding"
+           },
+           {
+            "$ref": "#/$defs/name"
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "candidate": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "$ref": "#/$defs/name"
+        },
+        "type": {
+         "$ref": "#/$defs/type"
+        },
+        "note": {
+         "$ref": "#/$defs/note"
+        }
+       },
+       "required": [
+        "name",
+        "type"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "context",
+      "candidate"
+     ],
+     "additionalProperties": false
+    },
+    "returns": {
+     "const": "boolean"
+    },
+    "total": {
+     "const": true
+    }
+   },
+   "required": [
+    "inputs"
+   ],
+   "additionalProperties": false
+  },
+  "ontology": {
+   "type": "object",
+   "properties": {
+    "note": {
+     "$ref": "#/$defs/note"
+    },
+    "constants": {
+     "type": "object"
+    },
+    "body": {
+     "anyOf": [
+      {
+       "type": "object",
+       "additionalProperties": {
+        "$ref": "#/$defs/expr"
+       },
+       "required": [
+        "result"
+       ]
+      },
+      {
+       "type": "string",
+       "description": "recorded form: the source of one function"
+      }
+     ]
+    },
+    "body_file": {
+     "type": "string",
+     "pattern": "^(criterion|ontology)\\.v[1-9][0-9]*\\.py$"
+    },
+    "abstraction": {
+     "$ref": "#/$defs/name"
+    },
+    "version": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "library": {
+     "type": "string"
+    },
+    "derived": {
+     "type": "object"
+    },
+    "role": {
+     "const": "ontology"
+    },
+    "inputs": {
+     "type": "object",
+     "properties": {
+      "context": {
+       "anyOf": [
+        {
+         "type": "array",
+         "items": {
+          "$ref": "#/$defs/name"
+         }
+        },
+        {
+         "type": "object",
+         "additionalProperties": {
+          "anyOf": [
+           {
+            "$ref": "#/$defs/binding"
+           },
+           {
+            "$ref": "#/$defs/name"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "required": [
+      "context"
+     ],
+     "additionalProperties": false
+    },
+    "returns": {
+     "$ref": "#/$defs/type"
+    },
+    "partial": {
+     "const": true
+    },
+    "criterion": {
+     "type": "string"
+    },
+    "requires": {
+     "type": "object",
+     "additionalProperties": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0
+       },
+       {
+        "$ref": "#/$defs/name"
+       }
+      ]
+     }
+    },
+    "boundary": {
+     "const": true
+    },
+    "external": {
+     "type": "object",
+     "properties": {
+      "service": {
+       "$ref": "#/$defs/name"
+      },
+      "calls": {
+       "anyOf": [
+        {
+         "type": "integer",
+         "minimum": 1
+        },
+        {
+         "$ref": "#/$defs/name"
+        }
+       ]
+      }
+     },
+     "required": [
+      "service"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "inputs",
+    "returns"
+   ],
+   "additionalProperties": false
+  }
+ }
+}
