@@ -11,6 +11,12 @@ problem → binary relations → abstractions: ω proposes, τ admits → one re
                                    a change of rules is an admitted event too (R1)
 ```
 
+> **One work in two repositories.** This repository is the substrate: Axiom 0, the record, R1 and
+> R2, with the guided tour, the glossary, the language reference and the examples of the base paper.
+> [**OEE Heuristic Agents**](https://github.com/ztes-team/oee-heuristic-agents) holds the heuristic
+> systems and the experiments of the companion paper, which run on this substrate at a pinned
+> revision. Read the theory here; run the heuristics there.
+
 ## Start here
 
 | What would you like to do? | Where to start |

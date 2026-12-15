@@ -88,3 +88,13 @@ references:
       - {family-names: "Radenković", given-names: "Božidar"}
     year: 2026
     notes: "Manuscript"
+  - type: software
+    title: "OEE Heuristic Agents: Lifted Heuristic Search and k-SAT on the Zero-Tier Execution Substrate"
+    authors:
+      - {family-names: "Radenković", given-names: "Miloš"}
+      - {family-names: "Prokhorov", given-names: "Sergei"}
+      - {family-names: "Labus", given-names: "Aleksandra"}
+      - {family-names: "Radenković", given-names: "Božidar"}
+    doi: "10.5281/zenodo.24416246"
+    repository-code: "https://github.com/ztes-team/oee-heuristic-agents"
+    notes: "The heuristic systems and experiments that run on this substrate; the two repositories form one supplement."
