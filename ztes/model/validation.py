@@ -42,12 +42,14 @@ def problems(s):
 
 
 def _compiles(expr, what):
-    """No problem if the expression compiles; otherwise one message, located by `what`."""
+    """No problem if the expression compiles and obeys the rules of the body language that apply to
+    an expression (language.expression_problems); otherwise the messages, located by `what`.
+    """
     try:
         compile(expr, f"<{what}>", "eval")
-        return []
     except SyntaxError as x:
         return [f"{what}: {x.msg}"]
+    return [f"{what}: {p}" for p in language.expression_problems(expr)]
 
 
 def _problems(s):

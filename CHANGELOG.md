@@ -5,6 +5,11 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 
 ## Unreleased
 
+* Both forms of a body obey the same language: an expression (of a body, a derived value, a `where`,
+  a `key` or a `value`) may not contain `lambda`, `yield` or `await`, nor a name or attribute that
+  begins with `_` (`language.expression_problems`, applied by the validator). No example used them.
+  The language reference now also states the recorded-form fields an author may write, that the KPI
+  abstraction is not listed in `abstractions`, and that methods of values may be called.
 * **Language reference** ([`docs/language.md`](docs/language.md)), in two parts. Part I, the ZTES core:
   the semantics (Axiom 0, τ_root, R1, R2, boundary, Theorem K), the system, the specification and the
   body language as a grammar on one page, each with an example, the rules the grammar cannot express

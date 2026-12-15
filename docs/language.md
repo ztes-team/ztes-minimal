@@ -112,7 +112,7 @@ system         ::= { system:          name,
                      constants?:      { name: json }*,
                      derived?:        { name: expr }*,         (* over constants and lib.py *)
                      bindings?:       { name: binding }*,      (* Layer 3 *)
-                     kpi?:            name,                    (* the system's KPI abstraction *)
+                     kpi?:            name,                    (* the KPI abstraction; not in abstractions *)
                      sources?:        { name: source }*,       (* occurrences of boundary abstractions *)
                      plan?:           [ step+ ],
                      expect?:         expect,
@@ -192,6 +192,7 @@ criterion      ::= { inputs:  { context: context,
                      constants?: { name: json }*,
                      body?:      body,                         (* or criterion.v<k>.py *)
                      body_file?: string,                       (* the body of another version *)
+                     recorded?,                                (* below *)
                      note? }
 
 ontology       ::= computed | boundary
@@ -203,14 +204,19 @@ computed       ::= { inputs:   { context: context },
                      constants?: { name: json }*,
                      body?:    body,                           (* or ontology.v<k>.py *)
                      body_file?: string,
+                     criterion?: spec_ref,                     (* recorded form: filled in if left out *)
+                     recorded?,
                      note? }
 
 boundary       ::= { boundary: true,                           (* the candidate is an occurrence *)
                      inputs:   { context: context },
                      returns:  type,
                      external?: { service: name, calls?: integer | name },
-                     body?:    body,                           (* only with external *)
+                     body?:    body,                           (* only with external; or ontology.v<k>.py *)
                      note? }
+
+recorded       ::= abstraction?: name, role?: role, version?: integer,   (* must match the file name *)
+                   library?: string, derived?: { name: json }*           (* normally copied by the substrate *)
 
 context        ::= [ name* ]                                   (* names of declared bindings *)
                  | { name: binding | name }*                   (* in place, or a declared one *)
@@ -307,7 +313,8 @@ statement      ::= target "=" expr                 (* also a, b = … and d[k] =
 expr           ::= a Python expression without "lambda", "yield", "await"
                    (comprehensions, conditional expressions, f-strings and := are allowed)
 
-call           ::= SAFE "(" args ")" | LIBRARY_FUNCTION "(" args ")" | expr "." NAME "(" args ")"
+call           ::= SAFE "(" args ")" | LIBRARY_FUNCTION "(" args ")"
+                 | expr "." NAME "(" args ")"      (* a method of the value: xs.append, d.get, s.split *)
 
 SAFE           ::= "Fraction" | "gcd" | "isqrt" | "floor" | "ceil" | "abs" | "min" | "max"
                  | "sum" | "len" | "sorted" | "range" | "all" | "any" | "prod" | "set"
@@ -316,7 +323,7 @@ library        ::= function+                       (* lib.py *)
 ```
 
 Not allowed anywhere: `while`, `try`, `with`, `raise`, `import`, `global`, `nonlocal`, `class`,
-a nested `def`, `lambda` (in a function), `yield`, `await`, `del`, `assert`, `match`.
+a nested `def`, `lambda`, `yield`, `await`, `del`, `assert`, `match`.
 
 ### Example
 
@@ -347,9 +354,17 @@ def omega(n, primes, prev):
 These are rules of discipline, checked before a specification is recorded. They are not a
 security sandbox (`language.py`).
 
-**One difference between the forms.** The rules on underscores and `lambda` are checked for
-functions. In the expression form they are not checked yet: there an expression is only compiled and
-its free names checked. The examples use neither.
+**Both forms obey the same rules.** An expression, in a body, a derived value, a `where`, a `key`
+or a `value`, may not contain `lambda`, `yield` or `await`, nor a name or attribute that begins
+with `_` (`language.expression_problems`, applied by `validation.py`).
+
+| Expression | Allowed? |
+|---|---|
+| `m if m * m < 2 else None` | yes |
+| `sorted(x * x for x in xs if x)` | yes |
+| `{'n': k, 'd': den['d']}` | yes |
+| `(lambda t: t)(x)` | no: `lambda` |
+| `x.__class__` | no: an underscore |
 
 ### Is this body allowed?
 

@@ -130,3 +130,27 @@ def test_the_types_of_the_proposed_constructs_are_valid_and_decode():
         assert types.valid(t), name
         assert types.decode(t, sample) is not None
         assert f"P{list(SAMPLES).index(name) + 2}" in DOC
+
+
+def expression_table():
+    """The rows of the table of expressions: (expression, allowed?)."""
+    part = DOC.split("**Both forms obey the same rules.**", 1)[1].split("\n\n", 2)[1]
+    rows = []
+    for line in part.splitlines()[2:]:
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        rows.append((cells[0].strip("`"), cells[1].startswith("yes")))
+    return rows
+
+
+@pytest.mark.parametrize("expr, allowed", expression_table())
+def test_the_table_of_expressions_matches_the_checker(expr, allowed):
+    assert (not language.expression_problems(expr)) == allowed
+
+
+def test_an_expression_body_with_lambda_is_refused_before_it_is_recorded():
+    from ztes.model.validation import problems
+    spec = {"role": "ontology", "abstraction": "a", "version": 1, "partial": True, "criterion": "a/criterion.v1",
+            "inputs": {"context": {}}, "returns": "integer", "body": {"result": "(lambda t: t)(1)"}}
+    assert any("Lambda" in p for p in problems(spec))
+    spec["body"] = {"result": "(1).__class__"}
+    assert any("underscore" in p for p in problems(spec))

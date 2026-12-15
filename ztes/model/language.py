@@ -29,9 +29,11 @@ Determinism (S1.2) is a property of this language, not of the code around it:
   * every name read is a parameter, a local variable, or an allowed function;
   * the function does not call itself.
 
-Together with the bounded `for` this keeps every body terminating and deterministic. It is a
-discipline checked before a specification is recorded (τ_root, validation.py), not a security
-sandbox.
+Together with the bounded `for` this keeps every body terminating and deterministic. The
+expressions of a body (and of derived values, filters, keys and values) obey the same rules where
+they apply: no lambda, yield or await, and no name or attribute that starts with an underscore
+(expression_problems). It is a discipline checked before a specification is recorded (τ_root,
+validation.py), not a security sandbox.
 """
 import ast
 import math
@@ -70,6 +72,25 @@ def expression(expr, env, ns=None):
     if code is None:
         code = _CODE[expr] = compile(expr, "<expression>", "eval")
     return eval(code, {"__builtins__": {}, **(ns or SAFE), **env})
+
+
+EXPRESSION_FORBIDDEN = (ast.Lambda, ast.Yield, ast.YieldFrom, ast.Await)
+
+
+def expression_problems(expr):
+    """The rule violations of one expression (a body, a derived value, a where, key or value): the
+    rules of a function body that apply to an expression. No lambda, yield or await, and no name or
+    attribute that starts with an underscore, so that both forms of a body obey the same language.
+    """
+    out = []
+    for node in ast.walk(ast.parse(expr, mode="eval")):
+        if isinstance(node, EXPRESSION_FORBIDDEN):
+            out.append(f"{type(node).__name__} is not allowed")
+        if isinstance(node, ast.Name) and node.id.startswith("_") and node.id != "_":
+            out.append(f"name {node.id} starts with an underscore")
+        if isinstance(node, ast.Attribute) and node.attr.startswith("_"):
+            out.append(f"attribute {node.attr} starts with an underscore")
+    return out
 
 
 def free_names(expr):
