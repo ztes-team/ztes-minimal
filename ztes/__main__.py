@@ -24,7 +24,6 @@ override the file.
 """
 import argparse
 import sys
-import tempfile
 
 from . import config
 from .model import SpecError

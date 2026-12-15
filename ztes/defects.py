@@ -172,6 +172,6 @@ def report(log=print):
         out.append((condition, what, first))
         log(f"{k}  {condition}")
         log(f"   deviation  {defect.__doc__.split('. ', 1)[1]}")
-        log(f"   replay     " + (f"stops at event {first[0]} of {len(C)}: {first[1][:110]}" if first else "finds nothing"))
+        log("   replay     " + (f"stops at event {first[0]} of {len(C)}: {first[1][:110]}" if first else "finds nothing"))
         log(f"   lost       {what}")
     return out

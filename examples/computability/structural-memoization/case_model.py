@@ -3,6 +3,11 @@
 The constructors at the end of the file serialize the pure functions used by each
 role into that role's ZTES specification. The driver supplies observations and
 schedules invocations. Execution and replay evaluate the same recorded source.
+
+Some functions here call verify_graph, bind_graph, compatible_pattern and others defined in
+planner.py. They are not imported, because each function is serialized into the library of a
+specification together with the planner functions it uses; the names resolve there, not in this
+module (a linter reports them as undefined).
 """
 
 import inspect

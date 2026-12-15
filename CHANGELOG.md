@@ -5,6 +5,11 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 
 ## Unreleased
 
+* The CPU stand-in of the GPU service no longer records its wall time (`seconds` is 0.0): a timed
+  stand-in gave a record that depended on the speed of the machine, which made
+  `test_config[gpu-tour]` fail under load. The pinned digest of gpu-tour changes accordingly.
+  Also: `.gitignore` keeps key files out, the workflow uses current actions, package `__all__`,
+  two lint fixes, and a note on the names `case_model.py` takes from `planner.py`.
 * The language reference is linked to what a user sees. Every message of `check`, the validator and
   τ_root ends with the rule it breaks (`[rule L3-1]`, `ztes/model/rules.py`), and the rules of the
   reference are numbered to match. `.vscode/settings.json` applies the schemas in the editor, with one

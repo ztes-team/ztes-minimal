@@ -75,7 +75,9 @@ class Adapter:
         try:
             if os.environ.get("ZTES_GPU") != "modal":
                 res = stand_in(x["instance"], perms)
-                prov.update(backend="stand-in: exact enumeration on the CPU", gpu="", seconds=round(time.time() - t0, 2))
+                # not timed: the stand-in is deterministic, and a wall time in the record would make
+                # two runs of the same system differ (seconds stays in the provenance, as 0.0)
+                prov.update(backend="stand-in: exact enumeration on the CPU", gpu="", seconds=0.0)
                 return {"results": res}, "stochastic", prov, ""
             if not os.environ.get("MODAL_TOKEN_ID") or not os.environ.get("MODAL_TOKEN_SECRET"):
                 return self.EMPTY, "stochastic", prov, "MODAL_TOKEN_ID and MODAL_TOKEN_SECRET are not set"
