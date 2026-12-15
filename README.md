@@ -216,8 +216,7 @@ purpose: it shows the ideas of the paper, not every case.
   https://doi.org/10.5281/zenodo.24665076. It defines the calculus; its Section 8 and Table 8
   describe the worked examples. Every section, theorem, corollary and table number in this
   repository refers to this version.
-* **The companion paper** [4]: *Observable, Governable, Cooperative: Execution Analytics and Adaptive
-  Heuristic Agents in the OEE Calculus*. It studies heuristic agents executed by this substrate,
+* **The companion paper** [4]: *Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus*. It studies heuristic agents executed by this substrate,
   in [oee-heuristic-agents](https://github.com/ztes-team/oee-heuristic-agents), and uses the
   execution indicators (KPI) of [the substrate](docs/substrate.md#execution-indicators-kpi-abstractions-above-the-substrate).
 
@@ -332,7 +331,7 @@ tests/                    test_model, test_substrate, test_system, test_cli, tes
    Substrate for Evolutionary Software Systems. *Systems* **2026**, 14, 547.
    https://doi.org/10.3390/systems14050547
 4. Radenković, M.; Prokhorov, S.; Labus, A.; Radenković, B. *Observable, Governable, Cooperative:
-   Execution Analytics and Adaptive Heuristic Agents in the OEE Calculus*. Manuscript, 2026.
+   A Taxonomy of Heuristic Knowledge in the OEE Calculus*. Manuscript, 2026.
 5. Radenković, M.; Radosavljević, N.; Labus, A.; Prokhorov, S.; Radenković, B. Evolutive consensus
    for agentic AI: OEE incompleteness of external guardrails and the execution calculus for safe
    evolutive agents. *Facta Universitatis, Series: Electronics and Energetics* **2026**, 39(4),

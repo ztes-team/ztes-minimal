@@ -10,8 +10,7 @@ Two papers use this repository:
   M. Radenković, Prokhorov, Labus, B. Radenković), preprint, version 6, Zenodo 2026,
   https://doi.org/10.5281/zenodo.24665076. Every section, theorem, corollary and table
   number in this repository refers to version 6 of this paper.
-* **the companion paper**: *Observable, Governable, Cooperative: Execution Analytics and Adaptive
-  Heuristic Agents in the OEE Calculus* (M. Radenković, Prokhorov, Labus, B. Radenković), in
+* **the companion paper**: *Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus* (M. Radenković, Prokhorov, Labus, B. Radenković), in
   preparation. Its examples are in
   [oee-heuristic-agents](https://github.com/ztes-team/oee-heuristic-agents), which uses this
   substrate. Its terms (warrant, certificate, anomaly, fresh report, the arms Z0–Z5) are in

@@ -3,7 +3,7 @@
 Section, theorem and table numbers refer to version 6 of the base paper, *A Calculus of Execution
 for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 
-## Unreleased
+## 0.1.4 (2026-12-15)
 
 * `docs/map.md`, the same page in both repositories: the four papers, ZTES Minimal and OEE
   Heuristic Agents, and where each thing is; linked from the README. The glossary points to the
