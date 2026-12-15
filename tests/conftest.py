@@ -54,3 +54,17 @@ def stand_in_llm():
             os.environ.pop(k, None)
         else:
             os.environ[k] = v
+
+
+# ---- a fast subset: python -m pytest -m "not slow" ------------------------------------------
+# The slow tests run systems many times: by workers, under random schedules, with killed workers,
+# on every store and configuration, and the longer experiments. The full suite still runs them all.
+SLOW_FILES = {"test_workers.py", "test_config.py", "test_experiments.py", "test_halting.py"}
+SLOW_WORDS = ("main_experiment", "under_random_schedules", "killed")
+
+
+def pytest_collection_modifyitems(config, items):
+    import pytest
+    for item in items:
+        if item.path.name in SLOW_FILES or any(w in item.name for w in SLOW_WORDS):
+            item.add_marker(pytest.mark.slow)

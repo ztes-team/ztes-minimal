@@ -5,6 +5,7 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 
 ## Unreleased
 
+* `pytest -m "not slow"`: a fast subset of the tests (`tests/conftest.py`); the full suite and CI run all.
 * The CPU stand-in of the GPU service no longer records its wall time (`seconds` is 0.0): a timed
   stand-in gave a record that depended on the speed of the machine, which made
   `test_config[gpu-tour]` fail under load. The pinned digest of gpu-tour changes accordingly.

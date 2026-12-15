@@ -10,7 +10,8 @@ Adaptive Heuristic Agents in the OEE Calculus*, are reproduced in
 
 ```bash
 pip install -r requirements.txt          # Python 3.12 or later
-python -m pytest -q                      # every check below, in about a minute
+python -m pytest -q                      # every check below, in about ten minutes
+python -m pytest -q -m "not slow"        # a fast subset without the repeated runs by workers, about a minute
 ```
 
 Every `run` ends with `R2  replay of N events: OK` (the whole record replayed from the empty prefix)
