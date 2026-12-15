@@ -165,9 +165,11 @@ far as the record is concerned, but that was not run.
 
 * **Appends do not run in parallel.** C has one order, whatever the number of workers. What runs
   in parallel is the evaluation of ontologies and criteria, so the mode pays off when bodies are
-  expensive. In the examples they are cheap: with threads in one process the two modes take about
-  the same time for the larger examples (40 to 65 ms), and `central` is several times faster for
-  the small ones (3 to 5 ms against 11 to 19 ms), where the workers mostly wait for each other.
+  expensive. In the examples they are cheap. `experiments/time_modes.py` runs each example 30 times
+  in each mode, with threads in one process; on a two-core machine (CPython 3.13, Linux) the medians
+  were 3 to 5 ms for `central` against 11 to 19 ms for `workers` on the five small examples, where
+  the workers mostly wait for each other, and 36 to 64 ms against 72 to 99 ms on the five larger
+  ones.
 * **Workers poll.** An idle worker looks at the record every `execution.poll` seconds. A message
   from the store (publish/subscribe) would wake it sooner and cost less.
 * **One primary.** Redis decides the order on one node. Its failover is not consensus; a system

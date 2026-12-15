@@ -5,6 +5,9 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 
 ## Unreleased
 
+* `experiments/time_modes.py`: the times of `central` and `workers` on ten examples, 30 repetitions
+  each, with medians and ranges; `docs/distribution.md` reports them (the small examples as before,
+  the larger ones slower with workers on two cores).
 * **Classes of external services** ([`docs/service-classes.md`](docs/service-classes.md)): cloud-native
   HTTP services, FPGA services over HTTP, language models, GPU solvers and quantum processors, each
   with its behaviour, cost profile, what ZTES gives it, strengths, anomalies, status and examples
