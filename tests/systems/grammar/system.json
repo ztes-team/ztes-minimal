@@ -1,0 +1,60 @@
+{
+  "system": "grammar",
+  "title": "Test system: the constructs of docs/language.md that no example uses",
+  "abstractions": [
+    "tick",
+    "start",
+    "flags"
+  ],
+  "types": {
+    "Flags": {
+      "record": {
+        "sum": "rational",
+        "three": "boolean",
+        "big": "boolean"
+      }
+    }
+  },
+  "bindings": {
+    "n": {
+      "from": "tick",
+      "select": "count"
+    },
+    "xs": {
+      "from": "tick",
+      "select": "all",
+      "type": "integer"
+    },
+    "mine": {
+      "from": "$self",
+      "select": "count"
+    }
+  },
+  "expect": {
+    "events": 14,
+    "states": {
+      "tick": "wait",
+      "start": "wait",
+      "flags": "wait"
+    },
+    "values": {
+      "tick": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": [
+        10
+      ],
+      "flags": [
+        {
+          "sum": "115",
+          "three": true,
+          "big": true
+        }
+      ]
+    }
+  }
+}

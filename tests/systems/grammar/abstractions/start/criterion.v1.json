@@ -1,0 +1,7 @@
+{
+  "note": "[τ] ten times the first tick, once",
+  "inputs": {"context": {"first": {"from": "tick", "select": "first", "type": "integer", "default": 0},
+                         "mine": "mine"},
+             "candidate": {"name": "w", "type": "integer"}},
+  "body": {"result": "first > 0 and w == 10 * first and mine == 0"}
+}

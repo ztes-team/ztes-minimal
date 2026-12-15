@@ -5,6 +5,9 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 
 ## Unreleased
 
+* `tests/systems/grammar`: a test system that executes the constructs of the language reference no
+  example uses (`select` first and exists, annotated assignment, `for … else`, `:=`); a test checks
+  that every construct of the grammar is executed by some system.
 * Both forms of a body obey the same language: an expression (of a body, a derived value, a `where`,
   a `key` or a `value`) may not contain `lambda`, `yield` or `await`, nor a name or attribute that
   begins with `_` (`language.expression_problems`, applied by the validator). No example used them.

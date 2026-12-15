@@ -1,0 +1,6 @@
+{
+  "note": "[ω] ten times the first tick; ⊥ until a tick is recorded (select first, no default)",
+  "inputs": {"context": {"first": {"from": "tick", "select": "first", "type": "integer"}, "mine": "mine"}},
+  "returns": "integer",
+  "body": {"result": "10 * first if mine == 0 else None"}
+}

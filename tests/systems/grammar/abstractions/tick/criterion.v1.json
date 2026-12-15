@@ -1,0 +1,5 @@
+{
+  "note": "[τ] the next tick, up to 5",
+  "inputs": {"context": ["n"], "candidate": {"name": "w", "type": "integer"}},
+  "body": {"result": "w == n + 1 and w <= 5"}
+}

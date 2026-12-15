@@ -154,3 +154,63 @@ def test_an_expression_body_with_lambda_is_refused_before_it_is_recorded():
     assert any("Lambda" in p for p in problems(spec))
     spec["body"] = {"result": "(1).__class__"}
     assert any("underscore" in p for p in problems(spec))
+
+
+GRAMMAR = ROOT / "tests" / "systems" / "grammar"
+
+
+def test_the_grammar_system_runs_meets_its_end_and_replays(tmp_path):
+    """tests/systems/grammar executes the constructs of the reference that no example uses."""
+    from ztes.substrate.replay import verify
+    from ztes.substrate.store import DiskStore, read
+    from ztes.system.report import check_expect
+    from ztes.system.system import System
+    system = System(GRAMMAR)
+    assert system.check(log=lambda *_: None) == []
+    store = DiskStore(tmp_path)
+    system.run(store, None, log=lambda *_: None)
+    C = read(store)
+    assert check_expect(system, C, log=lambda *_: None) == []
+    assert verify(C) == []
+
+
+def test_every_construct_of_the_grammar_is_executed_somewhere():
+    """Every select, every basic type and the less common statements of Layer 4 occur in a system
+    that the tests run, so the grammar describes nothing that is never executed."""
+    selects, basics, nodes = set(), set(), set()
+
+    def walk_type(t):
+        if isinstance(t, str):
+            basics.add(t)
+        elif isinstance(t, dict) and "list" in t:
+            walk_type(t["list"])
+        elif isinstance(t, dict) and "record" in t:
+            for u in t["record"].values():
+                walk_type(u)
+
+    def walk(o):
+        if isinstance(o, dict):
+            if "select" in o and "from" in o:
+                selects.add(o["select"])
+            for k, v in o.items():
+                if k in ("type", "returns"):
+                    walk_type(v)
+                elif k == "types":
+                    for x in v.values():
+                        walk_type(x)
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+
+    for f in files("**/system.json") + files("**/abstractions/*/*.v*.json"):
+        walk(json.loads(f.read_text(encoding="utf8")))
+    import ast
+    for f in files("**/abstractions/*/*.v*.py") + files("**/lib.py"):
+        for n in ast.walk(ast.parse(f.read_text(encoding="utf8"))):
+            nodes.add(type(n).__name__)
+            if isinstance(n, ast.For) and n.orelse:
+                nodes.add("For-else")
+    assert selects == set(epistemic.SELECT)
+    assert set(types.BASIC) <= basics
+    assert {"AnnAssign", "For-else", "NamedExpr", "AugAssign", "Break", "Continue"} <= nodes

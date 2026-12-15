@@ -34,7 +34,9 @@ system/                          Layer 2  the system         system.json, abstra
 Each section of Layers 2–4 has the same four parts: the **grammar**, the **smallest example**, the
 **rules the grammar cannot express**, and **who checks them** (file and function). Every file of
 `examples/` is checked against these grammars by `tests/test_language.py`, together with the
-machine-readable form in [`docs/schema/`](schema).
+machine-readable form in [`docs/schema/`](schema). The same test checks that every construct of the
+grammar is executed by some system; the few that no example needs are run by the test system
+[`tests/systems/grammar`](../tests/systems/grammar/DESIGN.md).
 
 ## Notation
 

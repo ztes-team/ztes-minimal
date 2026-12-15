@@ -1,0 +1,6 @@
+{
+  "note": "[ω] the next tick",
+  "inputs": {"context": ["n"]},
+  "returns": "integer",
+  "body": {"result": "n + 1 if n < 5 else None"}
+}

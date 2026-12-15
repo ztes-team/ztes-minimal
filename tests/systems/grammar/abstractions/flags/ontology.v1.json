@@ -1,0 +1,6 @@
+{
+  "note": "[ω] the flags, once five ticks are recorded; the body is ontology.v1.py",
+  "inputs": {"context": {"xs": "xs", "mine": "mine",
+                         "three": {"from": "tick", "select": "exists", "where": "x == 3"}}},
+  "returns": "Flags"
+}
