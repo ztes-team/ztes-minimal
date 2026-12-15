@@ -5,6 +5,10 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 
 ## Unreleased
 
+* `docs/map.md`, the same page in both repositories: the four papers, ZTES Minimal and OEE
+  Heuristic Agents, and where each thing is; linked from the README. The glossary points to the
+  terms of the companion paper in OEE Heuristic Agents.
+
 * Records, results and documentation are licensed under CC BY 4.0 (`LICENSE-DATA.md`); the code stays
   under MIT. Third-party instances and the answers of external services keep their own terms.
 * Full and judgments-only replay validate genesis and coordinates before indexing each event

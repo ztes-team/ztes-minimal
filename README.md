@@ -21,6 +21,7 @@ problem → binary relations → abstractions: ω proposes, τ admits → one re
 
 | What would you like to do? | Where to start |
 |---|---|
+| See how the papers and the two repositories fit together | [Map](docs/map.md) |
 | See one step from proposal to admission | [Guided tour](docs/tour.md) |
 | Run the examples of the paper | [Examples in reading order](examples/README.md) |
 | Check a result of the paper | [Commands, expected results and tests](REPRODUCING.md) |
