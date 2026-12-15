@@ -5,10 +5,14 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 
 ## Unreleased
 
-* **Language reference** ([`docs/language.md`](docs/language.md)): the system, the specification and the
+* **Language reference** ([`docs/language.md`](docs/language.md)), in two parts. Part I, the ZTES core:
+  the semantics (Axiom 0, τ_root, R1, R2, boundary, Theorem K), the system, the specification and the
   body language as a grammar on one page, each with an example, the rules the grammar cannot express
-  and who checks them; the same grammars as JSON Schema in `docs/schema/`; `tests/test_language.py`
-  keeps the page, the schemas, the examples and the code in agreement.
+  and who checks them; the same grammars as JSON Schema in `docs/schema/`. Part II, proposed
+  constructs for adaptive programs, not part of the core: predicate, pattern and anti-pattern, match,
+  analogy and adaptive transformation, with a prescribed structure (`docs/schema/constructs.types.json`)
+  and what each criterion must check. `tests/test_language.py` keeps the page, the schemas, the
+  examples and the code in agreement.
 * `experiments/time_modes.py`: the times of `central` and `workers` on ten examples, 30 repetitions
   each, with medians and ranges; `docs/distribution.md` reports them (the small examples as before,
   the larger ones slower with workers on two cores).

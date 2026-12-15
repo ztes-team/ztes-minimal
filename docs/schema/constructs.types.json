@@ -1,0 +1,67 @@
+{
+ "note": "Part II of docs/language.md: the proposed constructs as ZTES types. Copy the entries a system needs into its \"types\"; a domain replaces \"json\" in content, applicability, bind or transferred by a type of its own. Not checked by the substrate beyond the type: the system's criteria give the constructs their meaning.",
+ "types": {
+  "Role": {
+   "record": {
+    "name": "text",
+    "type": "json"
+   }
+  },
+  "Pattern": {
+   "record": {
+    "ref": "text",
+    "kind": "text",
+    "roles": {
+     "list": "Role"
+    },
+    "applicability": "json",
+    "test": "text",
+    "versions": "json",
+    "evidence": {
+     "list": "text"
+    },
+    "origin": "text",
+    "warrant": "text",
+    "scope": "json",
+    "goal": "text",
+    "certificate": "json",
+    "content": "json"
+   }
+  },
+  "Match": {
+   "record": {
+    "ref": "text",
+    "pattern": "text",
+    "prefix": "integer",
+    "bind": "json",
+    "applies": "boolean",
+    "reason": "text"
+   }
+  },
+  "Analogy": {
+   "record": {
+    "ref": "text",
+    "source": "text",
+    "target": "text",
+    "via": "text",
+    "reduce_source": "text",
+    "reduce_target": "text",
+    "image_source": "json",
+    "image_target": "json",
+    "analogous": "boolean",
+    "transferred": "json"
+   }
+  },
+  "Adaptation": {
+   "record": {
+    "ref": "text",
+    "pattern": "text",
+    "match": "text",
+    "authority": "text",
+    "specifications": {
+     "list": "specification"
+    }
+   }
+  }
+ }
+}

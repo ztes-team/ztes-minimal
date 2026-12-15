@@ -4,7 +4,20 @@ This page gives everything a person writes for ZTES as a grammar on one page. Th
 [guide](writing-a-system.md) explains why each part exists and how to use it, step by step. This
 page answers one question quickly: what may stand here?
 
-A system is written in three nested layers, and each section below covers one of them:
+The page has two parts, and the line between them matters:
+
+| | Part I. The ZTES core | Part II. Proposed constructs |
+|---|---|---|
+| What | the calculus and the files the substrate executes | structures for adaptive programs: patterns, anti-patterns, matches, analogies, adaptive transformations |
+| Checked by | the substrate itself (τ_root, the validator, Z₀, replay) | the criteria a system writes; the substrate sees ordinary events |
+| Fixed? | the same for every system and domain | recommended forms, which a domain may extend with its own fields |
+| Sections | Layer 1 (semantics), 2 (system), 3 (specification), 4 (body language) | P1–P5 |
+
+A pattern is not part of the core: ZTES has no construct for it and needs none. Part II gives
+patterns and analogies a prescribed structure because adaptive transformations are built on them, so
+that writing an adaptive program becomes, as far as possible, a formal task.
+
+A system of Part I is written in nested files:
 
 ```
 system/                          Layer 2  the system         system.json, abstraction.json
@@ -18,13 +31,10 @@ system/                          Layer 2  the system         system.json, abstra
     ontology.v1.py               Layer 4  its body, as a function (optional)
 ```
 
-Layer 1, the OEE core the files are executed by, and Layer 5, patterns, predicates and analogies
-written in this language, are in preparation.
-
-Each section has the same four parts: the **grammar**, the **smallest example**, the **rules the
-grammar cannot express**, and **who checks them** (file and function). Every file of `examples/`
-is checked against these grammars by `tests/test_language.py`, together with the machine-readable
-form in [`docs/schema/`](schema).
+Each section of Layers 2–4 has the same four parts: the **grammar**, the **smallest example**, the
+**rules the grammar cannot express**, and **who checks them** (file and function). Every file of
+`examples/` is checked against these grammars by `tests/test_language.py`, together with the
+machine-readable form in [`docs/schema/`](schema).
 
 ## Notation
 
@@ -46,6 +56,47 @@ The files are JSON, so the grammar is written over JSON values rather than chara
 | `note?` | `note: string`, a comment for the reader, removed before recording (JSON has none) |
 
 The Python grammar in Layer 4 uses the same signs over Python text.
+
+---
+
+# Part I. The ZTES core
+
+## Layer 1. The semantics: what every system means
+
+Layers 2–4 are what a person writes. Layer 1 is what every system means, whatever its files say. It
+is abstract syntax: no file has this form, and each rule names the construct of Layers 2–4 that
+realizes it. The terms are those of the base paper; the [glossary](glossary.md) maps them to the
+code.
+
+```
+record        C    ::= ⟨ e₁, …, eₙ ⟩                       (* Cⁿ: the prefix of length n *)
+event         e    ::= ⟨ coord, payload, link ⟩            (* link: the hash of the previous event *)
+coord              ::= genesis
+                     | spec(A, role, k)                    (* a specification event *)
+                     | exec(A, carries*)                   (* an admitted candidate *)
+role               ::= criterion | ontology
+
+abstraction   A    ::= ( R, Sω, Sτ )                       (* a directory abstractions/<A>/ *)
+ontology      Sω   :  Cⁿ ⇀ candidate                       (* partial: ⊥ when there is no candidate *)
+criterion     Sτ   :  Cⁿ × candidate → { true, false }     (* total *)
+horizon       H(A) ::= the lineages Sω and Sτ read          (* the union of "from" *)
+
+outcome            ::= admitted                            (* one exec event is appended *)
+                     | refused                             (* τ is false; nothing is appended *)
+                     | pending(horizon | body)             (* ω = ⊥; τ is not called *)
+```
+
+| Rule | Statement | Realized by |
+|---|---|---|
+| **Axiom 0** | Cⁿ⁺¹ = Cⁿ · exec(A) exactly when ω = Sω(Cⁿ) ≠ ⊥ and Sτ(Cⁿ, ω) = true, with the versions active in Cⁿ. Nothing else extends the record. | `substrate/z0.py` |
+| **τ_root** | Every specification is judged before it is recorded: well formed (Layers 3–4), the next version of its lineage, an ontology bound to the active criterion. | `substrate/governance.py` |
+| **R1, governed revision** | A new version becomes active only by an admitted event: a `govern` step, or specifications carried by a candidate that the proposer's criterion admits. Earlier judgments keep their versions. | `govern` (Layer 2), `{ list: "specification" }` (Layer 3) |
+| **R2, verification replay** | For every exec event at position n, the criterion active at Cⁿ⁻¹ judges the recorded payload true again. | `python -m ztes verify` (`substrate/replay.py`) |
+| **Boundary** | An occurrence from the environment becomes a fact only by admission. Replay reads the record, never the source. | `"boundary": true`, `sources`, `external` |
+| **Theorem K** | Fair executions with complete horizons give the same history of each lineage under every schedule. | `requires`, bindings without defaults (Layer 3) |
+
+The code prints the outcome `pending` as `Not Yet` (counted as U); the base paper reserves *Not Yet*
+for the status of a goal ([glossary](glossary.md)).
 
 ---
 
@@ -320,8 +371,119 @@ Each cell is a function, one line per `/`. `tests/test_language.py` runs every r
 
 ---
 
+# Part II. Proposed constructs for adaptive programs
+
+Nothing in this part is a construct of the core. To the substrate, a pattern is an admitted value
+like any other, a match is an event, and an adaptive transformation is an ordinary governed change
+(R1) carried by a candidate. What this part adds is a **prescribed structure**: the fields each
+construct carries and what its criterion must check, so that an adaptive program can be written,
+read and audited in the same way in every domain.
+
+| Construct | What it is | Built from (Part I) |
+|---|---|---|
+| P1. Predicate | a boolean condition over what a specification sees | a body expression (Layer 4) |
+| P2. Pattern, anti-pattern | a schema of typed roles with an applicability condition, derived from admitted evidence | an abstraction whose values have the type `Pattern` |
+| P3. Match | the use of a pattern at a later prefix, or the recorded reason it did not apply | an event of the type `Match` |
+| P4. Analogy | two events made comparable through a common abstraction | an event of the type `Analogy` |
+| P5. Adaptive transformation | a change of the active specifications justified by a pattern | a candidate of the type `Adaptation` that carries specifications (R1) |
+
+The types are in [`docs/schema/constructs.types.json`](schema/constructs.types.json) in the type
+language of Layer 2: copy the ones a system needs into its `types`. A domain extends them by giving
+`content`, `applicability`, `bind` or `transferred` a type of its own instead of `json`. The other
+fields keep their names, so a reader of any domain finds the same structure.
+
+## Grammar
+
+```
+P1  predicate    ::= expr                                       (* boolean; Layer 4 *)
+
+P2  pattern      ::= { ref:           text,
+                       kind:          "pattern" | "anti-pattern",
+                       roles:         [ { name: text, type: type }* ],
+                       applicability: json,                     (* the data of the condition *)
+                       test:          text,                     (* the library function that decides it *)
+                       versions:      { abstraction: integer }*,   (* the versions it was built under *)
+                       evidence:      [ event_ref+ ],           (* the admitted events it comes from *)
+                       origin:        "predefined" | "discovered" | "transferred",
+                       warrant:       "certified" | "empirical" | "conventional",
+                       scope:         json,                     (* states, instances, versions it holds for *)
+                       goal:          text,                     (* anti-pattern: the outcome it is adverse to *)
+                       certificate:   json,                     (* anti-pattern: what licenses an exclusion *)
+                       content:       json }                    (* the domain part *)
+
+P3  match        ::= { ref: text, pattern: event_ref, prefix: integer,
+                       bind: json,                              (* role → event_ref *)
+                       applies: boolean,
+                       reason: text }                           (* why not, when applies is false *)
+
+P4  analogy      ::= { ref: text, source: event_ref, target: event_ref,
+                       via: name,                               (* the common abstraction B *)
+                       reduce_source: spec_ref, reduce_target: spec_ref,   (* declared, deterministic *)
+                       image_source: json, image_target: json,
+                       analogous: boolean,                      (* images equal or equivalent in B *)
+                       transferred: json }                      (* what the target may now check *)
+
+P5  adaptation   ::= { ref: text, pattern: event_ref, match: event_ref,
+                       authority: spec_ref,                     (* the criterion in force that judges it *)
+                       specifications: [ specification+ ] }     (* carried: the new versions (R1) *)
+
+event_ref        ::= text                                       (* the address or ref of an admitted event *)
+```
+
+`test` names a function of the library of the systems that use the pattern. The body language has
+no way to call a function by its name, so the ontology that uses a pattern calls that function
+directly; `test` tells the reader and the criteria which one it is.
+
+## What each criterion must check
+
+| Construct | Its criterion admits it only if | Why |
+|---|---|---|
+| Pattern | every `evidence` event is admitted and in the horizon; the pattern is recomputed from them, or checked independently (e.g. exhaustively over a finite domain) | a pattern is a claim about admitted evidence, not an opinion |
+| Anti-pattern used to exclude | its `warrant` is `certified` and the `certificate` checks for every continuation it excludes | Proposition 1: weighting needs no warrant, excluding does |
+| Match | `prefix` is the current one, `bind` names visible events, the pattern's `versions` agree with the active ones, and `applies` equals the result of `test` | a pattern applies only where its conditions hold (Definition 1) |
+| Analogy | both reductions are the declared specifications and their images are recomputed; `transferred` is checked against the target's own premises | a transfer is checked at the target, not trusted from the source |
+| Adaptation | `authority` is the criterion in force, the pattern and match are admitted, and `applies` is true | R1: a rule changes only by a judgment of the authority in force |
+
+## What the warrant permits
+
+| Warrant | May order or weight candidates | May exclude a candidate or a branch |
+|---|---|---|
+| certified | yes | yes, when the criterion in force checks the certificate |
+| empirical | yes | no: a zero weight counts as an exclusion and needs a certificate |
+| conventional | yes | only as the design states, and judged by the criterion |
+
+## The life of an adaptive change, in events
+
+```
+observe ──▶ diagnose ──▶ publish pattern ──▶ match at a later prefix ──▶ adapt (R1) ──▶ use
+ exec        exec          exec: Pattern       exec: Match                 exec: Adaptation   the new
+ events      citing them   citing the          (applies, or the reason     carrying the new   version
+                           diagnosis           it does not)                specifications     acts
+```
+
+Each arrow is one admission, so every step has an address, a version and a replayable judgment.
+An audit can start from any later result and follow it back to the observations that changed how it
+was searched for.
+
+## Where the constructs are executed today
+
+| Construct | Executed in | Note |
+|---|---|---|
+| Predicate | every criterion and every `where` | core |
+| Pattern, the whole life above | [`examples/computability/factorization-patterns`](../examples/computability/factorization-patterns) | its types (`Diagnosis`, `Pattern`, `Change`) predate this structure: `diagnosis_ref` is the evidence, the residue signature is the applicability, `Change` is the adaptation |
+| Certified anti-pattern | `examples/ksat` in oee-heuristic-agents (learned clauses); tsp-anomaly G3–G7 there | native protocol for the TSP |
+| Empirical pattern | tsp-anomaly G12, G13 in oee-heuristic-agents | native protocol |
+| Structural lookup | [`examples/computability/structural-memoization`](../examples/computability/structural-memoization) | a stored result matched to a new state |
+| Analogy | ksat-sym in oee-heuristic-agents: a checked permutation transfers a clause image | the general form P4 is not yet used by an example of this repository |
+
+`tests/test_language.py` checks that the types of `constructs.types.json` are valid ZTES types and
+that a value of each decodes.
+
+---
+
 ## Where to go next
 
 * [The guide](writing-a-system.md): the same parts with their reasons and with longer examples.
 * [The glossary](glossary.md): the terms of the papers (Axiom 0, horizon, Pending, τ_root, R2).
-* [`docs/schema/`](schema): the grammars of Layers 2 and 3 as JSON Schema, for editors and tools.
+* [`docs/schema/`](schema): the grammars of Layers 2 and 3 as JSON Schema, for editors and tools, and
+  the types of Part II.

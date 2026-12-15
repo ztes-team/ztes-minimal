@@ -102,3 +102,31 @@ def body_table():
 def test_the_table_of_bodies_matches_the_checker(src, allowed):
     found = language.problems(src, set(language.SAFE))
     assert (not found) == allowed, found
+
+
+SAMPLES = {
+    "Pattern": {"ref": "p1", "kind": "pattern", "roles": [{"name": "center", "type": "integer"}],
+                "applicability": {"modulus": 16, "residue": 1}, "test": "applies",
+                "versions": {"plan": 1}, "evidence": ["d1"], "origin": "discovered",
+                "warrant": "certified", "scope": {"remainder": 1}, "goal": "", "certificate": None,
+                "content": {"mask": [1, 7, 9, 15]}},
+    "Match": {"ref": "m1", "pattern": "p1", "prefix": 40, "bind": {"center": "e35"}, "applies": True,
+              "reason": ""},
+    "Analogy": {"ref": "a1", "source": "e14", "target": "e26", "via": "orbit", "reduce_source": "orbit/ontology.v1",
+                "reduce_target": "orbit/ontology.v1", "image_source": [1, 2], "image_target": [1, 2],
+                "analogous": True, "transferred": {"clause": [3, -4]}},
+    "Adaptation": {"ref": "c1", "pattern": "p1", "match": "m1", "authority": "plan/criterion.v1",
+                   "specifications": []},
+}
+
+
+def test_the_types_of_the_proposed_constructs_are_valid_and_decode():
+    from ztes.system.authoring import _resolve_type
+    doc = json.loads((ROOT / "docs" / "schema" / "constructs.types.json").read_text(encoding="utf8"))
+    named = doc["types"]
+    assert set(SAMPLES) <= set(named)
+    for name, sample in SAMPLES.items():
+        t = _resolve_type(name, named)
+        assert types.valid(t), name
+        assert types.decode(t, sample) is not None
+        assert f"P{list(SAMPLES).index(name) + 2}" in DOC
