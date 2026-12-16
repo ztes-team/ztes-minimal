@@ -5,7 +5,7 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 
 ## Unreleased
 
-* Keywords in `CITATION.cff` and `.zenodo.json` lead with ZTES, the OEE calculus, evolutive systems,
+* The 20 keywords in `CITATION.cff` and `.zenodo.json` lead with ZTES, the OEE calculus, evolutive systems,
   adaptive agents and deterministic replay, and add event sourcing, runtime verification and agentic AI.
 * Link the [companion preprint](https://doi.org/10.5281/zenodo.25294588) in the documentation and citation metadata.
   The [16 December 2026 version](https://doi.org/10.5281/zenodo.25294589) fixes the numbering used for cross-references.
