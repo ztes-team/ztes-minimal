@@ -5,6 +5,8 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 
 ## Unreleased
 
+* Milan Škarić and Aleksandar Ivanović (Enon Solutions, Belgrade) join the authors in `CITATION.cff`
+  and `.zenodo.json`, in the order of the base paper on Zenodo; released versions keep their authors.
 * README reference 5 (Facta Universitatis) links the article page; its DOI does not resolve yet.
 * The 20 keywords in `CITATION.cff` and `.zenodo.json` lead with ZTES, the OEE calculus, evolutive systems,
   adaptive agents and deterministic replay, and add event sourcing, runtime verification and agentic AI.
