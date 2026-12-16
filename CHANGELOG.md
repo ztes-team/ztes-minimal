@@ -6,6 +6,8 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 ## Unreleased
 
 * Version 0.1.4 is archived on Zenodo as 10.5281/zenodo.25256193 (`CITATION.cff`).
+* `docs/service-classes.md` cites the companion paper by its current sections (manuscript v10.90)
+  instead of an earlier manuscript.
 
 ## 0.1.4 (2026-12-15)
 
