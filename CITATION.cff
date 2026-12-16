@@ -53,7 +53,27 @@ abstract: >-
   systems of abstractions given as JSON specifications, with ten worked examples, seven experiments,
   models in physics and computability,
   eight defective mechanisms for the essential conditions of S1, and replay under R2.
-keywords: [execution calculus, binary relations, append-only record, replay, admission]
+keywords:
+  - Zero Tier Execution Substrate (ZTES)
+  - OEE calculus
+  - execution calculus
+  - binary relations
+  - formal methods
+  - deterministic execution
+  - verification replay
+  - deterministic replay
+  - event admission
+  - append-only record
+  - execution traces
+  - computational provenance
+  - trace verification
+  - runtime rule revision
+  - concurrency
+  - distributed execution
+  - parallel execution
+  - multi-agent systems
+  - computability
+  - reproducible research
 references:
   - type: article
     title: "Zero Tier Execution Substrate for Evolutionary Software Systems"
@@ -81,7 +101,8 @@ references:
     year: 2026
     version: "6"
     doi: "10.5281/zenodo.24665076"
-  - type: unpublished
+  - type: generic
+    status: preprint
     title: "Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus"
     authors:
       - {family-names: "Radenković", given-names: "Miloš"}
@@ -89,7 +110,12 @@ references:
       - {family-names: "Labus", given-names: "Aleksandra"}
       - {family-names: "Radenković", given-names: "Božidar"}
     year: 2026
-    notes: "Manuscript"
+    publisher: {name: "Zenodo"}
+    doi: "10.5281/zenodo.25294588"
+    identifiers:
+      - type: doi
+        value: "10.5281/zenodo.25294589"
+        description: "Version deposited on 16 December 2026"
   - type: software
     title: "OEE Heuristic Agents: Lifted Heuristic Search and k-SAT on the Zero-Tier Execution Substrate"
     authors:

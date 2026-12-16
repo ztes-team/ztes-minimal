@@ -471,18 +471,23 @@ directly; `test` tells the reader and the criteria which one it is.
 | Construct | Its criterion admits it only if | Why |
 |---|---|---|
 | Pattern | every `evidence` event is admitted and in the horizon; the pattern is recomputed from them, or checked independently (e.g. exhaustively over a finite domain) | a pattern is a claim about admitted evidence, not an opinion |
-| Anti-pattern used to exclude | its `warrant` is `certified` and the `certificate` checks for every continuation it excludes | Proposition 1: weighting needs no warrant, excluding does |
-| Match | `prefix` is the current one, `bind` names visible events, the pattern's `versions` agree with the active ones, and `applies` equals the result of `test` | a pattern applies only where its conditions hold (Definition 1) |
-| Analogy | both reductions are the declared specifications and their images are recomputed; `transferred` is checked against the target's own premises | a transfer is checked at the target, not trusted from the source |
+| Anti-pattern used for a certified exclusion | the active criterion checks the certificate at the proposal prefix for every continuation excluded within the stated scope | Proposition 4.3 of the companion paper requires a sound check for the stated goal |
+| Match | `prefix` is the current one, `bind` names visible events, the pattern's `versions` agree with the active ones, and `applies` equals the result of `test` | a match must satisfy the applicability condition (companion paper, Definition 4.1) |
+| Analogy | the events come from distinct abstractions, both declared deterministic reductions to B are recomputed and `analogous` records equality or equivalence as specified by B. The target checks `transferred` against its own premises | Section 4.2 of the companion paper distinguishes comparison from permission to reuse a result |
 | Adaptation | `authority` is the criterion in force, the pattern and match are admitted, and `applies` is true | R1: a rule changes only by a judgment of the authority in force |
 
 ## What the warrant permits
 
-| Warrant | May order or weight candidates | May exclude a candidate or a branch |
+| Warrant | May order or weight candidates | May certify an exclusion for the stated goal |
 |---|---|---|
-| certified | yes | yes, when the criterion in force checks the certificate |
-| empirical | yes | no: a zero weight counts as an exclusion and needs a certificate |
-| conventional | yes | only as the design states, and judged by the criterion |
+| certified | yes | yes, if a sound check succeeds at this prefix within the stated scope |
+| empirical | yes | no. A zero weight that removes a candidate counts as an exclusion |
+| conventional | yes | no. A design may prescribe a cut, but that convention alone gives no guarantee of preserving an optimum |
+
+Admission proves that the recorded candidate satisfied the active criterion. A domain
+guarantee also requires a sound criterion for that claim. For example, an empirical
+rule may lower a candidate’s priority. Removing it while preserving an optimum
+requires evidence sufficient for that stronger claim (Propositions 4.3–4.4).
 
 ## The life of an adaptive change, in events
 

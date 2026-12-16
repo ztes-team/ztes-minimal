@@ -5,6 +5,15 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 
 ## Unreleased
 
+* Link the [companion preprint](https://doi.org/10.5281/zenodo.25294588) in the documentation and citation metadata.
+  The [16 December 2026 version](https://doi.org/10.5281/zenodo.25294589) fixes the numbering used for cross-references.
+
+* The language reference follows Sections 4.2–4.3 of the companion manuscript
+  v10.91 on pattern matching, the scope of certified exclusions and analogy.
+  The execution rules and archived releases are unchanged.
+* Align the package version in `pyproject.toml` with the 0.1.4 citation metadata.
+  `REPRODUCING.md` explains how to identify the pinned code in existing archives.
+
 * Version 0.1.4 is archived on Zenodo as 10.5281/zenodo.25256193 (`CITATION.cff`).
 * `docs/service-classes.md` cites the companion paper by its current sections (manuscript v10.90)
   instead of an earlier manuscript.

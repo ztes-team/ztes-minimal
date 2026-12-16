@@ -4,8 +4,15 @@ This page lists every result of the base paper that comes from this repository. 
 the command that produces it, what the command prints, and the test that checks it. Section, table
 and theorem numbers refer to version 6 of the base paper, *A Calculus of Execution for Interacting
 Binary Relations* (Zenodo 2026, https://doi.org/10.5281/zenodo.24665076).
-The examples of the companion paper, *Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus*, are reproduced in
+For the companion preprint [*Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus*](https://doi.org/10.5281/zenodo.25294588),
+see the reproduction instructions in
 [oee-heuristic-agents](https://github.com/ztes-team/oee-heuristic-agents/blob/main/REPRODUCING.md).
+
+For the heuristic laboratories, use the revision `db8926cf` pinned by OEE Heuristic
+Agents. That revision and the archived tag `v0.1.4` report `0.1.3` in `pyproject.toml`.
+Use the Git revision to identify the experimental code. The packaging label on the
+current branch agrees with the citation metadata. The four SAT witness records
+require the separate `v0.1.2` environment described in OEE Heuristic Agents.
 
 ```bash
 pip install -r requirements.txt          # Python 3.12 or later

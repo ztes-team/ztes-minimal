@@ -10,8 +10,30 @@
     {"name": "Labus, Aleksandra", "affiliation": "University of Belgrade, FON", "orcid": "0000-0002-7716-5845"},
     {"name": "Radenković, Božidar", "affiliation": "University of Belgrade, FON", "orcid": "0000-0003-2111-7788"}
   ],
-  "keywords": ["execution calculus", "binary relations", "append-only record", "replay", "admission"],
+  "keywords": [
+    "Zero Tier Execution Substrate (ZTES)",
+    "OEE calculus",
+    "execution calculus",
+    "binary relations",
+    "formal methods",
+    "deterministic execution",
+    "verification replay",
+    "deterministic replay",
+    "event admission",
+    "append-only record",
+    "execution traces",
+    "computational provenance",
+    "trace verification",
+    "runtime rule revision",
+    "concurrency",
+    "distributed execution",
+    "parallel execution",
+    "multi-agent systems",
+    "computability",
+    "reproducible research"
+  ],
   "related_identifiers": [
+    {"identifier": "10.5281/zenodo.25294588", "relation": "isSupplementTo", "resource_type": "publication-preprint"},
     {"identifier": "10.5281/zenodo.24665076", "relation": "isSupplementTo", "resource_type": "publication-preprint"},
     {"identifier": "10.3390/systems14050547", "relation": "isDerivedFrom", "resource_type": "publication-article"},
     {"identifier": "10.5281/zenodo.24416246", "relation": "isRequiredBy", "resource_type": "software"}

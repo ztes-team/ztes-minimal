@@ -232,7 +232,7 @@ Access, budget and steps are in [quantum-services.md](quantum-services.md).
 
 ## In the companion paper
 
-The companion paper (*Observable, Governable, Cooperative*, in preparation) names these classes in
+The [companion preprint](https://doi.org/10.5281/zenodo.25294589) names these classes in
 its description of ZTES (§2.3). Its exploratory studies cover the three stochastic classes in
 Appendix A: language models in A.1, a quantum processor and a GPU solver in A.2. The FPGA class,
 slow to prepare and fast to call, is further work in §7.2.

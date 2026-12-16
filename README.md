@@ -31,7 +31,7 @@ problem → binary relations → abstractions: ω proposes, τ admits → one re
 | Call an outside service, such as a language model | [External services](docs/external-services.md) · [classes of services](docs/service-classes.md) · [quantum processors](docs/quantum-services.md) |
 | Read the papers behind it | [The base paper, the FUEE journal paper and the companion paper](#the-papers) |
 | Look up a term or a change | [Glossary](docs/glossary.md) · [Changelog](CHANGELOG.md) · [Tests](docs/tests.md) |
-| Study heuristic agents on this substrate | [**OEE Heuristic Agents**](https://github.com/ztes-team/oee-heuristic-agents): cooperative VNS, clause learning, agents that start from zero, preregistered experiments |
+| Study heuristic agents on this substrate | [**OEE Heuristic Agents**](https://github.com/ztes-team/oee-heuristic-agents): cooperative VNS, clause learning, agents that start from zero, prespecified experiments |
 
 ## Theory in brief
 
@@ -216,9 +216,10 @@ purpose: it shows the ideas of the paper, not every case.
   https://doi.org/10.5281/zenodo.24665076. It defines the calculus; its Section 8 and Table 8
   describe the worked examples. Every section, theorem, corollary and table number in this
   repository refers to this version.
-* **The companion paper** [4]: *Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus*. It studies heuristic agents executed by this substrate,
-  in [oee-heuristic-agents](https://github.com/ztes-team/oee-heuristic-agents), and uses the
-  execution indicators (KPI) of [the substrate](docs/substrate.md#execution-indicators-kpi-abstractions-above-the-substrate).
+* **The companion paper** [4], [*Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus*](https://doi.org/10.5281/zenodo.25294588),
+  is a Zenodo preprint. It studies the heuristic agents in
+  [OEE Heuristic Agents](https://github.com/ztes-team/oee-heuristic-agents) that run on ZTES
+  and uses the [execution indicators](docs/substrate.md#execution-indicators-kpi-abstractions-above-the-substrate).
 
 A large part of the calculus is published in a peer-reviewed journal, after the paper in *Systems*:
 
@@ -331,7 +332,8 @@ tests/                    test_model, test_substrate, test_system, test_cli, tes
    Substrate for Evolutionary Software Systems. *Systems* **2026**, 14, 547.
    https://doi.org/10.3390/systems14050547
 4. Radenković, M.; Prokhorov, S.; Labus, A.; Radenković, B. *Observable, Governable, Cooperative:
-   A Taxonomy of Heuristic Knowledge in the OEE Calculus*. Manuscript, 2026.
+   A Taxonomy of Heuristic Knowledge in the OEE Calculus*. Preprint. Zenodo **2026**.
+   [All versions](https://doi.org/10.5281/zenodo.25294588) · [16 December 2026 version](https://doi.org/10.5281/zenodo.25294589)
 5. Radenković, M.; Radosavljević, N.; Labus, A.; Prokhorov, S.; Radenković, B. Evolutive consensus
    for agentic AI: OEE incompleteness of external guardrails and the execution calculus for safe
    evolutive agents. *Facta Universitatis, Series: Electronics and Energetics* **2026**, 39(4),
