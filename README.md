@@ -32,6 +32,7 @@ problem → binary relations → abstractions: ω proposes, τ admits → one re
 | Read the papers behind it | [The base paper, the FUEE journal paper and the companion paper](#the-papers) |
 | Look up a term or a change | [Glossary](docs/glossary.md) · [Changelog](CHANGELOG.md) · [Tests](docs/tests.md) |
 | Study heuristic agents on this substrate | [**OEE Heuristic Agents**](https://github.com/ztes-team/oee-heuristic-agents): cooperative VNS, clause learning, agents that start from zero, prespecified experiments |
+| Study history and creation in evolutionary AI on this substrate | [**Seobe**](https://github.com/ztes-team/seobe): the executable instance of *An Ontology of History and Creation for Evolutionary AI Systems*, with offline checks of its Tables 4 and 5 |
 
 ## Theory in brief
 
