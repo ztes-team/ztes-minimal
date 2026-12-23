@@ -1,0 +1,90 @@
+{
+  "system": "inheritance-witness",
+  "title": "Inheritance without the skeleton: an omitted reading looks like one that never existed",
+  "abstractions": [
+    "beta",
+    "gamma",
+    "target"
+  ],
+  "types": {
+    "Reading": {
+      "record": {
+        "v": "integer"
+      }
+    },
+    "Other": {
+      "record": {
+        "g": "integer"
+      }
+    },
+    "Ok": {
+      "record": {
+        "ok": "boolean"
+      }
+    }
+  },
+  "constants": {
+    "V": [
+      1,
+      3
+    ]
+  },
+  "bindings": {
+    "readings": {
+      "from": "beta",
+      "select": "count",
+      "note": "how many readings beta has recorded"
+    },
+    "others": {
+      "from": "gamma",
+      "select": "count"
+    },
+    "latest": {
+      "from": "beta",
+      "select": "last",
+      "type": "Reading",
+      "note": "the latest reading of beta, {\"v\": 0} before any: the evidence target reads",
+      "default": {
+        "v": 0
+      }
+    },
+    "done": {
+      "from": "target",
+      "select": "count"
+    }
+  },
+  "plan": [
+    {
+      "phase": 1
+    },
+    {
+      "phase": 2
+    },
+    {
+      "phase": 3
+    }
+  ],
+  "expect": {
+    "events": 11,
+    "values": {
+      "beta": [
+        {
+          "v": 1
+        },
+        {
+          "v": 3
+        }
+      ],
+      "gamma": [
+        {
+          "g": 1
+        }
+      ],
+      "target": [
+        {
+          "ok": true
+        }
+      ]
+    }
+  }
+}
