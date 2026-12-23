@@ -1,0 +1,12 @@
+{
+  "note": "[τ] at most K reports, each one draw below 10",
+  "inputs": {
+    "context": {
+      "k": "self_count"
+    },
+    "candidate": {
+      "name": "w",
+      "type": "Report"
+    }
+  }
+}

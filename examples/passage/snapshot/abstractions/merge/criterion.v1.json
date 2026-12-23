@@ -1,0 +1,18 @@
+{
+  "note": "[τ] the round records the latest reports",
+  "inputs": {
+    "context": [
+      "l1",
+      "l2",
+      "l3",
+      "l4",
+      "total",
+      "prev",
+      "k"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Round"
+    }
+  }
+}

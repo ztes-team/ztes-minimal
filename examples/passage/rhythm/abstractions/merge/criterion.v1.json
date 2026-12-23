@@ -1,0 +1,16 @@
+{
+  "note": "[τ] the round pairs the (k + 1)-th reports",
+  "inputs": {
+    "context": [
+      "a1",
+      "a2",
+      "a3",
+      "a4",
+      "k"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Round"
+    }
+  }
+}

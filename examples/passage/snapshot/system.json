@@ -1,0 +1,152 @@
+{
+  "system": "passage-snapshot",
+  "title": "Synchronized passage over a merge that records who is present when it is invoked",
+  "abstractions": [
+    "m1",
+    "m2",
+    "m3",
+    "m4",
+    "merge",
+    "passage"
+  ],
+  "types": {
+    "Report": {
+      "list": "integer"
+    },
+    "Round": {
+      "record": {
+        "r": "integer",
+        "present": {
+          "list": "integer"
+        },
+        "seen": "integer"
+      }
+    },
+    "Passage": {
+      "record": {
+        "round": "integer",
+        "at": {
+          "list": "integer"
+        }
+      }
+    }
+  },
+  "constants": {
+    "N": 4,
+    "K": 12,
+    "P": 7
+  },
+  "sources": {
+    "m1": {
+      "random": {
+        "seed": 101,
+        "size": 1,
+        "below": 10
+      }
+    },
+    "m2": {
+      "random": {
+        "seed": 102,
+        "size": 1,
+        "below": 10
+      }
+    },
+    "m3": {
+      "random": {
+        "seed": 103,
+        "size": 1,
+        "below": 10
+      }
+    },
+    "m4": {
+      "random": {
+        "seed": 104,
+        "size": 1,
+        "below": 10
+      }
+    }
+  },
+  "bindings": {
+    "self_count": {
+      "from": "$self",
+      "select": "count"
+    },
+    "k": {
+      "from": "$self",
+      "select": "count",
+      "note": "how many events this abstraction has recorded"
+    },
+    "l1": {
+      "from": "m1",
+      "select": "last",
+      "type": "Report",
+      "default": [
+        9
+      ],
+      "note": "the latest report of m1; absent before any"
+    },
+    "l2": {
+      "from": "m2",
+      "select": "last",
+      "type": "Report",
+      "default": [
+        9
+      ],
+      "note": "the latest report of m2; absent before any"
+    },
+    "l3": {
+      "from": "m3",
+      "select": "last",
+      "type": "Report",
+      "default": [
+        9
+      ],
+      "note": "the latest report of m3; absent before any"
+    },
+    "l4": {
+      "from": "m4",
+      "select": "last",
+      "type": "Report",
+      "default": [
+        9
+      ],
+      "note": "the latest report of m4; absent before any"
+    },
+    "total": {
+      "from": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
+      "select": "count",
+      "note": "reports of all members so far"
+    },
+    "prev": {
+      "from": "merge",
+      "select": "last",
+      "type": "Round",
+      "default": {
+        "r": 0,
+        "present": [],
+        "seen": 0
+      }
+    },
+    "rounds": {
+      "from": "merge",
+      "select": "all",
+      "type": "Round"
+    }
+  },
+  "plan": [
+    {
+      "phase": 1
+    },
+    {
+      "phase": 2
+    },
+    {
+      "phase": 3
+    }
+  ]
+}

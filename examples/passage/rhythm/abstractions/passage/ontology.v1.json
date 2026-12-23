@@ -1,0 +1,10 @@
+{
+  "note": "[ω] pass at the first complete round the merge has recorded",
+  "inputs": {
+    "context": [
+      "rounds",
+      "k"
+    ]
+  },
+  "returns": "Passage"
+}

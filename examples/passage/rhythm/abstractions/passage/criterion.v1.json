@@ -1,0 +1,13 @@
+{
+  "note": "[τ] the round named is the first complete one",
+  "inputs": {
+    "context": [
+      "rounds",
+      "k"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Passage"
+    }
+  }
+}

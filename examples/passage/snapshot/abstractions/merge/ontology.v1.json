@@ -1,0 +1,15 @@
+{
+  "note": "[ω] a round: who is present now, by the latest reports; only after a new report",
+  "inputs": {
+    "context": [
+      "l1",
+      "l2",
+      "l3",
+      "l4",
+      "total",
+      "prev",
+      "k"
+    ]
+  },
+  "returns": "Round"
+}

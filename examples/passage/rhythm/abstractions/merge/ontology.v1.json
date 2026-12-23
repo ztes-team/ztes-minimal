@@ -1,0 +1,13 @@
+{
+  "note": "[ω] round k + 1: the members whose (k + 1)-th report is present",
+  "inputs": {
+    "context": [
+      "a1",
+      "a2",
+      "a3",
+      "a4",
+      "k"
+    ]
+  },
+  "returns": "Round"
+}

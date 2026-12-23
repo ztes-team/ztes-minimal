@@ -1,0 +1,17 @@
+{
+  "note": "[ω] pass when the latest report of every member is present",
+  "inputs": {
+    "context": [
+      "l1",
+      "l2",
+      "l3",
+      "l4",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "k"
+    ]
+  },
+  "returns": "Passage"
+}
