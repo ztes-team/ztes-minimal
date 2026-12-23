@@ -1,0 +1,378 @@
+[
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 73,
+  "governing": 0,
+  "record": "aco",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 138,
+  "governing": 0,
+  "record": "aco-draw",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 85,
+  "governing": 4,
+  "record": "agent",
+  "targets": 5
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 1012,
+  "governing": 0,
+  "record": "computability/halting/antihydra",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 1009,
+  "governing": 0,
+  "record": "computability/halting/collatz",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 26,
+  "governing": 0,
+  "record": "computability/halting/finish-fair",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 50,
+  "governing": 0,
+  "record": "computability/halting/finish-unfair",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 50,
+  "governing": 0,
+  "record": "computability/halting/finish-unreachable",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 183,
+  "governing": 16,
+  "record": "computability/halting/machines",
+  "targets": 17
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 118,
+  "governing": 1,
+  "record": "computability/structural-memoization/thread/governed",
+  "targets": 2
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 70,
+  "governing": 0,
+  "record": "computability/structural-memoization/thread/regions",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 89,
+  "governing": 0,
+  "record": "computability/structural-memoization/thread/scaling",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 89,
+  "governing": 0,
+  "record": "computability/structural-memoization/thread/scaling-pruned",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 26,
+  "governing": 1,
+  "record": "dedekind-cut",
+  "targets": 2
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 27,
+  "governing": 0,
+  "record": "factorization",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 21,
+  "governing": 0,
+  "record": "payment",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 52,
+  "governing": 0,
+  "record": "physics/absorbing-walk/bright",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 53,
+  "governing": 0,
+  "record": "physics/absorbing-walk/dark",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 76,
+  "governing": 1,
+  "record": "physics/absorbing-walk/dephasing",
+  "targets": 2
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 237,
+  "governing": 16,
+  "record": "physics/path-sums/barrier",
+  "targets": 17
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 50,
+  "governing": 4,
+  "record": "physics/path-sums/checkerboard",
+  "targets": 5
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 89,
+  "governing": 4,
+  "record": "physics/path-sums/two-slits",
+  "targets": 5
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 26,
+  "governing": 0,
+  "record": "prime-witnesses",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 16,
+  "governing": 2,
+  "record": "sqrt2",
+  "targets": 3
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 468,
+  "governing": 6,
+  "record": "tsp",
+  "targets": 7
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 71,
+  "governing": 6,
+  "record": "tsp-bnb",
+  "targets": 7
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 32,
+  "governing": 1,
+  "record": "archive/goldbach-governed-convolution/governed_fresh",
+  "targets": 2
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 31,
+  "governing": 1,
+  "record": "archive/goldbach-governed-convolution/governed_reuse",
+  "targets": 2
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 28,
+  "governing": 0,
+  "record": "archive/goldbach-governed-convolution/no_trigger",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 28,
+  "governing": 0,
+  "record": "archive/goldbach-governed-convolution/unchanged",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 41,
+  "governing": 0,
+  "record": "archive/structural-memoization/cold",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 40,
+  "governing": 0,
+  "record": "archive/structural-memoization/exclusion",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 25,
+  "governing": 0,
+  "record": "archive/structural-memoization/funding_only",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 39,
+  "governing": 1,
+  "record": "archive/structural-memoization/governance_complete",
+  "targets": 2
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 33,
+  "governing": 0,
+  "record": "archive/structural-memoization/governance_fixed",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 37,
+  "governing": 1,
+  "record": "archive/structural-memoization/governance_incomplete",
+  "targets": 2
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 26,
+  "governing": 0,
+  "record": "archive/structural-memoization/governance_waiting",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 110,
+  "governing": 0,
+  "record": "archive/structural-memoization/series_cold_8",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 111,
+  "governing": 0,
+  "record": "archive/structural-memoization/series_warm_8",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 42,
+  "governing": 0,
+  "record": "archive/structural-memoization/stricter",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 40,
+  "governing": 0,
+  "record": "archive/structural-memoization/unpublished",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 41,
+  "governing": 0,
+  "record": "archive/structural-memoization/version_change",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 41,
+  "governing": 0,
+  "record": "archive/structural-memoization/warm",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 30,
+  "governing": 1,
+  "record": "archive/factorization-patterns/fresh",
+  "targets": 2
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 23,
+  "governing": 0,
+  "record": "archive/factorization-patterns/no_trigger",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 29,
+  "governing": 0,
+  "record": "archive/factorization-patterns/parity",
+  "targets": 1
+ },
+ {
+  "H0_full_replay": true,
+  "H0_gapped": true,
+  "N": 30,
+  "governing": 1,
+  "record": "archive/factorization-patterns/reuse",
+  "targets": 2
+ }
+]

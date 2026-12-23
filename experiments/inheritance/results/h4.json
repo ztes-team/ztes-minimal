@@ -1,0 +1,37 @@
+{
+ "W_contains_omitted": [
+  true,
+  false
+ ],
+ "fields_that_differ": [
+  "prev"
+ ],
+ "holds": true,
+ "inherited_positions_that_differ": [
+  9
+ ],
+ "lineage_at_omitted_position": [
+  "beta",
+  "gamma"
+ ],
+ "naive": [
+  true,
+  true
+ ],
+ "reading_tested": [
+  {
+   "v": 3
+  },
+  {
+   "v": 1
+  }
+ ],
+ "skeleton": [
+  false,
+  true
+ ],
+ "valid": [
+  true,
+  true
+ ]
+}

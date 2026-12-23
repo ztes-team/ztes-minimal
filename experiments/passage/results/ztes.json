@@ -1,0 +1,79 @@
+{
+ "direct": {
+  "R2_all": true,
+  "agenda": {
+   "events": 60,
+   "passage": "[{\"at\": [11, 11, 11, 11], \"round\": 0}]"
+  },
+  "member_streams_distinct": 1,
+  "merge_streams_distinct": 1,
+  "passage_function_of_merge": false,
+  "passages": [
+   "[]",
+   "[{\"at\": [11, 10, 10, 11], \"round\": 0}]",
+   "[{\"at\": [11, 11, 11, 11], \"round\": 0}]",
+   "[{\"at\": [11, 12, 10, 11], \"round\": 0}]",
+   "[{\"at\": [2, 2, 3, 1], \"round\": 0}]",
+   "[{\"at\": [3, 3, 3, 1], \"round\": 0}]",
+   "[{\"at\": [3, 3, 3, 3], \"round\": 0}]",
+   "[{\"at\": [3, 5, 3, 4], \"round\": 0}]",
+   "[{\"at\": [3, 5, 5, 4], \"round\": 0}]",
+   "[{\"at\": [4, 3, 3, 3], \"round\": 0}]",
+   "[{\"at\": [4, 3, 5, 4], \"round\": 0}]",
+   "[{\"at\": [4, 5, 3, 5], \"round\": 0}]",
+   "[{\"at\": [6, 6, 10, 6], \"round\": 0}]",
+   "[{\"at\": [6, 6, 5, 4], \"round\": 0}]",
+   "[{\"at\": [9, 5, 5, 6], \"round\": 0}]",
+   "[{\"at\": [9, 9, 10, 11], \"round\": 0}]"
+  ],
+  "passages_distinct": 16,
+  "passed_when_complete_round": null,
+  "runs": 31,
+  "runs_with_complete_round": null,
+  "system": "direct"
+ },
+ "rhythm": {
+  "R2_all": true,
+  "agenda": {
+   "events": 74,
+   "passage": "[{\"at\": [], \"round\": 3}]"
+  },
+  "member_streams_distinct": 1,
+  "merge_streams_distinct": 1,
+  "passage_function_of_merge": true,
+  "passages": [
+   "[{\"at\": [], \"round\": 3}]"
+  ],
+  "passages_distinct": 1,
+  "passed_when_complete_round": true,
+  "runs": 31,
+  "runs_with_complete_round": 31,
+  "system": "rhythm"
+ },
+ "snapshot": {
+  "R2_all": true,
+  "agenda": {
+   "events": 74,
+   "passage": "[{\"at\": [], \"round\": 3}]"
+  },
+  "member_streams_distinct": 1,
+  "merge_streams_distinct": 31,
+  "passage_function_of_merge": true,
+  "passages": [
+   "[]",
+   "[{\"at\": [], \"round\": 11}]",
+   "[{\"at\": [], \"round\": 2}]",
+   "[{\"at\": [], \"round\": 3}]",
+   "[{\"at\": [], \"round\": 4}]",
+   "[{\"at\": [], \"round\": 5}]",
+   "[{\"at\": [], \"round\": 6}]",
+   "[{\"at\": [], \"round\": 8}]",
+   "[{\"at\": [], \"round\": 9}]"
+  ],
+  "passages_distinct": 9,
+  "passed_when_complete_round": true,
+  "runs": 31,
+  "runs_with_complete_round": 23,
+  "system": "snapshot"
+ }
+}

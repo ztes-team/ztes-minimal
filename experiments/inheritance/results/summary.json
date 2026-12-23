@@ -1,0 +1,46 @@
+{
+ "H0": true,
+ "H1": true,
+ "H2": true,
+ "H3_deletions": 1612,
+ "H3_naive_accepts": 5,
+ "H3_naive_records_with_acceptance": [
+  "archive/factorization-patterns/parity",
+  "archive/structural-memoization/cold",
+  "computability/structural-memoization/thread/governed",
+  "payment"
+ ],
+ "H3_skeleton_refuses_all": true,
+ "H4": true,
+ "H5": {
+  "T-gov_W_median": 4,
+  "T-gov_W_min_max": [
+   2,
+   88
+  ],
+  "T-gov_composition": {
+   "boundary": 18,
+   "genesis": 0,
+   "internal": 119,
+   "spec": 370
+  },
+  "T-gov_share_median": 0.0282,
+  "T-res_composition": {
+   "boundary": 281,
+   "genesis": 0,
+   "internal": 3971,
+   "spec": 637
+  },
+  "T-res_evidence_byte_share": 0.4467,
+  "T-res_evidence_event_share": 0.1878,
+  "T-res_share_median": 0.9677,
+  "T-res_share_min_max": [
+   0.32,
+   0.999
+  ]
+ },
+ "T-gov": 67,
+ "T-res": 47,
+ "records": 47,
+ "targets": 114
+}
