@@ -28,7 +28,7 @@ problem → binary relations → abstractions: ω proposes, τ admits → one re
 | Write your own system | [Specification guide](docs/writing-a-system.md) · [Language reference](docs/language.md) (the grammar on one page) |
 | See how the substrate works inside | [The substrate](docs/substrate.md) |
 | Explore reuse, pruning, changes of rules and halting | [Computability guide](examples/computability/README.md) · [Experiments E1–E7](experiments/README.md) · [Physics models](examples/physics/README.md) |
-| See what a successor must keep, and where a common decision is made | [Inheritance](experiments/inheritance/README.md) · [Synchronized passage](experiments/passage/README.md) (§6.9 of version 7 of the base paper) |
+| See what a successor must keep, and where a common decision is made | [Inheritance](experiments/inheritance/README.md) · [Synchronized passage](experiments/passage/README.md) (§6.9 of the base paper) |
 | Call an outside service, such as a language model | [External services](docs/external-services.md) · [classes of services](docs/service-classes.md) · [quantum processors](docs/quantum-services.md) |
 | Read the papers behind it | [The base paper, the FUEE journal paper and the companion paper](#the-papers) |
 | Look up a term or a change | [Glossary](docs/glossary.md) · [Changelog](CHANGELOG.md) · [Tests](docs/tests.md) |
@@ -215,8 +215,8 @@ model is independent of infrastructure, and this is one possible implementation 
 purpose: it shows the ideas of the paper, not every case.
 
 * **The base paper** [2]: *A Calculus of Execution for Interacting Binary Relations* (Škarić,
-  Ivanović, M. Radenković, Prokhorov, Labus, B. Radenković), version 6 of the preprint on Zenodo,
-  https://doi.org/10.5281/zenodo.24665076. It defines the calculus; its Section 8 and Table 8
+  Ivanović, M. Radenković, Prokhorov, Labus, B. Radenković), version 7 of the preprint on Zenodo,
+  https://doi.org/10.5281/zenodo.25579819. It defines the calculus; its Section 8 and Table 8
   describe the worked examples. Every section, theorem, corollary and table number in this
   repository refers to this version.
 * **The companion paper** [4], [*Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus*](https://doi.org/10.5281/zenodo.25294588),
@@ -329,8 +329,8 @@ tests/                    test_model, test_substrate, test_system, test_cli, tes
    Society Colloquium Publications, Vol. 41; American Mathematical Society: Providence, RI, 1987.
    https://doi.org/10.1090/coll/041
 2. Škarić, M.; Ivanović, A.; Radenković, M.; Prokhorov, S.; Labus, A.; Radenković, B. *A Calculus of
-   Execution for Interacting Binary Relations*. Preprint, version 6. Zenodo **2026**.
-   https://doi.org/10.5281/zenodo.24665076
+   Execution for Interacting Binary Relations*. Preprint, version 7. Zenodo **2026**.
+   https://doi.org/10.5281/zenodo.25579819
 3. Ivanović, A.; Radenković, M.; Prokhorov, S.; Labus, A.; Radenković, B. Zero Tier Execution
    Substrate for Evolutionary Software Systems. *Systems* **2026**, 14, 547.
    https://doi.org/10.3390/systems14050547
@@ -342,7 +342,7 @@ tests/                    test_model, test_substrate, test_system, test_cli, tes
    evolutive agents. *Facta Universitatis, Series: Electronics and Energetics* **2026**, 39(4),
    723–765. https://casopisi.junis.ni.ac.rs/index.php/FUElectEnerg/article/view/14966
 
-Section, theorem, corollary and table numbers in this repository refer to version 6 of [2].
+Section, theorem, corollary and table numbers in this repository refer to version 7 of [2].
 
 ## Authorship
 

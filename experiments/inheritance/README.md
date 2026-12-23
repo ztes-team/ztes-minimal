@@ -5,7 +5,7 @@ moved to another substrate. This study asks which part it must keep so that an a
 every admission its grounds depend on, still replays (R2), and whether the successor can tell from
 what it keeps that the part is enough. It executes Lemma 8, Counterexample 6 and Corollary 11 of
 §6.9 of the base paper, *A Calculus of Execution for Interacting Binary Relations*, version 7
-(all versions: https://doi.org/10.5281/zenodo.20474341).
+(https://doi.org/10.5281/zenodo.25579819).
 
 - [`DESIGN.md`](DESIGN.md): the design, registered before the first run, with its one change
   (a sample of 30 deletions per target), also made before the first run.

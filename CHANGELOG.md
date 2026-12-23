@@ -1,9 +1,18 @@
 # Changelog
 
-Section, theorem and table numbers refer to version 6 of the base paper, *A Calculus of Execution
-for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
+Section, theorem and table numbers refer to version 7 of the base paper, *A Calculus of Execution
+for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.25579819).
 
-## Unreleased (0.1.5, with version 7 of the base paper)
+## Unreleased
+
+* The base paper is cited by version 7 of its preprint on Zenodo (https://doi.org/10.5281/zenodo.25579819),
+  in place of version 6 (https://doi.org/10.5281/zenodo.24665076). Version 7 keeps every section, theorem,
+  corollary and table number of version 6 and adds Section 6.9 (Lemma 8, Corollaries 10 and 11,
+  Counterexample 6) and Definitions 12a and 12b; the numbers used in this repository are unchanged.
+* `examples/README.md` names the rows `passage` and `inheritance` of Table 8 for the systems of
+  §6.9, which version 7 lists there.
+
+## 0.1.5 (2026-12-23)
 
 * Two registered studies for Section 6.9 of version 7 of the base paper, each with its design, an
   offline check and tests (`tests/test_inheritance_passage.py`):

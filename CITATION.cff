@@ -105,8 +105,8 @@ references:
       - {family-names: "Radenković", given-names: "Božidar"}
     publisher: {name: "Zenodo"}
     year: 2026
-    version: "6"
-    doi: "10.5281/zenodo.24665076"
+    version: "7"
+    doi: "10.5281/zenodo.25579819"
   - type: generic
     status: preprint
     title: "Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus"

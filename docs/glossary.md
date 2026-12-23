@@ -7,9 +7,9 @@ and of recorded payloads, and this page gives the correspondence.
 Two papers use this repository:
 
 * **the base paper**: *A Calculus of Execution for Interacting Binary Relations* (Škarić, Ivanović,
-  M. Radenković, Prokhorov, Labus, B. Radenković), preprint, version 6, Zenodo 2026,
-  https://doi.org/10.5281/zenodo.24665076. Every section, theorem, corollary and table
-  number in this repository refers to version 6 of this paper.
+  M. Radenković, Prokhorov, Labus, B. Radenković), preprint, version 7, Zenodo 2026,
+  https://doi.org/10.5281/zenodo.25579819. Every section, theorem, corollary and table
+  number in this repository refers to version 7 of this paper.
 * **the companion paper**, [*Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus*](https://doi.org/10.5281/zenodo.25294588),
   is a Zenodo preprint by M. Radenković, S. Prokhorov, A. Labus and B. Radenković. Its examples are in
   [oee-heuristic-agents](https://github.com/ztes-team/oee-heuristic-agents), which uses this
