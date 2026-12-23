@@ -1,0 +1,8 @@
+{
+  "note": "[ω] boundary: one observation, a draw below 10",
+  "boundary": true,
+  "returns": "Obs",
+  "inputs": {
+    "context": {}
+  }
+}

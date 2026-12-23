@@ -28,7 +28,7 @@ problem → binary relations → abstractions: ω proposes, τ admits → one re
 | Write your own system | [Specification guide](docs/writing-a-system.md) · [Language reference](docs/language.md) (the grammar on one page) |
 | See how the substrate works inside | [The substrate](docs/substrate.md) |
 | Explore reuse, pruning, changes of rules and halting | [Computability guide](examples/computability/README.md) · [Experiments E1–E7](experiments/README.md) · [Physics models](examples/physics/README.md) |
-| See what a successor must keep, and where a common decision is made | [Inheritance](experiments/inheritance/README.md) · [Synchronized passage](experiments/passage/README.md) (§6.9 of the base paper) |
+| See what a successor must keep, and where a common decision is made | [Inheritance](experiments/inheritance/README.md) · [Synchronized passage](experiments/passage/README.md) (§6.9 of the base paper) · [A lineage of successors](experiments/lineage/README.md) |
 | Call an outside service, such as a language model | [External services](docs/external-services.md) · [classes of services](docs/service-classes.md) · [quantum processors](docs/quantum-services.md) |
 | Read the papers behind it | [The base paper, the FUEE journal paper and the companion paper](#the-papers) |
 | Look up a term or a change | [Glossary](docs/glossary.md) · [Changelog](CHANGELOG.md) · [Tests](docs/tests.md) |

@@ -1,0 +1,18 @@
+{
+  "note": "[τ] the rule of generation 3: threshold 7; carried by the steward",
+  "inputs": {
+    "context": [
+      "obs_last",
+      "obs_n",
+      "res_n"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Result"
+    }
+  },
+  "constants": {
+    "T": 7
+  },
+  "body_file": "criterion.v1.py"
+}

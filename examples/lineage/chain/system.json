@@ -1,0 +1,309 @@
+{
+  "system": "lineage-chain",
+  "title": "A lineage of ten generations: each records an observation, a result under the rule in force, an anticipation, and a governing event that carries the next rule",
+  "abstractions": [
+    "observe",
+    "result",
+    "anticipate",
+    "steward"
+  ],
+  "types": {
+    "Obs": {
+      "list": "integer"
+    },
+    "Result": {
+      "record": {
+        "h": "integer",
+        "o": "integer",
+        "pass": "boolean"
+      }
+    },
+    "Anticipation": {
+      "record": {
+        "h": "integer",
+        "next": "integer",
+        "passed": "boolean"
+      }
+    },
+    "Change": {
+      "record": {
+        "h": "integer",
+        "specifications": {
+          "list": "specification"
+        }
+      }
+    }
+  },
+  "constants": {
+    "G": 10,
+    "SCHED": [
+      5,
+      3,
+      7,
+      4,
+      6,
+      2,
+      8,
+      5,
+      3,
+      6,
+      4
+    ],
+    "CHANGE": {
+      "$specifications": [
+        "result/criterion.v2",
+        "result/ontology.v2",
+        "result/criterion.v3",
+        "result/ontology.v3",
+        "result/criterion.v4",
+        "result/ontology.v4",
+        "result/criterion.v5",
+        "result/ontology.v5",
+        "result/criterion.v6",
+        "result/ontology.v6",
+        "result/criterion.v7",
+        "result/ontology.v7",
+        "result/criterion.v8",
+        "result/ontology.v8",
+        "result/criterion.v9",
+        "result/ontology.v9",
+        "result/criterion.v10",
+        "result/ontology.v10",
+        "result/criterion.v11",
+        "result/ontology.v11"
+      ]
+    }
+  },
+  "sources": {
+    "observe": {
+      "random": {
+        "seed": 301,
+        "size": 1,
+        "below": 10
+      }
+    }
+  },
+  "bindings": {
+    "obs_n": {
+      "from": "observe",
+      "select": "count"
+    },
+    "obs_last": {
+      "from": "observe",
+      "select": "last",
+      "type": "Obs",
+      "default": [
+        0
+      ],
+      "note": "the latest observation; [0] before any"
+    },
+    "res_n": {
+      "from": "result",
+      "select": "count"
+    },
+    "res_last": {
+      "from": "result",
+      "select": "last",
+      "type": "Result",
+      "default": {
+        "h": 0,
+        "o": 0,
+        "pass": false
+      },
+      "note": "the latest result"
+    },
+    "ant_n": {
+      "from": "anticipate",
+      "select": "count"
+    },
+    "ant_last": {
+      "from": "anticipate",
+      "select": "last",
+      "type": "Anticipation",
+      "default": {
+        "h": 0,
+        "next": 0,
+        "passed": false
+      },
+      "note": "the latest anticipation"
+    },
+    "stw_n": {
+      "from": "steward",
+      "select": "count"
+    }
+  },
+  "plan": [
+    {
+      "phase": 1
+    },
+    {
+      "phase": 2
+    },
+    {
+      "phase": 3
+    }
+  ],
+  "expect": {
+    "events": 49,
+    "states": {
+      "observe": "closed",
+      "result": "wait",
+      "anticipate": "wait",
+      "steward": "wait"
+    },
+    "values": {
+      "observe": [
+        [
+          8
+        ],
+        [
+          3
+        ],
+        [
+          7
+        ],
+        [
+          3
+        ],
+        [
+          9
+        ],
+        [
+          5
+        ],
+        [
+          1
+        ],
+        [
+          7
+        ],
+        [
+          0
+        ],
+        [
+          6
+        ]
+      ],
+      "result": [
+        {
+          "h": 1,
+          "o": 8,
+          "pass": true
+        },
+        {
+          "h": 2,
+          "o": 3,
+          "pass": true
+        },
+        {
+          "h": 3,
+          "o": 7,
+          "pass": true
+        },
+        {
+          "h": 4,
+          "o": 3,
+          "pass": false
+        },
+        {
+          "h": 5,
+          "o": 9,
+          "pass": true
+        },
+        {
+          "h": 6,
+          "o": 5,
+          "pass": true
+        },
+        {
+          "h": 7,
+          "o": 1,
+          "pass": false
+        },
+        {
+          "h": 8,
+          "o": 7,
+          "pass": true
+        },
+        {
+          "h": 9,
+          "o": 0,
+          "pass": false
+        },
+        {
+          "h": 10,
+          "o": 6,
+          "pass": true
+        }
+      ],
+      "anticipate": [
+        {
+          "h": 1,
+          "next": 3,
+          "passed": true
+        },
+        {
+          "h": 2,
+          "next": 7,
+          "passed": true
+        },
+        {
+          "h": 3,
+          "next": 4,
+          "passed": true
+        },
+        {
+          "h": 4,
+          "next": 6,
+          "passed": false
+        },
+        {
+          "h": 5,
+          "next": 2,
+          "passed": true
+        },
+        {
+          "h": 6,
+          "next": 8,
+          "passed": true
+        },
+        {
+          "h": 7,
+          "next": 5,
+          "passed": false
+        },
+        {
+          "h": 8,
+          "next": 3,
+          "passed": true
+        },
+        {
+          "h": 9,
+          "next": 6,
+          "passed": false
+        },
+        {
+          "h": 10,
+          "next": 4,
+          "passed": true
+        }
+      ]
+    },
+    "any_schedule": {
+      "note": "the occurrences of observe depend on how often it is invoked, so the observations and results may differ under workers; the steward installs the same ten rules, and every generation completes",
+      "events": 49,
+      "last": {
+        "steward": {
+          "h": 10
+        },
+        "anticipate": {
+          "h": 10,
+          "next": 4
+        },
+        "result": {
+          "h": 10
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "note": "[τ] the rule in force: one result per observation, judged against its threshold T",
+  "inputs": {
+    "context": [
+      "obs_last",
+      "obs_n",
+      "res_n"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Result"
+    }
+  },
+  "constants": {
+    "T": 5
+  }
+}

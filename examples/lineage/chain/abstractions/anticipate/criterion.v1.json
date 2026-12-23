@@ -1,0 +1,14 @@
+{
+  "note": "[τ] one anticipation per result, naming the scheduled threshold",
+  "inputs": {
+    "context": [
+      "res_last",
+      "res_n",
+      "ant_n"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Anticipation"
+    }
+  }
+}

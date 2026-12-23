@@ -5,6 +5,14 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.25579819).
 
 ## Unreleased
 
+* A registered study of the open problem "Successive inheritance" of version 7 of the base paper,
+  `experiments/lineage` (X3), with the system `examples/lineage/chain` (ten generations, pinned in
+  `tests/test_records.py`) and `tests/test_lineage.py`. A lineage of ten holders passes a record on
+  over a lossy channel under four policies: copy, skeleton, skeleton with recomputation, and
+  recording the evidence again. The oracle and ZTES agree in all 2,140 sampled cases; L3 and L5 hold;
+  L1 and L2 hold except 4 checks of Part B whose predictions lie below 1/N, where the registered
+  normal approximation does not apply (`exact.py`). The registered standard error omitted a factor
+  √N and was corrected after a first run of Part B (`DESIGN.md`, Changes).
 * The base paper is cited by version 7 of its preprint on Zenodo (https://doi.org/10.5281/zenodo.25579819),
   in place of version 6 (https://doi.org/10.5281/zenodo.24665076). Version 7 keeps every section, theorem,
   corollary and table number of version 6 and adds Section 6.9 (Lemma 8, Corollaries 10 and 11,

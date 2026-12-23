@@ -1,0 +1,11 @@
+{
+  "note": "[ω] the anticipation of the generation: the threshold of the next rule, after its result",
+  "inputs": {
+    "context": [
+      "res_last",
+      "res_n",
+      "ant_n"
+    ]
+  },
+  "returns": "Anticipation"
+}

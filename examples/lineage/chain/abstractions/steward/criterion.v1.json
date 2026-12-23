@@ -1,0 +1,14 @@
+{
+  "note": "[τ] the authority in force: the next rule of result, with the anticipated threshold",
+  "inputs": {
+    "context": [
+      "ant_last",
+      "ant_n",
+      "stw_n"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Change"
+    }
+  }
+}

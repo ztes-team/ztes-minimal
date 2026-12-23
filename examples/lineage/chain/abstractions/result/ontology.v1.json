@@ -1,0 +1,14 @@
+{
+  "note": "[ω] the result of the generation under the rule in force: does the observation reach T",
+  "inputs": {
+    "context": [
+      "obs_last",
+      "obs_n",
+      "res_n"
+    ]
+  },
+  "returns": "Result",
+  "constants": {
+    "T": 5
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "note": "[ω] after an anticipation: carry the next version of the rule (criterion and ontology of result)",
+  "inputs": {
+    "context": [
+      "ant_last",
+      "ant_n",
+      "stw_n"
+    ]
+  },
+  "returns": "Change"
+}

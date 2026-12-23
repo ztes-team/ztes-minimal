@@ -1,0 +1,15 @@
+{
+  "note": "[ω] the result under the rule of generation 4: threshold 4; carried by the steward",
+  "inputs": {
+    "context": [
+      "obs_last",
+      "obs_n",
+      "res_n"
+    ]
+  },
+  "returns": "Result",
+  "constants": {
+    "T": 4
+  },
+  "body_file": "ontology.v1.py"
+}

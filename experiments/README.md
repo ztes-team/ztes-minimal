@@ -226,3 +226,10 @@ design registered before its first run and an offline check of its results:
   by the merge that records their coincidence; without a merge it depends on the serialization
   (Corollary 10).
 
+## A registered study of the open problem "Successive inheritance"
+
+* [**A lineage of successors**](lineage/README.md): ten holders pass a record on over a lossy channel.
+  Without repair, verifiability of the grounds falls geometrically with the transfers; recomputation
+  helps where the grounds are derived; recording the evidence again turns the loss per transfer from
+  λ into λ^r; the newest rule is the most fragile (§10.3 of version 7).
+

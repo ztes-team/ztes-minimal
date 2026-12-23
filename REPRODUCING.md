@@ -164,3 +164,16 @@ run; their numbers are in the README of each.
 | Counterexample 6, executed | `python -m ztes run examples/inheritance/witness`; the study builds the two records | the naive verifier accepts both inherited records, the skeleton verifier only the complete one | `test_an_omitted_reading_needs_the_skeleton` |
 | Why the skeleton is needed | `python experiments/inheritance/acceptances.py` | the 5 of 1,612 incomplete inheritances that the naive verifier accepted, each with inputs other than those tested | `test_the_studies_compute_their_stored_results_again` (slow) |
 
+## A lineage of successors (§10.3 of version 7)
+
+The open problem "Successive inheritance" of version 7 asks what happens across many successors.
+The study [`experiments/lineage`](experiments/lineage/README.md) executes it with a design
+registered before its first run; it is not part of version 7.
+
+| Result | Command | What it prints | Test |
+|---|---|---|---|
+| The oracle and ZTES agree on what a holder can verify | `python experiments/lineage/run.py` | `L0` true: 2,140 cases, no disagreement under P1–P3 | `test_one_lineage_of_the_chain_agrees_with_the_verifiers` |
+| Verifiability across ten transfers follows the predictions; recording the evidence again turns the loss from λ into λ^r | the same command | `L3` true; `L1` and `L2` true except 4 checks of Part B whose predictions lie below 1/N | `test_the_stored_results` |
+| The newest rule is the most fragile | the same command | `L5` true: witness sets 12, 16, …, 48, nested; no lineage keeps the newest rule without the oldest | `test_the_grounds_of_the_newest_rule_reach_back_to_the_first_one` |
+| Exact tails of the checks of one target | `python experiments/lineage/exact.py` | 300 checks; one with an exact probability below 0.01 | `test_the_study_computes_its_stored_results_again` (slow) |
+

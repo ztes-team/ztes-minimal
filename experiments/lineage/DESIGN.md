@@ -120,3 +120,27 @@ levels depend on λ, r and G. The study claims the form of the dependence (the p
 Section 4) and the order of the policies, not particular levels.
 
 ## Changes
+
+- **23 December 2026, before the first run.** Four precisions of how the instruments run, decided
+  while writing `run.py`:
+  1. For the shares, the oracle simulates only the positions of W(t). No witness set uses an
+     existence read, so the verdict W(t) ⊆ S_g depends on nothing else, and recomputation within
+     W(t) needs only W(t), which is closed under reads. The ZTES sample instead uses one lineage of
+     the whole record per case, seeded from the string of its case, so that the naive verifier sees
+     what a holder would hold outside W(t).
+  2. For one target (Part A) or one part (Part B) and one λ, the policies share the loss draws of the
+     first copy of each payload (common random numbers). P2 then holds at least what P1 holds,
+     lineage by lineage, and the comparison of L2 carries no sampling noise. The further copies of
+     P3_r have draws of their own.
+  3. In Part B both targets are evaluated on the same lineages, so that L5 compares them lineage by
+     lineage. L1–L3 are therefore checked for each target of Part B separately (T = 1). A check
+     whose predictions are all 0 or 1 (standard error 0) requires equality.
+  4. Under P2 and P3_r, ZTES receives the payloads that survived the last transfer and recomputes
+     the rest itself; the verdict of the oracle uses what the holder holds after its own
+     recomputation.
+- **23 December 2026, after a first run of Part B.** The standard error registered in L1 omits a
+  factor √N. For T targets with N lineages each, the standard error of the mean share is
+  √(Σ p_i(1 − p_i) / N) / T. With the registered expression every check of Part B failed although
+  the observed shares lay close to the predictions (for example 0.782 against 0.777 for the newest
+  rule at λ = 0.001 and g = 10, P0). The corrected expression is used for every check; nothing else
+  was changed.

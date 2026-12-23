@@ -1,0 +1,13 @@
+{
+  "note": "[τ] one observation per generation, after the steward has installed its rule; at most G",
+  "inputs": {
+    "context": [
+      "obs_n",
+      "stw_n"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Obs"
+    }
+  }
+}

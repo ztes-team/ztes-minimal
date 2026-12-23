@@ -52,6 +52,7 @@ Each example adds one thing to the one before it; the first line of every `DESIG
 | — | [`quantum-repair`](quantum-repair/DESIGN.md) | §5.2, R2 | — | — | — | outside the ten of Table 8: a design (step 0, not yet a system) for a located repair of a stuck tour by a quantum processor, judged by the criterion and replayed without the device; see [docs/quantum-services.md](../docs/quantum-services.md) |
 | — | [`passage`](passage/README.md) | §6.9, Corollary 10 | C4 | 5–6 | 60–74 | row `passage` of Table 8: four members and a passage that needs all of them, read directly, through a merge of the latest reports, or through a merge with a common rhythm; the systems of the passage study |
 | — | [`inheritance/witness`](inheritance/README.md) | §6.9, Counterexample 6 | C7 | 3 | 11 | row `inheritance` of Table 8: an omitted reading that looks like one that never existed; used by the inheritance study |
+| — | [`lineage/chain`](lineage/README.md) | §6.9, §10.3 | C7 | 4 | 49 | outside Table 8: ten generations, each closing with a governing event that carries the next rule; the growing record of the lineage study |
 
 The event counts include the KPI step with which every plan ends. The column Table 10 names the contributions of the paper that the example confirms; one Z₀ executes all ten (C5).
 
