@@ -233,3 +233,9 @@ design registered before its first run and an offline check of its results:
   helps where the grounds are derived; recording the evidence again turns the loss per transfer from
   λ into λ^r; the newest rule is the most fragile (§10.3 of version 7).
 
+## A registered study of order evidence
+
+* [**Order evidence for one admission**](order-evidence/DESIGN.md) (design registered, not yet run):
+  how many confirmations of order a verifier that holds the complete local streams needs for the
+  outcome of a judgment and for the history it rests on.
+
