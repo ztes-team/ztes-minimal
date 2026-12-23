@@ -149,3 +149,18 @@ interacting relations. Each is run by one command and checked by `tests/test_exp
 | E5 self-similarity | `python experiments/run.py e5` | nine substructures equal to their own records; prefixes that double; exponents 1 and 2 |
 | E6 decomposition | `python experiments/run.py e6` | 183 new abstractions; exponents 0.50 and 0.75 against the predicted 1 − 1/k |
 | E7 what a finite record shows | `python experiments/run.py e7` | 𝔗 and 𝔓 from terminal records; 𝔒 of `sqrt2-digits` with its specification; `goldbach` undecided: 𝔓 if Goldbach's conjecture holds, 𝔒 otherwise |
+
+## The studies of §6.9 (version 7 of the base paper)
+
+Version 7 adds Section 6.9, on a synchronized passage and on inheritance across a new beginning;
+Table 8 and Table 10 (row C7) list its two studies. Both have a design registered before their first
+run; their numbers are in the README of each.
+
+| Result | Command | What it prints | Test |
+|---|---|---|---|
+| Corollary 10: a passage is determined by its merge stream | `python experiments/passage/run.py` | `A1`–`A4` true: one passage under 31 schedules with the rhythm merge; 31 merge streams and 9 outcomes, each determined by its merge stream, with the snapshot merge; 16 outcomes read directly | `test_a_rhythm_merge_gives_one_passage_under_every_schedule`, `test_a_snapshot_passage_is_determined_by_its_merge_stream` |
+| The waiting time of a passage | the same command | `B1`–`B3` true: p⁻ⁿ rounds for memoryless members, the maximum of n geometric waits for members that hold | `test_the_stored_results_confirm_every_hypothesis` |
+| Lemma 8 and Corollary 11: what a successor must keep | `python experiments/inheritance/run.py` | `H0`–`H4` true: 114 targets in 47 records replay from their witness sets; with the skeleton the specification and boundary payloads suffice | `test_a_witness_set_suffices_and_the_skeleton_regenerates_the_rest` |
+| Counterexample 6, executed | `python -m ztes run examples/inheritance/witness`; the study builds the two records | the naive verifier accepts both inherited records, the skeleton verifier only the complete one | `test_an_omitted_reading_needs_the_skeleton` |
+| Why the skeleton is needed | `python experiments/inheritance/acceptances.py` | the 5 of 1,612 incomplete inheritances that the naive verifier accepted, each with inputs other than those tested | `test_the_studies_compute_their_stored_results_again` (slow) |
+

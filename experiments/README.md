@@ -213,3 +213,16 @@ measured, the result, and one sentence.
   specification, no window decides `goldbach`, and no experiment exhibits 𝔚.
 * Running times are not results: the specifications are written for clarity (the ontology of
   `call` scans the recorded calls), and the larger systems take up to a minute.
+
+## Two registered studies for version 7 of the base paper
+
+Section 6.9 of version 7 adds two boundary cases to the calculus. Each has a study of its own, with a
+design registered before its first run and an offline check of its results:
+
+* [**Inheritance across a new beginning**](inheritance/README.md): which part of a record a successor
+  must keep so that an admission still replays, and why it also needs the coordinates of what it
+  does not keep (Lemma 8, Counterexample 6, Corollary 11);
+* [**Synchronized passage**](passage/README.md): a passage that needs n members at once is determined
+  by the merge that records their coincidence; without a merge it depends on the serialization
+  (Corollary 10).
+

@@ -112,5 +112,16 @@
     {
       "phase": 3
     }
-  ]
+  ],
+  "expect": {
+    "events": 74,
+    "values": {
+      "passage": [
+        {
+          "round": 3,
+          "at": []
+        }
+      ]
+    }
+  }
 }

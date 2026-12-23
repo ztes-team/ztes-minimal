@@ -19,6 +19,11 @@ def member_files(root):
                                         "inputs": {"context": {"k": "self_count"}, "candidate": {"name": "w", "type": "Report"}}}))
         w(f"{a}/criterion.v1.py", "def tau(K, k, w):\n    # [τ] at most K reports, each one draw below 10\n    return k < K and len(w) == 1 and 0 <= w[0] < 10\n")
 
+EXPECT = {"direct": {"events": 60, "values": {"passage": [{"round": 0, "at": [11, 11, 11, 11]}]}},
+          "snapshot": {"events": 74, "values": {"passage": [{"round": 3, "at": []}]}},
+          "rhythm": {"events": 74, "values": {"passage": [{"round": 3, "at": []}]}}}
+
+
 def system(root, name, title, abstractions, bindings, expect_note):
     d = {"system": name, "title": title, "abstractions": abstractions,
          "types": {**common_types,
@@ -27,7 +32,8 @@ def system(root, name, title, abstractions, bindings, expect_note):
          "constants": consts,
          "sources": {m: {"random": {"seed": 100 + j, "size": 1, "below": BELOW}} for j, m in enumerate(members, 1)},
          "bindings": {"self_count": {"from": "$self", "select": "count"}, "k": {"from": "$self", "select": "count", "note": "how many events this abstraction has recorded"}, **bindings},
-         "plan": [{"phase": 1}, {"phase": 2}, {"phase": 3}]}
+         "plan": [{"phase": 1}, {"phase": 2}, {"phase": 3}],
+         "expect": EXPECT[root]}
     w(f"{root}/system.json", js(d))
 
 last = {f"l{j}": {"from": m, "select": "last", "type": "Report", "default": [9], "note": f"the latest report of {m}; absent before any"} for j, m in enumerate(members, 1)}

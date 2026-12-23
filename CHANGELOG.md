@@ -3,7 +3,18 @@
 Section, theorem and table numbers refer to version 6 of the base paper, *A Calculus of Execution
 for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
 
-## Unreleased
+## Unreleased (0.1.5, with version 7 of the base paper)
+
+* Two registered studies for Section 6.9 of version 7 of the base paper, each with its design, an
+  offline check and tests (`tests/test_inheritance_passage.py`):
+  * `experiments/inheritance`: what a successor must keep so that an admission still replays
+    (read sets, witness sets, gapped replay with and without the skeleton, recomputation from the
+    evidence); 47 records, 114 targets, 1,612 single deletions; and the system
+    `examples/inheritance/witness`, which executes Counterexample 6;
+  * `experiments/passage` with the systems `examples/passage/{direct,snapshot,rhythm}`: a passage
+    that needs four members at once, read directly, through a merge of the latest reports, or
+    through a merge with a common rhythm, under 31 schedules; and the waiting time in an oracle.
+* The four new systems are pinned in `tests/test_records.py`; no earlier record changes.
 
 * Milan Škarić and Aleksandar Ivanović (Enon Solutions, Belgrade) join the authors in `CITATION.cff`
   and `.zenodo.json`, in the byline order of the base paper; released versions keep their authors.

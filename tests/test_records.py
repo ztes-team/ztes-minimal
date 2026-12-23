@@ -34,6 +34,10 @@ PINNED = {                      # example: (events, digest of the record)
     "computability/structural-memoization/thread/scaling-pruned": (89,  "b5bf4d7115548bc2"),   # added in 0.1.3
     "dedekind-cut":    (26,  "cb2a10ba074ba456"),
     "factorization":   (27,  "7412db70b15c9f13"),
+    "inheritance/witness": (11, "c494e482ba4489f4"),   # added in 0.1.5: Counterexample 6 of version 7
+    "passage/direct":      (60, "1b0609afb0e5f18b"),   # added in 0.1.5: the passage read without a merge
+    "passage/rhythm":      (74, "b440f417782787b2"),   # added in 0.1.5: a merge with a common rhythm
+    "passage/snapshot":    (74, "9e2e3888e73b714b"),   # added in 0.1.5: a merge of the latest reports
     "llm-organize":    (48,  "3a6440767830f447"),   # added after 0.1.3: a language model as three abstractions of ZTES (the stand-in of conftest)
     "llm-tour":        (24,  "a0df31ed9534532c"),   # added after 0.1.3: a language model as an external service (the stand-in of conftest)
     "llm-assist":      (29,  "bcfccd2c474f832f"),   # added after 0.1.3: ZTES organizes, a language model where it is stuck (the stand-in of conftest)

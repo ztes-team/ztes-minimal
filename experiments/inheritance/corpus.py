@@ -15,7 +15,6 @@ sys.path.insert(0, str(ROOT))
 from ztes.substrate.store import MemoryStore, read  # noqa: E402
 from ztes.system.system import System  # noqa: E402
 
-OFFLINE_EXCLUDED = ("llm", "gpu", "quantum")
 ARCHIVES = (
     "examples/computability/goldbach-governed-convolution/results/records.json.gz",
     "examples/computability/structural-memoization/results/records.json.gz",
@@ -23,18 +22,41 @@ ARCHIVES = (
 )
 
 
+# The 26 systems registered in DESIGN.md (every system of examples/ that ran offline on 23 December
+# 2026, without the native folders of examples/computability). Fixed, so that later examples do not
+# change the corpus.
+SYSTEMS = (
+    "examples/aco",
+    "examples/aco-draw",
+    "examples/agent",
+    "examples/computability/halting/antihydra",
+    "examples/computability/halting/collatz",
+    "examples/computability/halting/finish-fair",
+    "examples/computability/halting/finish-unfair",
+    "examples/computability/halting/finish-unreachable",
+    "examples/computability/halting/machines",
+    "examples/computability/structural-memoization/thread/governed",
+    "examples/computability/structural-memoization/thread/regions",
+    "examples/computability/structural-memoization/thread/scaling",
+    "examples/computability/structural-memoization/thread/scaling-pruned",
+    "examples/dedekind-cut",
+    "examples/factorization",
+    "examples/payment",
+    "examples/physics/absorbing-walk/bright",
+    "examples/physics/absorbing-walk/dark",
+    "examples/physics/absorbing-walk/dephasing",
+    "examples/physics/path-sums/barrier",
+    "examples/physics/path-sums/checkerboard",
+    "examples/physics/path-sums/two-slits",
+    "examples/prime-witnesses",
+    "examples/sqrt2",
+    "examples/tsp",
+    "examples/tsp-bnb",
+)
+
+
 def systems():
-    out = []
-    for f in sorted((ROOT / "examples").glob("**/system.json")):
-        d = f.parent.relative_to(ROOT).as_posix()
-        if any(x in d for x in OFFLINE_EXCLUDED):
-            continue
-        if d.startswith("examples/computability/") and "/native" in d:
-            continue
-        if d.startswith("examples/inheritance/"):
-            continue
-        out.append(d)
-    return out
+    return list(SYSTEMS)
 
 
 def run_system(d):

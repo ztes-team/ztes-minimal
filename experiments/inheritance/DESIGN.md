@@ -99,3 +99,7 @@ target), `results/h4.json` and `results/summary.json`, with `results/SHA256SUMS.
   when there are at most 30). Reason: the largest witness sets have up to 1,009 members, and one
   verification of the largest records takes up to four seconds, so every single deletion of every
   target would take hours.
+- **23 December 2026, after the run.** `corpus.py` lists the 26 systems by name instead of finding
+  them in `examples/`, so that the systems added later (`examples/passage`) do not enter the corpus.
+  The list is the one the run used; `run.py --check` reproduces every stored result.
+

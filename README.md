@@ -28,6 +28,7 @@ problem → binary relations → abstractions: ω proposes, τ admits → one re
 | Write your own system | [Specification guide](docs/writing-a-system.md) · [Language reference](docs/language.md) (the grammar on one page) |
 | See how the substrate works inside | [The substrate](docs/substrate.md) |
 | Explore reuse, pruning, changes of rules and halting | [Computability guide](examples/computability/README.md) · [Experiments E1–E7](experiments/README.md) · [Physics models](examples/physics/README.md) |
+| See what a successor must keep, and where a common decision is made | [Inheritance](experiments/inheritance/README.md) · [Synchronized passage](experiments/passage/README.md) (§6.9 of version 7 of the base paper) |
 | Call an outside service, such as a language model | [External services](docs/external-services.md) · [classes of services](docs/service-classes.md) · [quantum processors](docs/quantum-services.md) |
 | Read the papers behind it | [The base paper, the FUEE journal paper and the companion paper](#the-papers) |
 | Look up a term or a change | [Glossary](docs/glossary.md) · [Changelog](CHANGELOG.md) · [Tests](docs/tests.md) |
@@ -203,6 +204,7 @@ Expect  OK
 | [docs/tests.md](docs/tests.md) | the main tests and what each shows |
 | [examples/README.md](examples/README.md) | every example, in reading order |
 | [experiments/README.md](experiments/README.md) | the experiments E1–E7: questions, results, controls |
+| [experiments/inheritance](experiments/inheritance/README.md) · [experiments/passage](experiments/passage/README.md) | two registered studies: what a successor must keep to replay, and where the nondeterminism of a synchronized passage lies |
 | [REPRODUCING.md](REPRODUCING.md) · [CHANGELOG.md](CHANGELOG.md) | every result of the paper with its command and test; what changed between versions |
 
 ## The papers

@@ -1,0 +1,117 @@
+[
+ {
+  "record": "computability/structural-memoization/thread/governed",
+  "t": 95,
+  "deleted": 85,
+  "deleted_abstraction": "transport",
+  "inputs_differ": [
+   {
+    "position": 87,
+    "abstraction": "plan",
+    "role": "ontology"
+   },
+   {
+    "position": 87,
+    "abstraction": "plan",
+    "role": "criterion"
+   },
+   {
+    "position": 89,
+    "abstraction": "settle",
+    "role": "ontology"
+   },
+   {
+    "position": 89,
+    "abstraction": "settle",
+    "role": "criterion"
+   },
+   {
+    "position": 90,
+    "abstraction": "snapshot",
+    "role": "ontology"
+   },
+   {
+    "position": 90,
+    "abstraction": "snapshot",
+    "role": "criterion"
+   }
+  ]
+ },
+ {
+  "record": "payment",
+  "t": 17,
+  "deleted": 11,
+  "deleted_abstraction": "transfer",
+  "inputs_differ": [
+   {
+    "position": 17,
+    "abstraction": "transfer",
+    "role": "ontology"
+   },
+   {
+    "position": 17,
+    "abstraction": "transfer",
+    "role": "criterion"
+   }
+  ]
+ },
+ {
+  "record": "payment",
+  "t": 17,
+  "deleted": 15,
+  "deleted_abstraction": "fraud_check",
+  "inputs_differ": [
+   {
+    "position": 16,
+    "abstraction": "override",
+    "role": "ontology"
+   },
+   {
+    "position": 16,
+    "abstraction": "override",
+    "role": "criterion"
+   },
+   {
+    "position": 17,
+    "abstraction": "transfer",
+    "role": "criterion"
+   }
+  ]
+ },
+ {
+  "record": "archive/structural-memoization/cold",
+  "t": 40,
+  "deleted": 38,
+  "deleted_abstraction": "catalogue",
+  "inputs_differ": [
+   {
+    "position": 39,
+    "abstraction": "plan",
+    "role": "ontology"
+   },
+   {
+    "position": 39,
+    "abstraction": "plan",
+    "role": "criterion"
+   }
+  ]
+ },
+ {
+  "record": "archive/factorization-patterns/parity",
+  "t": 28,
+  "deleted": 20,
+  "deleted_abstraction": "pattern",
+  "inputs_differ": [
+   {
+    "position": 22,
+    "abstraction": "plan",
+    "role": "criterion"
+   },
+   {
+    "position": 26,
+    "abstraction": "plan",
+    "role": "criterion"
+   }
+  ]
+ }
+]

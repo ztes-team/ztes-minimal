@@ -50,6 +50,8 @@ Each example adds one thing to the one before it; the first line of every `DESIG
 | — | [`quantum-sat-core`](quantum-sat-core/DESIGN.md) | §5.2, S1.4, R2 | — | 5 | 37 | outside the ten of Table 8: a located call; WalkSAT on 60 variables stalls, the stall locates a core of 12, a quantum service samples it (QAOA and a uniform control), an exact enumeration gives the minimum and a learned clause; every proposal and clause judged against the whole formula |
 | — | [`quantum-sat-scale`](quantum-sat-scale/DESIGN.md) | §5.2, S1.4, R2 | — | 3 | 18 | outside the ten of Table 8: how the signal of a processor changes with size, four 3-CNFs of 10 to 16 variables in two batch jobs (plain, and with error suppression) |
 | — | [`quantum-repair`](quantum-repair/DESIGN.md) | §5.2, R2 | — | — | — | outside the ten of Table 8: a design (step 0, not yet a system) for a located repair of a stuck tour by a quantum processor, judged by the criterion and replayed without the device; see [docs/quantum-services.md](../docs/quantum-services.md) |
+| — | [`passage`](passage/README.md) | §6.9 (v7), Corollary 10 | C4 | 5–6 | 60–74 | outside the ten of Table 8: four members and a passage that needs all of them, read directly, through a merge of the latest reports, or through a merge with a common rhythm; the systems of the passage study |
+| — | [`inheritance/witness`](inheritance/README.md) | §6.9 (v7), Counterexample 6 | C7 | 3 | 11 | outside the ten of Table 8: an omitted reading that looks like one that never existed; used by the inheritance study |
 
 The event counts include the KPI step with which every plan ends. The column Table 10 names the contributions of the paper that the example confirms; one Z₀ executes all ten (C5).
 
