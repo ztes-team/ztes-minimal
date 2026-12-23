@@ -19,8 +19,11 @@ def member_files(root):
                                         "inputs": {"context": {"k": "self_count"}, "candidate": {"name": "w", "type": "Report"}}}))
         w(f"{a}/criterion.v1.py", "def tau(K, k, w):\n    # [τ] at most K reports, each one draw below 10\n    return k < K and len(w) == 1 and 0 <= w[0] < 10\n")
 
-EXPECT = {"direct": {"events": 60, "values": {"passage": [{"round": 0, "at": [11, 11, 11, 11]}]}},
-          "snapshot": {"events": 74, "values": {"passage": [{"round": 3, "at": []}]}},
+MEMBERS = {"m1": [[1], [1], [2], [5], [9], [3], [9], [7], [0], [0], [3], [7]], "m2": [[0], [4], [1], [7], [5], [1], [5], [9], [4], [1], [0], [6]], "m3": [[8], [9], [0], [9], [6], [8], [9], [4], [8], [4], [3], [5]], "m4": [[6], [9], [0], [2], [4], [2], [6], [8], [7], [7], [5], [8]]}
+EXPECT = {"direct": {"events": 60, "values": {"passage": [{"round": 0, "at": [11, 11, 11, 11]}]},
+                     "any_schedule": {"note": "the reports of every member are the same under every schedule; the passage depends on the serialization", "values": MEMBERS}},
+          "snapshot": {"events": 74, "values": {"passage": [{"round": 3, "at": []}]},
+                       "any_schedule": {"note": "the reports of every member are the same under every schedule; the merge reads their interleaving, and the passage follows the merge", "values": MEMBERS}},
           "rhythm": {"events": 74, "values": {"passage": [{"round": 3, "at": []}]}}}
 
 

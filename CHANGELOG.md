@@ -15,6 +15,9 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.24665076).
     that needs four members at once, read directly, through a merge of the latest reports, or
     through a merge with a common rhythm, under 31 schedules; and the waiting time in an oracle.
 * The four new systems are pinned in `tests/test_records.py`; no earlier record changes.
+* `direct` and `snapshot` state in `any_schedule` what holds under every schedule: the reports of the
+  members; their passage depends on the schedule by design. `rhythm` holds in full.
+* numpy joins the test dependencies, for the waiting-time oracle of `experiments/passage`.
 
 * Milan Škarić and Aleksandar Ivanović (Enon Solutions, Belgrade) join the authors in `CITATION.cff`
   and `.zenodo.json`, in the byline order of the base paper; released versions keep their authors.
