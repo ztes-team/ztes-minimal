@@ -11,8 +11,12 @@ import pytest
 
 from conftest import ROOT
 
-sys.path.insert(0, str(ROOT / "experiments" / "lineage"))
-import run  # noqa: E402
+import importlib.util  # noqa: E402
+
+# Loaded by path under its own name: other tests import modules called run (experiments/run.py).
+_spec = importlib.util.spec_from_file_location("lineage_run", ROOT / "experiments" / "lineage" / "run.py")
+run = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(run)
 
 RESULTS = ROOT / "experiments" / "lineage" / "results"
 
