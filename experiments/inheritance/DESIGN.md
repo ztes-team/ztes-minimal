@@ -94,4 +94,8 @@ target), `results/h4.json` and `results/summary.json`, with `results/SHA256SUMS.
 
 ## Changes
 
-None.
+- **23 December 2026, before the first run.** H3 tests at most 30 deletions per target, a sample
+  drawn with `random.Random(f"H3|{record}|{t}")` from the members of W(t) other than t (all of them
+  when there are at most 30). Reason: the largest witness sets have up to 1,009 members, and one
+  verification of the largest records takes up to four seconds, so every single deletion of every
+  target would take hours.
