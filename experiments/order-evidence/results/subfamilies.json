@@ -1,0 +1,2640 @@
+{
+ "by_size": {
+  "1": {
+   "excess_always": 0,
+   "excess_by_choice": 0,
+   "no_excess": 6,
+   "pairs": 6,
+   "subfamilies": 6
+  },
+  "2": {
+   "excess_always": 0,
+   "excess_by_choice": 0,
+   "no_excess": 30,
+   "pairs": 30,
+   "subfamilies": 15
+  },
+  "3": {
+   "excess_always": 0,
+   "excess_by_choice": 20,
+   "no_excess": 40,
+   "pairs": 60,
+   "subfamilies": 20
+  },
+  "4": {
+   "excess_always": 0,
+   "excess_by_choice": 20,
+   "no_excess": 40,
+   "pairs": 60,
+   "subfamilies": 15
+  },
+  "5": {
+   "excess_always": 2,
+   "excess_by_choice": 4,
+   "no_excess": 24,
+   "pairs": 30,
+   "subfamilies": 6
+  },
+  "6": {
+   "excess_always": 0,
+   "excess_by_choice": 0,
+   "no_excess": 6,
+   "pairs": 6,
+   "subfamilies": 1
+  }
+ },
+ "pairs": [
+  {
+   "K_max": 0,
+   "K_min": 0,
+   "a": 0,
+   "actual": "L+",
+   "b": 0,
+   "d": 0,
+   "subfamily": [
+    "L+"
+   ]
+  },
+  {
+   "K_max": 0,
+   "K_min": 0,
+   "a": 0,
+   "actual": "L-",
+   "b": 0,
+   "d": 0,
+   "subfamily": [
+    "L-"
+   ]
+  },
+  {
+   "K_max": 0,
+   "K_min": 0,
+   "a": 0,
+   "actual": "M+",
+   "b": 0,
+   "d": 0,
+   "subfamily": [
+    "M+"
+   ]
+  },
+  {
+   "K_max": 0,
+   "K_min": 0,
+   "a": 0,
+   "actual": "M-",
+   "b": 0,
+   "d": 0,
+   "subfamily": [
+    "M-"
+   ]
+  },
+  {
+   "K_max": 0,
+   "K_min": 0,
+   "a": 0,
+   "actual": "H+",
+   "b": 0,
+   "d": 0,
+   "subfamily": [
+    "H+"
+   ]
+  },
+  {
+   "K_max": 0,
+   "K_min": 0,
+   "a": 0,
+   "actual": "H-",
+   "b": 0,
+   "d": 0,
+   "subfamily": [
+    "H-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L+",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L+",
+    "L-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L-",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L+",
+    "L-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 0,
+   "actual": "L+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 0,
+   "actual": "M+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L+",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L+",
+    "M-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "M-",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L+",
+    "M-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 0,
+   "actual": "L+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 0,
+   "actual": "H+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L+",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H-",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L-",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L-",
+    "M+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "M+",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L-",
+    "M+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 0,
+   "actual": "L-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 0,
+   "actual": "M-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L-",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H+",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 0,
+   "actual": "L-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 0,
+   "actual": "H-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "M+",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "M+",
+    "M-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "M-",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "M+",
+    "M-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 0,
+   "actual": "M+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "M+",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 0,
+   "actual": "H+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "M+",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "M+",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "M+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H-",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "M+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "M-",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H+",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 0,
+   "actual": "M-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 0,
+   "actual": "H-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H+",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H-",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L-",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "M+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L+",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "M-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L-",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L+",
+    "L-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L+",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L+",
+    "L-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M+",
+    "M-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M+",
+    "M-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "M-",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L+",
+    "M+",
+    "M-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 0,
+   "actual": "L+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M+",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 0,
+   "actual": "M+",
+   "b": 2,
+   "d": 2,
+   "subfamily": [
+    "L+",
+    "M+",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 0,
+   "actual": "H+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M+",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H-",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L+",
+    "M+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "M-",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L+",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L+",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L+",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H-",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L+",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M+",
+    "M-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "M+",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L-",
+    "M+",
+    "M-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M+",
+    "M-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L-",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L-",
+    "M+",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M+",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M+",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "M+",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L-",
+    "M+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H+",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L-",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 0,
+   "actual": "L-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 0,
+   "actual": "M-",
+   "b": 2,
+   "d": 2,
+   "subfamily": [
+    "L-",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 0,
+   "actual": "H-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H+",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "M+",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "M-",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "M+",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "M+",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "M+",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "M+",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "M+",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "M+",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "M+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "M+",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "M+",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H-",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "M+",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "M-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H+",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "M-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "M-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "M-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "M-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L-",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 3,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M+",
+   "b": 2,
+   "d": 2,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L+",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 3,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M-",
+   "b": 2,
+   "d": 2,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M+",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 3,
+   "K_min": 3,
+   "a": 1,
+   "actual": "M+",
+   "b": 3,
+   "d": 2,
+   "subfamily": [
+    "L+",
+    "M+",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "M-",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L+",
+    "M+",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M+",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M+",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M+",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M+",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M+",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M+",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 3,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M+",
+   "b": 2,
+   "d": 2,
+   "subfamily": [
+    "L+",
+    "M+",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M+",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H-",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L+",
+    "M+",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M+",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M+",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M+",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M+",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M+",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "M+",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L-",
+    "M+",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 3,
+   "K_min": 3,
+   "a": 1,
+   "actual": "M-",
+   "b": 3,
+   "d": 2,
+   "subfamily": [
+    "L-",
+    "M+",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M+",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M+",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M+",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M+",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M+",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 3,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M-",
+   "b": 2,
+   "d": 2,
+   "subfamily": [
+    "L-",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 1,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H+",
+   "b": 1,
+   "d": 0,
+   "subfamily": [
+    "L-",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "M+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "M+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "M+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "M+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 3,
+   "K_min": 3,
+   "a": 1,
+   "actual": "M+",
+   "b": 3,
+   "d": 2,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "M-",
+    "H+"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 3,
+   "K_min": 3,
+   "a": 1,
+   "actual": "M-",
+   "b": 3,
+   "d": 2,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "H-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "M-",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 3,
+   "K_min": 3,
+   "a": 1,
+   "actual": "M+",
+   "b": 2,
+   "d": 2,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 3,
+   "K_min": 3,
+   "a": 1,
+   "actual": "M-",
+   "b": 2,
+   "d": 2,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L+",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 3,
+   "K_min": 3,
+   "a": 1,
+   "actual": "M+",
+   "b": 3,
+   "d": 2,
+   "subfamily": [
+    "L+",
+    "M+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "M+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 1,
+   "a": 1,
+   "actual": "L-",
+   "b": 1,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "M+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 3,
+   "K_min": 3,
+   "a": 1,
+   "actual": "M-",
+   "b": 3,
+   "d": 2,
+   "subfamily": [
+    "L-",
+    "M+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L-",
+    "M+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "L-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 3,
+   "K_min": 3,
+   "a": 1,
+   "actual": "M+",
+   "b": 3,
+   "d": 2,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 3,
+   "K_min": 3,
+   "a": 1,
+   "actual": "M-",
+   "b": 3,
+   "d": 2,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H+",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  },
+  {
+   "K_max": 2,
+   "K_min": 2,
+   "a": 1,
+   "actual": "H-",
+   "b": 2,
+   "d": 1,
+   "subfamily": [
+    "L+",
+    "L-",
+    "M+",
+    "M-",
+    "H+",
+    "H-"
+   ]
+  }
+ ]
+}

@@ -5,6 +5,13 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.25579819).
 
 ## Unreleased
 
+* A registered study of order evidence, `experiments/order-evidence` (X4), with
+  `tests/test_order_evidence.py`. A verifier that holds the complete local streams of a record but not
+  their order asks how many confirmations of order it needs for the outcome of one judgment and for
+  the history it rests on. On the unchanged examples `payment` (168 orders, and 136 under a rule of
+  the scheduler) and `passage/snapshot` (46 placements of the passage) it repeats the measurements of
+  a manuscript in preparation; all 16 registered predictions hold. The snapshot passage has one
+  outcome, which needs no confirmation, and ten histories, which need one or two.
 * A registered study of the open problem "Successive inheritance" of version 7 of the base paper,
   `experiments/lineage` (X3), with the system `examples/lineage/chain` (ten generations, pinned in
   `tests/test_records.py`) and `tests/test_lineage.py`. A lineage of ten holders passes a record on

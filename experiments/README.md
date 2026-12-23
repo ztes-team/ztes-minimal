@@ -235,7 +235,8 @@ design registered before its first run and an offline check of its results:
 
 ## A registered study of order evidence
 
-* [**Order evidence for one admission**](order-evidence/DESIGN.md) (design registered, not yet run):
-  how many confirmations of order a verifier that holds the complete local streams needs for the
-  outcome of a judgment and for the history it rests on.
+* [**Order evidence for one admission**](order-evidence/README.md): how many confirmations of order a
+  verifier that holds the complete local streams needs for the outcome of a judgment and for the
+  history it rests on. In the snapshot passage the outcome needs none, while the ten histories it
+  can rest on need one or two; a first proof of the outcome can make the proof of the ground dearer.
 

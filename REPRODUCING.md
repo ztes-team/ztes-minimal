@@ -177,3 +177,19 @@ registered before its first run; it is not part of version 7.
 | The newest rule is the most fragile | the same command | `L5` true: witness sets 12, 16, …, 48, nested; no lineage keeps the newest rule without the oldest | `test_the_grounds_of_the_newest_rule_reach_back_to_the_first_one` |
 | Exact tails of the checks of one target | `python experiments/lineage/exact.py` | 300 checks; one with an exact probability below 0.01 | `test_the_study_computes_its_stored_results_again` (slow) |
 
+## Order evidence for one admission
+
+A verifier that holds the complete local streams but not their order needs confirmations of order to
+know the outcome of a judgment (Q) and the history it rests on (B). The study
+[`experiments/order-evidence`](experiments/order-evidence/README.md) repeats, on the unchanged
+examples `payment` and `passage/snapshot`, the measurements of a manuscript in preparation, with a
+design registered before its first run; it is not part of version 7.
+
+| Result | Command | What it prints | Test |
+|---|---|---|---|
+| The second transfer: 168 orders, admitted exactly when the override precedes it | `python experiments/order-evidence/run.py` | `P1`–`P4` true: 100 admitted, 68 refused, in six intersections | `test_the_second_transfer_is_admitted_exactly_when_the_override_precedes_it` |
+| The cost of the outcome and of the ground | the same command | `P5`, `P6` true: a = 1, b = 2, 3, 2; `S1`–`S3` true: with the rule of the scheduler b = 2 and K = 3 for the 30 orders between R₃ and F₃ | `test_the_middle_position_needs_three_confirmations_and_the_rule_makes_the_first_proof_dear` |
+| Where no first proof avoids the excess | the same command | `F1`–`F3` true: 2 of 192 pairs, 46 with K_max > b | `test_the_stored_results` |
+| One passage, ten histories | the same command | `N1`–`N4` true: a = 0; ten merge prefixes, b = 1 at the ends and 2 between | `test_the_passage_has_one_outcome_and_a_history_for_each_placement` |
+| The stored results again | `python experiments/order-evidence/run.py --check` | `results agree` | `test_the_study_computes_its_stored_results_again` (slow) |
+

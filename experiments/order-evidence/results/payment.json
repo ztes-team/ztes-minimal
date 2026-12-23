@@ -1,0 +1,5417 @@
+{
+ "intersections": {
+  "H+": {
+   "B_proofs": [
+    [
+     "F3",
+     "O"
+    ]
+   ],
+   "J": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "K_max": 2,
+   "K_min": 2,
+   "Q_proofs": [
+    [
+     "O"
+    ]
+   ],
+   "a": 1,
+   "a_size_revealed": 0,
+   "admitted": true,
+   "b": 2,
+   "b_size_and_count_revealed": 0,
+   "b_size_revealed": 1,
+   "d": 1,
+   "events": 18,
+   "executions": 63,
+   "r": {
+    "[\"O\"]": 1
+   }
+  },
+  "H-": {
+   "B_proofs": [
+    [
+     "F3",
+     "O"
+    ]
+   ],
+   "J": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "K_max": 2,
+   "K_min": 2,
+   "Q_proofs": [
+    [
+     "O"
+    ]
+   ],
+   "a": 1,
+   "a_size_revealed": 0,
+   "admitted": false,
+   "b": 2,
+   "b_size_and_count_revealed": 0,
+   "b_size_revealed": 1,
+   "d": 1,
+   "events": 17,
+   "executions": 21,
+   "r": {
+    "[\"O\"]": 1
+   }
+  },
+  "L+": {
+   "B_proofs": [
+    [
+     "R3",
+     "O"
+    ]
+   ],
+   "J": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "K_max": 2,
+   "K_min": 2,
+   "Q_proofs": [
+    [
+     "O"
+    ]
+   ],
+   "a": 1,
+   "a_size_revealed": 0,
+   "admitted": true,
+   "b": 2,
+   "b_size_and_count_revealed": 0,
+   "b_size_revealed": 1,
+   "d": 1,
+   "events": 18,
+   "executions": 7,
+   "r": {
+    "[\"O\"]": 1
+   }
+  },
+  "L-": {
+   "B_proofs": [
+    [
+     "R3",
+     "O"
+    ]
+   ],
+   "J": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "K_max": 2,
+   "K_min": 2,
+   "Q_proofs": [
+    [
+     "O"
+    ]
+   ],
+   "a": 1,
+   "a_size_revealed": 0,
+   "admitted": false,
+   "b": 2,
+   "b_size_and_count_revealed": 0,
+   "b_size_revealed": 1,
+   "d": 1,
+   "events": 17,
+   "executions": 15,
+   "r": {
+    "[\"O\"]": 1
+   }
+  },
+  "M+": {
+   "B_proofs": [
+    [
+     "R3",
+     "F3",
+     "O"
+    ]
+   ],
+   "J": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "K_max": 3,
+   "K_min": 3,
+   "Q_proofs": [
+    [
+     "O"
+    ]
+   ],
+   "a": 1,
+   "a_size_revealed": 0,
+   "admitted": true,
+   "b": 3,
+   "b_size_and_count_revealed": 0,
+   "b_size_revealed": 2,
+   "d": 2,
+   "events": 18,
+   "executions": 30,
+   "r": {
+    "[\"O\"]": 2
+   }
+  },
+  "M-": {
+   "B_proofs": [
+    [
+     "R3",
+     "F3",
+     "O"
+    ]
+   ],
+   "J": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "K_max": 3,
+   "K_min": 3,
+   "Q_proofs": [
+    [
+     "O"
+    ]
+   ],
+   "a": 1,
+   "a_size_revealed": 0,
+   "admitted": false,
+   "b": 3,
+   "b_size_and_count_revealed": 0,
+   "b_size_revealed": 2,
+   "d": 2,
+   "events": 17,
+   "executions": 32,
+   "r": {
+    "[\"O\"]": 2
+   }
+  }
+ },
+ "orders": [
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 F2 O R3 F3 T D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 F2 O R3 T D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 F2 O R3 T F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 F2 O T D R3 F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 F2 O T R3 D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 F2 O T R3 F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 F2 R3 F3 O T D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 F2 R3 F3 T D O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 F2 R3 F3 T O D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 F2 R3 O F3 T D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 F2 R3 O T D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 F2 R3 O T F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 F2 R3 T D F3 O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 F2 R3 T D O F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 F2 R3 T F3 D O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 F2 R3 T F3 O D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 F2 R3 T O D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 F2 R3 T O F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 F2 T D O R3 F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 F2 T D R3 F3 O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 F2 T D R3 O F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 F2 T O D R3 F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 F2 T O R3 D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 F2 T O R3 F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 F2 T R3 D F3 O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 F2 T R3 D O F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 F2 T R3 F3 D O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 F2 T R3 F3 O D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 F2 T R3 O D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 F2 T R3 O F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 R3 F2 F3 O T D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 R3 F2 F3 T D O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 R3 F2 F3 T O D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 R3 F2 O F3 T D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 R3 F2 O T D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 R3 F2 O T F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 R3 F2 T D F3 O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 R3 F2 T D O F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 R3 F2 T F3 D O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 R3 F2 T F3 O D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 R3 F2 T O D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 R3 F2 T O F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 R3 T F2 D F3 O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 R3 T F2 D O F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 R3 T F2 F3 D O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 R3 T F2 F3 O D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 R3 T F2 O D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 R3 T F2 O F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 T F2 D O R3 F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 T F2 D R3 F3 O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 T F2 D R3 O F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 T F2 O D R3 F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 T F2 O R3 D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 T F2 O R3 F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 T F2 R3 D F3 O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 T F2 R3 D O F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 T F2 R3 F3 D O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 T F2 R3 F3 O D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 T F2 R3 O D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 T F2 R3 O F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 T R3 F2 D F3 O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 T R3 F2 D O F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 R2 T R3 F2 F3 D O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 T R3 F2 F3 O D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 T R3 F2 O D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 R2 T R3 F2 O F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 T R2 F2 D O R3 F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 T R2 F2 D R3 F3 O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 T R2 F2 D R3 O F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 T R2 F2 O D R3 F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 T R2 F2 O R3 D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 T R2 F2 O R3 F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 T R2 F2 R3 D F3 O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 T R2 F2 R3 D O F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 T R2 F2 R3 F3 D O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 T R2 F2 R3 F3 O D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 T R2 F2 R3 O D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 T R2 F2 R3 O F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 T R2 R3 F2 D F3 O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 T R2 R3 F2 D O F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 F1 T R2 R3 F2 F3 D O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 T R2 R3 F2 F3 O D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 T R2 R3 F2 O D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 F1 T R2 R3 F2 O F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 F2 O R3 F3 T D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 F2 O R3 T D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 F2 O R3 T F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 F2 O T D R3 F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 F2 O T R3 D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 F2 O T R3 F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 F2 R3 F3 O T D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 F2 R3 F3 T D O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 F2 R3 F3 T O D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 F2 R3 O F3 T D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 F2 R3 O T D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 F2 R3 O T F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 F2 R3 T D F3 O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 F2 R3 T D O F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 F2 R3 T F3 D O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 F2 R3 T F3 O D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 F2 R3 T O D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 F2 R3 T O F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 F2 T D O R3 F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 F2 T D R3 F3 O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 F2 T D R3 O F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 F2 T O D R3 F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 F2 T O R3 D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 F2 T O R3 F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 F2 T R3 D F3 O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 F2 T R3 D O F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 F2 T R3 F3 D O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 F2 T R3 F3 O D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 F2 T R3 O D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 F2 T R3 O F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 R3 F2 F3 O T D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 R3 F2 F3 T D O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 R3 F2 F3 T O D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 R3 F2 O F3 T D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 R3 F2 O T D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 R3 F2 O T F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 R3 F2 T D F3 O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 R3 F2 T D O F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 R3 F2 T F3 D O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 R3 F2 T F3 O D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 R3 F2 T O D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 R3 F2 T O F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 R3 T F2 D F3 O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 R3 T F2 D O F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 R3 T F2 F3 D O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 R3 T F2 F3 O D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 R3 T F2 O D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 R3 T F2 O F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 T F2 D O R3 F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 T F2 D R3 F3 O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 T F2 D R3 O F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 T F2 O D R3 F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 T F2 O R3 D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 T F2 O R3 F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 T F2 R3 D F3 O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 T F2 R3 D O F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 T F2 R3 F3 D O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 T F2 R3 F3 O D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 T F2 R3 O D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 T F2 R3 O F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 T R3 F2 D F3 O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 T R3 F2 D O F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 F1 T R3 F2 F3 D O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 T R3 F2 F3 O D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 T R3 F2 O D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 F1 T R3 F2 O F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 R3 F1 F2 F3 O T D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 R3 F1 F2 F3 T D O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 R3 F1 F2 F3 T O D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 R3 F1 F2 O F3 T D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 R3 F1 F2 O T D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 R3 F1 F2 O T F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 R3 F1 F2 T D F3 O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 R3 F1 F2 T D O F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 R3 F1 F2 T F3 D O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 R3 F1 F2 T F3 O D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 R3 F1 F2 T O D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 R3 F1 F2 T O F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 R3 F1 T F2 D F3 O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 R3 F1 T F2 D O F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": false,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 17,
+   "order": "R1 R2 R3 F1 T F2 F3 D O",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 R3 F1 T F2 F3 O D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 R3 F1 T F2 O D F3",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  },
+  {
+   "J_from_order": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "J_from_record": [
+    "F1",
+    "F2",
+    "F3",
+    "O",
+    "R1",
+    "R2",
+    "R3",
+    "T"
+   ],
+   "R2": true,
+   "activation": [
+    "1ba0c0f618c1d3ef86f1b87cc051b5675a02dd178724a47e1974c2c4c70a7603",
+    "e7839514d20231ae0b6b0085691cfab264b599797a1b41c1f58ce6ff79ace845"
+   ],
+   "admitted": true,
+   "candidate": "{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}",
+   "events": 18,
+   "order": "R1 R2 R3 F1 T F2 O F3 D",
+   "streams": "{\"fraud_check\": [{\"id\": 1, \"passed\": true}, {\"id\": 2, \"passed\": false}, {\"id\": 3, \"passed\": false}], \"override\": [{\"by\": \"supervisor-1\", \"id\": 2}], \"requests\": [{\"amount\": 50, \"from\": \"a\", \"id\": 1, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 2, \"to\": \"b\"}, {\"amount\": 50, \"from\": \"a\", \"id\": 3, \"to\": \"b\"}], \"transfer_1\": [{\"amount\": 50, \"from\": \"a\", \"to\": \"b\"}]}",
+   "surrounding_admitted": true
+  }
+ ]
+}
