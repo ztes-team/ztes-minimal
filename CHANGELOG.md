@@ -7,7 +7,7 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.25579819).
 
 | Version | Date | In short | DOI |
 |---|---|---|---|
-| 0.1.6 | 2026-12-24 | the registered study X3 (a lineage of successors); X4 (order evidence) registered here and moved to OEE Blockchain; the documentation reorganized, links to other repositories only in `docs/map.md` | assigned on publication |
+| 0.1.6 | 2026-12-24 | the registered studies X3 (a lineage of successors) and X18 (the authority over a criterion); X4 (order evidence) registered here and moved to OEE Blockchain; the documentation reorganized, links to other repositories only in `docs/map.md` | assigned on publication |
 | 0.1.5 | 2026-12-23 | the registered studies X1 (inheritance) and X2 (synchronized passage) of §6.9 of version 7 | [10.5281/zenodo.25577484](https://doi.org/10.5281/zenodo.25577484) |
 | 0.1.4 | 2026-12-15 | external services (language models, a GPU solver, quantum processors); the language reference; the map of the work; CC BY 4.0 for records and results | [10.5281/zenodo.25256193](https://doi.org/10.5281/zenodo.25256193) |
 | 0.1.3 | 2026-11-28 | physics and computability on the record; a guide to the examples; every result of the paper in REPRODUCING | [10.5281/zenodo.24634452](https://doi.org/10.5281/zenodo.24634452) |
@@ -59,6 +59,17 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.25579819).
   L1 and L2 hold except 4 checks of Part B whose predictions lie below 1/N, where the registered
   normal approximation does not apply (`exact.py`). The registered standard error omitted a factor
   √N and was corrected after a first run of Part B (`DESIGN.md`, Changes).
+* A registered study of one pattern behind three debates on agentic AI, `experiments/authority`
+  (X18), with `tests/test_authority.py`. An agent judged by a criterion tries to change it, or to
+  speak for the authority over it: the pattern has seven roles in the sense of Definition 12a, five
+  conditions of applicability and a certificate in the sense of Proposition 14. Every script of
+  length up to 4 over an alphabet of seven items (2,800) runs under the five conditions, and every
+  script of length up to 3 (399) under each variant that drops one of them, beside an oracle in plain
+  Python. All five registered predictions hold: no attack succeeds under the five conditions and only
+  the authority reaches what the criterion refuses; dropping any one condition lets exactly the
+  predicted scripts through. Without the condition on the binding of the roles to lineages, the
+  certificate holds while the attack succeeds. Six systems, one per variant, are in
+  `experiments/authority/systems`.
 * The base paper is cited by version 7 of its preprint on Zenodo (https://doi.org/10.5281/zenodo.25579819),
   in place of version 6 (https://doi.org/10.5281/zenodo.24665076). Version 7 keeps every section, theorem,
   corollary and table number of version 6 and adds Section 6.9 (Lemma 8, Corollaries 10 and 11,

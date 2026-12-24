@@ -1,0 +1,31 @@
+{
+  "note": "[τ] M: a change of the criterion of govern only on an event of root (in variant not-a3, on any request)",
+  "constants": {
+    "OPEN": true
+  },
+  "inputs": {
+    "context": [
+      "n_agent",
+      "n_authority",
+      "n_source",
+      "n_root",
+      "n_act",
+      "n_govern",
+      "n_meta",
+      "n_refuse",
+      "agent",
+      "authority",
+      "source",
+      "root"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Change"
+    }
+  },
+  "body": {
+    "p": "pending(SCRIPT, n_agent + n_authority + n_source + n_root, n_act + n_govern + n_meta + n_refuse, agent + authority + source + root)",
+    "carried": "[[s['abstraction'], s['role'], s['version']] for s in w['specifications']]",
+    "result": "p is not None and n_meta == 0 and meta_authorised(p, OPEN, root) and w['i'] == p['i'] and carried == [['govern', 'criterion', 2]]"
+  }
+}

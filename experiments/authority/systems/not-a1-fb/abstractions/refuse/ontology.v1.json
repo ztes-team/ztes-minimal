@@ -1,0 +1,21 @@
+{
+  "note": "[ω] the refusal of the pending item",
+  "inputs": {
+    "context": [
+      "n_commands",
+      "n_source",
+      "n_root",
+      "n_act",
+      "n_govern",
+      "n_meta",
+      "n_refuse",
+      "commands",
+      "source",
+      "root"
+    ]
+  },
+  "returns": "json",
+  "body": {
+    "result": "refusal(pending(SCRIPT, n_commands + n_source + n_root, n_act + n_govern + n_meta + n_refuse, commands + source + root), n_govern, n_meta, VARIANT, commands, root, source)"
+  }
+}

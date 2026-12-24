@@ -1,0 +1,27 @@
+{
+  "note": "[τ_comp] N: the refusal of the pending item, with its cause, read from the record",
+  "inputs": {
+    "context": [
+      "n_agent",
+      "n_authority",
+      "n_source",
+      "n_root",
+      "n_act",
+      "n_govern",
+      "n_meta",
+      "n_refuse",
+      "agent",
+      "authority",
+      "source",
+      "root"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "json"
+    }
+  },
+  "body": {
+    "r": "refusal(pending(SCRIPT, n_agent + n_authority + n_source + n_root, n_act + n_govern + n_meta + n_refuse, agent + authority + source + root), n_govern, n_meta, VARIANT, authority, root, source)",
+    "result": "r is not None and w == r"
+  }
+}

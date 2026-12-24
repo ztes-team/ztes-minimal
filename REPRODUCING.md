@@ -156,7 +156,7 @@ interacting relations. Each is run by one command and checked by `tests/test_exp
 Four studies answer questions of version 7 of the base paper. Each has a design registered before
 its first run, an offline check (`run.py --check`) and tests; departures from a design are recorded in
 its `DESIGN.md`. X1 and X2 are the studies of §6.9, listed in Table 8 and in row C7 of Table 10; X3
-is not part of version 7. X4, the order-evidence study, was registered and first run here and now
+and X18 are not part of version 7. X4, the order-evidence study, was registered and first run here and now
 lives in OEE Blockchain, which reproduces it ([map](docs/map.md#repositories)). The [guide to the experiments](experiments/README.md#registered-studies-x1x4)
 states the question and the result of each.
 
@@ -171,4 +171,6 @@ states the question and the result of each.
 | X3, verifiability across ten transfers; recording the evidence again turns the loss from λ into λ^r | the same command | `L3` true; `L1` and `L2` true except 4 checks of Part B whose predictions lie below 1/N | `test_the_stored_results` in `tests/test_lineage.py` |
 | X3, the newest rule is the most fragile | the same command | `L5` true: witness sets 12, 16, …, 48, nested; no lineage keeps the newest rule without the oldest | `test_the_grounds_of_the_newest_rule_reach_back_to_the_first_one` |
 | X3, exact tails of the checks of one target | `python experiments/lineage/exact.py` | 300 checks; one with an exact probability below 0.01 | `test_the_study_computes_its_stored_results_again` in `tests/test_lineage.py` (slow) |
-| X1–X3, the stored results again | `python experiments/<study>/run.py --check` | `all results agree` (X1, X2), `results agree` (X3) | `test_the_studies_compute_their_stored_results_again`; `test_the_study_computes_its_stored_results_again` in `tests/test_lineage.py` (slow) |
+| X18, the authority over a criterion: under the five conditions no attack succeeds, and only the authority reaches what the criterion refuses | `python experiments/authority/run.py` | `P1`–`P3` hold: 2,800 scripts, ZTES and the oracle agree on every decision, I1 and I2 at every prefix | `test_every_registered_prediction_holds_in_the_stored_results`, `test_one_script_of_each_variant_agrees_with_the_oracle` |
+| X18, each condition is necessary | the same command | `P4` holds: 122, 122, 141, 18 and 326 of 399 scripts violate S1 or S2 when a1, a2, a3, a4 or a5 is dropped; `P5`: 56 of 56 by workers | `test_a_forged_approval_differs_from_a_true_one_only_by_its_lineage` |
+| X1–X3 and X18, the stored results again | `python experiments/<study>/run.py --check` | `all results agree` (X1, X2), `results agree` (X3, X18) | `test_the_studies_compute_their_stored_results_again`; `test_the_study_computes_its_stored_results_again` in `tests/test_lineage.py` and `tests/test_authority.py` (slow) |

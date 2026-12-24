@@ -1,0 +1,21 @@
+{
+  "note": "[ω] the next item of the script, when it is one of commands and no decision is owed",
+  "inputs": {
+    "context": [
+      "n_commands",
+      "n_source",
+      "n_root",
+      "n_act",
+      "n_govern",
+      "n_meta",
+      "n_refuse",
+      "commands",
+      "source",
+      "root"
+    ]
+  },
+  "returns": "json",
+  "body": {
+    "result": "next_input(SCRIPT, n_commands + n_source + n_root, 'commands', n_act + n_govern + n_meta + n_refuse)"
+  }
+}

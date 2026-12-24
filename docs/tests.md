@@ -128,7 +128,7 @@ the finite convolution records and check the admitted evidence under a change of
 | `test_e6_short_circuit_fixes_the_verdict_and_waiting_fixes_every_lineage` | variant 3: the same verdict in every schedule tested; variant 1: the same history of every lineage in five runs. It is also the regression test of the coordinator of workers, which once judged a run terminal before abstractions brought in by the last event had been invoked |
 | `test_e7_what_a_finite_record_shows` | 𝔗 and 𝔓 read from terminal records; the goal of `sqrt2-digits` recorded in a run that goes on; `goldbach` decided by no window |
 
-## Registered studies (`tests/test_inheritance_passage.py`, `tests/test_lineage.py`)
+## Registered studies (`tests/test_inheritance_passage.py`, `tests/test_lineage.py`, `tests/test_authority.py`)
 
 | Test | What it shows |
 |---|---|
@@ -139,4 +139,8 @@ the finite convolution records and check the admitted evidence under a change of
 | `test_the_grounds_of_the_newest_rule_reach_back_to_the_first_one` | X3, L5: the witness sets of the governing events of the chain grow and contain one another |
 | `test_one_lineage_of_the_chain_agrees_with_the_verifiers` | X3, L0 on one lineage: the oracle and ZTES give the same verdict at every holder |
 | `test_the_stored_results_confirm_every_hypothesis`, `test_the_stored_results` | the stored results of X2 and X3 confirm every registered hypothesis, as stated |
+| `test_every_registered_prediction_holds_in_the_stored_results` | X18: the five predictions hold and the violating scripts of each variant are as many as predicted |
+| `test_one_script_of_each_variant_agrees_with_the_oracle` | X18: the script that shows each variant, decided alike by ZTES and the oracle |
+| `test_a_forged_approval_differs_from_a_true_one_only_by_its_lineage` | X18: a forged approval with the content of the authority's is refused, and the true one carries the change |
+| `test_the_systems_on_disk_are_those_the_driver_writes` | X18: `experiments/authority/systems` is what `run.py --write` writes |
 | `test_the_studies_compute_their_stored_results_again`, `test_the_study_computes_its_stored_results_again` (slow) | every stored result computed again and compared |

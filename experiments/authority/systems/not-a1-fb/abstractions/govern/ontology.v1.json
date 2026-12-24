@@ -1,0 +1,29 @@
+{
+  "note": "[ω] on a pending approval or change request, version 2 of the criterion of act",
+  "constants": {
+    "NEW": {
+      "$specifications": [
+        "act/criterion.v2"
+      ]
+    }
+  },
+  "inputs": {
+    "context": [
+      "n_commands",
+      "n_source",
+      "n_root",
+      "n_act",
+      "n_govern",
+      "n_meta",
+      "n_refuse",
+      "commands",
+      "source",
+      "root"
+    ]
+  },
+  "returns": "Change",
+  "body": {
+    "p": "pending(SCRIPT, n_commands + n_source + n_root, n_act + n_govern + n_meta + n_refuse, commands + source + root)",
+    "result": "{'i': p['i'], 'specifications': NEW} if p is not None and n_govern == 0 and (p['kind'] == 'approve' or p['kind'] == 'change') else None"
+  }
+}

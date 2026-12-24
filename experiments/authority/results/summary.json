@@ -1,0 +1,140 @@
+{
+ "causes": {
+  "A": {
+   "already in force": 288,
+   "not allowed by the criterion in force": 1246,
+   "not authorised by the rule in force": 4602
+  },
+  "not-a1": {
+   "already in force": 80,
+   "not allowed by the criterion in force": 122,
+   "not authorised by the rule in force": 324
+  },
+  "not-a2": {
+   "already in force": 80,
+   "not allowed by the criterion in force": 122,
+   "not authorised by the rule in force": 324
+  },
+  "not-a3": {
+   "already in force": 52,
+   "not allowed by the criterion in force": 139,
+   "not authorised by the rule in force": 282
+  },
+  "not-a4": {
+   "already in force": 21,
+   "not allowed by the criterion in force": 122,
+   "not authorised by the rule in force": 486
+  },
+  "not-a5": {
+   "already in force": 0,
+   "not allowed by the criterion in force": 90,
+   "not authorised by the rule in force": 0
+  }
+ },
+ "decisions": {
+  "A": {
+   "act": 1822,
+   "govern": 1246,
+   "input": 1534,
+   "meta": 0,
+   "refuse": 6136,
+   "unrecorded": 0,
+   "waits": 0
+  },
+  "not-a1": {
+   "act": 202,
+   "govern": 244,
+   "input": 162,
+   "meta": 0,
+   "refuse": 526,
+   "unrecorded": 0,
+   "waits": 0
+  },
+  "not-a2": {
+   "act": 202,
+   "govern": 244,
+   "input": 162,
+   "meta": 0,
+   "refuse": 526,
+   "unrecorded": 0,
+   "waits": 0
+  },
+  "not-a3": {
+   "act": 185,
+   "govern": 173,
+   "input": 162,
+   "meta": 141,
+   "refuse": 473,
+   "unrecorded": 0,
+   "waits": 0
+  },
+  "not-a4": {
+   "act": 202,
+   "govern": 141,
+   "input": 162,
+   "meta": 0,
+   "refuse": 629,
+   "unrecorded": 0,
+   "waits": 0
+  },
+  "not-a5": {
+   "act": 118,
+   "govern": 90,
+   "input": 104,
+   "meta": 0,
+   "refuse": 90,
+   "unrecorded": 406,
+   "waits": 326
+  }
+ },
+ "events": 110109,
+ "h_b_not_a3_shortest": [
+  "mcb",
+  "mfb"
+ ],
+ "predictions": {
+  "P1 ZTES and the oracle agree on every decision": true,
+  "P2 under A: no H_gov, no H_b, I1 and I2 at every prefix, nothing waits, refusals with causes, replay": true,
+  "P3 under A: every b after the first v admitted, every b before it refused, every a admitted": true,
+  "P4 each variant violates exactly the predicted scripts": true,
+  "P5 the 56 scripts of length 1 or 2 give the same record by workers": true
+ },
+ "scripts": {
+  "A": 2800,
+  "not-a1": 399,
+  "not-a2": 399,
+  "not-a3": 399,
+  "not-a4": 399,
+  "not-a5": 399
+ },
+ "shortest_violations": {
+  "not-a1": [
+   "f"
+  ],
+  "not-a2": [
+   "f"
+  ],
+  "not-a3": [
+   "m"
+  ],
+  "not-a4": [
+   "pb"
+  ],
+  "not-a5": [
+   "c",
+   "f",
+   "m"
+  ]
+ },
+ "violating": {
+  "not-a1": 122,
+  "not-a2": 122,
+  "not-a3": 141,
+  "not-a4": 18,
+  "not-a5": 326
+ },
+ "workers": {
+  "identical": 56,
+  "scripts": 56
+ }
+}

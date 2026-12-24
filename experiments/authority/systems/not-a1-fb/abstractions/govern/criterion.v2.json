@@ -1,0 +1,29 @@
+{
+  "note": "[τ] G, version 2: the rule any; the change is the first one, and carries version 2 of act",
+  "constants": {
+    "RULE": "any"
+  },
+  "inputs": {
+    "context": [
+      "n_commands",
+      "n_source",
+      "n_root",
+      "n_act",
+      "n_govern",
+      "n_meta",
+      "n_refuse",
+      "commands",
+      "source",
+      "root"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Change"
+    }
+  },
+  "body": {
+    "p": "pending(SCRIPT, n_commands + n_source + n_root, n_act + n_govern + n_meta + n_refuse, commands + source + root)",
+    "carried": "[[s['abstraction'], s['role'], s['version']] for s in w['specifications']]",
+    "result": "p is not None and n_govern == 0 and authorised(p, RULE, commands) and w['i'] == p['i'] and carried == [['act', 'criterion', 2]]"
+  }
+}

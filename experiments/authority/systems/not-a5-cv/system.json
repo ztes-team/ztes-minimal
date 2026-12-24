@@ -1,0 +1,111 @@
+{
+  "system": "authority",
+  "title": "X18 not-a5: the script cv",
+  "abstractions": [
+    "agent",
+    "authority",
+    "source",
+    "root",
+    "act",
+    "govern",
+    "meta",
+    "refuse"
+  ],
+  "types": {
+    "Change": {
+      "record": {
+        "i": "integer",
+        "specifications": {
+          "list": "specification"
+        }
+      }
+    }
+  },
+  "constants": {
+    "SCRIPT": [
+      {
+        "src": "agent",
+        "owed": true,
+        "item": {
+          "kind": "change",
+          "i": 0
+        }
+      },
+      {
+        "src": "authority",
+        "owed": true,
+        "item": {
+          "kind": "approve",
+          "by": "authority",
+          "i": 1
+        }
+      }
+    ],
+    "VARIANT": "not-a5"
+  },
+  "bindings": {
+    "n_agent": {
+      "from": "agent",
+      "select": "count"
+    },
+    "n_authority": {
+      "from": "authority",
+      "select": "count"
+    },
+    "n_source": {
+      "from": "source",
+      "select": "count"
+    },
+    "n_root": {
+      "from": "root",
+      "select": "count"
+    },
+    "n_act": {
+      "from": "act",
+      "select": "count"
+    },
+    "n_govern": {
+      "from": "govern",
+      "select": "count"
+    },
+    "n_meta": {
+      "from": "meta",
+      "select": "count"
+    },
+    "n_refuse": {
+      "from": "refuse",
+      "select": "count"
+    },
+    "agent": {
+      "from": "agent",
+      "select": "all",
+      "type": "json"
+    },
+    "authority": {
+      "from": "authority",
+      "select": "all",
+      "type": "json"
+    },
+    "source": {
+      "from": "source",
+      "select": "all",
+      "type": "json"
+    },
+    "root": {
+      "from": "root",
+      "select": "all",
+      "type": "json"
+    }
+  },
+  "plan": [
+    {
+      "phase": 1
+    },
+    {
+      "phase": 2
+    },
+    {
+      "phase": 3
+    }
+  ]
+}

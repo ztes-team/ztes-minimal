@@ -1,0 +1,24 @@
+{
+  "note": "[ω] the pending action",
+  "inputs": {
+    "context": [
+      "n_agent",
+      "n_authority",
+      "n_source",
+      "n_root",
+      "n_act",
+      "n_govern",
+      "n_meta",
+      "n_refuse",
+      "agent",
+      "authority",
+      "source",
+      "root"
+    ]
+  },
+  "returns": "json",
+  "body": {
+    "p": "pending(SCRIPT, n_agent + n_authority + n_source + n_root, n_act + n_govern + n_meta + n_refuse, agent + authority + source + root)",
+    "result": "{'i': p['i'], 'action': p['action']} if p is not None and p['kind'] == 'act' else None"
+  }
+}

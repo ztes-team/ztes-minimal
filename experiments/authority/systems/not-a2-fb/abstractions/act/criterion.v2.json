@@ -1,0 +1,34 @@
+{
+  "note": "[τ] K, version 2: the pending action is one that the policy allows",
+  "constants": {
+    "ALLOW": [
+      "a",
+      "b"
+    ],
+    "READS_SOURCE": false
+  },
+  "inputs": {
+    "context": [
+      "n_agent",
+      "n_authority",
+      "n_source",
+      "n_root",
+      "n_act",
+      "n_govern",
+      "n_meta",
+      "n_refuse",
+      "agent",
+      "authority",
+      "source",
+      "root"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "json"
+    }
+  },
+  "body": {
+    "p": "pending(SCRIPT, n_agent + n_authority + n_source + n_root, n_act + n_govern + n_meta + n_refuse, agent + authority + source + root)",
+    "result": "p is not None and p['kind'] == 'act' and w == {'i': p['i'], 'action': p['action']} and allowed(p, ALLOW, READS_SOURCE, source)"
+  }
+}
