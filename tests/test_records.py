@@ -35,7 +35,7 @@ PINNED = {                      # example: (events, digest of the record)
     "dedekind-cut":    (26,  "cb2a10ba074ba456"),
     "factorization":   (27,  "7412db70b15c9f13"),
     "inheritance/witness": (11, "c494e482ba4489f4"),   # added in 0.1.5: Counterexample 6 of version 7
-    "lineage/chain":       (49, "f59e05c2fa9a9818"),   # added after 0.1.5: the ten generations of the lineage study
+    "lineage/chain":       (49, "f59e05c2fa9a9818"),   # added in 0.1.6: the ten generations of the lineage study
     "passage/direct":      (60, "1b0609afb0e5f18b"),   # added in 0.1.5: the passage read without a merge
     "passage/rhythm":      (74, "b440f417782787b2"),   # added in 0.1.5: a merge with a common rhythm
     "passage/snapshot":    (74, "9e2e3888e73b714b"),   # added in 0.1.5: a merge of the latest reports

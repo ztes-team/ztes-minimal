@@ -3,7 +3,7 @@
 Section, theorem and table numbers refer to version 7 of the base paper, *A Calculus of Execution
 for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.25579819).
 
-## Unreleased
+## 0.1.6 (2026-12-24)
 
 * A registered study of order evidence, `experiments/order-evidence` (X4), with
   `tests/test_order_evidence.py`. A verifier that holds the complete local streams of a record but not
