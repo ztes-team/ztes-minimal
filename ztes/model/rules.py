@@ -14,6 +14,7 @@ import re
 
 # (pattern over the message, rule); the first pattern that matches gives the rule.
 RULES = [
+    (r"redefines", "L3-11"),
     (r"starts with an underscore", "L4-2"),
     (r"calls itself|defines a name twice", "L4-3"),
     (r"is not allowed|parameters must be plain names|exactly one top-level def|syntax error", "L4"),

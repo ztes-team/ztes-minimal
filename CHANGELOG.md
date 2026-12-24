@@ -17,6 +17,22 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.25579819).
 
 ## 0.1.6 (2026-12-24)
 
+* **Rule L3-11: a name is defined once in a specification.** The address of a specification is
+  computed from canonical JSON with the keys sorted, so it does not record the order of constants,
+  derived values, bindings and body expressions; derived values, `where` filters and body
+  expressions are evaluated in that order.
+  * A specification that defined a name twice could have two meanings under one address. For example,
+    the body `{"b": "a", "a": "a + 1", "result": "b"}` gives 1, and the same body with its keys
+    sorted gives 2.
+  * Now no derived value, binding, candidate or body expression may take the name of a constant, a
+    derived value, a binding, the candidate or a function (`validation.py`, `docs/language.md`).
+  * With every name defined once, a different order either gives the same values or uses a name
+    before it is defined, which L2-3, L3-4 and L3-10 refuse; a record kept with sorted keys therefore
+    fails replay instead of being read differently.
+  * None of the 1,477 specifications of the 77 systems of the five repositories of the ZTES team
+    defines a name twice, so no address and no record changes (`tests/test_addresses.py`).
+  * Found by study X5 of OEE Evolutive Consensus, whose archive with sorted keys kept every address
+    and hash link but did not replay.
 * **Documentation.** The registered studies X1–X4 form one section in `experiments/README.md` and in
   `REPRODUCING.md`, with their labels in the titles of their READMEs. `examples/README.md` groups the
   systems in three tables: the ten examples of Table 8, the systems of §6.9 and the studies, and the

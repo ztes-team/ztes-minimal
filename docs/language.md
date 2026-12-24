@@ -286,6 +286,7 @@ The systems that use each construct of this layer: [the index](constructs.md#lay
 | <a id="L3-8"></a>L3-8 | A record type has at most one field of type `{ list: "specification" }`: the field in which a candidate carries specifications. | `validation.py`, `substrate/governance.py` |
 | <a id="L3-9"></a>L3-9 | Version k+1 follows version k. An ontology is bound to the criterion active when it is recorded. | τ_root (`substrate/governance.py`) |
 | <a id="L3-10"></a>L3-10 | Each body name used is an input, a constant, a derived value, a library function, an earlier body name or a SAFE function. | `validation.py` |
+| <a id="L3-11"></a>L3-11 | A name is defined once in a specification: no derived value, binding, candidate or body expression takes the name of a constant, a derived value, a binding, the candidate, a library function or a SAFE function. The address of a specification is computed with its keys sorted, so it does not record their order; with every name defined once, a different order either gives the same values or uses a name before it is defined, which L2-3, L3-4 and L3-10 refuse. | `validation.py` |
 
 **The recorded form.** Before phase 1 every file is expanded into a self-contained form, and only
 that form is recorded, addressed and replayed. The substrate fills in `abstraction`, `role` and

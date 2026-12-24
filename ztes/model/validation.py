@@ -41,6 +41,13 @@ def problems(s):
         return [rules.ruled(f"malformed specification: {type(x).__name__}: {x}")]
 
 
+# Rule L3-11: the address of a specification is computed from canonical JSON, with the keys
+# sorted, so it does not record the order of constants, derived values, bindings or body
+# expressions. With every name defined once, a change of that order either leaves every
+# value the same or makes a name used before it is defined, which the rules refuse.
+WHY = ("a name is defined once in a specification, because the order of its entries is not part of its address")
+
+
 def _compiles(expr, what):
     """No problem if the expression compiles and obeys the rules of the body language that apply to
     an expression (language.expression_problems); otherwise the messages, located by `what`.
@@ -82,6 +89,8 @@ def _problems(s):
         out += bad
         if not bad and language.free_names(expr) - static:
             out.append(f"derived '{name}' uses undeclared {sorted(language.free_names(expr) - static)}")
+        if name in static:
+            out.append(f"derived '{name}' redefines a constant, a derived value or a function: {WHY}")
         static.add(name)
 
     # ---- [C] bindings ----
@@ -89,6 +98,8 @@ def _problems(s):
     earlier = set()
     for name, b in context.items():
         out += [f"binding '{name}': {p}" for p in _binding_problems(b, role == "criterion", static, earlier, constants)]
+        if name in static:
+            out.append(f"binding '{name}' redefines a constant, a derived value or a function: {WHY}")
         earlier.add(name)
 
     # ---- [C] the events that must exist before the body is evaluated ----
@@ -116,6 +127,8 @@ def _problems(s):
         else:
             if not types.valid(candidate.get("type")):
                 out.append(f"candidate type {candidate.get('type')!r} is not a type")
+            if candidate["name"] in known:
+                out.append(f"the candidate {candidate['name']!r} redefines an input or a function: {WHY}")
             known.add(candidate["name"])
     if role == "ontology" and s.get("boundary") is True and "external" in s:
         from .ontological import OCCURRENCE
@@ -161,6 +174,8 @@ def _problems(s):
             out += bad
             if not bad and language.free_names(expr) - known:
                 out.append(f"body '{name}' uses undeclared {sorted(language.free_names(expr) - known)}")
+            if name in known:
+                out.append(f"body '{name}' redefines an input, the candidate or a function: {WHY}")
             known.add(name)
 
     # ---- [τ] the contract of a criterion, [ω] the contract of an ontology ----
