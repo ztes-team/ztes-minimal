@@ -2,9 +2,9 @@
 
 One possible implementation of the ZTES execution model (Systems 14 (2026) 547), which is
 independent of infrastructure and design method; here it serves to demonstrate the calculus of
-"A Calculus of Execution for Interacting Binary Relations" (preprint, version 7, Zenodo 2026,
-https://doi.org/10.5281/zenodo.25579819). Section, theorem and table numbers in the
-comments refer to version 7 of that paper.
+"A Calculus of Execution for Interacting Binary Relations" (preprint, version 8, Zenodo 2026;
+all versions: https://doi.org/10.5281/zenodo.20474341). Section, theorem and table numbers in the comments refer to
+version 8 of that paper, whose labels from version 7 are unchanged.
 
 The package keeps the model apart from the substrate that executes it:
 

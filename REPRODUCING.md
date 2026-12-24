@@ -2,8 +2,8 @@
 
 This page lists every result of the base paper that comes from this repository. For each it gives
 the command that produces it, what the command prints, and the test that checks it. Section, table
-and theorem numbers refer to version 7 of the base paper, *A Calculus of Execution for Interacting
-Binary Relations* (Zenodo 2026, https://doi.org/10.5281/zenodo.25579819).
+and theorem numbers refer to version 8 of the base paper, *A Calculus of Execution for Interacting
+Binary Relations* (Zenodo 2026; all versions: https://doi.org/10.5281/zenodo.20474341), whose labels from version 7 are unchanged.
 For the companion preprint [*Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus*](https://doi.org/10.5281/zenodo.25294588),
 see the evidence index of OEE Heuristic Agents ([map](docs/map.md#where-is-what)).
 
@@ -151,13 +151,15 @@ interacting relations. Each is run by one command and checked by `tests/test_exp
 | E6 decomposition | `python experiments/run.py e6` | 183 new abstractions; exponents 0.50 and 0.75 against the predicted 1 − 1/k |
 | E7 what a finite record shows | `python experiments/run.py e7` | 𝔗 and 𝔓 from terminal records; 𝔒 of `sqrt2-digits` with its specification; `goldbach` undecided: 𝔓 if Goldbach's conjecture holds, 𝔒 otherwise |
 
-## Registered studies X1–X4
+## Registered studies
 
-Four studies answer questions of version 7 of the base paper. Each has a design registered before
+Five studies answer questions of version 8 of the base paper. Each has a design registered before
 its first run, an offline check (`run.py --check`) and tests; departures from a design are recorded in
-its `DESIGN.md`. X1 and X2 are the studies of §6.9, listed in Table 8 and in row C7 of Table 10; X3,
-X18 and X22 are not part of version 7. X4, the order-evidence study, was registered and first run here and now
-lives in OEE Blockchain, which reproduces it ([map](docs/map.md#repositories)). The [guide to the experiments](experiments/README.md#registered-studies-x1x4)
+its `DESIGN.md`. X1 and X2 are the studies of §6.9, listed in Table 8 and in row C7 of Table 10. X3 is
+the study of the open problem "Successive inheritance" (§10.3, Table 8). X18 executes the governance
+pattern of §5.6 (Definition 12c, Propositions 16 and 17, Lemmas 9 and 10) and X22 its spectral
+reading (Lemma 11, §6.4); both are in Table 8 and in row C8 of Table 10. X4, the order-evidence study, was registered and first run here and now
+lives in OEE Blockchain, which reproduces it ([map](docs/map.md#repositories)). The [guide to the experiments](experiments/README.md#registered-studies)
 states the question and the result of each.
 
 | Result | Command | What it prints | Test |

@@ -4,7 +4,7 @@ n members each report presence on their own lineage. A passage is admitted once,
 are present together. Coincidence of n streams is an observation across streams, so under
 Principle R it must first be recorded by a merge abstraction, and the passage reads the merge. This
 study executes Corollary 10 of §6.9 of the base paper, *A Calculus of Execution for Interacting
-Binary Relations*, version 7 (https://doi.org/10.5281/zenodo.25579819), and measures
+Binary Relations*, version 8 (all versions: https://doi.org/10.5281/zenodo.20474341), and measures
 how long a passage waits.
 
 - [`DESIGN.md`](DESIGN.md): the design, registered before the first run.

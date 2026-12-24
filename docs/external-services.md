@@ -21,7 +21,9 @@ between them is not the convention but the **behaviour**, which each answer decl
 Replay never calls a service: an admitted answer is evidence, and R2 re-judges it in C. The
 behaviour decides only whether running the system again reproduces the answer. When an answer
 arrives does not matter either: the abstraction is invoked, the answer is judged on the prefix the
-invocation read, and Z₀ appends it or not, as for every candidate.
+invocation read, and Z₀ appends it or not, as for every candidate. An answer is data: an ontology
+does not turn it into a specification that it carries, because a carried specification is code
+executed in the process ([substrate](substrate.md#specifications-carried-by-a-candidate)).
 
 ## 2. The specification: an external boundary ontology
 

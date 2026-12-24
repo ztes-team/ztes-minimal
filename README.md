@@ -16,7 +16,9 @@ problem → binary relations → abstractions: ω proposes, τ admits → one re
 > paper. The applications of the calculus are in repositories named `oee-<domain>`: **OEE Heuristic
 > Agents** holds the heuristic systems and the experiments of the companion paper, which run on this
 > substrate at a pinned revision; **OEE History and Creation** holds Seobe, the executable instance
-> of the ontology paper. The [map](docs/map.md#repositories) links them.
+> of the ontology paper; **OEE Evolutive Consensus** holds the executable supplement of the FUEE paper
+> and its registered studies X5–X17 and X19–X21; **OEE Blockchain** holds the order-evidence study X4.
+> The [map](docs/map.md#repositories) links them.
 
 ## Start here
 
@@ -29,11 +31,11 @@ problem → binary relations → abstractions: ω proposes, τ admits → one re
 | Write your own system | [Specification guide](docs/writing-a-system.md) · [Language reference](docs/language.md) (the grammar on one page) |
 | See how the substrate works inside | [The substrate](docs/substrate.md) |
 | Explore reuse, pruning, changes of rules and halting | [Computability guide](examples/computability/README.md) · [Experiments E1–E7](experiments/README.md) · [Physics models](examples/physics/README.md) |
-| Read the registered studies: inheritance, passage, a lineage of successors | [Registered studies X1–X4](experiments/README.md#registered-studies-x1x4) |
+| Read the registered studies: inheritance, passage, a lineage of successors, the authority over a criterion and its spectral reading | [Registered studies X1–X3, X18 and X22](experiments/README.md#registered-studies) |
 | Call an outside service, such as a language model | [External services](docs/external-services.md) · [classes of services](docs/service-classes.md) · [quantum processors](docs/quantum-services.md) |
 | Read the papers behind it | [The base paper, the FUEE journal paper and the companion paper](#the-papers) |
 | Look up a term or a change | [Glossary](docs/glossary.md) · [Changelog](CHANGELOG.md) · [Tests](docs/tests.md) |
-| Go to the applications of the calculus | [Map of the repositories](docs/map.md#repositories): **OEE Heuristic Agents** (cooperative VNS, clause learning, agents that start from zero, prespecified experiments) and **OEE History and Creation** (Seobe, with offline checks of Tables 4 and 5 of the ontology paper) |
+| Go to the applications of the calculus | [Map of the repositories](docs/map.md#repositories): **OEE Heuristic Agents** (cooperative VNS, clause learning, agents that start from zero, prespecified experiments), **OEE History and Creation** (Seobe, with offline checks of Tables 4 and 5 of the ontology paper), **OEE Evolutive Consensus** (the claims of the FUEE paper and its registered studies) and **OEE Blockchain** (the evidence of event order) |
 
 ## Theory in brief
 
@@ -130,6 +132,11 @@ python -m ztes run    examples/sqrt2 --redis URL        # distributed record (Re
 python -m pytest -q
 ```
 
+Without `--record`, `run` keeps the record in a new temporary directory and prints its path
+(`record: …`); delete it when it is no longer needed. `requirements-lock.txt` lists the versions of
+the packages with which the tests passed for this release (Python 3.13, Linux):
+`pip install -r requirements-lock.txt` reproduces that environment.
+
 The second phase 3 and the end of `python -m ztes run examples/sqrt2` (addresses shortened):
 
 ```
@@ -215,7 +222,7 @@ Expect  OK
 | [docs/glossary.md](docs/glossary.md) | the terms of the papers next to those of the repository |
 | [docs/tests.md](docs/tests.md) | the main tests and what each shows |
 | [examples/README.md](examples/README.md) | every example, in reading order |
-| [experiments/README.md](experiments/README.md) | the experiments E1–E7 and the registered studies X1–X4: questions, results, controls |
+| [experiments/README.md](experiments/README.md) | the experiments E1–E7 and the registered studies X1–X3, X18 and X22: questions, results, controls |
 | [REPRODUCING.md](REPRODUCING.md) · [CHANGELOG.md](CHANGELOG.md) | every result of the paper with its command and test; what changed between versions |
 
 ## The papers
@@ -226,10 +233,10 @@ model is independent of infrastructure, and this is one possible implementation 
 purpose: it shows the ideas of the paper, not every case.
 
 * **The base paper** [2]: *A Calculus of Execution for Interacting Binary Relations* (Škarić,
-  Ivanović, M. Radenković, Prokhorov, Labus, B. Radenković), version 7 of the preprint on Zenodo,
-  https://doi.org/10.5281/zenodo.25579819. It defines the calculus; its Section 8 and Table 8
+  Ivanović, M. Radenković, Prokhorov, Labus, B. Radenković), version 8 of the preprint on Zenodo
+  (all versions: https://doi.org/10.5281/zenodo.20474341). It defines the calculus; its Section 8 and Table 8
   describe the worked examples. Every section, theorem, corollary and table number in this
-  repository refers to this version.
+  repository refers to this version, whose labels from version 7 are unchanged.
 * **The companion paper** [4], [*Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus*](https://doi.org/10.5281/zenodo.25294588),
   is a Zenodo preprint. It studies the heuristic agents of OEE Heuristic Agents
   ([map](docs/map.md#repositories)), which run on ZTES, and uses the [execution indicators](docs/substrate.md#execution-indicators-kpi-abstractions-above-the-substrate).
@@ -246,7 +253,8 @@ A large part of the calculus is published in a peer-reviewed journal, after the 
   Electronics and Energetics* 39(4), 2026 ([the article on the journal's site](https://casopisi.junis.ni.ac.rs/index.php/FUElectEnerg/article/view/14966)).
   Its evolutive consensus, a composite criterion τ = τ₁ ∧ … ∧ τₘ that grows under governance, is
   executed by k-SAT in OEE Heuristic Agents, where every clause is an abstraction (the example
-  `ksat`; [map](docs/map.md#repositories)).
+  `ksat`; [map](docs/map.md#repositories)). Its executable supplement is OEE Evolutive Consensus:
+  every claim of the paper with its evidence, and the registered studies X5–X17 and X19–X21.
   Its Section 7.5 and Appendix C treat the execution context as a K-dimensional binary tensor
   Φ_K(C), whose spectrum, computed by a sparse K-dimensional FFT, points to candidate patterns
   that replay then confirms. [`goldbach-governed-convolution`](examples/computability/goldbach-governed-convolution/README.md)
@@ -283,10 +291,11 @@ examples/<name>/       one directory per system: system.json, DESIGN.md, abstrac
 examples/physics/      models outside Table 8: path sums and an absorbing walk (§6.5)
 examples/computability/  halting, structural memoization, factorization patterns, Goldbach
 experiments/e<k>-…/    the experiments E1–E7, run by experiments/run.py
-experiments/<study>/   the registered studies X1–X3: DESIGN.md, README.md, run.py, results/
+experiments/<study>/   the registered studies X1–X3, X18 and X22: DESIGN.md, README.md, run.py, results/
 tests/                 every test; docs/tests.md lists the main ones
 tools/                 generators of docs/constructs.md and of the editor schemas
 REPRODUCING.md         every result of the paper: command, output, test
+requirements-lock.txt  the versions of the packages with which the tests passed
 CHANGELOG.md           what changed between versions
 ztes.yaml              the configuration, with its defaults
 ```
@@ -295,6 +304,10 @@ ztes.yaml              the configuration, with its defaults
 
 * The expression evaluator and the rules for function bodies restrict what a body can do, but they
   are not a security sandbox; specifications are trusted input.
+* A specification carried by a candidate is code too, executed in the process. τ_root checks it
+  against the rules of the language, which are rules of discipline, not of safety. Build carried
+  specifications only from trusted sources, or let the criterion of the proposer admit only
+  specifications that it names, and never from the answer of an outside service.
 * A body should not depend on the iteration order of a `set` of strings, which varies between
   processes: iterate over `sorted(...)` instead, so that replay in another process gives the same
   result.
@@ -332,8 +345,8 @@ ztes.yaml              the configuration, with its defaults
    Society Colloquium Publications, Vol. 41; American Mathematical Society: Providence, RI, 1987.
    https://doi.org/10.1090/coll/041
 2. Škarić, M.; Ivanović, A.; Radenković, M.; Prokhorov, S.; Labus, A.; Radenković, B. *A Calculus of
-   Execution for Interacting Binary Relations*. Preprint, version 7. Zenodo **2026**.
-   https://doi.org/10.5281/zenodo.25579819
+   Execution for Interacting Binary Relations*. Preprint, version 8. Zenodo **2026**.
+   [All versions](https://doi.org/10.5281/zenodo.20474341)
 3. Ivanović, A.; Radenković, M.; Prokhorov, S.; Labus, A.; Radenković, B. Zero Tier Execution
    Substrate for Evolutionary Software Systems. *Systems* **2026**, 14, 547.
    https://doi.org/10.3390/systems14050547
@@ -345,7 +358,8 @@ ztes.yaml              the configuration, with its defaults
    evolutive agents. *Facta Universitatis, Series: Electronics and Energetics* **2026**, 39(4),
    723–765. https://casopisi.junis.ni.ac.rs/index.php/FUElectEnerg/article/view/14966
 
-Section, theorem, corollary and table numbers in this repository refer to version 7 of [2].
+Section, theorem, corollary and table numbers in this repository refer to version 8 of [2], whose
+labels from version 7 are unchanged.
 
 ## Authorship
 

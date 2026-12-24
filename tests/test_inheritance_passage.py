@@ -1,4 +1,4 @@
-"""The two studies of §6.9 of version 7 of the base paper: inheritance and synchronized passage.
+"""The two studies of §6.9 of version 8 of the base paper: inheritance and synchronized passage.
 
 The fast tests check the executed counterexample, the passage under a few schedules, and the stored
 results; the slow ones compute both studies again and compare them with the stored results.

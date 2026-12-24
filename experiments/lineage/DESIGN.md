@@ -5,7 +5,7 @@ design is recorded below, under "Changes", with its date and reason.
 
 ## 1. The question
 
-Section 6.9 of the base paper (version 7, https://doi.org/10.5281/zenodo.25579819) states what one
+Section 6.9 of the base paper (version 8; all versions: https://doi.org/10.5281/zenodo.20474341) states what one
 successor must keep to verify the grounds of an admission t: a witness set of t (Lemma 8), and,
 with the skeleton, only the payloads of its specification and boundary events (Corollary 11). Its
 open problem "Successive inheritance" (§10.3) asks what happens across many successors.
@@ -144,3 +144,5 @@ Section 4) and the order of the policies, not particular levels.
   the observed shares lay close to the predictions (for example 0.782 against 0.777 for the newest
   rule at λ = 0.001 and g = 10, P0). The corrected expression is used for every check; nothing else
   was changed.
+- **24 December 2026, a change of citation only; the question, the hypotheses, the predictions and the results are unchanged.** The base paper is cited by version 8 (all versions:
+  https://doi.org/10.5281/zenodo.20474341), whose labels from version 7 are unchanged.

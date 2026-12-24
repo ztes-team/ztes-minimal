@@ -40,8 +40,9 @@ abstract: >-
   Interacting Binary Relations" and to "Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus". Its fixed admission procedure Z0, which with the architecture
   S1 forms the zero-tier execution substrate, applies Axiom 0 to
   systems of abstractions given as JSON specifications, with ten worked examples, seven experiments,
-  models in physics and computability, three registered studies (a synchronized passage, what a
-  successor must inherit, a lineage of successors),
+  models in physics and computability, five registered studies (a synchronized passage, what a
+  successor must inherit, a lineage of successors, the authority over a criterion as a governance
+  pattern, and its spectral reading),
   eight defective mechanisms for the essential conditions of S1, and replay under R2.
 keywords:
   - Zero Tier Execution Substrate (ZTES)
@@ -89,8 +90,8 @@ references:
       - {family-names: "Radenković", given-names: "Božidar"}
     publisher: {name: "Zenodo"}
     year: 2026
-    version: "7"
-    doi: "10.5281/zenodo.25579819"
+    version: "8"
+    doi: "10.5281/zenodo.20474341"
   - type: generic
     status: preprint
     title: "Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus"

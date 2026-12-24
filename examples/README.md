@@ -1,7 +1,7 @@
 # Examples
 
 The executable counterparts of the examples in the base paper *A Calculus of Execution for
-Interacting Binary Relations* (version 7, https://doi.org/10.5281/zenodo.25579819), and further
+Interacting Binary Relations* (version 8; all versions: https://doi.org/10.5281/zenodo.20474341), and further
 systems on the same Z₀. They come in three groups:
 
 * **The ten worked examples** of Section 8 and Table 8, in [reading order](#reading-order). Seven
@@ -10,7 +10,7 @@ systems on the same Z₀. They come in three groups:
   `agent`, executes the conjunctive system criterion of §9.2 (Definition 14), with ethics, ecology
   and energy as criteria of their own, and the compensation of §9.3.
 * **The systems of §6.9 and of the registered studies** ([table](#the-systems-of-69-and-the-registered-studies)).
-  Table 8 of version 7 lists two of them, `passage` and `inheritance`.
+  Table 8 of version 8 lists three of them, `passage`, `inheritance` and `lineage`.
 * **Systems with an external service**: a language model, a GPU solver or a quantum processor
   ([table](#external-services)).
 
@@ -64,7 +64,7 @@ The event counts include the KPI step with which every plan ends. The column Tab
 
 X4, the order-evidence study, executes `passage/snapshot` and `payment`, one of the ten examples,
 in all orders of the events around one decision; it lives in OEE Blockchain, with copies of the two
-systems ([map](../docs/map.md#repositories)). The studies are described in the [guide to the experiments](../experiments/README.md#registered-studies-x1x4).
+systems ([map](../docs/map.md#repositories)). The studies are described in the [guide to the experiments](../experiments/README.md#registered-studies).
 
 ## External services
 

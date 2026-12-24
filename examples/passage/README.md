@@ -2,7 +2,7 @@
 
 Four members report presence; a passage requires all of them at once. The three systems differ only
 in what the passage reads. They are the systems of the study in
-[`experiments/passage`](../../experiments/passage/README.md) (§6.9 of version 7 of the base paper).
+[`experiments/passage`](../../experiments/passage/README.md) (§6.9 of version 8 of the base paper).
 
 | System | The passage reads | Design |
 |---|---|---|

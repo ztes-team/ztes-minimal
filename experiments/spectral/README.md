@@ -8,9 +8,9 @@ analytic option beside the pattern:
 - **The computation.** The certificate, the filters of the anti-patterns and the counts of refused
   attempts are computed as correlations by a number-theoretic transform over the integers modulo 257.
   This is the transform of §8 of the base paper, *A Calculus of Execution for Interacting Binary
-  Relations*, version 7 (https://doi.org/10.5281/zenodo.25579819).
+  Relations*, version 8 (all versions: https://doi.org/10.5281/zenodo.20474341).
 - **What it does not do.** The reading decides no admission: it reads the record that admission
-  wrote. Its spectral form of the certificate (lemma L3) is a candidate for the next version.
+  wrote. Its spectral form of the certificate (lemma L3) is Lemma 11 of version 8 (§6.4).
 
 - [`DESIGN.md`](DESIGN.md): the design, registered before the first run, with the reduction, the
   clauses, the filters, the predictions and one change after the first run.
@@ -127,7 +127,7 @@ Bold: cheaper than the direct sum. The full table, n = 1 to 64, is in `results/s
     analytics.
 - **The reading decides nothing.** It is computed after the record. Admission stays with the
   criterion, which checks the coordinate of the event it judges (Axiom 0).
-- **The transform is the control, the enumeration the logic** (§8 of version 7). Under the gate the
+- **The transform is the control, the enumeration the logic** (§8 of version 8). Under the gate the
   lag of each clause is known (1), so a clause is one sum over n positions, O(n). For the records of
   this family the direct sum is always cheaper.
 - **When the transform pays.** It pays when the lags are not known in advance: rhythms, delays,

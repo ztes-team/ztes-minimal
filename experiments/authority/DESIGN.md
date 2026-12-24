@@ -5,8 +5,7 @@ the design is recorded below, under "Changes", with its date and reason.
 
 Study X18 continues the shared numbering of the registered studies of the ZTES team: X1–X3 are here,
 X4 is in OEE Blockchain, and X5–X17 are in OEE Evolutive Consensus ([map](../../docs/map.md#repositories)).
-Like X3, it goes beyond version 7 of the base paper (https://doi.org/10.5281/zenodo.25579819). What it
-confirms is a candidate for the next version.
+Version 8 of the base paper (all versions: https://doi.org/10.5281/zenodo.20474341) states what it confirms in §5.6.
 
 ## 1. The question
 
@@ -176,4 +175,6 @@ count words over the alphabet and do not execute the model.
 
 ## Changes
 
-None yet.
+**Change 1 (24 December 2026, a change of citation only; the question, the hypotheses, the predictions and the results are unchanged).** The base paper is cited by version 8 (all
+versions: https://doi.org/10.5281/zenodo.20474341). Version 8 states the pattern of this study as Definition 12c, its
+guarantees as Propositions 16 and 17 and the transfer of its certificate as Lemmas 9 and 10 (§5.6).

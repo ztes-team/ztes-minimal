@@ -7,9 +7,10 @@ and of recorded payloads, and this page gives the correspondence.
 Two papers use this repository:
 
 * **the base paper**: *A Calculus of Execution for Interacting Binary Relations* (Škarić, Ivanović,
-  M. Radenković, Prokhorov, Labus, B. Radenković), preprint, version 7, Zenodo 2026,
-  https://doi.org/10.5281/zenodo.25579819. Every section, theorem, corollary and table
-  number in this repository refers to version 7 of this paper.
+  M. Radenković, Prokhorov, Labus, B. Radenković), preprint, version 8, Zenodo 2026
+  (all versions: https://doi.org/10.5281/zenodo.20474341). Every section, theorem, corollary and table
+  number in this repository refers to version 8 of this paper, whose labels from version 7 are
+  unchanged.
 * **the companion paper**, [*Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus*](https://doi.org/10.5281/zenodo.25294588),
   is a Zenodo preprint by M. Radenković, S. Prokhorov, A. Labus and B. Radenković. Its examples are in
   OEE Heuristic Agents, which uses this substrate. Its terms (warrant, certificate, anomaly, fresh
@@ -74,7 +75,7 @@ The name stays, because it is part of recorded payloads. Read it as Pending.
 | normal form of a criterion | a criterion that reads other lineages only through positive atoms (and, or, there exists), and its own lineage only for its position and uniqueness | `experiments/README.md`; `docs/writing-a-system.md` |
 | justification of a value | the recorded events on which its criterion was true, followed back | experiment E5 |
 
-## Inheritance, passage and order (§6.9; the registered studies X1–X4)
+## Inheritance, passage and order (§6.9, §10.3; the registered studies X1–X3, and X4 in OEE Blockchain)
 
 | In the base paper | In this repository | Where |
 |---|---|---|

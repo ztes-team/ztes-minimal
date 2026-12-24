@@ -84,7 +84,10 @@ it proposes. In one invocation:
 ```
 
 Every carried specification is an admitted version from that event on (S1.3), and replay checks
-it as a specification event. Z₀ knows no kinds of abstraction: who may change what is a question
+it as a specification event. A carried specification is code executed in the process: τ_root
+checks the rules of the language, which are rules of discipline and not a security sandbox, so a
+proposer builds carried specifications only from trusted sources, never from the answer of an
+external service. Z₀ knows no kinds of abstraction: who may change what is a question
 for the criterion of the proposer, which may read a policy recorded in C. An abstraction whose
 specifications are carried goes back on the agenda, and one the system did not have is adopted
 (`System.adopt`), by workers with a worker of its own. Whether a change takes effect at the same

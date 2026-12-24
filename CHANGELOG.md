@@ -1,7 +1,8 @@
 # Changelog
 
-Section, theorem and table numbers refer to version 7 of the base paper, *A Calculus of Execution
-for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.25579819).
+Section, theorem and table numbers refer to version 8 of the base paper, *A Calculus of Execution
+for Interacting Binary Relations* (all versions: https://doi.org/10.5281/zenodo.20474341), whose labels from version 7 are
+unchanged. The entries of earlier versions keep the version of the paper they cited then.
 
 ## Versions at a glance
 
@@ -17,6 +18,14 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.25579819).
 
 ## 0.1.6 (2026-12-24)
 
+* **References and authorship.** Every reference to the base paper is to its version 8 (all versions:
+  https://doi.org/10.5281/zenodo.20474341), whose labels from version 7 are unchanged; the designs of X1–X3, X18
+  and X22 record the change of citation under Changes. The ZTES team is the author in
+  `pyproject.toml` and `LICENSE`, as in `CITATION.cff`. The map names the fifth repository, OEE
+  Evolutive Consensus, and the registered studies have one section, `#registered-studies`, in
+  `experiments/README.md` and `REPRODUCING.md`. `requirements-lock.txt` records the environment in
+  which the tests passed. The README, `docs/substrate.md` and `docs/external-services.md` state that a
+  carried specification is code and must come from a trusted source.
 * **Rule L3-11: a name is defined once in a specification.** The address of a specification is
   computed from canonical JSON with the keys sorted, so it does not record the order of constants,
   derived values, bindings and body expressions; derived values, `where` filters and body
@@ -33,7 +42,7 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.25579819).
     defines a name twice, so no address and no record changes (`tests/test_addresses.py`).
   * Found by study X5 of OEE Evolutive Consensus, whose archive with sorted keys kept every address
     and hash link but did not replay.
-* **Documentation.** The registered studies X1–X4 form one section in `experiments/README.md` and in
+* **Documentation.** The registered studies form one section in `experiments/README.md` and in
   `REPRODUCING.md`, with their labels in the titles of their READMEs. `examples/README.md` groups the
   systems in three tables: the ten examples of Table 8, the systems of §6.9 and the studies, and the
   external services. The README lists every document once and the repository by directory; the
@@ -51,7 +60,7 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.25579819).
   measurements of a manuscript in preparation; all 16 registered predictions hold. It was registered
   and first run here, then moved with its history to OEE Blockchain, the supplement of the paper it
   serves, and is not part of this release.
-* A registered study of the open problem "Successive inheritance" of version 7 of the base paper,
+* A registered study of the open problem "Successive inheritance" of the base paper (§10.3),
   `experiments/lineage` (X3), with the system `examples/lineage/chain` (ten generations, pinned in
   `tests/test_records.py`) and `tests/test_lineage.py`. A lineage of ten holders passes a record on
   over a lossy channel under four policies: copy, skeleton, skeleton with recomputation, and

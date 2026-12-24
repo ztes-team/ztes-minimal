@@ -7,9 +7,9 @@ design is recorded below, under "Changes", with its date and reason.
 
 n members each report presence on their own lineage. A passage is to be admitted once, when all
 members are present together. Coincidence of n streams is an observation across streams, so under
-Principle R it must first be recorded by a merge abstraction, and the passage reads the merge. The
-TCS-B manuscript states, as a corollary of Theorem K, Corollary 7 and Corollary 8 (synchronized
-passage):
+Principle R it must first be recorded by a merge abstraction, and the passage reads the merge.
+Version 8 of the base paper states, in Corollary 10 of §6.9 (synchronized passage), whose proof rests
+on Theorem K and Corollaries 7 and 8:
 
 - **(a) determinacy.** For fixed versions, two fair executions with the same named merge stream have
   the same passage stream. Different passages imply different merge streams (or boundary streams,
@@ -78,4 +78,5 @@ them with the stored results; the runs by workers are recomputed only with `--wo
 
 ## Changes
 
-None.
+- **24 December 2026, a change of citation only; the question, the hypotheses, the predictions and the results are unchanged.** The statements are cited from version 8 of the base
+  paper (all versions: https://doi.org/10.5281/zenodo.20474341), Corollary 10 of §6.9.

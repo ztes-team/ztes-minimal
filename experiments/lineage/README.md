@@ -1,7 +1,7 @@
 # A lineage of successors: how long the grounds of an inherited rule stay verifiable (X3)
 
-Section 6.9 of the base paper, *A Calculus of Execution for Interacting Binary Relations*, version 7
-(https://doi.org/10.5281/zenodo.25579819), states what one successor must keep to verify the
+Section 6.9 of the base paper, *A Calculus of Execution for Interacting Binary Relations*, version 8
+(all versions: https://doi.org/10.5281/zenodo.20474341), states what one successor must keep to verify the
 grounds of an admission: a witness set (Lemma 8) and, with the skeleton, only the payloads of its
 specification and boundary events (Corollary 11). Its open problem "Successive inheritance" (§10.3)
 asks what happens across many successors. This study executes that question: a lineage of ten

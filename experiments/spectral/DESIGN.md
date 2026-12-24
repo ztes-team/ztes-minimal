@@ -4,8 +4,8 @@ Registered on 24 December 2026, before any code of this study was written or run
 the design is recorded below, under "Changes", with its date and reason.
 
 Study X22 continues the shared numbering of the registered studies of the ZTES team
-([map](../../docs/map.md#repositories)). Like X18, whose records it reads, it goes beyond version 7 of
-the base paper (https://doi.org/10.5281/zenodo.25579819).
+([map](../../docs/map.md#repositories)). Version 8 of the base paper (all versions: https://doi.org/10.5281/zenodo.20474341) states
+its lemma L3 as Lemma 11 (§6.4).
 
 ## 1. The pattern and the analytic option
 
@@ -20,7 +20,7 @@ The spectral reading is an analytic option that can exist beside any pattern:
   certificate states. It adds measures: counts of attempts, profiles over all lags, comparison of
   instances.
 - **What it does not do:** it decides no admission.
-- **How it relates to version 7:** it is an analysis over the record in the sense of §6.4, and its
+- **How it relates to the base paper:** it is an analysis over the record in the sense of §6.4, and its
   transform is computed as in §8: a number-theoretic transform over the integers modulo 257. The
   transform is the control (D1), the enumeration the logic (D2).
 
@@ -131,3 +131,6 @@ It is reported with the practical point it makes:
   convolution of length 16, against 112 by the registered count.
 - **What the table shows.** It has two columns for the transform: the registered count, unchanged,
   and the count with the scaling, 3·(N/2)·log₂N + 2N. The practical points of §6 hold under both.
+
+**Change 2 (24 December 2026, a change of citation only; the question, the hypotheses, the predictions and the results are unchanged).** The base paper is cited by version 8 (all
+versions: https://doi.org/10.5281/zenodo.20474341), which states lemma L3 as Lemma 11 (§6.4).

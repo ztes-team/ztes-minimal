@@ -10,17 +10,17 @@ another substrate. Which part must it keep so that an admission t, and the admis
 depend on, can still be replayed (R2)? And can the successor tell, from what it keeps, that the part
 is enough?
 
-The TCS-B manuscript answers with three statements, which this study executes:
+Version 8 of the base paper answers in §6.9 with three statements, which this study executes:
 
-- **Proposition (replay from an inherited witness set).** Let the reads of every admission be
+- **Lemma 8 (replay from an inherited witness set).** Let the reads of every admission be
   selected by coordinates: by address, the latest admission of a declared lineage, or all of them.
   The read set of an admission is what its realization, its criterion and its version lookup read.
   A witness set of t contains t and the read set of each of its members. If an inheritance S
   contains a witness set of t, gapped replay on C|S reproduces every admission of the set.
-- **Counterexample (inheritance without the skeleton).** Two valid records can give the same
+- **Counterexample 6 (inheritance without the skeleton).** Two valid records can give the same
   inherited events while t tested different evidence: an omitted latest reading looks like one that
   never existed. Gapped replay passes on both.
-- **Corollary (regeneration from the skeleton and the evidence).** The skeleton (the coordinates of
+- **Corollary 11 (regeneration from the skeleton and the evidence).** The skeleton (the coordinates of
   every event; in ZTES Minimal they carry the hash links) and the payloads of the specification and
   boundary events of a witness set suffice: every internal payload is recomputed in record order and
   authenticated by the skeleton.
@@ -102,4 +102,6 @@ target), `results/h4.json` and `results/summary.json`, with `results/SHA256SUMS.
 - **23 December 2026, after the run.** `corpus.py` lists the 26 systems by name instead of finding
   them in `examples/`, so that the systems added later (`examples/passage`) do not enter the corpus.
   The list is the one the run used; `run.py --check` reproduces every stored result.
+- **24 December 2026, a change of citation only; the question, the hypotheses, the predictions and the results are unchanged.** The statements are cited from version 8 of the base
+  paper (all versions: https://doi.org/10.5281/zenodo.20474341), §6.9: Lemma 8, Counterexample 6 and Corollary 11.
 

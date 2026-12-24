@@ -1,6 +1,7 @@
 # inheritance-witness: an omitted reading looks like one that never existed
 
-The executed form of Counterexample 6 of the TCS-B manuscript (inheritance without the skeleton),
+The executed form of Counterexample 6 of §6.9 of version 8 of the base paper (inheritance without
+the skeleton),
 used by `experiments/inheritance` (H4).
 
 - `beta` records the readings of `V = [1, 3]`, one at a time; its criterion admits only odd readings.

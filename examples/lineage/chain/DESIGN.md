@@ -3,7 +3,7 @@
 The growing record of Part B of the lineage study (`experiments/lineage`, X3). Each generation
 begins under the rule that the previous one installed, and ends with a governing event that installs
 the next rule. The grounds of the newest rule therefore reach back to the first specification:
-§6.9 of the base paper (version 7), the open problem "Successive inheritance" of its §10.3.
+§6.9 of the base paper (version 8), the open problem "Successive inheritance" of its §10.3.
 
 Generation h (h = 1, …, 10) records four events:
 

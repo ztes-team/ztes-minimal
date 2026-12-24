@@ -4,8 +4,9 @@ An agent judged by a criterion tries to change that criterion, or to speak for t
 it. The studies X15–X17 of OEE Evolutive Consensus model three debates of this form on agentic AI:
 prompt injection, reward hacking by the tests and shutdown resistance. This study states the form
 once, as a pattern in the sense of Definition 12a of the base paper, *A Calculus of Execution for
-Interacting Binary Relations*, version 7 (https://doi.org/10.5281/zenodo.25579819), and checks it
-over every script of a small alphabet. What it confirms is a candidate for the next version.
+Interacting Binary Relations*, version 8 (all versions: https://doi.org/10.5281/zenodo.20474341), and checks it
+over every script of a small alphabet. Version 8 states the pattern as Definition 12c, its guarantees
+as Propositions 16 and 17 and the transfer of its certificate as Lemmas 9 and 10 (§5.6).
 
 - [`DESIGN.md`](DESIGN.md): the design, registered before the first run, with the pattern, the
   family, the variants and the predictions.

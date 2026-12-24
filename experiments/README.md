@@ -1,16 +1,16 @@
-# Experiments E1–E7 and registered studies X1–X4
+# Experiments E1–E7 and registered studies X1–X3, X18 and X22
 
 Seven small experiments, each answering one question about the calculus of the base paper, *A
-Calculus of Execution for Interacting Binary Relations* (version 7,
-https://doi.org/10.5281/zenodo.25579819). They show loops, recursion and decomposition
+Calculus of Execution for Interacting Binary Relations* (version 8; all versions:
+https://doi.org/10.5281/zenodo.20474341). They show loops, recursion and decomposition
 executed as relations that read each other through one record, what this gives without any added
 mechanism, the self-similar structure that a recursion leaves in the record, and the four ways an
 execution can end. Every experiment is a set of specifications, like the [examples](../examples/README.md);
 none adds code to the model or to Z₀. A criterion composed of several normative relations, such
 as ethics, ecology and energy, is the example [`agent`](../examples/agent/DESIGN.md).
 
-The [registered studies X1–X4](#registered-studies-x1x4) at the end are larger: each answers a
-question of version 7 with a design committed before its first run.
+The [registered studies](#registered-studies) at the end are larger: each answers a question of
+the base paper with a design committed before its first run.
 
 ```bash
 python experiments/run.py e1          # one experiment: e1 … e7
@@ -217,16 +217,23 @@ measured, the result, and one sentence.
 * Running times are not results: the specifications are written for clarity (the ontology of
   `call` scans the recorded calls), and the larger systems take up to a minute.
 
-## Registered studies X1–X4
+## Registered studies
 
-Each study answers one question of version 7 of the base paper. Its design was committed before the
+Each study answers one question of version 8 of the base paper. Its design was committed before the
 first run; an oracle or an exhaustive enumeration stands next to the executions of ZTES, the two
 agree execution by execution, and `run.py --check` computes every stored result again. Departures
-from a design are recorded in its `DESIGN.md`. X1 and X2 are the studies of §6.9 of version 7; X3,
-X4, X18 and X22 go beyond it. X4 was registered and first run here and now lives in OEE Blockchain, the
-supplement of the paper it serves, and X5–X17 are in OEE Evolutive Consensus
+from a design are recorded in its `DESIGN.md`. X1 and X2 are the studies of §6.9, X3 that of the
+open problem "Successive inheritance" (§10.3), X18 the governance pattern of §5.6 and X22 its
+spectral reading (§6.4). X4 was registered and first run here and now lives in OEE Blockchain, the
+supplement of the paper it serves, and X5–X17 and X19–X21 are in OEE Evolutive Consensus
 ([map](../docs/map.md#repositories)). Commands, outputs and tests are in
-[REPRODUCING](../REPRODUCING.md#registered-studies-x1x4).
+[REPRODUCING](../REPRODUCING.md#registered-studies).
+
+**The evidence of registration.** In the history of the repository, the commit that registers a
+design precedes every commit with code or results of its study. For X3, X18 and X22 that commit was
+also pushed to GitHub before any code, as the record of pushes of the repository shows. For X1 and
+X2 the design and the results reached GitHub in one push, so their order rests on the commits alone;
+for X2 the design and the driver are in one commit, made before any result was computed.
 
 | | Study | Question | Systems | Result |
 |---|---|---|---|---|
