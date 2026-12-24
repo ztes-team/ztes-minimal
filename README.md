@@ -11,29 +11,29 @@ problem → binary relations → abstractions: ω proposes, τ admits → one re
                                    a change of rules is an admitted event too (R1)
 ```
 
-> **One work in two repositories.** This repository is the substrate: Axiom 0, the record, R1 and
-> R2, with the guided tour, the glossary, the language reference and the examples of the base paper.
-> [**OEE Heuristic Agents**](https://github.com/ztes-team/oee-heuristic-agents) holds the heuristic
-> systems and the experiments of the companion paper, which run on this substrate at a pinned
-> revision. Read the theory here; run the heuristics there.
+> **The substrate and its applications.** This repository is the substrate: Axiom 0, the record, R1
+> and R2, with the guided tour, the glossary, the language reference and the examples of the base
+> paper. The applications of the calculus are in repositories named `oee-<domain>`: **OEE Heuristic
+> Agents** holds the heuristic systems and the experiments of the companion paper, which run on this
+> substrate at a pinned revision; **OEE History and Creation** holds Seobe, the executable instance
+> of the ontology paper. The [map](docs/map.md#repositories) links them.
 
 ## Start here
 
 | What would you like to do? | Where to start |
 |---|---|
-| See how the papers and the two repositories fit together | [Map](docs/map.md) |
+| See how the papers and the repositories fit together | [Map](docs/map.md) |
 | See one step from proposal to admission | [Guided tour](docs/tour.md) |
 | Run the examples of the paper | [Examples in reading order](examples/README.md) |
 | Check a result of the paper | [Commands, expected results and tests](REPRODUCING.md) |
 | Write your own system | [Specification guide](docs/writing-a-system.md) · [Language reference](docs/language.md) (the grammar on one page) |
 | See how the substrate works inside | [The substrate](docs/substrate.md) |
 | Explore reuse, pruning, changes of rules and halting | [Computability guide](examples/computability/README.md) · [Experiments E1–E7](experiments/README.md) · [Physics models](examples/physics/README.md) |
-| See what a successor must keep, and where a common decision is made | [Inheritance](experiments/inheritance/README.md) · [Synchronized passage](experiments/passage/README.md) (§6.9 of the base paper) · [A lineage of successors](experiments/lineage/README.md) · [Order evidence](experiments/order-evidence/README.md) |
+| Read the registered studies: inheritance, passage, a lineage of successors, order evidence | [Registered studies X1–X4](experiments/README.md#registered-studies-x1x4) |
 | Call an outside service, such as a language model | [External services](docs/external-services.md) · [classes of services](docs/service-classes.md) · [quantum processors](docs/quantum-services.md) |
 | Read the papers behind it | [The base paper, the FUEE journal paper and the companion paper](#the-papers) |
 | Look up a term or a change | [Glossary](docs/glossary.md) · [Changelog](CHANGELOG.md) · [Tests](docs/tests.md) |
-| Study heuristic agents on this substrate | [**OEE Heuristic Agents**](https://github.com/ztes-team/oee-heuristic-agents): cooperative VNS, clause learning, agents that start from zero, prespecified experiments |
-| Study history and creation in evolutionary AI on this substrate | [**Seobe**](https://github.com/ztes-team/seobe): the executable instance of *An Ontology of History and Creation for Evolutionary AI Systems*, with offline checks of its Tables 4 and 5 |
+| Go to the applications of the calculus | [Map of the repositories](docs/map.md#repositories): **OEE Heuristic Agents** (cooperative VNS, clause learning, agents that start from zero, prespecified experiments) and **OEE History and Creation** (Seobe, with offline checks of Tables 4 and 5 of the ontology paper) |
 
 ## Theory in brief
 
@@ -94,11 +94,13 @@ run.
 
 ## Method: from a problem to an execution
 
+Step 0 is the design, which `DESIGN.md` records; steps 1–3 are the phases of a run.
+
 | Step | What you do | What the substrate does | Where |
 |---|---|---|---|
-| **0. Decompose** | Write the problem as binary relations R ⊆ X × Y. | – | `DESIGN.md` |
-| **0. Lift** | For each relation write two short JSON specifications: a criterion (what may be admitted) and an ontology (how a candidate is obtained from the record). X is read from the record through declared bindings; Y is the payload. Shared types, constants and bindings are declared once. | expands them into complete specifications; `check`: well-formedness, declared names, admissibility under τ_root | `abstractions/` |
-| **0. Plan** | List the abstractions, the plan, and the expected end in `system.json`. | – | `system.json` |
+| **0a. Decompose** | Write the problem as binary relations R ⊆ X × Y. | – | `DESIGN.md` |
+| **0b. Lift** | For each relation write two short JSON specifications: a criterion (what may be admitted) and an ontology (how a candidate is obtained from the record). X is read from the record through declared bindings; Y is the payload. Shared types, constants and bindings are declared once. | expands them into complete specifications; `check`: well-formedness, declared names, admissibility under τ_root | `abstractions/` |
+| **0c. Plan** | List the abstractions, the plan, and the expected end in `system.json`. | – | `system.json` |
 | **1. Criteria** | – | records every criterion as an event, admitted under τ_root; no evaluation | `Z0.admit_criterion` |
 | **2. Ontologies** | – | binds every ontology to its admitted criterion and records it; no evaluation | `Z0.admit_ontology` |
 | **3. Execute** | – | applies Axiom 0 to the abstractions on an agenda until the system is terminal | `Z0.execute`, `System.run` |
@@ -128,9 +130,16 @@ python -m ztes run    examples/sqrt2 --redis URL        # distributed record (Re
 python -m pytest -q
 ```
 
-End of `python -m ztes run examples/sqrt2` (addresses shortened):
+The second phase 3 and the end of `python -m ztes run examples/sqrt2` (addresses shortened):
 
 ```
+Phase 3  execution (Axiom 0)
+   C^9   lower        → admitted   ω = 11/8
+   C^10  upper        → admitted   ω = 23/16
+   C^11  lower        → admitted   ω = 45/32
+   C^12  upper        → admitted   ω = 91/64
+   C^13  lower        → false   ω = 181/128
+   C^13  upper        → Not Yet
    terminal: no abstraction can extend C in this regime
      lower        closed: ω = 181/128, τ false
      upper        permanent wait (Not Yet): its horizon is quiescent
@@ -192,9 +201,12 @@ Expect  OK
 
 | Document | What it gives |
 |---|---|
+| [docs/map.md](docs/map.md) | the papers and the repositories, with the links between them |
 | [docs/tour.md](docs/tour.md) | a guided walk: one invocation, the paper mapped to the code, the examples, the defects |
 | [docs/substrate.md](docs/substrate.md) | how the substrate works: Z₀, the record, configuration, distribution, KPI, performance, API, the eight conditions |
 | [docs/writing-a-system.md](docs/writing-a-system.md) | how to write a system; the reference of the JSON files |
+| [docs/language.md](docs/language.md) | the grammar of the specifications on one page |
+| [docs/constructs.md](docs/constructs.md) | every construct of the language with the systems that use it |
 | [docs/specifications-in-execution.md](docs/specifications-in-execution.md) | specifications carried by a candidate: design and mechanism |
 | [docs/distribution.md](docs/distribution.md) | local or distributed execution as an option of the configuration |
 | [docs/external-services.md](docs/external-services.md) | external services as boundary abstractions; replay without the service |
@@ -203,8 +215,7 @@ Expect  OK
 | [docs/glossary.md](docs/glossary.md) | the terms of the papers next to those of the repository |
 | [docs/tests.md](docs/tests.md) | the main tests and what each shows |
 | [examples/README.md](examples/README.md) | every example, in reading order |
-| [experiments/README.md](experiments/README.md) | the experiments E1–E7: questions, results, controls |
-| [experiments/inheritance](experiments/inheritance/README.md) · [experiments/passage](experiments/passage/README.md) | two registered studies: what a successor must keep to replay, and where the nondeterminism of a synchronized passage lies |
+| [experiments/README.md](experiments/README.md) | the experiments E1–E7 and the registered studies X1–X4: questions, results, controls |
 | [REPRODUCING.md](REPRODUCING.md) · [CHANGELOG.md](CHANGELOG.md) | every result of the paper with its command and test; what changed between versions |
 
 ## The papers
@@ -220,9 +231,12 @@ purpose: it shows the ideas of the paper, not every case.
   describe the worked examples. Every section, theorem, corollary and table number in this
   repository refers to this version.
 * **The companion paper** [4], [*Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus*](https://doi.org/10.5281/zenodo.25294588),
-  is a Zenodo preprint. It studies the heuristic agents in
-  [OEE Heuristic Agents](https://github.com/ztes-team/oee-heuristic-agents) that run on ZTES
-  and uses the [execution indicators](docs/substrate.md#execution-indicators-kpi-abstractions-above-the-substrate).
+  is a Zenodo preprint. It studies the heuristic agents of OEE Heuristic Agents
+  ([map](docs/map.md#repositories)), which run on ZTES, and uses the [execution indicators](docs/substrate.md#execution-indicators-kpi-abstractions-above-the-substrate).
+
+The registered studies X1–X4 also serve a third paper in preparation, *An Ontology of History and
+Creation for Evolutionary AI Systems*, whose executable instance, Seobe, is in OEE History and
+Creation ([map](docs/map.md#repositories)).
 
 A large part of the calculus is published in a peer-reviewed journal, after the paper in *Systems*:
 
@@ -230,8 +244,8 @@ A large part of the calculus is published in a peer-reviewed journal, after the 
   guardrails and the execution calculus for safe evolutive agents*, *Facta Universitatis, Series:
   Electronics and Energetics* 39(4), 2026 ([the article on the journal's site](https://casopisi.junis.ni.ac.rs/index.php/FUElectEnerg/article/view/14966)).
   Its evolutive consensus, a composite criterion τ = τ₁ ∧ … ∧ τₘ that grows under governance, is
-  executed by k-SAT in OEE Heuristic Agents, where every clause is an abstraction
-  ([`ksat`](https://github.com/ztes-team/oee-heuristic-agents/blob/main/examples/ksat/DESIGN.md)).
+  executed by k-SAT in OEE Heuristic Agents, where every clause is an abstraction (the example
+  `ksat`; [map](docs/map.md#repositories)).
   Its Section 7.5 and Appendix C treat the execution context as a K-dimensional binary tensor
   Φ_K(C), whose spectrum, computed by a sparse K-dimensional FFT, points to candidate patterns
   that replay then confirms. [`goldbach-governed-convolution`](examples/computability/goldbach-governed-convolution/README.md)
@@ -252,39 +266,28 @@ tests and what each shows are listed in [`docs/tests.md`](docs/tests.md) (model,
 ## Repository layout
 
 ```
-ztes/                     independent of any system
-  model/                  the OEE model: epistemic [C], ontological [ω], eschatological [τ],
-                          view, language, types, validation, explain, errors
-  substrate/              Z₀ and C: store, events, lookups, governance (τ_root), z0, replay (R2)
-  system/                 tooling: authoring, system, agenda, resume, checks, report, scaffold, kpi,
-                          sources (occurrences for boundary abstractions), workers (phase 3 by one
-                          worker per abstraction)
-  defects.py              the eight defective mechanisms of Table 5
-  service.py              an abstraction as a microservice (the boundary between Z₀ and the model)
-  config.py               ztes.yaml: store, durability, replica, services
-  __main__.py             the command line
-REPRODUCING.md            every result of the paper: command, output, test
-CHANGELOG.md              what changed between versions
-docs/tour.md              a guided walk: one invocation, paper ↔ code, the examples, the defects
-docs/glossary.md          the terms of the papers next to those of the repository
-docs/writing-a-system.md  how to write a system; reference of the JSON files
-docs/specifications-in-execution.md  specifications carried by a candidate: design and mechanism
-docs/distribution.md      local or distributed execution as an option of the configuration
-docs/substrate.md         how the substrate works, and the eight conditions broken one at a time
-docs/external-services.md external services as boundary abstractions
-docs/service-classes.md   five classes of external services; docs/specs: hypothetical specifications
-docs/quantum-services.md  a quantum processor as an external service
-docs/tests.md             the main tests of the model, the substrate and the tooling
-examples/README.md        the examples, described separately
-examples/<name>/          one directory per example: system.json, DESIGN.md, abstractions/, lib.py
-examples/physics/         path-sums and absorbing-walk (§6.5), three systems each
-examples/computability/   halting, structural memoization, factorization patterns and Goldbach representations
-experiments/README.md     questions, results and controls for experiments E1–E7
-experiments/run.py        runs one experiment by a fixed protocol and prints its answer
-experiments/e<k>-…/       specifications and analyses used by the experiments
-ztes.yaml                 the configuration, with its defaults
-tests/                    test_model, test_substrate, test_system, test_cli, test_examples, test_config,
-                          test_workers, test_experiments, …
+ztes/                  the substrate, independent of any system
+  model/               the OEE model: epistemic [C], ontological [ω], eschatological [τ],
+                       view, language, types, validation, explain, errors
+  substrate/           Z₀ and C: store, events, lookups, governance (τ_root), z0, replay (R2)
+  system/              tooling: authoring, system, agenda, resume, checks, report, scaffold, kpi,
+                       sources (occurrences for boundary abstractions), workers (one per abstraction)
+  defects.py           the eight defective mechanisms of Table 5
+  service.py           an abstraction as a microservice (the boundary between Z₀ and the model)
+  config.py            ztes.yaml: store, durability, replica, services
+  __main__.py          the command line
+docs/                  the documents listed under Documentation; schema/: JSON schemas of the
+                       specifications; specs/: hypothetical specifications of external services
+examples/<name>/       one directory per system: system.json, DESIGN.md, abstractions/, lib.py
+examples/physics/      models outside Table 8: path sums and an absorbing walk (§6.5)
+examples/computability/  halting, structural memoization, factorization patterns, Goldbach
+experiments/e<k>-…/    the experiments E1–E7, run by experiments/run.py
+experiments/<study>/   the registered studies X1–X4: DESIGN.md, README.md, run.py, results/
+tests/                 every test; docs/tests.md lists the main ones
+tools/                 generators of docs/constructs.md and of the editor schemas
+REPRODUCING.md         every result of the paper: command, output, test
+CHANGELOG.md           what changed between versions
+ztes.yaml              the configuration, with its defaults
 ```
 
 ## Scope and limits
@@ -320,8 +323,7 @@ tests/                    test_model, test_substrate, test_system, test_cli, tes
   (the search of a heuristic, for example). It does not check that a candidate follows from the
   record: of the eight defects it finds seven, and misses the third, whose draws were never
   recorded; there R2 holds and only S1.2 fails. The full replay remains the default.
-* Not included: scheduling and abeyance
-  abstractions (§5.2).
+* Not included: scheduling and abeyance abstractions (§5.2).
 
 ## References
 
@@ -346,8 +348,11 @@ Section, theorem, corollary and table numbers in this repository refer to versio
 
 ## Authorship
 
-Parts of the code and documentation were prepared with the help of AI assistants (Claude,
-ChatGPT); the authors reviewed all changes and are responsible for them.
+The ZTES team: Milan Škarić and Aleksandar Ivanović (Enon Solutions, Belgrade), Miloš Radenković
+(School of Computing, Union University, Belgrade), Sergei Prokhorov (S.I. Vavilov Institute for the
+History of Science and Technology, Russian Academy of Sciences, Moscow), Aleksandra Labus and Božidar
+Radenković (University of Belgrade, FON). Parts of the code and documentation were prepared with the
+help of AI assistants (Claude, ChatGPT); the authors reviewed every proposal before accepting it.
 
 ## License
 
@@ -357,8 +362,10 @@ keep their own terms.
 
 ## Notice
 
-The substrate and the examples in this repository are a supplement to a scientific paper and are
-provided as is (see the license); the authors accept no liability for their use.
+This repository is research software, a supplement to scientific papers. It is provided as is, for
+research and teaching, with no warranty that it is correct or fit for any purpose. It is not designed
+for use where an error could cause harm; whoever uses it does so at their own risk, and the authors
+accept no liability for any use of it.
 
 "Zero-tier execution substrate" (ZTES), in the sense of tierless execution, is the name of a concept of
 program execution defined in the paper. It is not a commercial product, and it is not connected with

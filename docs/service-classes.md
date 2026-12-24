@@ -141,10 +141,8 @@ library (the warrant rule).
   times, with a stand-in provider for the tests), [`examples/llm-assist`](../examples/llm-assist/)
   and [`examples/llm-organize`](../examples/llm-organize/DESIGN.md) (several sets from one answer,
   with a memo of known outcomes).
-* The LLM study, with its experiment log, is in oee-heuristic-agents:
-  [`llm-repair`](https://github.com/ztes-team/oee-heuristic-agents/tree/main/examples/llm-repair),
-  [`llm-mfe`](https://github.com/ztes-team/oee-heuristic-agents/tree/main/examples/llm-mfe) and the
-  design [`llm-propose`](https://github.com/ztes-team/oee-heuristic-agents/tree/main/examples/llm-propose).
+* The LLM study, with its experiment log, is in OEE Heuristic Agents: the examples `llm-repair`,
+  `llm-mfe` and the design `llm-propose` ([map](map.md#where-is-what)).
 
 ## 4. GPU solvers
 

@@ -3,8 +3,29 @@
 Section, theorem and table numbers refer to version 7 of the base paper, *A Calculus of Execution
 for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.25579819).
 
+## Versions at a glance
+
+| Version | Date | In short | DOI |
+|---|---|---|---|
+| 0.1.6 | 2026-12-24 | the registered studies X3 (a lineage of successors) and X4 (order evidence); the documentation reorganized, links to other repositories only in `docs/map.md` | assigned on publication |
+| 0.1.5 | 2026-12-23 | the registered studies X1 (inheritance) and X2 (synchronized passage) of §6.9 of version 7 | [10.5281/zenodo.25577484](https://doi.org/10.5281/zenodo.25577484) |
+| 0.1.4 | 2026-12-15 | external services (language models, a GPU solver, quantum processors); the language reference; the map of the work; CC BY 4.0 for records and results | [10.5281/zenodo.25256193](https://doi.org/10.5281/zenodo.25256193) |
+| 0.1.3 | 2026-11-28 | physics and computability on the record; a guide to the examples; every result of the paper in REPRODUCING | [10.5281/zenodo.24634452](https://doi.org/10.5281/zenodo.24634452) |
+| 0.1.2 | 2026-11-27 | E7, what a finite record shows about Theorem 4; claims about schedules name fair or tested schedules | [10.5281/zenodo.24608321](https://doi.org/10.5281/zenodo.24608321) |
+| 0.1.1 | 2026-11-26 | the tenth example `agent`; seven experiments on control as interacting relations; workers adopt carried abstractions | [10.5281/zenodo.24563789](https://doi.org/10.5281/zenodo.24563789) |
+| 0.1.0 | 2026-11-21 | Z₀ with Axiom 0 and τ_root, replay under R2, nine examples, eight defective mechanisms | [10.5281/zenodo.24416120](https://doi.org/10.5281/zenodo.24416120) |
+
 ## 0.1.6 (2026-12-24)
 
+* **Documentation.** The registered studies X1–X4 form one section in `experiments/README.md` and in
+  `REPRODUCING.md`, with their labels in the titles of their READMEs. `examples/README.md` groups the
+  systems in three tables: the ten examples of Table 8, the systems of §6.9 and the studies, and the
+  external services. The README lists every document once and the repository by directory; the
+  glossary has the terms of §6.9 and of the studies, and `docs/tests.md` their tests. Links to the
+  other repositories are only in `docs/map.md`, which names the third repository, OEE History and
+  Creation (formerly `seobe`). A table of versions opens this changelog. The README names the
+  authors and how AI assistants were used, and its notice states that this is research software
+  provided as is, in the same words as the other repositories.
 * A registered study of order evidence, `experiments/order-evidence` (X4), with
   `tests/test_order_evidence.py`. A verifier that holds the complete local streams of a record but not
   their order asks how many confirmations of order it needs for the outcome of one judgment and for

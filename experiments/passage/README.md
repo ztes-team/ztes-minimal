@@ -1,4 +1,4 @@
-# Synchronized passage: where the nondeterminism of a common decision lies
+# Synchronized passage: where the nondeterminism of a common decision lies (X2)
 
 n members each report presence on their own lineage. A passage is admitted once, when all of them
 are present together. Coincidence of n streams is an observation across streams, so under

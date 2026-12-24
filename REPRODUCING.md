@@ -5,14 +5,7 @@ the command that produces it, what the command prints, and the test that checks 
 and theorem numbers refer to version 7 of the base paper, *A Calculus of Execution for Interacting
 Binary Relations* (Zenodo 2026, https://doi.org/10.5281/zenodo.25579819).
 For the companion preprint [*Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus*](https://doi.org/10.5281/zenodo.25294588),
-see the reproduction instructions in
-[oee-heuristic-agents](https://github.com/ztes-team/oee-heuristic-agents/blob/main/REPRODUCING.md).
-
-For the heuristic laboratories, use the revision `db8926cf` pinned by OEE Heuristic
-Agents. That revision and the archived tag `v0.1.4` report `0.1.3` in `pyproject.toml`.
-Use the Git revision to identify the experimental code. The packaging label on the
-current branch agrees with the citation metadata. The four SAT witness records
-require the separate `v0.1.2` environment described in OEE Heuristic Agents.
+see the evidence index of OEE Heuristic Agents ([map](docs/map.md#where-is-what)).
 
 ```bash
 pip install -r requirements.txt          # Python 3.12 or later
@@ -23,6 +16,14 @@ python -m pytest -q -m "not slow"        # a fast subset without the repeated ru
 Every `run` ends with `R2  replay of N events: OK` (the whole record replayed from the empty prefix)
 and `Expect  OK` (the end stated in `system.json` holds). Under the agenda every record is the same
 on every machine; `tests/test_records.py` pins each one by its number of events and a digest.
+
+### Revisions used by OEE Heuristic Agents
+
+For the heuristic laboratories, use the revision `db8926cf` pinned by OEE Heuristic
+Agents. That revision and the archived tag `v0.1.4` report `0.1.3` in `pyproject.toml`.
+Use the Git revision to identify the experimental code. The packaging label on the
+current branch agrees with the citation metadata. The four SAT witness records
+require the separate `v0.1.2` environment described in OEE Heuristic Agents.
 
 ## What the executions confirm, and what they do not
 
@@ -150,46 +151,27 @@ interacting relations. Each is run by one command and checked by `tests/test_exp
 | E6 decomposition | `python experiments/run.py e6` | 183 new abstractions; exponents 0.50 and 0.75 against the predicted 1 − 1/k |
 | E7 what a finite record shows | `python experiments/run.py e7` | 𝔗 and 𝔓 from terminal records; 𝔒 of `sqrt2-digits` with its specification; `goldbach` undecided: 𝔓 if Goldbach's conjecture holds, 𝔒 otherwise |
 
-## The studies of §6.9 (version 7 of the base paper)
+## Registered studies X1–X4
 
-Version 7 adds Section 6.9, on a synchronized passage and on inheritance across a new beginning;
-Table 8 and Table 10 (row C7) list its two studies. Both have a design registered before their first
-run; their numbers are in the README of each.
-
-| Result | Command | What it prints | Test |
-|---|---|---|---|
-| Corollary 10: a passage is determined by its merge stream | `python experiments/passage/run.py` | `A1`–`A4` true: one passage under 31 schedules with the rhythm merge; 31 merge streams and 9 outcomes, each determined by its merge stream, with the snapshot merge; 16 outcomes read directly | `test_a_rhythm_merge_gives_one_passage_under_every_schedule`, `test_a_snapshot_passage_is_determined_by_its_merge_stream` |
-| The waiting time of a passage | the same command | `B1`–`B3` true: p⁻ⁿ rounds for memoryless members, the maximum of n geometric waits for members that hold | `test_the_stored_results_confirm_every_hypothesis` |
-| Lemma 8 and Corollary 11: what a successor must keep | `python experiments/inheritance/run.py` | `H0`–`H4` true: 114 targets in 47 records replay from their witness sets; with the skeleton the specification and boundary payloads suffice | `test_a_witness_set_suffices_and_the_skeleton_regenerates_the_rest` |
-| Counterexample 6, executed | `python -m ztes run examples/inheritance/witness`; the study builds the two records | the naive verifier accepts both inherited records, the skeleton verifier only the complete one | `test_an_omitted_reading_needs_the_skeleton` |
-| Why the skeleton is needed | `python experiments/inheritance/acceptances.py` | the 5 of 1,612 incomplete inheritances that the naive verifier accepted, each with inputs other than those tested | `test_the_studies_compute_their_stored_results_again` (slow) |
-
-## A lineage of successors (§10.3 of version 7)
-
-The open problem "Successive inheritance" of version 7 asks what happens across many successors.
-The study [`experiments/lineage`](experiments/lineage/README.md) executes it with a design
-registered before its first run; it is not part of version 7.
+Four studies answer questions of version 7 of the base paper. Each has a design registered before
+its first run, an offline check (`run.py --check`) and tests; departures from a design are recorded in
+its `DESIGN.md`. X1 and X2 are the studies of §6.9, listed in Table 8 and in row C7 of Table 10; X3
+and X4 are not part of version 7. The [guide to the experiments](experiments/README.md#registered-studies-x1x4)
+states the question and the result of each.
 
 | Result | Command | What it prints | Test |
 |---|---|---|---|
-| The oracle and ZTES agree on what a holder can verify | `python experiments/lineage/run.py` | `L0` true: 2,140 cases, no disagreement under P1–P3 | `test_one_lineage_of_the_chain_agrees_with_the_verifiers` |
-| Verifiability across ten transfers follows the predictions; recording the evidence again turns the loss from λ into λ^r | the same command | `L3` true; `L1` and `L2` true except 4 checks of Part B whose predictions lie below 1/N | `test_the_stored_results` |
-| The newest rule is the most fragile | the same command | `L5` true: witness sets 12, 16, …, 48, nested; no lineage keeps the newest rule without the oldest | `test_the_grounds_of_the_newest_rule_reach_back_to_the_first_one` |
-| Exact tails of the checks of one target | `python experiments/lineage/exact.py` | 300 checks; one with an exact probability below 0.01 | `test_the_study_computes_its_stored_results_again` (slow) |
-
-## Order evidence for one admission
-
-A verifier that holds the complete local streams but not their order needs confirmations of order to
-know the outcome of a judgment (Q) and the history it rests on (B). The study
-[`experiments/order-evidence`](experiments/order-evidence/README.md) repeats, on the unchanged
-examples `payment` and `passage/snapshot`, the measurements of a manuscript in preparation, with a
-design registered before its first run; it is not part of version 7.
-
-| Result | Command | What it prints | Test |
-|---|---|---|---|
-| The second transfer: 168 orders, admitted exactly when the override precedes it | `python experiments/order-evidence/run.py` | `P1`–`P4` true: 100 admitted, 68 refused, in six intersections | `test_the_second_transfer_is_admitted_exactly_when_the_override_precedes_it` |
-| The cost of the outcome and of the ground | the same command | `P5`, `P6` true: a = 1, b = 2, 3, 2; `S1`–`S3` true: with the rule of the scheduler b = 2 and K = 3 for the 30 orders between R₃ and F₃ | `test_the_middle_position_needs_three_confirmations_and_the_rule_makes_the_first_proof_dear` |
-| Where no first proof avoids the excess | the same command | `F1`–`F3` true: 2 of 192 pairs, 46 with K_max > b | `test_the_stored_results` |
-| One passage, ten histories | the same command | `N1`–`N4` true: a = 0; ten merge prefixes, b = 1 at the ends and 2 between | `test_the_passage_has_one_outcome_and_a_history_for_each_placement` |
-| The stored results again | `python experiments/order-evidence/run.py --check` | `results agree` | `test_the_study_computes_its_stored_results_again` (slow) |
-
+| X1, Lemma 8 and Corollary 11: what a successor must keep | `python experiments/inheritance/run.py` | `H0`–`H4` true: 114 targets in 47 records replay from their witness sets; with the skeleton the specification and boundary payloads suffice | `test_a_witness_set_suffices_and_the_skeleton_regenerates_the_rest` |
+| X1, Counterexample 6, executed | `python -m ztes run examples/inheritance/witness`; the study builds the two records | the naive verifier accepts both inherited records, the skeleton verifier only the complete one | `test_an_omitted_reading_needs_the_skeleton` |
+| X1, why the skeleton is needed | `python experiments/inheritance/acceptances.py` | the 5 of 1,612 incomplete inheritances that the naive verifier accepted, each with inputs other than those tested | `test_the_studies_compute_their_stored_results_again` (slow) |
+| X2, Corollary 10: a passage is determined by its merge stream | `python experiments/passage/run.py` | `A1`–`A4` true: one passage under 31 schedules with the rhythm merge; 31 merge streams and 9 outcomes, each determined by its merge stream, with the snapshot merge; 16 outcomes read directly | `test_a_rhythm_merge_gives_one_passage_under_every_schedule`, `test_a_snapshot_passage_is_determined_by_its_merge_stream` |
+| X2, the waiting time of a passage | the same command | `B1`–`B3` true: p⁻ⁿ rounds for memoryless members, the maximum of n geometric waits for members that hold | `test_the_stored_results_confirm_every_hypothesis` |
+| X3, the oracle and ZTES agree on what a holder can verify | `python experiments/lineage/run.py` | `L0` true: 2,140 cases, no disagreement under P1–P3 | `test_one_lineage_of_the_chain_agrees_with_the_verifiers` |
+| X3, verifiability across ten transfers; recording the evidence again turns the loss from λ into λ^r | the same command | `L3` true; `L1` and `L2` true except 4 checks of Part B whose predictions lie below 1/N | `test_the_stored_results` in `tests/test_lineage.py` |
+| X3, the newest rule is the most fragile | the same command | `L5` true: witness sets 12, 16, …, 48, nested; no lineage keeps the newest rule without the oldest | `test_the_grounds_of_the_newest_rule_reach_back_to_the_first_one` |
+| X3, exact tails of the checks of one target | `python experiments/lineage/exact.py` | 300 checks; one with an exact probability below 0.01 | `test_the_study_computes_its_stored_results_again` in `tests/test_lineage.py` (slow) |
+| X4, the second transfer: 168 orders, admitted exactly when the override precedes it | `python experiments/order-evidence/run.py` | `P1`–`P4` true: 100 admitted, 68 refused, in six intersections | `test_the_second_transfer_is_admitted_exactly_when_the_override_precedes_it` |
+| X4, the cost of the outcome (Q) and of the ground (B) | the same command | `P5`, `P6` true: a = 1, b = 2, 3, 2; `S1`–`S3` true: with the rule of the scheduler b = 2 and K = 3 for the 30 orders between R₃ and F₃ | `test_the_middle_position_needs_three_confirmations_and_the_rule_makes_the_first_proof_dear` |
+| X4, where no first proof avoids the excess | the same command | `F1`–`F3` true: 2 of 192 pairs, 46 with K_max > b | `test_the_stored_results` in `tests/test_order_evidence.py` |
+| X4, one passage, ten histories | the same command | `N1`–`N4` true: a = 0; ten merge prefixes, b = 1 at the ends and 2 between | `test_the_passage_has_one_outcome_and_a_history_for_each_placement` |
+| X1–X4, the stored results again | `python experiments/<study>/run.py --check` | `all results agree` (X1, X2), `results agree` (X3, X4) | `test_the_studies_compute_their_stored_results_again`; `test_the_study_computes_its_stored_results_again` in `tests/test_lineage.py` and `tests/test_order_evidence.py` (slow) |

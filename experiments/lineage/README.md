@@ -1,4 +1,4 @@
-# A lineage of successors: how long the grounds of an inherited rule stay verifiable
+# A lineage of successors: how long the grounds of an inherited rule stay verifiable (X3)
 
 Section 6.9 of the base paper, *A Calculus of Execution for Interacting Binary Relations*, version 7
 (https://doi.org/10.5281/zenodo.25579819), states what one successor must keep to verify the

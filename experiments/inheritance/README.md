@@ -1,4 +1,4 @@
-# Inheritance across a new beginning: what a successor must keep
+# Inheritance across a new beginning: what a successor must keep (X1)
 
 A successor may keep only part of a record: a pruned or archived record, a snapshot, or a record
 moved to another substrate. This study asks which part it must keep so that an admission t, and

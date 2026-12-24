@@ -12,9 +12,8 @@ Two papers use this repository:
   number in this repository refers to version 7 of this paper.
 * **the companion paper**, [*Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus*](https://doi.org/10.5281/zenodo.25294588),
   is a Zenodo preprint by M. Radenković, S. Prokhorov, A. Labus and B. Radenković. Its examples are in
-  [oee-heuristic-agents](https://github.com/ztes-team/oee-heuristic-agents), which uses this
-  substrate. Its terms (warrant, certificate, anomaly, fresh report, the arms Z0–Z5) are in
-  [the glossary there](https://github.com/ztes-team/oee-heuristic-agents/blob/main/docs/glossary.md).
+  OEE Heuristic Agents, which uses this substrate. Its terms (warrant, certificate, anomaly, fresh
+  report, the arms Z0–Z5) are in the glossary there ([map](map.md#where-is-what)).
 
 The same terms as a grammar, with the rules they obey, are Layer 1 of the
 [language reference](language.md#layer-1-the-semantics-what-every-system-means); the files that
@@ -74,6 +73,19 @@ The name stays, because it is part of recorded payloads. Read it as Pending.
 | positive atom | "an event with this content is in the record": true on a prefix, true on every extension | `experiments/README.md` |
 | normal form of a criterion | a criterion that reads other lineages only through positive atoms (and, or, there exists), and its own lineage only for its position and uniqueness | `experiments/README.md`; `docs/writing-a-system.md` |
 | justification of a value | the recorded events on which its criterion was true, followed back | experiment E5 |
+
+## Inheritance, passage and order (§6.9; the registered studies X1–X4)
+
+| In the base paper | In this repository | Where |
+|---|---|---|
+| the read set of an event: the earlier events whose presence or payload its checks under R2 depend on (§6.9) | `reads` of an event | `experiments/inheritance/inherit.py` |
+| a witness set Γ of an admission t: t, every read its events require, and a candidate for each alternative read (Lemma 8) | `witness(K, t)`; X1, X3 | `experiments/inheritance/inherit.py` |
+| an inherited record K\|S and gapped replay: every check of R2 except the position and the hash link | the inheritance S; `gapped_whole` | X1 |
+| the skeleton sk(K): the coordinates of every event with the hash of the last (Corollary 11) | the skeleton verifier; it tells missing evidence from evidence that never existed (Counterexample 6) | X1, `examples/inheritance/witness` |
+| a merge: an admitted observation of the order of other streams (Principle R) | the abstraction `merge` and its rounds | `examples/passage` |
+| a synchronized passage: admitted only on a prefix on which all members are present (Corollary 10) | the abstraction `passage` | X2, `examples/passage` |
+| — | a lineage of holders: each passes the record on, losing each payload copy with probability λ; policies P0–P3 | X3, `examples/lineage/chain` |
+| — | the outcome Q (activation and judgment) and the historical ground B (activation and the exact prefixes the contract names) of one decision D; a confirmation states the side of one event relative to D | X4 |
 
 ## The classes of execution outcomes (Theorem 4, §6.2) in a run
 

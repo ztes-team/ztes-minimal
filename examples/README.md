@@ -1,11 +1,20 @@
 # Examples
 
-Ten systems, the executable counterparts of the examples in the base paper *A Calculus of
-Execution for Interacting Binary Relations* (version 7, https://doi.org/10.5281/zenodo.25579819),
-Section 8 and Table 8. Seven come from its worked examples; two (`aco`, `aco-draw`) apply the same
-method to a heuristic, and `aco` is also the colony of the eight defective mechanisms of Table 5.
-The tenth, `agent`, executes the conjunctive system criterion of §9.2 (Definition 14), with ethics,
-ecology and energy as criteria of their own, and the compensation of §9.3.
+The executable counterparts of the examples in the base paper *A Calculus of Execution for
+Interacting Binary Relations* (version 7, https://doi.org/10.5281/zenodo.25579819), and further
+systems on the same Z₀. They come in three groups:
+
+* **The ten worked examples** of Section 8 and Table 8, in [reading order](#reading-order). Seven
+  come from the worked examples of the paper; two (`aco`, `aco-draw`) apply the same method to a
+  heuristic, and `aco` is also the colony of the eight defective mechanisms of Table 5. The tenth,
+  `agent`, executes the conjunctive system criterion of §9.2 (Definition 14), with ethics, ecology
+  and energy as criteria of their own, and the compensation of §9.3.
+* **The systems of §6.9 and of the registered studies** ([table](#the-systems-of-69-and-the-registered-studies)).
+  Table 8 of version 7 lists two of them, `passage` and `inheritance`.
+* **Systems with an external service**: a language model, a GPU solver or a quantum processor
+  ([table](#external-services)).
+
+The models of physics and computability are described [further down](#beyond-table-8-physics).
 [`REPRODUCING.md`](../REPRODUCING.md) gives for each result of the paper the command and the
 expected output. Each is a directory of JSON specifications with a `DESIGN.md` that records
 the design step by step: the problem, its decomposition into binary relations, the lifting into
@@ -42,19 +51,37 @@ Each example adds one thing to the one before it; the first line of every `DESIG
 | 8 | [`aco`](aco/DESIGN.md) | §8.8, Table 5 | C2 | 2 | 73 | a heuristic: the trail is a lineage, evaporation a window, a quota replaces the draw |
 | 9 | [`aco-draw`](aco-draw/DESIGN.md) | §8.8 | C2 | 3 | 138 | the same colony with a random draw, recorded as a boundary event |
 | 10 | [`agent`](agent/DESIGN.md) | §9.2, §9.3 | C1, C2 | 7 | 85 | where ethics is: ethics, ecology and energy judge every proposal of an agent as abstractions of their own; silence is not consent; compensation; a governed norm |
-| — | [`llm-tour`](llm-tour/DESIGN.md) | §5.2, S1.4, R2 | — | 3 | 24 | outside the ten of Table 8: a language model as an external service, asked from the horizon with the best tour so far; only tours that the criterion recomputes as feasible are admitted, and replay reads the answers in C |
-| — | [`llm-assist`](llm-assist/DESIGN.md) | §5.2, S1.4, R2 | — | 5 | 29 | outside the ten of Table 8: a pilot in which ZTES asks a language model only where its own local search is stuck, in four forms of request |
-| — | [`llm-organize`](llm-organize/DESIGN.md) | §5.2, S1.4, R2 | — | 8 | 48 | outside the ten of Table 8: a language model as two abstractions (a look at the instance, a diagnosis at each stall) while ZTES builds, repairs, remembers and judges; a control with random sets through the same machinery measures what the model adds (the study, 192 runs: OEE Heuristic Agents, `examples/llm-repair`) |
-| — | [`gpu-tour`](gpu-tour/DESIGN.md) | §5.2, S1.4, R2 | — | 3 | 13 | outside the ten of Table 8: NVIDIA cuOpt on a GPU (Modal) as an external service; one call proposes a tour per numbering of the cities at once, the criterion judges every tour and admits the shortest feasible one; probes on the series of the LLM study and on the TSPTW benchmark of 100 to 200 customers; the TSPLIB ladder, cuOpt's size limit on a T4 (about 2,200 cities) and usa13509 from parts and windows below it, 2.23 % above the optimum (`tsplib*.py`, `decompose.py`); pinned with a CPU stand-in |
-| — | [`quantum-sat`](quantum-sat/DESIGN.md) | §5.2, S1.4, R2 | — | 3 | 15 | outside the ten of Table 8: a quantum service (the seeded simulator; an IBM processor with `live.py`) samples a ten-variable 3-CNF with a QAOA circuit and with a uniform control; every sample is judged clause by clause, a model is admitted only by the vote of every clause, and the quantum seconds are in the record |
-| — | [`quantum-sat-core`](quantum-sat-core/DESIGN.md) | §5.2, S1.4, R2 | — | 5 | 37 | outside the ten of Table 8: a located call; WalkSAT on 60 variables stalls, the stall locates a core of 12, a quantum service samples it (QAOA and a uniform control), an exact enumeration gives the minimum and a learned clause; every proposal and clause judged against the whole formula |
-| — | [`quantum-sat-scale`](quantum-sat-scale/DESIGN.md) | §5.2, S1.4, R2 | — | 3 | 18 | outside the ten of Table 8: how the signal of a processor changes with size, four 3-CNFs of 10 to 16 variables in two batch jobs (plain, and with error suppression) |
-| — | [`quantum-repair`](quantum-repair/DESIGN.md) | §5.2, R2 | — | — | — | outside the ten of Table 8: a design (step 0, not yet a system) for a located repair of a stuck tour by a quantum processor, judged by the criterion and replayed without the device; see [docs/quantum-services.md](../docs/quantum-services.md) |
-| — | [`passage`](passage/README.md) | §6.9, Corollary 10 | C4 | 5–6 | 60–74 | row `passage` of Table 8: four members and a passage that needs all of them, read directly, through a merge of the latest reports, or through a merge with a common rhythm; the systems of the passage study |
-| — | [`inheritance/witness`](inheritance/README.md) | §6.9, Counterexample 6 | C7 | 3 | 11 | row `inheritance` of Table 8: an omitted reading that looks like one that never existed; used by the inheritance study |
-| — | [`lineage/chain`](lineage/README.md) | §6.9, §10.3 | C7 | 4 | 49 | outside Table 8: ten generations, each closing with a governing event that carries the next rule; the growing record of the lineage study |
 
 The event counts include the KPI step with which every plan ends. The column Table 10 names the contributions of the paper that the example confirms; one Z₀ executes all ten (C5).
+
+## The systems of §6.9 and the registered studies
+
+| System | Paper | Table 10 | Abstractions | Events | What it shows | Study |
+|---|---|---|---|---|---|---|
+| [`passage`](passage/README.md) | §6.9, Corollary 10 | C4 | 5–6 | 60–74 | row `passage` of Table 8: four members and a passage that needs all of them, read directly, through a merge of the latest reports, or through a merge with a common rhythm | [X2](../experiments/passage/README.md), [X4](../experiments/order-evidence/README.md) |
+| [`inheritance/witness`](inheritance/README.md) | §6.9, Counterexample 6 | C7 | 3 | 11 | row `inheritance` of Table 8: an omitted reading that looks like one that never existed | [X1](../experiments/inheritance/README.md) |
+| [`lineage/chain`](lineage/README.md) | §6.9, §10.3 | C7 | 4 | 49 | ten generations, each closing with a governing event that carries the next rule | [X3](../experiments/lineage/README.md) |
+
+X4 also executes `payment`, one of the ten examples, in all 168 orders of the events around its
+second transfer. The studies are described in the [guide to the experiments](../experiments/README.md#registered-studies-x1x4).
+
+## External services
+
+Outside Table 8: an outside service proposes, and ZTES judges every proposal by its criterion.
+Replay reads the answers of the service from C and does not need the service (§5.2, S1.4, R2).
+How a service enters the record is in [`docs/external-services.md`](../docs/external-services.md);
+each `DESIGN.md` gives the providers, the runs and the costs.
+
+| Example | Abstractions | Events | What it shows |
+|---|---|---|---|
+| [`llm-tour`](llm-tour/DESIGN.md) | 3 | 24 | a language model proposes tours from the horizon with the best tour so far; only tours that the criterion recomputes as feasible are admitted |
+| [`llm-assist`](llm-assist/DESIGN.md) | 5 | 29 | a pilot: ZTES asks a language model only where its own local search is stuck, in four forms of request |
+| [`llm-organize`](llm-organize/DESIGN.md) | 8 | 48 | a language model as two abstractions, a look at the instance and a diagnosis at each stall, while ZTES builds, repairs, remembers and judges; a control with random sets measures what the model adds (the study of 192 runs is `llm-repair` in OEE Heuristic Agents, see the [map](../docs/map.md#repositories)) |
+| [`gpu-tour`](gpu-tour/DESIGN.md) | 3 | 13 | NVIDIA cuOpt on a GPU proposes one tour per numbering of the cities at once; the criterion judges every tour and admits the shortest feasible one; probes up to usa13509 of TSPLIB; pinned with a CPU stand-in |
+| [`quantum-sat`](quantum-sat/DESIGN.md) | 3 | 15 | a quantum service samples a ten-variable 3-CNF with a QAOA circuit and with a uniform control; a model is admitted only by the vote of every clause, and the quantum seconds are in the record |
+| [`quantum-sat-core`](quantum-sat-core/DESIGN.md) | 5 | 37 | a located call: WalkSAT on 60 variables stalls, the stall locates a core of 12, a quantum service samples it; an exact enumeration gives the minimum and a learned clause |
+| [`quantum-sat-scale`](quantum-sat-scale/DESIGN.md) | 3 | 18 | how the signal of a processor changes with size: four 3-CNFs of 10 to 16 variables, plain and with error suppression |
+| [`quantum-repair`](quantum-repair/DESIGN.md) | — | — | a design (step 0, not yet a system): a located repair of a stuck tour by a quantum processor; see [`docs/quantum-services.md`](../docs/quantum-services.md) |
 
 ## Where to look
 

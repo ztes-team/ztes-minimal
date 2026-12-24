@@ -1,4 +1,4 @@
-# Order evidence for one admission: the outcome and the history it rests on
+# Order evidence for one admission: the outcome and the history it rests on (X4)
 
 A verifier that holds the complete local streams of a record, but not their order, may know the
 outcome of a judgment and the rule that made it, and still not know on which history it was made.

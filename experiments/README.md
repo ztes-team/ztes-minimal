@@ -1,4 +1,4 @@
-# Experiments: control as interacting relations
+# Experiments E1–E7 and registered studies X1–X4
 
 Seven small experiments, each answering one question about the calculus of the base paper, *A
 Calculus of Execution for Interacting Binary Relations* (version 7,
@@ -8,6 +8,9 @@ mechanism, the self-similar structure that a recursion leaves in the record, and
 execution can end. Every experiment is a set of specifications, like the [examples](../examples/README.md);
 none adds code to the model or to Z₀. A criterion composed of several normative relations, such
 as ethics, ecology and energy, is the example [`agent`](../examples/agent/DESIGN.md).
+
+The [registered studies X1–X4](#registered-studies-x1x4) at the end are larger: each answers a
+question of version 7 with a design committed before its first run.
 
 ```bash
 python experiments/run.py e1          # one experiment: e1 … e7
@@ -214,29 +217,18 @@ measured, the result, and one sentence.
 * Running times are not results: the specifications are written for clarity (the ontology of
   `call` scans the recorded calls), and the larger systems take up to a minute.
 
-## Two registered studies for version 7 of the base paper
+## Registered studies X1–X4
 
-Section 6.9 of version 7 adds two boundary cases to the calculus. Each has a study of its own, with a
-design registered before its first run and an offline check of its results:
+Each study answers one question of version 7 of the base paper. Its design was committed before the
+first run; an oracle or an exhaustive enumeration stands next to the executions of ZTES, the two
+agree execution by execution, and `run.py --check` computes every stored result again. Departures
+from a design are recorded in its `DESIGN.md`. X1 and X2 are the studies of §6.9 of version 7; X3
+and X4 go beyond it. Commands, outputs and tests are in
+[REPRODUCING](../REPRODUCING.md#registered-studies-x1x4).
 
-* [**Inheritance across a new beginning**](inheritance/README.md): which part of a record a successor
-  must keep so that an admission still replays, and why it also needs the coordinates of what it
-  does not keep (Lemma 8, Counterexample 6, Corollary 11);
-* [**Synchronized passage**](passage/README.md): a passage that needs n members at once is determined
-  by the merge that records their coincidence; without a merge it depends on the serialization
-  (Corollary 10).
-
-## A registered study of the open problem "Successive inheritance"
-
-* [**A lineage of successors**](lineage/README.md): ten holders pass a record on over a lossy channel.
-  Without repair, verifiability of the grounds falls geometrically with the transfers; recomputation
-  helps where the grounds are derived; recording the evidence again turns the loss per transfer from
-  λ into λ^r; the newest rule is the most fragile (§10.3 of version 7).
-
-## A registered study of order evidence
-
-* [**Order evidence for one admission**](order-evidence/README.md): how many confirmations of order a
-  verifier that holds the complete local streams needs for the outcome of a judgment and for the
-  history it rests on. In the snapshot passage the outcome needs none, while the ten histories it
-  can rest on need one or two; a first proof of the outcome can make the proof of the ground dearer.
-
+| | Study | Question | Systems | Result |
+|---|---|---|---|---|
+| X1 | [Inheritance across a new beginning](inheritance/README.md) | which part of a record a successor must keep so that an admission still replays (Lemma 8, Counterexample 6, Corollary 11) | 47 records of the examples; `examples/inheritance/witness` | 114 targets replay from their witness sets; with the skeleton, the payloads of the specifications and observations suffice; without it an omitted reading looks like one that never existed |
+| X2 | [Synchronized passage](passage/README.md) | where the nondeterminism of a passage that needs n members at once lies (Corollary 10) | `examples/passage`: direct, snapshot, rhythm | the passage is determined by the merge that records the coincidence, and with a common rhythm it is the same under every schedule; read directly, it depends on the serialization |
+| X3 | [A lineage of successors](lineage/README.md) | how long the grounds of inherited admissions stay verifiable across ten lossy transfers (§10.3, "Successive inheritance") | the records of X1; `examples/lineage/chain` | without repair verifiability falls geometrically; recomputation protects the derived grounds; r copies of the evidence turn the loss λ into λʳ; the newest rule is the most fragile |
+| X4 | [Order evidence for one admission](order-evidence/README.md) | how many confirmations of order a verifier with the complete local streams needs for the outcome of a judgment and for the history it rests on | `examples/payment`, `examples/passage/snapshot` | the snapshot passage has one outcome, which needs no confirmation, and ten histories, which need one or two; a first proof of the outcome can make the proof of the ground dearer |
