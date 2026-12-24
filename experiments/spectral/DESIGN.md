@@ -123,4 +123,11 @@ It is reported with the practical point it makes:
 
 ## Changes
 
-None yet.
+**Change 1 (24 December 2026, after the first run; the predictions are not affected).**
+- **What the registered count left out.** The count of §6 for the transform,
+  3·(N/2)·log₂N + N, leaves out the scaling of the inverse transform by 1/N. The scaling takes N
+  more multiplications, unless it is folded into a precomputed transform of a fixed filter.
+- **What the driver counts.** Its own transform includes the scaling: 128 multiplications for one
+  convolution of length 16, against 112 by the registered count.
+- **What the table shows.** It has two columns for the transform: the registered count, unchanged,
+  and the count with the scaling, 3·(N/2)·log₂N + 2N. The practical points of §6 hold under both.

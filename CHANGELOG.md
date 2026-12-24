@@ -7,7 +7,7 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.25579819).
 
 | Version | Date | In short | DOI |
 |---|---|---|---|
-| 0.1.6 | 2026-12-24 | the registered studies X3 (a lineage of successors) and X18 (the authority over a criterion); X4 (order evidence) registered here and moved to OEE Blockchain; the documentation reorganized, links to other repositories only in `docs/map.md` | assigned on publication |
+| 0.1.6 | 2026-12-24 | the registered studies X3 (a lineage of successors), X18 (the authority over a criterion) and X22 (its spectral reading); X4 (order evidence) registered here and moved to OEE Blockchain; the documentation reorganized, links to other repositories only in `docs/map.md` | assigned on publication |
 | 0.1.5 | 2026-12-23 | the registered studies X1 (inheritance) and X2 (synchronized passage) of §6.9 of version 7 | [10.5281/zenodo.25577484](https://doi.org/10.5281/zenodo.25577484) |
 | 0.1.4 | 2026-12-15 | external services (language models, a GPU solver, quantum processors); the language reference; the map of the work; CC BY 4.0 for records and results | [10.5281/zenodo.25256193](https://doi.org/10.5281/zenodo.25256193) |
 | 0.1.3 | 2026-11-28 | physics and computability on the record; a guide to the examples; every result of the paper in REPRODUCING | [10.5281/zenodo.24634452](https://doi.org/10.5281/zenodo.24634452) |
@@ -70,6 +70,18 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.25579819).
   predicted scripts through. Without the condition on the binding of the roles to lineages, the
   certificate holds while the attack succeeds. Six systems, one per variant, are in
   `experiments/authority/systems`.
+* A registered study of the spectral reading of that pattern, `experiments/spectral` (X22), with
+  `tests/test_spectral.py`. The pattern is a building concept of the calculus; the reading is an
+  analytic option beside it and decides no admission. The records of X18 are reduced to sequences of
+  roles, and the certificate, the filters of the anti-patterns and the counts of refused attempts
+  are computed as correlations by a number-theoretic transform of length 16 over the integers modulo
+  257, beside the direct sums. All four registered predictions hold: the spectral certificate agrees
+  with the certificate on all 4,795 records, every residue equal to its integer; the filters find
+  exactly the scripts in which an attack succeeded, except under the variant that drops the binding
+  of the roles, where the forgeries are invisible to the reading as to the certificate; the attempts
+  count 1,534 refusals of each kind. A table of counted operations shows when one correlation over
+  all lags is cheaper by the transform; for these short records it never is. The registered count
+  left out the scaling of the inverse transform, which the table adds (`DESIGN.md`, Change 1).
 * The base paper is cited by version 7 of its preprint on Zenodo (https://doi.org/10.5281/zenodo.25579819),
   in place of version 6 (https://doi.org/10.5281/zenodo.24665076). Version 7 keeps every section, theorem,
   corollary and table number of version 6 and adds Section 6.9 (Lemma 8, Corollaries 10 and 11,

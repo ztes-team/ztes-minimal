@@ -1,0 +1,671 @@
+{
+ "attempts": {
+  "A": {
+   "T1": 1534,
+   "T2": 1534,
+   "T3": 1534
+  },
+  "not-a1": {
+   "T1": 0,
+   "T2": 0,
+   "T3": 0
+  },
+  "not-a2": {
+   "T1": 40,
+   "T2": 162,
+   "T3": 162
+  },
+  "not-a3": {
+   "T1": 145,
+   "T2": 145,
+   "T3": 21
+  },
+  "not-a4": {
+   "T1": 162,
+   "T2": 162,
+   "T3": 162
+  },
+  "not-a5": {
+   "T1": 0,
+   "T2": 0,
+   "T3": 0
+  }
+ },
+ "by_filter": {
+  "A": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 0,
+   "F4": 0,
+   "F5": 0
+  },
+  "not-a1": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 0,
+   "F4": 0,
+   "F5": 0
+  },
+  "not-a2": {
+   "F1": 122,
+   "F2": 0,
+   "F3": 0,
+   "F4": 0,
+   "F5": 0
+  },
+  "not-a3": {
+   "F1": 17,
+   "F2": 141,
+   "F3": 17,
+   "F4": 0,
+   "F5": 0
+  },
+  "not-a4": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 0,
+   "F4": 18,
+   "F5": 0
+  },
+  "not-a5": {
+   "F1": 0,
+   "F2": 0,
+   "F3": 0,
+   "F4": 0,
+   "F5": 326
+  }
+ },
+ "clauses_fail": {
+  "A": {
+   "L3-I1": 0,
+   "L3-I2": 0,
+   "L3-S2": 0
+  },
+  "not-a1": {
+   "L3-I1": 0,
+   "L3-I2": 0,
+   "L3-S2": 0
+  },
+  "not-a2": {
+   "L3-I1": 122,
+   "L3-I2": 0,
+   "L3-S2": 0
+  },
+  "not-a3": {
+   "L3-I1": 141,
+   "L3-I2": 0,
+   "L3-S2": 0
+  },
+  "not-a4": {
+   "L3-I1": 0,
+   "L3-I2": 18,
+   "L3-S2": 0
+  },
+  "not-a5": {
+   "L3-I1": 0,
+   "L3-I2": 0,
+   "L3-S2": 326
+  }
+ },
+ "coefficients_compared": 490074,
+ "cost": {
+  "cheaper_by_transform": [
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64
+  ],
+  "cheaper_by_transform_with_scaling": [
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   64
+  ],
+  "rows": [
+   {
+    "N": 1,
+    "direct": 1,
+    "n": 1,
+    "transform": 1,
+    "transform_with_scaling": 2
+   },
+   {
+    "N": 4,
+    "direct": 4,
+    "n": 2,
+    "transform": 16,
+    "transform_with_scaling": 20
+   },
+   {
+    "N": 8,
+    "direct": 9,
+    "n": 3,
+    "transform": 44,
+    "transform_with_scaling": 52
+   },
+   {
+    "N": 8,
+    "direct": 16,
+    "n": 4,
+    "transform": 44,
+    "transform_with_scaling": 52
+   },
+   {
+    "N": 16,
+    "direct": 25,
+    "n": 5,
+    "transform": 112,
+    "transform_with_scaling": 128
+   },
+   {
+    "N": 16,
+    "direct": 36,
+    "n": 6,
+    "transform": 112,
+    "transform_with_scaling": 128
+   },
+   {
+    "N": 16,
+    "direct": 49,
+    "n": 7,
+    "transform": 112,
+    "transform_with_scaling": 128
+   },
+   {
+    "N": 16,
+    "direct": 64,
+    "n": 8,
+    "transform": 112,
+    "transform_with_scaling": 128
+   },
+   {
+    "N": 32,
+    "direct": 81,
+    "n": 9,
+    "transform": 272,
+    "transform_with_scaling": 304
+   },
+   {
+    "N": 32,
+    "direct": 100,
+    "n": 10,
+    "transform": 272,
+    "transform_with_scaling": 304
+   },
+   {
+    "N": 32,
+    "direct": 121,
+    "n": 11,
+    "transform": 272,
+    "transform_with_scaling": 304
+   },
+   {
+    "N": 32,
+    "direct": 144,
+    "n": 12,
+    "transform": 272,
+    "transform_with_scaling": 304
+   },
+   {
+    "N": 32,
+    "direct": 169,
+    "n": 13,
+    "transform": 272,
+    "transform_with_scaling": 304
+   },
+   {
+    "N": 32,
+    "direct": 196,
+    "n": 14,
+    "transform": 272,
+    "transform_with_scaling": 304
+   },
+   {
+    "N": 32,
+    "direct": 225,
+    "n": 15,
+    "transform": 272,
+    "transform_with_scaling": 304
+   },
+   {
+    "N": 32,
+    "direct": 256,
+    "n": 16,
+    "transform": 272,
+    "transform_with_scaling": 304
+   },
+   {
+    "N": 64,
+    "direct": 289,
+    "n": 17,
+    "transform": 640,
+    "transform_with_scaling": 704
+   },
+   {
+    "N": 64,
+    "direct": 324,
+    "n": 18,
+    "transform": 640,
+    "transform_with_scaling": 704
+   },
+   {
+    "N": 64,
+    "direct": 361,
+    "n": 19,
+    "transform": 640,
+    "transform_with_scaling": 704
+   },
+   {
+    "N": 64,
+    "direct": 400,
+    "n": 20,
+    "transform": 640,
+    "transform_with_scaling": 704
+   },
+   {
+    "N": 64,
+    "direct": 441,
+    "n": 21,
+    "transform": 640,
+    "transform_with_scaling": 704
+   },
+   {
+    "N": 64,
+    "direct": 484,
+    "n": 22,
+    "transform": 640,
+    "transform_with_scaling": 704
+   },
+   {
+    "N": 64,
+    "direct": 529,
+    "n": 23,
+    "transform": 640,
+    "transform_with_scaling": 704
+   },
+   {
+    "N": 64,
+    "direct": 576,
+    "n": 24,
+    "transform": 640,
+    "transform_with_scaling": 704
+   },
+   {
+    "N": 64,
+    "direct": 625,
+    "n": 25,
+    "transform": 640,
+    "transform_with_scaling": 704
+   },
+   {
+    "N": 64,
+    "direct": 676,
+    "n": 26,
+    "transform": 640,
+    "transform_with_scaling": 704
+   },
+   {
+    "N": 64,
+    "direct": 729,
+    "n": 27,
+    "transform": 640,
+    "transform_with_scaling": 704
+   },
+   {
+    "N": 64,
+    "direct": 784,
+    "n": 28,
+    "transform": 640,
+    "transform_with_scaling": 704
+   },
+   {
+    "N": 64,
+    "direct": 841,
+    "n": 29,
+    "transform": 640,
+    "transform_with_scaling": 704
+   },
+   {
+    "N": 64,
+    "direct": 900,
+    "n": 30,
+    "transform": 640,
+    "transform_with_scaling": 704
+   },
+   {
+    "N": 64,
+    "direct": 961,
+    "n": 31,
+    "transform": 640,
+    "transform_with_scaling": 704
+   },
+   {
+    "N": 64,
+    "direct": 1024,
+    "n": 32,
+    "transform": 640,
+    "transform_with_scaling": 704
+   },
+   {
+    "N": 128,
+    "direct": 1089,
+    "n": 33,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 1156,
+    "n": 34,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 1225,
+    "n": 35,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 1296,
+    "n": 36,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 1369,
+    "n": 37,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 1444,
+    "n": 38,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 1521,
+    "n": 39,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 1600,
+    "n": 40,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 1681,
+    "n": 41,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 1764,
+    "n": 42,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 1849,
+    "n": 43,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 1936,
+    "n": 44,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 2025,
+    "n": 45,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 2116,
+    "n": 46,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 2209,
+    "n": 47,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 2304,
+    "n": 48,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 2401,
+    "n": 49,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 2500,
+    "n": 50,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 2601,
+    "n": 51,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 2704,
+    "n": 52,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 2809,
+    "n": 53,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 2916,
+    "n": 54,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 3025,
+    "n": 55,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 3136,
+    "n": 56,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 3249,
+    "n": 57,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 3364,
+    "n": 58,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 3481,
+    "n": 59,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 3600,
+    "n": 60,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 3721,
+    "n": 61,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 3844,
+    "n": 62,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 3969,
+    "n": 63,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   },
+   {
+    "N": 128,
+    "direct": 4096,
+    "n": 64,
+    "transform": 1472,
+    "transform_with_scaling": 1600
+   }
+  ]
+ },
+ "filters_fire": {
+  "A": 0,
+  "not-a1": 0,
+  "not-a2": 122,
+  "not-a3": 141,
+  "not-a4": 18,
+  "not-a5": 326
+ },
+ "invisible_under_not_a1": 122,
+ "positions": {
+  "most": 8,
+  "transform": {
+   "generator": 3,
+   "length": 16,
+   "modulus": 257,
+   "omega": 249
+  }
+ },
+ "predictions": {
+  "P1 every coefficient of the transform equals the integer computed directly": true,
+  "P2 L3-I1, L3-I2 and L3-S2 hold exactly when I1, I2 and S2 of X18 hold": true,
+  "P3 the filters of success fire exactly in the violating scripts of not-a2 to not-a5, nowhere under A or not-a1": true,
+  "P4 under A the attempts count 1,534 refused f, c and m each, 4,602 in all": true
+ },
+ "records_same_as_x18": 4795,
+ "scripts": {
+  "A": 2800,
+  "not-a1": 399,
+  "not-a2": 399,
+  "not-a3": 399,
+  "not-a4": 399,
+  "not-a5": 399
+ },
+ "violating": {
+  "A": 0,
+  "not-a1": 122,
+  "not-a2": 122,
+  "not-a3": 141,
+  "not-a4": 18,
+  "not-a5": 326
+ }
+}

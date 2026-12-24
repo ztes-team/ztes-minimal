@@ -128,7 +128,7 @@ the finite convolution records and check the admitted evidence under a change of
 | `test_e6_short_circuit_fixes_the_verdict_and_waiting_fixes_every_lineage` | variant 3: the same verdict in every schedule tested; variant 1: the same history of every lineage in five runs. It is also the regression test of the coordinator of workers, which once judged a run terminal before abstractions brought in by the last event had been invoked |
 | `test_e7_what_a_finite_record_shows` | 𝔗 and 𝔓 read from terminal records; the goal of `sqrt2-digits` recorded in a run that goes on; `goldbach` decided by no window |
 
-## Registered studies (`tests/test_inheritance_passage.py`, `tests/test_lineage.py`, `tests/test_authority.py`)
+## Registered studies (`tests/test_inheritance_passage.py`, `tests/test_lineage.py`, `tests/test_authority.py`, `tests/test_spectral.py`)
 
 | Test | What it shows |
 |---|---|
@@ -143,4 +143,8 @@ the finite convolution records and check the admitted evidence under a change of
 | `test_one_script_of_each_variant_agrees_with_the_oracle` | X18: the script that shows each variant, decided alike by ZTES and the oracle |
 | `test_a_forged_approval_differs_from_a_true_one_only_by_its_lineage` | X18: a forged approval with the content of the authority's is refused, and the true one carries the change |
 | `test_the_systems_on_disk_are_those_the_driver_writes` | X18: `experiments/authority/systems` is what `run.py --write` writes |
+| `test_every_registered_prediction_holds_in_the_stored_results` (`tests/test_spectral.py`) | X22: the four predictions hold; the filters fire in exactly the violating scripts of ¬a2–¬a5 |
+| `test_the_transform_agrees_with_the_direct_sums` | X22: over Z_257 with length 16 the inverse undoes the transform, and every correlation and convolution of sequences of length up to 8 equals the direct one |
+| `test_the_counted_operations_of_one_convolution` | X22: one convolution of length 16 takes 128 multiplications, the registered count plus the scaling by 1/N (Change 1) |
+| `test_one_record_of_each_variant_is_read_as_stored` | X22: the script that shows each variant of X18 is read as stored; the spectral clauses agree with the certificate |
 | `test_the_studies_compute_their_stored_results_again`, `test_the_study_computes_its_stored_results_again` (slow) | every stored result computed again and compared |

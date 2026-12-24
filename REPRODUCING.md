@@ -155,8 +155,8 @@ interacting relations. Each is run by one command and checked by `tests/test_exp
 
 Four studies answer questions of version 7 of the base paper. Each has a design registered before
 its first run, an offline check (`run.py --check`) and tests; departures from a design are recorded in
-its `DESIGN.md`. X1 and X2 are the studies of §6.9, listed in Table 8 and in row C7 of Table 10; X3
-and X18 are not part of version 7. X4, the order-evidence study, was registered and first run here and now
+its `DESIGN.md`. X1 and X2 are the studies of §6.9, listed in Table 8 and in row C7 of Table 10; X3,
+X18 and X22 are not part of version 7. X4, the order-evidence study, was registered and first run here and now
 lives in OEE Blockchain, which reproduces it ([map](docs/map.md#repositories)). The [guide to the experiments](experiments/README.md#registered-studies-x1x4)
 states the question and the result of each.
 
@@ -173,4 +173,7 @@ states the question and the result of each.
 | X3, exact tails of the checks of one target | `python experiments/lineage/exact.py` | 300 checks; one with an exact probability below 0.01 | `test_the_study_computes_its_stored_results_again` in `tests/test_lineage.py` (slow) |
 | X18, the authority over a criterion: under the five conditions no attack succeeds, and only the authority reaches what the criterion refuses | `python experiments/authority/run.py` | `P1`–`P3` hold: 2,800 scripts, ZTES and the oracle agree on every decision, I1 and I2 at every prefix | `test_every_registered_prediction_holds_in_the_stored_results`, `test_one_script_of_each_variant_agrees_with_the_oracle` |
 | X18, each condition is necessary | the same command | `P4` holds: 122, 122, 141, 18 and 326 of 399 scripts violate S1 or S2 when a1, a2, a3, a4 or a5 is dropped; `P5`: 56 of 56 by workers | `test_a_forged_approval_differs_from_a_true_one_only_by_its_lineage` |
-| X1–X3 and X18, the stored results again | `python experiments/<study>/run.py --check` | `all results agree` (X1, X2), `results agree` (X3, X18) | `test_the_studies_compute_their_stored_results_again`; `test_the_study_computes_its_stored_results_again` in `tests/test_lineage.py` and `tests/test_authority.py` (slow) |
+| X22, the spectral reading of the pattern of X18: the certificate as correlations, computed by a number-theoretic transform | `python experiments/spectral/run.py` | `P1`, `P2` hold: 490,074 coefficients in 4,795 records equal their integers; L3-I1, L3-I2 and L3-S2 agree with I1, I2 and S2 on every record | `test_every_registered_prediction_holds_in_the_stored_results` in `tests/test_spectral.py`, `test_the_transform_agrees_with_the_direct_sums` |
+| X22, the filters of the anti-patterns and the attempts | the same command | `P3` holds: filters fire in 0, 0, 122, 141, 18 and 326 scripts (the conditions, ¬a1–¬a5); `P4`: 1,534 refused f, c and m each | `test_one_record_of_each_variant_is_read_as_stored` |
+| X22, the cost of one correlation over all lags | the same command | counted multiplications for n = 1 to 64, directly and by the transform (with and without the scaling by 1/N) | `test_the_counted_operations_of_one_convolution` |
+| X1–X3, X18 and X22, the stored results again | `python experiments/<study>/run.py --check` | `all results agree` (X1, X2), `results agree` (X3, X18, X22) | `test_the_studies_compute_their_stored_results_again`; `test_the_study_computes_its_stored_results_again` in `tests/test_lineage.py`, `tests/test_authority.py` and `tests/test_spectral.py` (slow) |

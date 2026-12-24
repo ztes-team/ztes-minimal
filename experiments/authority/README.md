@@ -15,6 +15,8 @@ over every script of a small alphabet. What it confirms is a candidate for the n
   [`not-a1-fb`](systems/not-a1-fb/DESIGN.md), [`not-a2-fb`](systems/not-a2-fb/DESIGN.md),
   [`not-a3-mcb`](systems/not-a3-mcb/DESIGN.md), [`not-a4-pb`](systems/not-a4-pb/DESIGN.md) and
   [`not-a5-cv`](systems/not-a5-cv/DESIGN.md).
+- [`../spectral`](../spectral/README.md): study X22, the spectral reading of these records, an
+  analytic option beside the pattern.
 
 ```bash
 python experiments/authority/run.py            # about six minutes; writes results/
