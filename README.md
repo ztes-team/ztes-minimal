@@ -29,7 +29,7 @@ problem → binary relations → abstractions: ω proposes, τ admits → one re
 | Write your own system | [Specification guide](docs/writing-a-system.md) · [Language reference](docs/language.md) (the grammar on one page) |
 | See how the substrate works inside | [The substrate](docs/substrate.md) |
 | Explore reuse, pruning, changes of rules and halting | [Computability guide](examples/computability/README.md) · [Experiments E1–E7](experiments/README.md) · [Physics models](examples/physics/README.md) |
-| Read the registered studies: inheritance, passage, a lineage of successors, order evidence | [Registered studies X1–X4](experiments/README.md#registered-studies-x1x4) |
+| Read the registered studies: inheritance, passage, a lineage of successors | [Registered studies X1–X4](experiments/README.md#registered-studies-x1x4) |
 | Call an outside service, such as a language model | [External services](docs/external-services.md) · [classes of services](docs/service-classes.md) · [quantum processors](docs/quantum-services.md) |
 | Read the papers behind it | [The base paper, the FUEE journal paper and the companion paper](#the-papers) |
 | Look up a term or a change | [Glossary](docs/glossary.md) · [Changelog](CHANGELOG.md) · [Tests](docs/tests.md) |
@@ -234,9 +234,10 @@ purpose: it shows the ideas of the paper, not every case.
   is a Zenodo preprint. It studies the heuristic agents of OEE Heuristic Agents
   ([map](docs/map.md#repositories)), which run on ZTES, and uses the [execution indicators](docs/substrate.md#execution-indicators-kpi-abstractions-above-the-substrate).
 
-The registered studies X1–X4 also serve a third paper in preparation, *An Ontology of History and
+The registered studies X1–X3 also serve a third paper in preparation, *An Ontology of History and
 Creation for Evolutionary AI Systems*, whose executable instance, Seobe, is in OEE History and
-Creation ([map](docs/map.md#repositories)).
+Creation; the order-evidence study it draws on as well, X4, is in OEE Blockchain
+([map](docs/map.md#repositories)).
 
 A large part of the calculus is published in a peer-reviewed journal, after the paper in *Systems*:
 
@@ -282,7 +283,7 @@ examples/<name>/       one directory per system: system.json, DESIGN.md, abstrac
 examples/physics/      models outside Table 8: path sums and an absorbing walk (§6.5)
 examples/computability/  halting, structural memoization, factorization patterns, Goldbach
 experiments/e<k>-…/    the experiments E1–E7, run by experiments/run.py
-experiments/<study>/   the registered studies X1–X4: DESIGN.md, README.md, run.py, results/
+experiments/<study>/   the registered studies X1–X3: DESIGN.md, README.md, run.py, results/
 tests/                 every test; docs/tests.md lists the main ones
 tools/                 generators of docs/constructs.md and of the editor schemas
 REPRODUCING.md         every result of the paper: command, output, test

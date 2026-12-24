@@ -85,7 +85,7 @@ The name stays, because it is part of recorded payloads. Read it as Pending.
 | a merge: an admitted observation of the order of other streams (Principle R) | the abstraction `merge` and its rounds | `examples/passage` |
 | a synchronized passage: admitted only on a prefix on which all members are present (Corollary 10) | the abstraction `passage` | X2, `examples/passage` |
 | — | a lineage of holders: each passes the record on, losing each payload copy with probability λ; policies P0–P3 | X3, `examples/lineage/chain` |
-| — | the outcome Q (activation and judgment) and the historical ground B (activation and the exact prefixes the contract names) of one decision D; a confirmation states the side of one event relative to D | X4 |
+| — | the outcome Q (activation and judgment) and the historical ground B (activation and the exact prefixes the contract names) of one decision D; a confirmation states the side of one event relative to D | X4, in OEE Blockchain ([map](map.md#repositories)) |
 
 ## The classes of execution outcomes (Theorem 4, §6.2) in a run
 

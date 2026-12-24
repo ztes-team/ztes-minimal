@@ -7,7 +7,7 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.25579819).
 
 | Version | Date | In short | DOI |
 |---|---|---|---|
-| 0.1.6 | 2026-12-24 | the registered studies X3 (a lineage of successors) and X4 (order evidence); the documentation reorganized, links to other repositories only in `docs/map.md` | assigned on publication |
+| 0.1.6 | 2026-12-24 | the registered study X3 (a lineage of successors); X4 (order evidence) registered here and moved to OEE Blockchain; the documentation reorganized, links to other repositories only in `docs/map.md` | assigned on publication |
 | 0.1.5 | 2026-12-23 | the registered studies X1 (inheritance) and X2 (synchronized passage) of §6.9 of version 7 | [10.5281/zenodo.25577484](https://doi.org/10.5281/zenodo.25577484) |
 | 0.1.4 | 2026-12-15 | external services (language models, a GPU solver, quantum processors); the language reference; the map of the work; CC BY 4.0 for records and results | [10.5281/zenodo.25256193](https://doi.org/10.5281/zenodo.25256193) |
 | 0.1.3 | 2026-11-28 | physics and computability on the record; a guide to the examples; every result of the paper in REPRODUCING | [10.5281/zenodo.24634452](https://doi.org/10.5281/zenodo.24634452) |
@@ -28,13 +28,13 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.25579819).
   that this is research software provided as is, in the same words as the other repositories.
 * **Citation.** `CITATION.cff` and `.zenodo.json` name the ZTES team as the author, as the README
   does; the members of the team are listed on the page of the organization.
-* A registered study of order evidence, `experiments/order-evidence` (X4), with
-  `tests/test_order_evidence.py`. A verifier that holds the complete local streams of a record but not
-  their order asks how many confirmations of order it needs for the outcome of one judgment and for
-  the history it rests on. On the unchanged examples `payment` (168 orders, and 136 under a rule of
-  the scheduler) and `passage/snapshot` (46 placements of the passage) it repeats the measurements of
-  a manuscript in preparation; all 16 registered predictions hold. The snapshot passage has one
-  outcome, which needs no confirmation, and ten histories, which need one or two.
+* A registered study of order evidence (X4). A verifier that holds the complete local streams of a
+  record but not their order asks how many confirmations of order it needs for the outcome of one
+  judgment and for the history it rests on. On the unchanged examples `payment` (168 orders, and 136
+  under a rule of the scheduler) and `passage/snapshot` (46 placements of the passage) it repeats the
+  measurements of a manuscript in preparation; all 16 registered predictions hold. It was registered
+  and first run here, then moved with its history to OEE Blockchain, the supplement of the paper it
+  serves, and is not part of this release.
 * A registered study of the open problem "Successive inheritance" of version 7 of the base paper,
   `experiments/lineage` (X3), with the system `examples/lineage/chain` (ten generations, pinned in
   `tests/test_records.py`) and `tests/test_lineage.py`. A lineage of ten holders passes a record on

@@ -156,7 +156,8 @@ interacting relations. Each is run by one command and checked by `tests/test_exp
 Four studies answer questions of version 7 of the base paper. Each has a design registered before
 its first run, an offline check (`run.py --check`) and tests; departures from a design are recorded in
 its `DESIGN.md`. X1 and X2 are the studies of §6.9, listed in Table 8 and in row C7 of Table 10; X3
-and X4 are not part of version 7. The [guide to the experiments](experiments/README.md#registered-studies-x1x4)
+is not part of version 7. X4, the order-evidence study, was registered and first run here and now
+lives in OEE Blockchain, which reproduces it ([map](docs/map.md#repositories)). The [guide to the experiments](experiments/README.md#registered-studies-x1x4)
 states the question and the result of each.
 
 | Result | Command | What it prints | Test |
@@ -170,8 +171,4 @@ states the question and the result of each.
 | X3, verifiability across ten transfers; recording the evidence again turns the loss from λ into λ^r | the same command | `L3` true; `L1` and `L2` true except 4 checks of Part B whose predictions lie below 1/N | `test_the_stored_results` in `tests/test_lineage.py` |
 | X3, the newest rule is the most fragile | the same command | `L5` true: witness sets 12, 16, …, 48, nested; no lineage keeps the newest rule without the oldest | `test_the_grounds_of_the_newest_rule_reach_back_to_the_first_one` |
 | X3, exact tails of the checks of one target | `python experiments/lineage/exact.py` | 300 checks; one with an exact probability below 0.01 | `test_the_study_computes_its_stored_results_again` in `tests/test_lineage.py` (slow) |
-| X4, the second transfer: 168 orders, admitted exactly when the override precedes it | `python experiments/order-evidence/run.py` | `P1`–`P4` true: 100 admitted, 68 refused, in six intersections | `test_the_second_transfer_is_admitted_exactly_when_the_override_precedes_it` |
-| X4, the cost of the outcome (Q) and of the ground (B) | the same command | `P5`, `P6` true: a = 1, b = 2, 3, 2; `S1`–`S3` true: with the rule of the scheduler b = 2 and K = 3 for the 30 orders between R₃ and F₃ | `test_the_middle_position_needs_three_confirmations_and_the_rule_makes_the_first_proof_dear` |
-| X4, where no first proof avoids the excess | the same command | `F1`–`F3` true: 2 of 192 pairs, 46 with K_max > b | `test_the_stored_results` in `tests/test_order_evidence.py` |
-| X4, one passage, ten histories | the same command | `N1`–`N4` true: a = 0; ten merge prefixes, b = 1 at the ends and 2 between | `test_the_passage_has_one_outcome_and_a_history_for_each_placement` |
-| X1–X4, the stored results again | `python experiments/<study>/run.py --check` | `all results agree` (X1, X2), `results agree` (X3, X4) | `test_the_studies_compute_their_stored_results_again`; `test_the_study_computes_its_stored_results_again` in `tests/test_lineage.py` and `tests/test_order_evidence.py` (slow) |
+| X1–X3, the stored results again | `python experiments/<study>/run.py --check` | `all results agree` (X1, X2), `results agree` (X3) | `test_the_studies_compute_their_stored_results_again`; `test_the_study_computes_its_stored_results_again` in `tests/test_lineage.py` (slow) |

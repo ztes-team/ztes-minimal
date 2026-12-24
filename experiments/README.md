@@ -223,7 +223,8 @@ Each study answers one question of version 7 of the base paper. Its design was c
 first run; an oracle or an exhaustive enumeration stands next to the executions of ZTES, the two
 agree execution by execution, and `run.py --check` computes every stored result again. Departures
 from a design are recorded in its `DESIGN.md`. X1 and X2 are the studies of §6.9 of version 7; X3
-and X4 go beyond it. Commands, outputs and tests are in
+and X4 go beyond it. X4 was registered and first run here and now lives in OEE Blockchain, the
+supplement of the paper it serves ([map](../docs/map.md#repositories)). Commands, outputs and tests are in
 [REPRODUCING](../REPRODUCING.md#registered-studies-x1x4).
 
 | | Study | Question | Systems | Result |
@@ -231,4 +232,4 @@ and X4 go beyond it. Commands, outputs and tests are in
 | X1 | [Inheritance across a new beginning](inheritance/README.md) | which part of a record a successor must keep so that an admission still replays (Lemma 8, Counterexample 6, Corollary 11) | 47 records of the examples; `examples/inheritance/witness` | 114 targets replay from their witness sets; with the skeleton, the payloads of the specifications and observations suffice; without it an omitted reading looks like one that never existed |
 | X2 | [Synchronized passage](passage/README.md) | where the nondeterminism of a passage that needs n members at once lies (Corollary 10) | `examples/passage`: direct, snapshot, rhythm | the passage is determined by the merge that records the coincidence, and with a common rhythm it is the same under every schedule; read directly, it depends on the serialization |
 | X3 | [A lineage of successors](lineage/README.md) | how long the grounds of inherited admissions stay verifiable across ten lossy transfers (§10.3, "Successive inheritance") | the records of X1; `examples/lineage/chain` | without repair verifiability falls geometrically; recomputation protects the derived grounds; r copies of the evidence turn the loss λ into λʳ; the newest rule is the most fragile |
-| X4 | [Order evidence for one admission](order-evidence/README.md) | how many confirmations of order a verifier with the complete local streams needs for the outcome of a judgment and for the history it rests on | `examples/payment`, `examples/passage/snapshot` | the snapshot passage has one outcome, which needs no confirmation, and ten histories, which need one or two; a first proof of the outcome can make the proof of the ground dearer |
+| X4 | Order evidence for one admission, now in OEE Blockchain ([map](../docs/map.md#repositories)) | how many confirmations of order a verifier with the complete local streams needs for the outcome of a judgment and for the history it rests on | `examples/payment`, `examples/passage/snapshot` | the snapshot passage has one outcome, which needs no confirmation, and ten histories, which need one or two; a first proof of the outcome can make the proof of the ground dearer |

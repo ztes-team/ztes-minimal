@@ -58,12 +58,13 @@ The event counts include the KPI step with which every plan ends. The column Tab
 
 | System | Paper | Table 10 | Abstractions | Events | What it shows | Study |
 |---|---|---|---|---|---|---|
-| [`passage`](passage/README.md) | §6.9, Corollary 10 | C4 | 5–6 | 60–74 | row `passage` of Table 8: four members and a passage that needs all of them, read directly, through a merge of the latest reports, or through a merge with a common rhythm | [X2](../experiments/passage/README.md), [X4](../experiments/order-evidence/README.md) |
+| [`passage`](passage/README.md) | §6.9, Corollary 10 | C4 | 5–6 | 60–74 | row `passage` of Table 8: four members and a passage that needs all of them, read directly, through a merge of the latest reports, or through a merge with a common rhythm | [X2](../experiments/passage/README.md), X4 |
 | [`inheritance/witness`](inheritance/README.md) | §6.9, Counterexample 6 | C7 | 3 | 11 | row `inheritance` of Table 8: an omitted reading that looks like one that never existed | [X1](../experiments/inheritance/README.md) |
 | [`lineage/chain`](lineage/README.md) | §6.9, §10.3 | C7 | 4 | 49 | ten generations, each closing with a governing event that carries the next rule | [X3](../experiments/lineage/README.md) |
 
-X4 also executes `payment`, one of the ten examples, in all 168 orders of the events around its
-second transfer. The studies are described in the [guide to the experiments](../experiments/README.md#registered-studies-x1x4).
+X4, the order-evidence study, executes `passage/snapshot` and `payment`, one of the ten examples,
+in all orders of the events around one decision; it lives in OEE Blockchain, with copies of the two
+systems ([map](../docs/map.md#repositories)). The studies are described in the [guide to the experiments](../experiments/README.md#registered-studies-x1x4).
 
 ## External services
 
