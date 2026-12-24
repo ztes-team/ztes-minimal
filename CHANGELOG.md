@@ -23,9 +23,9 @@ for Interacting Binary Relations* (https://doi.org/10.5281/zenodo.25579819).
   external services. The README lists every document once and the repository by directory; the
   glossary has the terms of §6.9 and of the studies, and `docs/tests.md` their tests. Links to the
   other repositories are only in `docs/map.md`, which names the third repository, OEE History and
-  Creation (formerly `seobe`). A table of versions opens this changelog. The README names the
-  authors and how AI assistants were used, and its notice states that this is research software
-  provided as is, in the same words as the other repositories.
+  Creation (formerly `seobe`). A table of versions opens this changelog. The README states the
+  collective authorship of the ZTES team and how AI assistants were used, and its notice states
+  that this is research software provided as is, in the same words as the other repositories.
 * A registered study of order evidence, `experiments/order-evidence` (X4), with
   `tests/test_order_evidence.py`. A verifier that holds the complete local streams of a record but not
   their order asks how many confirmations of order it needs for the outcome of one judgment and for
