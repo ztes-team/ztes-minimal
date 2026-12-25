@@ -17,7 +17,8 @@ problem → binary relations → abstractions: ω proposes, τ admits → one re
 > Agents** holds the heuristic systems and the experiments of the companion paper, which run on this
 > substrate at a pinned revision; **OEE History and Creation** holds Seobe, the executable instance
 > of the ontology paper; **OEE Evolutive Consensus** holds the executable supplement of the FUEE paper
-> and its registered studies X5–X17 and X19–X21; **OEE Blockchain** holds the order-evidence study X4.
+> and its registered studies X5–X17 and X19–X21; **OEE Blockchain** holds the order-evidence study X4
+> and X23, the verification on Hyperledger Fabric.
 > The [map](docs/map.md#repositories) links them.
 
 ## Start here
