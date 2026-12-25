@@ -18,7 +18,7 @@ problem → binary relations → abstractions: ω proposes, τ admits → one re
 > substrate at a pinned revision; **OEE History and Creation** holds Seobe, the executable instance
 > of the ontology paper; **OEE Evolutive Consensus** holds the executable supplement of the FUEE paper
 > and its registered studies X5–X17 and X19–X21; **OEE Blockchain** holds the order-evidence study X4
-> and X23, the verification on Hyperledger Fabric.
+> and X23–X25: the verification on Hyperledger Fabric, purpose limitation and disclosure on Fabric.
 > The [map](docs/map.md#repositories) links them.
 
 ## Start here
