@@ -38,8 +38,9 @@ abstraction its versions. An invocation *names its reads* if the event retains t
 judgment is evaluated on those prefixes.
 
 **Conditions.** (W1) An address is written once and never changed, and a copy receives each stream in
-its order. (W2) A lineage whose next candidate is not determined by its declared inputs (§5.3, input
-stability) has one writer. (W3) After the event that gives an abstraction its first versions, which every
+its order. (W2) A stream is named by its writer: a worker whose next candidate is not
+determined by its declared inputs (§5.3, input stability) writes a stream of its own, and a second worker of the
+same specification writes a second stream; only a determinate lineage may have several workers. (W3) After the event that gives an abstraction its first versions, which every
 event of that abstraction has read, its versions are changed only by events of its own stream. (W4)
 Every written event eventually enters every copy that declares it, and a persistently enabled attempt
 is eventually completed.
@@ -54,9 +55,12 @@ every determinate lineage has the stream it has in a fair execution over one rec
 boundary streams and the same governing changes; (c) a longer delay postpones its admissions and
 changes none of them.
 
-**Corollary 13.** Several workers of one determinate abstraction need no agreement. Several workers of
-another abstraction do: a write-once address that each of them may fill with its own candidate solves
-consensus among them.
+**Corollary 13 (replacement without agreement).** (i) Every admission is determined by the context that its event
+names, or the invocation is Pending. (ii) A worker that replaces another one, whether or not that one has really
+stopped, writes a stream of its own. No address is then attempted by both, and every order that respects the reads
+of both streams is Valid; no agreement is used. (iii) An abstraction that waits for two given events of these
+streams and, if they conflict, compensates one of them by a fixed rule is a determinate lineage, so by Theorem W the
+compensation is the same under every delay.
 
 **Counterexample 7 (without W3).** Two authorities change the criteria of two abstractions from streams of
 their own; each abstraction acts under its old version after it has seen the change of the other. No order
@@ -72,7 +76,8 @@ contains no objection to e, and if → is acyclic, then every linear extension o
 
 **The rules of a system.** Two withdrawals of 1 from an account that holds 1, each admitted without seeing the
 other, are two correct admissions. That they break the rule of the account is a statement about the system. The
-system can (1) represent the account by an abstraction whose stream orders the claims, (2) let known
+calculus has no state to synchronize: a state is a function of the recorded context, and an error of the system is
+corrected by a further event. The system can (1) represent the account by an abstraction whose stream orders the claims, (2) let known
 contenders record a claim or a pass and apply a fixed rule to these entries, or (3) admit both and
 compensate. The calculus and the store are the same in all three.
 
@@ -138,6 +143,8 @@ new systems and collects every final set of events:
 | `systems/withdrawal-account` | (1) both state a request; `account` enters the requests one by one in its stream; a withdrawal is admitted when its request is among the first HOLDS = 1 entries |
 | `systems/withdrawal-agreement` | (2) `claim_p` and `claim_q` record one entry each, a claim or a pass; `p` and `q` wait for both; the first HOLDS = 1 claims in the order p, q are admitted |
 | `systems/withdrawal-compensation` | (3) the withdrawals of `withdrawal-open`, and `refund`, which admits a compensation of the withdrawal of `q` once both withdrawals are recorded |
+| `systems/withdrawal-successor` | (1) and (3): `account_2` takes over from `account_1` at any time, while `account_1` may still write. Each enters at most HOLDS = 1 requests in its own stream; `account_2` names how many entries of `account_1` it has read and enters a request only if it has read none. A withdrawal is admitted when one of the accounts has entered its request. If both withdrawals are recorded, `refund` compensates the one that `account_1` has not entered |
+| `systems/withdrawal-successor-stopped` | the same, and `account_1` never writes |
 
 For every final set of Parts C and D the program tests all orders of its events by the replay of the
 judgments and compares the result with the relation →, computed from its definition by judging each event on
@@ -173,10 +180,16 @@ never answers.
     alone; with a silent `claim_q`, nothing: the withdrawals stay Pending.
   * `withdrawal-compensation`: a compensation is recorded in exactly the sequences that admit both
     withdrawals, always for `q`, so every final set leaves one withdrawal that counts.
-* **P8 (Corollary 13).** With two workers for `account` some sequence writes two contents at one address of
-  `account`. With two workers for every lineage of `withdrawal-agreement` none does.
+* **P8 (why W2 names a stream by its writer).** With two workers that write `account` under one name some
+  sequence writes two contents at one address of `account`. With two workers for every lineage of
+  `withdrawal-agreement` none does.
 * **P9 (Lemma 12, Parts C and D).** For every final set a Valid order that keeps reads before their
   readers exists if and only if → is acyclic.
+* **P10 (Corollary 13).** `withdrawal-successor`: in some sequences both withdrawals are admitted, one through each
+  account; a compensation is recorded in exactly these, for the withdrawal that `account_1` has not entered, so every
+  final set leaves one withdrawal that counts. No address receives two contents, and every linear extension of the
+  reads is Valid. `withdrawal-successor-stopped`: exactly one withdrawal is admitted in every sequence, through
+  `account_2`, and nothing is compensated.
 
 The statements are proved in the paper. The study tests that the program satisfies their conditions, that each
 condition is needed where the paper says so, and that the three specifications of the account behave as
@@ -209,3 +222,10 @@ time.
   `split-witness-full`, which needs 80 copies, has 3 runs instead of 40, because one run takes minutes.
 * **31 December 2026, in a trial with five seeds.** `examples/passage/direct` has no determinate lineage, so its 40
   runs all have one worker for every lineage and no crash.
+* **31 December 2026, after the results of P1–P9 and before any code of the new systems: replacement without
+  agreement.** Corollary 13 said that several workers which may write the next event of one lineage that is not
+  determinate need a consensus. That case arises only if a second worker continues the stream of the first. A worker
+  that writes a stream of its own needs no agreement, and a conflict between two streams is a matter of the system,
+  corrected by a compensation. So (W2) names a stream by its writer, Corollary 13 has a new text, P8 keeps its content and
+  shows why (W2) is stated so, and `withdrawal-successor`, `withdrawal-successor-stopped` and P10 are new. The results of
+  P1–P9 do not change.
