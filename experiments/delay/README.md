@@ -16,12 +16,16 @@ python experiments/delay/run.py --fast     # reduced sample, all predictions, no
 
 ## The calculus on copies
 
-Axiom 0 applies to a worker's ordered local prefix. A received message carries an address,
-content, version references, any carried specifications and the read lengths. A receiving copy
-records the message at its next local position. The workers share no store, and no insert is
-conditional between two of them. Address, content, versions and carried specifications form the record; the read lengths
-travel with it as evidence. For a determinate lineage all proposals at one address are then the same record
-(Corollary 15), so no step has to choose between them.
+Axiom 0 applies to a worker's ordered local prefix. A message carries a stream address,
+payload, version references, any carried specifications and the read lengths. Each receiving
+copy appends at its own next free position after the required inputs arrive. The workers
+share no store. The local append rule still applies in each copy.
+
+At a fixed stream position, Corollary 15(i) concerns equality of the distributed value under
+the hypotheses of [the distribution guide](../../docs/distribution.md#local-tests-and-retained-writes).
+Distinct local sequences may yield different predecessor links and local positions. The read
+lengths accompany the value as evidence. A duplicate message adds no second event to the
+distributed stream.
 
 **Three comparisons.** In the 323 runs of nine determinate systems, all final copies agreed
 with the reference execution on the payload streams compared by `streams` (excluding `profile`).

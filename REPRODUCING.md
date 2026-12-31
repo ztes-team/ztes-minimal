@@ -39,8 +39,8 @@ use the stored results in that directory. X18 uses the checkout’s convention f
 line endings in the byte comparison against regenerated files.
 The projection check distinguishes two source addresses at a common latest value.
 The independent checks derive objections from 1,856 judgment tables with read relations,
-including 496 instances satisfying the joint hypothesis, and follow two workers of one lineage that write
-without a test (Corollary 15). The quick delay run covers
+including 496 instances satisfying the joint hypothesis. They also compare proposals made
+on two copies for a common stream position (Corollary 15). The quick delay run covers
 115 runs and differs from the complete replication with `--check`.
 
 ## All checks
@@ -163,13 +163,13 @@ with workers killed and started again; `docs/distribution.md` gives the details 
 | Contribution | Examples and limits |
 |---|---|
 | C1 Two interacting relations | `prime-witnesses` (the record resolves 10), `factorization` (certificates checked without search), `payment` (equal payloads, different grounds), `agent` (one proposal, three criteria of its own: ethics, ecology, energy) |
-| C2 Inseparable substrate | `python -m ztes defects` distinguishes the verification modes. Governed changes in `sqrt2`, `dedekind-cut` and `tsp` illustrate admission under the preceding authority. |
+| C2 Relative minimality | `python -m ztes defects` distinguishes the verification modes. Governed changes in `sqrt2`, `dedekind-cut` and `tsp` illustrate admission under the preceding authority. |
 | C3 Taxonomy of execution outcomes | `sqrt2` (a finite prefix of the unbounded bisection, class 𝔒), `dedekind-cut` (class 𝔓 and its governed repair); experiment E7: what a finite record shows, 𝔗 and 𝔓 from terminal records (𝔓 also in E4) |
 | C4 Nondeterminism in the record | The worker tests check replay and the declared invariants. E6 compares verdicts under different schedules. X32 separates reference payload comparisons, address conflicts and replay on receiving copies. |
-| C5 Agnosticism | one Z₀ for the original ten examples and inspection, with no code specific to any of them; `tests/test_config.py`: the same record in memory, on disk, on Redis, in process and over HTTP |
+| C5 Method independence | one Z₀ for the original ten examples and inspection, with no code specific to any of them; `tests/test_config.py`: the same record in memory, on disk, on Redis, in process and over HTTP |
 | C6 Reuse and pruning | `tsp` (448 of 720 subproblems), `tsp-bnb` (34 of 1,237 and 14 of 8,660 nodes), the 224 of 227 Pending evaluations of `tour` that stop before the body runs; experiments E3 (each value once, a new root continues the record) and E4 (only demanded arguments: 242 values for f(10⁹)) |
 | C7 Inheritance | X1 tests witness sets. The two projection examples compare values and sources. X33 counts adjacent-entry certificates and distinguishes false verdicts from failed evaluations. |
-| C8 Governance | X18 and X22 test the governance pattern under the assumptions of their designs. |
+| C8 Governance pattern | X18 and X22 test the governance pattern under the assumptions of their designs. |
 
 See the [map](docs/map.md) for the contributions of OEE Heuristic Agents and
 OEE Evolutive Consensus to the examples in Table 10.
@@ -224,7 +224,7 @@ states the question and the result of each.
 | X32, Theorem W | `python experiments/delay/run.py --check` | 323 determinate runs matched reference payload streams excluding profile, with order differences in 239 runs. The check at each address also covers versions and carried specifications. | `test_a_delay_changes_no_determinate_stream` |
 | X32, Proposition 20 | the same command | Version and criterion checks passed for 41,934 address representatives from the first final copies. In 40 snapshot-named runs, judgments passed on every copy but full replay failed on a receiving copy in every run. | `test_x32_replay_modes_on_receiving_copies` |
 | X32, Counterexample 7 | the same command | In 68 of 304 schedules of `change-foreign`, no read-respecting order passed the local index, version and criterion checks. All such orders passed for `change-own`. | `test_a_change_of_versions_belongs_to_the_stream_it_governs` |
-| X32, Corollary 15: a plain write suffices for a determinate lineage | the same command | In 160 of the 323 runs every determinate lineage had two workers, no insert was conditional between them, and no address received two records. Two workers of a lineage that is not determinate do write two records at one address (`P8`). | `test_workers_of_a_determinate_lineage_write_the_same_record` |
+| X32, Corollary 15(i): writing without agreement | the same command | In 160 of the 323 determinate runs, each determinate lineage had two workers with separate stores. All proposals for each stream position agreed on payload, version references and carried specifications. P8 includes a control outside W2 where separate copies propose different values for one account position. | `test_workers_of_a_determinate_lineage_write_the_same_record` |
 | X32, Corollary 13: a worker is replaced without agreement | the same command | In 93,158 states of `withdrawal-successor` no address had conflicting contents. Compensation occurred exactly when distinct withdrawals p and q were admitted. | `test_a_worker_is_replaced_without_agreement` |
 | X32, one account by three specifications | the same command | `P6`, `P7` hold: both withdrawals in 4 of 6 sequences without a rule; one with the account, the rule over claims, or a compensation | `test_the_rule_of_an_account_is_specified_and_not_given` |
 | X32, Lemma 12 | the same command | 46,656 four-event instances with individual objections given in advance, 10,879 acyclic. Agreement with the order tests in 75 conflict-free final sets. | `tests/test_delay.py` |

@@ -154,13 +154,16 @@ outside the two configuration modes. Nobody decides one order of the whole recor
 
 ### What the store, the specification and the system provide
 
-* **The store.** An address (lineage, position in the lineage) keeps one record. The events of one stream arrive in
-  their order, and every event that a worker needs arrives sooner or later. No conditional insert between two
-  abstractions and no consensus protocol is needed.
-* **The specification.** An ontology that waits for its complete horizon needs nothing more. Its lineage is the same
-  under every delay, and two workers write the same record at the same address (Corollary 15). An abstraction that reads
-  the latest state names what it has read, in its ontology as well as in its criterion, and writes a stream of its own. An
-  abstraction adopts a change of its rules in an event of its own.
+* **The store.** Each occupied address in the distributed record D identifies one admitted event.
+  Each worker appends in its own copy. A copy receives each stream in order. The stream comparison
+  across executions also needs the delivery and progress assumptions in W4.
+* **The specification.** Under the stability and binding assumptions below, successful proposals
+  for the same determinate stream position agree on the distributed value (Corollary 15).
+  A worker need not inspect another copy to select that value, and the workers need no agreement
+  protocol. A stream that arrives late is, for the abstraction that waits for it, a stream that is not
+  yet long enough, so Pending absorbs the delay. An abstraction that depends on a particular cut names
+  its inputs for both realization and judgment. Under W3 each lineage adopts changes to its bindings
+  through its own events.
 * **The system.** A resource, such as an account, is not a primitive of the calculus. It is an abstraction, and its state
   is a function of its stream. Whether two correct admissions together break a rule of the system, and whether the system waits,
   agrees by a rule or compensates, is written in specifications
@@ -168,10 +171,13 @@ outside the two configuration modes. Nobody decides one order of the whole recor
 * **Replacing a worker.** A worker that takes over writes a second stream and reads the first (Corollary 13). Nobody has to
   establish whether the first worker has stopped. If both have acted and the system does not accept that, a
   [compensation](../experiments/delay/systems/withdrawal-successor/DESIGN.md) corrects it, and the record keeps all the events.
-* **State and its synchronization.** The basic model has no state that a protocol would synchronize. A state is a function
-  of the recorded context, and an admitted event is never overwritten. Paxos and Raft synchronize the replicas of a state and may
-  replace tentative data before a decision. A system can specify them, with an event for each step. It needs that only if it
-  demands one irrevocable choice for an effect outside the record that cannot be compensated.
+* **State and its synchronization.** The basic model has no mutable state. An abstraction reads its
+  event horizon, every output is a unique event, and what an application calls a state is a function
+  of the admitted prefix. Paxos and Raft synchronize the replicas of a state. Nothing here asks for
+  such a protocol. A system can still record its tentative steps as events and derive a revised view of
+  a tentative value, and each step preserves the earlier admissions. An error in the logic of an
+  application is corrected in the same way, by a further event, and the record keeps both. Corollary 15
+  supplies no procedure for choosing between competing authorizations of an irreversible external effect.
 
 ### Local tests and retained writes
 
@@ -185,12 +191,38 @@ Under W1 each occupied address keeps one complete record. Only first writes ente
 address (α, k) names the k-th occurrence of the persistent lineage α across version changes.
 Storage positions and predecessor links may depend on the local order.
 
-**Writing without agreement (Corollary 15).** For a determinate lineage W1 needs no choice between the workers.
-The address is the key of the invocation, and the record holds the address, the content and the applicable versions. All
-successful proposals at one address are then the same record, so a plain write suffices and a repeated write changes nothing.
-Read lengths travel with the record as evidence. If they, or a free invocation key, were part of the record, two equal
-contents could give two records, and the store would have to keep one of them with its evidence. X32 has the first form: its
-workers never test whether an address is taken by another copy.
+**Writing without agreement (Corollary 15).** A worker binds an invocation before evaluation.
+Pending and rejection leave the next admission number unchanged. Within D, (α, k) permanently
+identifies the k-th admission of lineage α. Repeated proposals at that position are alternative
+witnesses. In D, only a retained admission consumes a key. Two copies can supply successful proposals
+for this stream position. Their local appends use the next free position in each respective
+store. Neither proposal overwrites an admitted event or creates a second admission at (α, k) in D.
+
+**Value agreement (i).** Assume W2, W3, stream order, the occurrence discipline and a causal
+enumeration of complete successful proposals as in §5.7. The invocation for the next admission
+uses the entire preceding local stream. At fixed local prefix and versions, the common stable map
+gives the same value on two compatible input witnesses because it gives that value at their
+componentwise maximum. The input space must contain this maximum. Induction over the proposals
+then gives one distributed value per position in a determinate stream without assuming uniqueness
+in W1. This value consists of the stream position, named content and applicable versions. Further
+fields used by a map or a later binding must be determined by these data. X32 compares the payload,
+both version references and carried specifications. Read lengths accompany the proposal and may
+differ. Each local store still enforces its append rule. A plain write therefore suffices to record the
+values of a determinate lineage. If a store keeps the value at its address and the reads of each proposal
+beside it as evidence, a second write repeats the first, and no worker has to test whether the address is
+occupied.
+
+**Replay of the admission (ii).** Recover the original bound invocation, its parameters and any trigger.
+Stability of the next output suffices for this step only if the specification fixes that same live
+invocation on compatible prefixes and definedness of the map guarantees its success. Preserve
+the selection for named reads as in Lemma 6. For ordinary reads, require the extended input tuple
+to lie in the ambient space of the stable map. For part (ii) the logical constructor must be a
+fixed function of the distributed value, with the invocation and versions recoverable. Retain the
+separate evidence needed to check that admission. Use the reads of first successful proposals in a causal
+enumeration or another consistent selection with finite, well-founded dependencies. Replacing
+witnesses independently can create a cycle even when the distributed values agree. Resolve each
+reference consistently to a chosen representative. Other lineages must satisfy Proposition 20
+separately before its conclusion applies to the whole record.
 
 **Proposition 20.** For a finite set of retained events closed under reads, one can construct a
 single execution after C* in any order that respects those reads, subject to the following conditions.
@@ -198,6 +230,11 @@ single execution after C* in any order that respects those reads, subject to the
 * Every read is supplied by the base or an earlier first write. W3 fixes each initial binding and
   restricts subsequent changes to its own lineage. At position k, every allowed prefix P contains
   exactly k − 1 earlier entries of that lineage.
+* The particular invocation must remain live on **every** compatible prefix P, even for a named
+  read. Its key is unconsumed and the occurrence remains available. For instance, two constant
+  proposals a and b can both pass at the base. If a makes b unavailable, their criteria still
+  accept both orders but only b followed by a can execute. This is the difference between the
+  two clauses of Valid and the live-invocation premise of Axiom 0.
 * The original invocation still realizes the recorded content and passes its criterion on P.
   This follows from stability of that invocation or exact named selection with Lemma 6. A named
   read binds the cut **before** evaluation. A cross-stream order used by a realization must be
@@ -212,13 +249,16 @@ single execution after C* in any order that respects those reads, subject to the
 ### Agreement across workers and histories
 
 **Theorem W(a).** Fix an address within one D. Every locally successful proposal on a determinate
-lineage, even one that loses the write, must follow the same partial map for its local prefix and
+lineage, including proposals not retained, must follow the same map for its local prefix and
 applicable versions. The compatible input tuples must include the componentwise maximum of any two
 compatible witnesses, whether or not any worker saw that maximum. Input stability preserves both
 values there. Single-valuedness gives equal named contents. Keys and read lengths can still differ.
 W2 allows at most one successful proposal per address on other lineages.
 
-**Theorem W(b–c).** W4 requires delivery and retention of finite input witnesses and eventual
+**Theorem W(b–c).** On execution prefixes the map is defined exactly when a next admission is
+enabled. A defined realization used for replay must admit a completed observation at some finite
+stage on the reconstructed prefix. No particular observation count is implied.
+W4 requires delivery and retention of finite input witnesses and eventual
 admission at a persistently enabled vacant address. Under these progress assumptions and
 Theorem K's closure, finiteness and comparison conditions, enumerating retained first writes gives
 a fair execution. Apply K to compare the named contents and applicable versions of determinate
