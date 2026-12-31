@@ -1,0 +1,337 @@
+{
+ "P1": true,
+ "P2": true,
+ "P3": true,
+ "P4": true,
+ "P5": true,
+ "counts": {
+  "comparisons": 8046,
+  "criteria": 339,
+  "criteria that read an order between streams": 38,
+  "cuts moved": 1914,
+  "events": 4279,
+  "events in the scope": 4099,
+  "events with a changed verdict": 636,
+  "outside the scope": [
+   {
+    "abstraction": "plan",
+    "events": 5,
+    "record": "computability/structural-memoization/thread/governed",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "plan",
+    "events": 4,
+    "record": "computability/structural-memoization/thread/governed",
+    "verdict changes in some order": 0,
+    "version": 2
+   },
+   {
+    "abstraction": "settle",
+    "events": 5,
+    "record": "computability/structural-memoization/thread/governed",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "settle",
+    "events": 4,
+    "record": "computability/structural-memoization/thread/governed",
+    "verdict changes in some order": 0,
+    "version": 2
+   },
+   {
+    "abstraction": "snapshot",
+    "events": 9,
+    "record": "computability/structural-memoization/thread/governed",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "plan",
+    "events": 5,
+    "record": "computability/structural-memoization/thread/regions",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "settle",
+    "events": 5,
+    "record": "computability/structural-memoization/thread/regions",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "snapshot",
+    "events": 6,
+    "record": "computability/structural-memoization/thread/regions",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "plan",
+    "events": 8,
+    "record": "computability/structural-memoization/thread/scaling",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "settle",
+    "events": 8,
+    "record": "computability/structural-memoization/thread/scaling",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "snapshot",
+    "events": 8,
+    "record": "computability/structural-memoization/thread/scaling",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "plan",
+    "events": 8,
+    "record": "computability/structural-memoization/thread/scaling-pruned",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "settle",
+    "events": 8,
+    "record": "computability/structural-memoization/thread/scaling-pruned",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "snapshot",
+    "events": 8,
+    "record": "computability/structural-memoization/thread/scaling-pruned",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "plan",
+    "events": 2,
+    "record": "archive/structural-memoization/cold",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "settle",
+    "events": 2,
+    "record": "archive/structural-memoization/cold",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "snapshot",
+    "events": 2,
+    "record": "archive/structural-memoization/cold",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "plan",
+    "events": 2,
+    "record": "archive/structural-memoization/exclusion",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "settle",
+    "events": 1,
+    "record": "archive/structural-memoization/exclusion",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "snapshot",
+    "events": 2,
+    "record": "archive/structural-memoization/exclusion",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "plan",
+    "events": 9,
+    "record": "archive/structural-memoization/series_cold_8",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "settle",
+    "events": 9,
+    "record": "archive/structural-memoization/series_cold_8",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "snapshot",
+    "events": 9,
+    "record": "archive/structural-memoization/series_cold_8",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "plan",
+    "events": 9,
+    "record": "archive/structural-memoization/series_warm_8",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "settle",
+    "events": 9,
+    "record": "archive/structural-memoization/series_warm_8",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "snapshot",
+    "events": 9,
+    "record": "archive/structural-memoization/series_warm_8",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "plan",
+    "events": 2,
+    "record": "archive/structural-memoization/stricter",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "settle",
+    "events": 2,
+    "record": "archive/structural-memoization/stricter",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "snapshot",
+    "events": 2,
+    "record": "archive/structural-memoization/stricter",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "plan",
+    "events": 2,
+    "record": "archive/structural-memoization/unpublished",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "settle",
+    "events": 2,
+    "record": "archive/structural-memoization/unpublished",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "snapshot",
+    "events": 2,
+    "record": "archive/structural-memoization/unpublished",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "plan",
+    "events": 2,
+    "record": "archive/structural-memoization/version_change",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "settle",
+    "events": 2,
+    "record": "archive/structural-memoization/version_change",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "snapshot",
+    "events": 2,
+    "record": "archive/structural-memoization/version_change",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "plan",
+    "events": 2,
+    "record": "archive/structural-memoization/warm",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "settle",
+    "events": 2,
+    "record": "archive/structural-memoization/warm",
+    "verdict changes in some order": 0,
+    "version": 1
+   },
+   {
+    "abstraction": "snapshot",
+    "events": 2,
+    "record": "archive/structural-memoization/warm",
+    "verdict changes in some order": 0,
+    "version": 1
+   }
+  ],
+  "records": 47,
+  "streams": 6460,
+  "terms": [
+   {
+    "after the change": false,
+    "data": [
+     2,
+     3
+    ],
+    "governed": [
+     2,
+     2
+    ],
+    "party_2": 0
+   },
+   {
+    "after the change": false,
+    "data": [
+     2,
+     4
+    ],
+    "governed": [
+     2,
+     2
+    ],
+    "party_2": 1
+   },
+   {
+    "after the change": false,
+    "data": [
+     2,
+     3
+    ],
+    "governed": [
+     2,
+     2
+    ],
+    "party_2": 2
+   },
+   {
+    "after the change": true,
+    "data": [
+     3,
+     4
+    ],
+    "governed": [
+     3,
+     4
+    ],
+    "party_2": 1
+   }
+  ],
+  "verdicts changed": 1104
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "P1": true,
+ "P2": true,
+ "P3": true,
+ "P4": true,
+ "P5": true,
+ "P6": true,
+ "P7": true,
+ "P8": true,
+ "P9": true,
+ "counts": {
+  "crashes": 759,
+  "events judged on their reads": 41934,
+  "final sets": 38,
+  "final sets with a cycle": 2,
+  "runs in which another copy fails": {
+   "examples/passage/direct": 29,
+   "examples/passage/snapshot": 40
+  },
+  "runs of determinate systems": 323,
+  "runs over copies": 483,
+  "runs with copies in different orders": 239,
+  "sequences": {
+   "change-foreign": 304,
+   "change-own": 1782,
+   "withdrawal-account": 3866440,
+   "withdrawal-account, two workers for account": 9789785052932,
+   "withdrawal-agreement": 132,
+   "withdrawal-agreement, two workers for every lineage": 6180894720,
+   "withdrawal-agreement-pass": 132,
+   "withdrawal-agreement-silent": 2,
+   "withdrawal-compensation": 108,
+   "withdrawal-latest": 6,
+   "withdrawal-open": 6
+  },
+  "sequences in which both are admitted": {
+   "withdrawal-compensation": 104,
+   "withdrawal-latest": 4,
+   "withdrawal-open": 4
+  },
+  "streams of goldbach": 8
+ }
+}

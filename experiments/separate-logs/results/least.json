@@ -1,0 +1,200 @@
+{
+ "consent": [
+  {
+   "a": 1,
+   "b": 2,
+   "certificates": [
+    {
+     "comparisons": [
+      "consent 1 before"
+     ],
+     "still needed": 1
+    }
+   ],
+   "orders": 1,
+   "place": {
+    "consent": 1
+   }
+  },
+  {
+   "a": 1,
+   "b": 1,
+   "certificates": [
+    {
+     "comparisons": [
+      "consent 1 before"
+     ],
+     "still needed": 1
+    },
+    {
+     "comparisons": [
+      "consent 2 before"
+     ],
+     "still needed": 0
+    }
+   ],
+   "orders": 1,
+   "place": {
+    "consent": 2
+   }
+  }
+ ],
+ "terms-data": [
+  {
+   "a": 2,
+   "b": 3,
+   "certificates": [
+    {
+     "comparisons": [
+      "party_1 1 before",
+      "terms 1 after"
+     ],
+     "still needed": 1
+    }
+   ],
+   "orders": 3,
+   "place": {
+    "party_1": 1,
+    "party_2": 0,
+    "terms": 0
+   }
+  },
+  {
+   "a": 2,
+   "b": 4,
+   "certificates": [
+    {
+     "comparisons": [
+      "party_1 1 before",
+      "terms 1 after"
+     ],
+     "still needed": 2
+    }
+   ],
+   "orders": 4,
+   "place": {
+    "party_1": 1,
+    "party_2": 1,
+    "terms": 0
+   }
+  },
+  {
+   "a": 3,
+   "b": 4,
+   "certificates": [
+    {
+     "comparisons": [
+      "party_1 1 before",
+      "party_2 1 before",
+      "party_2 2 after"
+     ],
+     "still needed": 1
+    }
+   ],
+   "orders": 6,
+   "place": {
+    "party_1": 1,
+    "party_2": 1,
+    "terms": 1
+   }
+  },
+  {
+   "a": 2,
+   "b": 3,
+   "certificates": [
+    {
+     "comparisons": [
+      "party_1 1 before",
+      "terms 1 after"
+     ],
+     "still needed": 1
+    }
+   ],
+   "orders": 3,
+   "place": {
+    "party_1": 1,
+    "party_2": 2,
+    "terms": 0
+   }
+  }
+ ],
+ "terms-governed": [
+  {
+   "a": 2,
+   "b": 2,
+   "certificates": [
+    {
+     "comparisons": [
+      "governor 1 after",
+      "party_1 1 before"
+     ],
+     "still needed": 0
+    }
+   ],
+   "orders": 3,
+   "place": {
+    "governor": 0,
+    "party_1": 1,
+    "party_2": 0
+   }
+  },
+  {
+   "a": 2,
+   "b": 2,
+   "certificates": [
+    {
+     "comparisons": [
+      "governor 1 after",
+      "party_1 1 before"
+     ],
+     "still needed": 0
+    }
+   ],
+   "orders": 4,
+   "place": {
+    "governor": 0,
+    "party_1": 1,
+    "party_2": 1
+   }
+  },
+  {
+   "a": 2,
+   "b": 2,
+   "certificates": [
+    {
+     "comparisons": [
+      "governor 1 after",
+      "party_1 1 before"
+     ],
+     "still needed": 0
+    }
+   ],
+   "orders": 3,
+   "place": {
+    "governor": 0,
+    "party_1": 1,
+    "party_2": 2
+   }
+  },
+  {
+   "a": 3,
+   "b": 4,
+   "certificates": [
+    {
+     "comparisons": [
+      "party_1 1 before",
+      "party_2 1 before",
+      "party_2 2 after"
+     ],
+     "still needed": 1
+    }
+   ],
+   "orders": 6,
+   "place": {
+    "governor": 1,
+    "party_1": 1,
+    "party_2": 1
+   }
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "control": {
+  "acyclic without a Valid order": 2000,
+  "runs": 2000
+ },
+ "lemma": {
+  "acyclic": 10879,
+  "disagreements": 0,
+  "instances": 46656
+ }
+}

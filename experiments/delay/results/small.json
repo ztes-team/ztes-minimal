@@ -1,0 +1,1567 @@
+{
+ "change-foreign": {
+  "final sets": [
+   {
+    "acyclic": true,
+    "events": 3,
+    "on their reads": true,
+    "orders": 3,
+    "payloads": {
+     "a": [
+      {
+       "act": 1
+      }
+     ],
+     "authority_1": [
+      {
+       "for": "a"
+      }
+     ],
+     "authority_2": [
+      {
+       "for": "b"
+      }
+     ]
+    },
+    "reads": {
+     "a 1": {
+      "authority_2": 1
+     },
+     "authority_1 1": {},
+     "authority_2 1": {}
+    },
+    "sequences": 78,
+    "valid": 1,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": false,
+    "events": 4,
+    "on their reads": true,
+    "orders": 6,
+    "payloads": {
+     "a": [
+      {
+       "act": 1
+      }
+     ],
+     "authority_1": [
+      {
+       "for": "a"
+      }
+     ],
+     "authority_2": [
+      {
+       "for": "b"
+      }
+     ],
+     "b": [
+      {
+       "act": 1
+      }
+     ]
+    },
+    "reads": {
+     "a 1": {
+      "authority_2": 1
+     },
+     "authority_1 1": {},
+     "authority_2 1": {},
+     "b 1": {
+      "authority_1": 1
+     }
+    },
+    "sequences": 68,
+    "valid": 0,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 2,
+    "on their reads": true,
+    "orders": 2,
+    "payloads": {
+     "authority_1": [
+      {
+       "for": "a"
+      }
+     ],
+     "authority_2": [
+      {
+       "for": "b"
+      }
+     ]
+    },
+    "reads": {
+     "authority_1 1": {},
+     "authority_2 1": {}
+    },
+    "sequences": 80,
+    "valid": 2,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 3,
+    "on their reads": true,
+    "orders": 3,
+    "payloads": {
+     "authority_1": [
+      {
+       "for": "a"
+      }
+     ],
+     "authority_2": [
+      {
+       "for": "b"
+      }
+     ],
+     "b": [
+      {
+       "act": 1
+      }
+     ]
+    },
+    "reads": {
+     "authority_1 1": {},
+     "authority_2 1": {},
+     "b 1": {
+      "authority_1": 1
+     }
+    },
+    "sequences": 78,
+    "valid": 1,
+    "valid are the linear extensions of →": true
+   }
+  ],
+  "sequences": 304,
+  "sequences with two contents": 0,
+  "states": 49,
+  "two contents at": []
+ },
+ "change-own": {
+  "final sets": [
+   {
+    "acyclic": true,
+    "events": 4,
+    "on their reads": true,
+    "orders": 5,
+    "payloads": {
+     "a": [
+      {
+       "act": 0
+      }
+     ],
+     "authority_1": [
+      {
+       "for": "a"
+      }
+     ],
+     "authority_2": [
+      {
+       "for": "b"
+      }
+     ],
+     "b": [
+      {
+       "act": 0
+      }
+     ]
+    },
+    "reads": {
+     "a 1": {
+      "authority_1": 1
+     },
+     "authority_1 1": {},
+     "authority_2 1": {},
+     "b 1": {
+      "authority_1": 1,
+      "authority_2": 1
+     }
+    },
+    "sequences": 149,
+    "valid": 5,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 4,
+    "on their reads": true,
+    "orders": 6,
+    "payloads": {
+     "a": [
+      {
+       "act": 0
+      }
+     ],
+     "authority_1": [
+      {
+       "for": "a"
+      }
+     ],
+     "authority_2": [
+      {
+       "for": "b"
+      }
+     ],
+     "b": [
+      {
+       "act": 0
+      }
+     ]
+    },
+    "reads": {
+     "a 1": {
+      "authority_1": 1
+     },
+     "authority_1 1": {},
+     "authority_2 1": {},
+     "b 1": {
+      "authority_2": 1
+     }
+    },
+    "sequences": 68,
+    "valid": 6,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 5,
+    "on their reads": true,
+    "orders": 11,
+    "payloads": {
+     "a": [
+      {
+       "act": 0
+      }
+     ],
+     "authority_1": [
+      {
+       "for": "a"
+      }
+     ],
+     "authority_2": [
+      {
+       "for": "b"
+      }
+     ],
+     "b": [
+      {
+       "act": 1
+      },
+      {
+       "act": 0
+      }
+     ]
+    },
+    "reads": {
+     "a 1": {
+      "authority_1": 1
+     },
+     "authority_1 1": {},
+     "authority_2 1": {},
+     "b 1": {
+      "authority_1": 1
+     },
+     "b 2": {
+      "authority_1": 1,
+      "authority_2": 1,
+      "b": 1
+     }
+    },
+    "sequences": 188,
+    "valid": 11,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 4,
+    "on their reads": true,
+    "orders": 4,
+    "payloads": {
+     "a": [
+      {
+       "act": 0
+      }
+     ],
+     "authority_1": [
+      {
+       "for": "a"
+      }
+     ],
+     "authority_2": [
+      {
+       "for": "b"
+      }
+     ],
+     "b": [
+      {
+       "act": 0
+      }
+     ]
+    },
+    "reads": {
+     "a 1": {
+      "authority_1": 1,
+      "authority_2": 1
+     },
+     "authority_1 1": {},
+     "authority_2 1": {},
+     "b 1": {
+      "authority_1": 1,
+      "authority_2": 1
+     }
+    },
+    "sequences": 264,
+    "valid": 4,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 4,
+    "on their reads": true,
+    "orders": 5,
+    "payloads": {
+     "a": [
+      {
+       "act": 0
+      }
+     ],
+     "authority_1": [
+      {
+       "for": "a"
+      }
+     ],
+     "authority_2": [
+      {
+       "for": "b"
+      }
+     ],
+     "b": [
+      {
+       "act": 0
+      }
+     ]
+    },
+    "reads": {
+     "a 1": {
+      "authority_1": 1,
+      "authority_2": 1
+     },
+     "authority_1 1": {},
+     "authority_2 1": {},
+     "b 1": {
+      "authority_2": 1
+     }
+    },
+    "sequences": 149,
+    "valid": 5,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 5,
+    "on their reads": true,
+    "orders": 8,
+    "payloads": {
+     "a": [
+      {
+       "act": 0
+      }
+     ],
+     "authority_1": [
+      {
+       "for": "a"
+      }
+     ],
+     "authority_2": [
+      {
+       "for": "b"
+      }
+     ],
+     "b": [
+      {
+       "act": 1
+      },
+      {
+       "act": 0
+      }
+     ]
+    },
+    "reads": {
+     "a 1": {
+      "authority_1": 1,
+      "authority_2": 1
+     },
+     "authority_1 1": {},
+     "authority_2 1": {},
+     "b 1": {
+      "authority_1": 1
+     },
+     "b 2": {
+      "authority_1": 1,
+      "authority_2": 1,
+      "b": 1
+     }
+    },
+    "sequences": 268,
+    "valid": 8,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 5,
+    "on their reads": true,
+    "orders": 8,
+    "payloads": {
+     "a": [
+      {
+       "act": 1
+      },
+      {
+       "act": 0
+      }
+     ],
+     "authority_1": [
+      {
+       "for": "a"
+      }
+     ],
+     "authority_2": [
+      {
+       "for": "b"
+      }
+     ],
+     "b": [
+      {
+       "act": 0
+      }
+     ]
+    },
+    "reads": {
+     "a 1": {
+      "authority_2": 1
+     },
+     "a 2": {
+      "a": 1,
+      "authority_1": 1,
+      "authority_2": 1
+     },
+     "authority_1 1": {},
+     "authority_2 1": {},
+     "b 1": {
+      "authority_1": 1,
+      "authority_2": 1
+     }
+    },
+    "sequences": 268,
+    "valid": 8,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 5,
+    "on their reads": true,
+    "orders": 11,
+    "payloads": {
+     "a": [
+      {
+       "act": 1
+      },
+      {
+       "act": 0
+      }
+     ],
+     "authority_1": [
+      {
+       "for": "a"
+      }
+     ],
+     "authority_2": [
+      {
+       "for": "b"
+      }
+     ],
+     "b": [
+      {
+       "act": 0
+      }
+     ]
+    },
+    "reads": {
+     "a 1": {
+      "authority_2": 1
+     },
+     "a 2": {
+      "a": 1,
+      "authority_1": 1,
+      "authority_2": 1
+     },
+     "authority_1 1": {},
+     "authority_2 1": {},
+     "b 1": {
+      "authority_2": 1
+     }
+    },
+    "sequences": 188,
+    "valid": 11,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 6,
+    "on their reads": true,
+    "orders": 18,
+    "payloads": {
+     "a": [
+      {
+       "act": 1
+      },
+      {
+       "act": 0
+      }
+     ],
+     "authority_1": [
+      {
+       "for": "a"
+      }
+     ],
+     "authority_2": [
+      {
+       "for": "b"
+      }
+     ],
+     "b": [
+      {
+       "act": 1
+      },
+      {
+       "act": 0
+      }
+     ]
+    },
+    "reads": {
+     "a 1": {
+      "authority_2": 1
+     },
+     "a 2": {
+      "a": 1,
+      "authority_1": 1,
+      "authority_2": 1
+     },
+     "authority_1 1": {},
+     "authority_2 1": {},
+     "b 1": {
+      "authority_1": 1
+     },
+     "b 2": {
+      "authority_1": 1,
+      "authority_2": 1,
+      "b": 1
+     }
+    },
+    "sequences": 240,
+    "valid": 18,
+    "valid are the linear extensions of →": true
+   }
+  ],
+  "sequences": 1782,
+  "sequences with two contents": 0,
+  "states": 119,
+  "two contents at": []
+ },
+ "withdrawal-account": {
+  "final sets": [
+   {
+    "acyclic": true,
+    "events": 5,
+    "on their reads": true,
+    "orders": 7,
+    "payloads": {
+     "account": [
+      {
+       "who": "p"
+      },
+      {
+       "who": "q"
+      }
+     ],
+     "p": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_p": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_q": [
+      {
+       "amount": 1
+      }
+     ]
+    },
+    "reads": {
+     "account 1": {
+      "request_p": 1
+     },
+     "account 2": {
+      "account": 1,
+      "request_p": 1,
+      "request_q": 1
+     },
+     "p 1": {
+      "account": 1
+     },
+     "request_p 1": {},
+     "request_q 1": {}
+    },
+    "sequences": 1031048,
+    "valid": 7,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 5,
+    "on their reads": true,
+    "orders": 3,
+    "payloads": {
+     "account": [
+      {
+       "who": "p"
+      },
+      {
+       "who": "q"
+      }
+     ],
+     "p": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_p": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_q": [
+      {
+       "amount": 1
+      }
+     ]
+    },
+    "reads": {
+     "account 1": {
+      "request_p": 1
+     },
+     "account 2": {
+      "account": 1,
+      "request_p": 1,
+      "request_q": 1
+     },
+     "p 1": {
+      "account": 2
+     },
+     "request_p 1": {},
+     "request_q 1": {}
+    },
+    "sequences": 532596,
+    "valid": 3,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 5,
+    "on their reads": true,
+    "orders": 4,
+    "payloads": {
+     "account": [
+      {
+       "who": "p"
+      },
+      {
+       "who": "q"
+      }
+     ],
+     "p": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_p": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_q": [
+      {
+       "amount": 1
+      }
+     ]
+    },
+    "reads": {
+     "account 1": {
+      "request_p": 1,
+      "request_q": 1
+     },
+     "account 2": {
+      "account": 1,
+      "request_p": 1,
+      "request_q": 1
+     },
+     "p 1": {
+      "account": 1
+     },
+     "request_p 1": {},
+     "request_q 1": {}
+    },
+    "sequences": 414876,
+    "valid": 4,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 5,
+    "on their reads": true,
+    "orders": 2,
+    "payloads": {
+     "account": [
+      {
+       "who": "p"
+      },
+      {
+       "who": "q"
+      }
+     ],
+     "p": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_p": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_q": [
+      {
+       "amount": 1
+      }
+     ]
+    },
+    "reads": {
+     "account 1": {
+      "request_p": 1,
+      "request_q": 1
+     },
+     "account 2": {
+      "account": 1,
+      "request_p": 1,
+      "request_q": 1
+     },
+     "p 1": {
+      "account": 2
+     },
+     "request_p 1": {},
+     "request_q 1": {}
+    },
+    "sequences": 324276,
+    "valid": 2,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 5,
+    "on their reads": true,
+    "orders": 7,
+    "payloads": {
+     "account": [
+      {
+       "who": "q"
+      },
+      {
+       "who": "p"
+      }
+     ],
+     "q": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_p": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_q": [
+      {
+       "amount": 1
+      }
+     ]
+    },
+    "reads": {
+     "account 1": {
+      "request_q": 1
+     },
+     "account 2": {
+      "account": 1,
+      "request_p": 1,
+      "request_q": 1
+     },
+     "q 1": {
+      "account": 1
+     },
+     "request_p 1": {},
+     "request_q 1": {}
+    },
+    "sequences": 1031048,
+    "valid": 7,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 5,
+    "on their reads": true,
+    "orders": 3,
+    "payloads": {
+     "account": [
+      {
+       "who": "q"
+      },
+      {
+       "who": "p"
+      }
+     ],
+     "q": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_p": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_q": [
+      {
+       "amount": 1
+      }
+     ]
+    },
+    "reads": {
+     "account 1": {
+      "request_q": 1
+     },
+     "account 2": {
+      "account": 1,
+      "request_p": 1,
+      "request_q": 1
+     },
+     "q 1": {
+      "account": 2
+     },
+     "request_p 1": {},
+     "request_q 1": {}
+    },
+    "sequences": 532596,
+    "valid": 3,
+    "valid are the linear extensions of →": true
+   }
+  ],
+  "sequences": 3866440,
+  "sequences with two contents": 0,
+  "states": 535,
+  "two contents at": []
+ },
+ "withdrawal-account, two workers for account": {
+  "final sets": [
+   {
+    "acyclic": true,
+    "events": 5,
+    "on their reads": true,
+    "orders": 7,
+    "payloads": {
+     "account": [
+      {
+       "who": "p"
+      },
+      {
+       "who": "q"
+      }
+     ],
+     "p": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_p": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_q": [
+      {
+       "amount": 1
+      }
+     ]
+    },
+    "reads": {
+     "account 1": {
+      "request_p": 1
+     },
+     "account 2": {
+      "account": 1,
+      "request_p": 1,
+      "request_q": 1
+     },
+     "p 1": {
+      "account": 1
+     },
+     "request_p 1": {},
+     "request_q 1": {}
+    },
+    "sequences": 41710998288,
+    "valid": 7,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 5,
+    "on their reads": true,
+    "orders": 3,
+    "payloads": {
+     "account": [
+      {
+       "who": "p"
+      },
+      {
+       "who": "q"
+      }
+     ],
+     "p": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_p": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_q": [
+      {
+       "amount": 1
+      }
+     ]
+    },
+    "reads": {
+     "account 1": {
+      "request_p": 1
+     },
+     "account 2": {
+      "account": 1,
+      "request_p": 1,
+      "request_q": 1
+     },
+     "p 1": {
+      "account": 2
+     },
+     "request_p 1": {},
+     "request_q 1": {}
+    },
+    "sequences": 22453993344,
+    "valid": 3,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 5,
+    "on their reads": true,
+    "orders": 4,
+    "payloads": {
+     "account": [
+      {
+       "who": "p"
+      },
+      {
+       "who": "q"
+      }
+     ],
+     "p": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_p": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_q": [
+      {
+       "amount": 1
+      }
+     ]
+    },
+    "reads": {
+     "account 1": {
+      "request_p": 1,
+      "request_q": 1
+     },
+     "account 2": {
+      "account": 1,
+      "request_p": 1,
+      "request_q": 1
+     },
+     "p 1": {
+      "account": 1
+     },
+     "request_p 1": {},
+     "request_q 1": {}
+    },
+    "sequences": 61213739440,
+    "valid": 4,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 5,
+    "on their reads": true,
+    "orders": 2,
+    "payloads": {
+     "account": [
+      {
+       "who": "p"
+      },
+      {
+       "who": "q"
+      }
+     ],
+     "p": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_p": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_q": [
+      {
+       "amount": 1
+      }
+     ]
+    },
+    "reads": {
+     "account 1": {
+      "request_p": 1,
+      "request_q": 1
+     },
+     "account 2": {
+      "account": 1,
+      "request_p": 1,
+      "request_q": 1
+     },
+     "p 1": {
+      "account": 2
+     },
+     "request_p 1": {},
+     "request_q 1": {}
+    },
+    "sequences": 41242745280,
+    "valid": 2,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 5,
+    "on their reads": true,
+    "orders": 7,
+    "payloads": {
+     "account": [
+      {
+       "who": "q"
+      },
+      {
+       "who": "p"
+      }
+     ],
+     "q": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_p": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_q": [
+      {
+       "amount": 1
+      }
+     ]
+    },
+    "reads": {
+     "account 1": {
+      "request_q": 1
+     },
+     "account 2": {
+      "account": 1,
+      "request_p": 1,
+      "request_q": 1
+     },
+     "q 1": {
+      "account": 1
+     },
+     "request_p 1": {},
+     "request_q 1": {}
+    },
+    "sequences": 41710998288,
+    "valid": 7,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 5,
+    "on their reads": true,
+    "orders": 3,
+    "payloads": {
+     "account": [
+      {
+       "who": "q"
+      },
+      {
+       "who": "p"
+      }
+     ],
+     "q": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_p": [
+      {
+       "amount": 1
+      }
+     ],
+     "request_q": [
+      {
+       "amount": 1
+      }
+     ]
+    },
+    "reads": {
+     "account 1": {
+      "request_q": 1
+     },
+     "account 2": {
+      "account": 1,
+      "request_p": 1,
+      "request_q": 1
+     },
+     "q 1": {
+      "account": 2
+     },
+     "request_p 1": {},
+     "request_q 1": {}
+    },
+    "sequences": 22453993344,
+    "valid": 3,
+    "valid are the linear extensions of →": true
+   }
+  ],
+  "sequences": 9789785052932,
+  "sequences with two contents": 9558998584948,
+  "states": 18155,
+  "two contents at": [
+   "account"
+  ]
+ },
+ "withdrawal-agreement": {
+  "final sets": [
+   {
+    "acyclic": true,
+    "events": 3,
+    "on their reads": true,
+    "orders": 2,
+    "payloads": {
+     "claim_p": [
+      {
+       "wants": true
+      }
+     ],
+     "claim_q": [
+      {
+       "wants": true
+      }
+     ],
+     "p": [
+      {
+       "amount": 1
+      }
+     ]
+    },
+    "reads": {
+     "claim_p 1": {},
+     "claim_q 1": {},
+     "p 1": {
+      "claim_p": 1,
+      "claim_q": 1
+     }
+    },
+    "sequences": 132,
+    "valid": 2,
+    "valid are the linear extensions of →": true
+   }
+  ],
+  "sequences": 132,
+  "sequences with two contents": 0,
+  "states": 29,
+  "two contents at": []
+ },
+ "withdrawal-agreement, two workers for every lineage": {
+  "final sets": [
+   {
+    "acyclic": true,
+    "events": 3,
+    "on their reads": true,
+    "orders": 2,
+    "payloads": {
+     "claim_p": [
+      {
+       "wants": true
+      }
+     ],
+     "claim_q": [
+      {
+       "wants": true
+      }
+     ],
+     "p": [
+      {
+       "amount": 1
+      }
+     ]
+    },
+    "reads": {
+     "claim_p 1": {},
+     "claim_q 1": {},
+     "p 1": {
+      "claim_p": 1,
+      "claim_q": 1
+     }
+    },
+    "sequences": 6180894720,
+    "valid": 2,
+    "valid are the linear extensions of →": true
+   }
+  ],
+  "sequences": 6180894720,
+  "sequences with two contents": 0,
+  "states": 3697,
+  "two contents at": []
+ },
+ "withdrawal-agreement-pass": {
+  "final sets": [
+   {
+    "acyclic": true,
+    "events": 3,
+    "on their reads": true,
+    "orders": 2,
+    "payloads": {
+     "claim_p": [
+      {
+       "wants": false
+      }
+     ],
+     "claim_q": [
+      {
+       "wants": true
+      }
+     ],
+     "q": [
+      {
+       "amount": 1
+      }
+     ]
+    },
+    "reads": {
+     "claim_p 1": {},
+     "claim_q 1": {},
+     "q 1": {
+      "claim_p": 1,
+      "claim_q": 1
+     }
+    },
+    "sequences": 132,
+    "valid": 2,
+    "valid are the linear extensions of →": true
+   }
+  ],
+  "sequences": 132,
+  "sequences with two contents": 0,
+  "states": 29,
+  "two contents at": []
+ },
+ "withdrawal-agreement-silent": {
+  "final sets": [
+   {
+    "acyclic": true,
+    "events": 1,
+    "on their reads": true,
+    "orders": 1,
+    "payloads": {
+     "claim_p": [
+      {
+       "wants": true
+      }
+     ]
+    },
+    "reads": {
+     "claim_p 1": {}
+    },
+    "sequences": 2,
+    "valid": 1,
+    "valid are the linear extensions of →": true
+   }
+  ],
+  "sequences": 2,
+  "sequences with two contents": 0,
+  "states": 5,
+  "two contents at": []
+ },
+ "withdrawal-compensation": {
+  "final sets": [
+   {
+    "acyclic": true,
+    "events": 1,
+    "on their reads": true,
+    "orders": 1,
+    "payloads": {
+     "p": [
+      {
+       "amount": 1,
+       "seen": 0
+      }
+     ]
+    },
+    "reads": {
+     "p 1": {}
+    },
+    "sequences": 2,
+    "valid": 1,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 3,
+    "on their reads": true,
+    "orders": 2,
+    "payloads": {
+     "p": [
+      {
+       "amount": 1,
+       "seen": 0
+      }
+     ],
+     "q": [
+      {
+       "amount": 1,
+       "seen": 0
+      }
+     ],
+     "refund": [
+      {
+       "amount": 1,
+       "of": "q"
+      }
+     ]
+    },
+    "reads": {
+     "p 1": {},
+     "q 1": {},
+     "refund 1": {
+      "p": 1,
+      "q": 1
+     }
+    },
+    "sequences": 104,
+    "valid": 2,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 1,
+    "on their reads": true,
+    "orders": 1,
+    "payloads": {
+     "q": [
+      {
+       "amount": 1,
+       "seen": 0
+      }
+     ]
+    },
+    "reads": {
+     "q 1": {}
+    },
+    "sequences": 2,
+    "valid": 1,
+    "valid are the linear extensions of →": true
+   }
+  ],
+  "sequences": 108,
+  "sequences with two contents": 0,
+  "states": 29,
+  "two contents at": []
+ },
+ "withdrawal-latest": {
+  "final sets": [
+   {
+    "acyclic": true,
+    "events": 1,
+    "on their reads": true,
+    "orders": 1,
+    "payloads": {
+     "p": [
+      {
+       "amount": 1
+      }
+     ]
+    },
+    "reads": {
+     "p 1": {}
+    },
+    "sequences": 1,
+    "valid": 1,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": false,
+    "events": 2,
+    "on their reads": true,
+    "orders": 2,
+    "payloads": {
+     "p": [
+      {
+       "amount": 1
+      }
+     ],
+     "q": [
+      {
+       "amount": 1
+      }
+     ]
+    },
+    "reads": {
+     "p 1": {},
+     "q 1": {}
+    },
+    "sequences": 4,
+    "valid": 0,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 1,
+    "on their reads": true,
+    "orders": 1,
+    "payloads": {
+     "q": [
+      {
+       "amount": 1
+      }
+     ]
+    },
+    "reads": {
+     "q 1": {}
+    },
+    "sequences": 1,
+    "valid": 1,
+    "valid are the linear extensions of →": true
+   }
+  ],
+  "sequences": 6,
+  "sequences with two contents": 0,
+  "states": 9,
+  "two contents at": []
+ },
+ "withdrawal-open": {
+  "final sets": [
+   {
+    "acyclic": true,
+    "events": 1,
+    "on their reads": true,
+    "orders": 1,
+    "payloads": {
+     "p": [
+      {
+       "amount": 1,
+       "seen": 0
+      }
+     ]
+    },
+    "reads": {
+     "p 1": {}
+    },
+    "sequences": 1,
+    "valid": 1,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 2,
+    "on their reads": true,
+    "orders": 2,
+    "payloads": {
+     "p": [
+      {
+       "amount": 1,
+       "seen": 0
+      }
+     ],
+     "q": [
+      {
+       "amount": 1,
+       "seen": 0
+      }
+     ]
+    },
+    "reads": {
+     "p 1": {},
+     "q 1": {}
+    },
+    "sequences": 4,
+    "valid": 2,
+    "valid are the linear extensions of →": true
+   },
+   {
+    "acyclic": true,
+    "events": 1,
+    "on their reads": true,
+    "orders": 1,
+    "payloads": {
+     "q": [
+      {
+       "amount": 1,
+       "seen": 0
+      }
+     ]
+    },
+    "reads": {
+     "q 1": {}
+    },
+    "sequences": 1,
+    "valid": 1,
+    "valid are the linear extensions of →": true
+   }
+  ],
+  "sequences": 6,
+  "sequences with two contents": 0,
+  "states": 9,
+  "two contents at": []
+ }
+}
