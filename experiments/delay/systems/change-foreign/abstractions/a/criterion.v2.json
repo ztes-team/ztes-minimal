@@ -1,0 +1,15 @@
+{
+  "note": "[τ] version 2: no act",
+  "inputs": {
+    "context": [
+      "k"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Act"
+    }
+  },
+  "body": {
+    "result": "k < 0 and w['act'] == 1"
+  }
+}

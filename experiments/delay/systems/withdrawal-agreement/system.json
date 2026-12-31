@@ -1,0 +1,64 @@
+{
+  "system": "withdrawal-agreement",
+  "title": "The account by a rule over recorded claims",
+  "abstractions": [
+    "claim_p",
+    "claim_q",
+    "p",
+    "q"
+  ],
+  "types": {
+    "Claim": {
+      "record": {
+        "wants": "boolean"
+      }
+    },
+    "Withdrawal": {
+      "record": {
+        "amount": "integer"
+      }
+    }
+  },
+  "constants": {
+    "HOLDS": 1
+  },
+  "bindings": {
+    "k": {
+      "from": "$self",
+      "select": "count",
+      "note": "how many events this abstraction has recorded"
+    },
+    "all_claim_p": {
+      "from": "claim_p",
+      "select": "all",
+      "type": "Claim"
+    },
+    "all_claim_q": {
+      "from": "claim_q",
+      "select": "all",
+      "type": "Claim"
+    }
+  },
+  "plan": [
+    {
+      "phase": 1
+    },
+    {
+      "phase": 2
+    },
+    {
+      "phase": 3
+    }
+  ],
+  "expect": {
+    "events": 12,
+    "values": {
+      "p": [
+        {
+          "amount": 1
+        }
+      ],
+      "q": []
+    }
+  }
+}

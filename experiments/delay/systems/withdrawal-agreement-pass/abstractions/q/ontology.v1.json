@@ -1,0 +1,16 @@
+{
+  "note": "[ω] withdraw 1 when both entries are recorded and the rule names this claim",
+  "inputs": {
+    "context": [
+      "k",
+      "all_claim_p",
+      "all_claim_q"
+    ]
+  },
+  "returns": "Withdrawal",
+  "body": {
+    "ready": "len(all_claim_p) > 0 and len(all_claim_q) > 0",
+    "claims": "[a for a, c in [['p', all_claim_p], ['q', all_claim_q]] if len(c) > 0 and c[0]['wants']]",
+    "result": "{'amount': 1} if k == 0 and ready and 'q' in claims[:HOLDS] else None"
+  }
+}

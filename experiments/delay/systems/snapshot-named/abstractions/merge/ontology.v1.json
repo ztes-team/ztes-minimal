@@ -1,0 +1,21 @@
+{
+  "note": "[ω] who is present by the latest reports, with the number of reports read of each; after a new report",
+  "inputs": {
+    "context": [
+      "all_m1",
+      "all_m2",
+      "all_m3",
+      "all_m4",
+      "k",
+      "all_merge"
+    ]
+  },
+  "returns": "Round",
+  "body": {
+    "lists": "[all_m1, all_m2, all_m3, all_m4]",
+    "before": "all_merge[-1]['seen'] if len(all_merge) > 0 else [0, 0, 0, 0]",
+    "seen": "[len(x) for x in lists]",
+    "here": "[j + 1 for j in range(N) if seen[j] > 0 and lists[j][seen[j] - 1][0] < P]",
+    "result": "{'r': k + 1, 'present': here, 'seen': seen} if sum(seen) > sum(before) else None"
+  }
+}

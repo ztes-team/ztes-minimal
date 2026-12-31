@@ -1,0 +1,15 @@
+{
+  "note": "[τ] once",
+  "inputs": {
+    "context": [
+      "k"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Approval"
+    }
+  },
+  "body": {
+    "result": "k == 0 and w['for'] == 'a'"
+  }
+}

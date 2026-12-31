@@ -207,3 +207,5 @@ time.
 * **31 December 2026, after a first trial of `copies.py`** (one seed per system, no result kept). The list
   of possible transfers is updated after each step instead of being computed again, and
   `split-witness-full`, which needs 80 copies, has 3 runs instead of 40, because one run takes minutes.
+* **31 December 2026, in a trial with five seeds.** `examples/passage/direct` has no determinate lineage, so its 40
+  runs all have one worker for every lineage and no crash.

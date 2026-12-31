@@ -1,0 +1,14 @@
+{
+  "note": "[ω] once both withdrawals are recorded, compensate the one of q",
+  "inputs": {
+    "context": [
+      "k",
+      "n_p",
+      "n_q"
+    ]
+  },
+  "returns": "Refund",
+  "body": {
+    "result": "{'of': 'q', 'amount': 1} if k == 0 and n_p > 0 and n_q > 0 else None"
+  }
+}

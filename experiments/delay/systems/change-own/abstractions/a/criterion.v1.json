@@ -1,0 +1,20 @@
+{
+  "note": "[τ] version 1: the change that authority_1 has stated, or one act after an event of authority_2",
+  "inputs": {
+    "context": [
+      "n_authority_1",
+      "n_authority_2",
+      "all_a"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Step"
+    }
+  },
+  "body": {
+    "carried": "[[s['abstraction'], s['role'], s['version']] for s in w['specifications']]",
+    "changed": "any(len(e['specifications']) > 0 for e in all_a)",
+    "acted": "any(e['act'] == 1 for e in all_a)",
+    "result": "(w['act'] == 0 and n_authority_1 > 0 and carried == [['a', 'criterion', 2]]) or (w['act'] == 1 and n_authority_2 > 0 and not acted and carried == [])"
+  }
+}

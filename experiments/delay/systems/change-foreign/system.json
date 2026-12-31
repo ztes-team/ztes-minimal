@@ -1,0 +1,60 @@
+{
+  "system": "change-foreign",
+  "title": "A change of versions carried by an event of another stream",
+  "abstractions": [
+    "authority_1",
+    "authority_2",
+    "a",
+    "b"
+  ],
+  "types": {
+    "Change": {
+      "record": {
+        "for": "text",
+        "specifications": {
+          "list": "specification"
+        }
+      }
+    },
+    "Act": {
+      "record": {
+        "act": "integer"
+      }
+    }
+  },
+  "bindings": {
+    "k": {
+      "from": "$self",
+      "select": "count",
+      "note": "how many events this abstraction has recorded"
+    },
+    "n_authority_1": {
+      "from": "authority_1",
+      "select": "count",
+      "note": "events of authority_1 recorded so far"
+    },
+    "n_authority_2": {
+      "from": "authority_2",
+      "select": "count",
+      "note": "events of authority_2 recorded so far"
+    }
+  },
+  "plan": [
+    {
+      "phase": 1
+    },
+    {
+      "phase": 2
+    },
+    {
+      "phase": 3
+    }
+  ],
+  "expect": {
+    "events": 11,
+    "values": {
+      "a": [],
+      "b": []
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "system": "snapshot-named",
+  "title": "The passage of examples/passage/snapshot with a merge that names its reads",
+  "abstractions": [
+    "m1",
+    "m2",
+    "m3",
+    "m4",
+    "merge",
+    "passage"
+  ],
+  "types": {
+    "Report": {
+      "list": "integer"
+    },
+    "Round": {
+      "record": {
+        "r": "integer",
+        "present": {
+          "list": "integer"
+        },
+        "seen": {
+          "list": "integer"
+        }
+      }
+    },
+    "Passage": {
+      "record": {
+        "round": "integer"
+      }
+    }
+  },
+  "constants": {
+    "N": 4,
+    "K": 12,
+    "P": 7
+  },
+  "sources": {
+    "m1": {
+      "random": {
+        "seed": 101,
+        "size": 1,
+        "below": 10
+      }
+    },
+    "m2": {
+      "random": {
+        "seed": 102,
+        "size": 1,
+        "below": 10
+      }
+    },
+    "m3": {
+      "random": {
+        "seed": 103,
+        "size": 1,
+        "below": 10
+      }
+    },
+    "m4": {
+      "random": {
+        "seed": 104,
+        "size": 1,
+        "below": 10
+      }
+    }
+  },
+  "bindings": {
+    "k": {
+      "from": "$self",
+      "select": "count",
+      "note": "how many events this abstraction has recorded"
+    },
+    "all_m1": {
+      "from": "m1",
+      "select": "all",
+      "type": "Report"
+    },
+    "all_m2": {
+      "from": "m2",
+      "select": "all",
+      "type": "Report"
+    },
+    "all_m3": {
+      "from": "m3",
+      "select": "all",
+      "type": "Report"
+    },
+    "all_m4": {
+      "from": "m4",
+      "select": "all",
+      "type": "Report"
+    },
+    "all_merge": {
+      "from": "merge",
+      "select": "all",
+      "type": "Round"
+    }
+  },
+  "plan": [
+    {
+      "phase": 1
+    },
+    {
+      "phase": 2
+    },
+    {
+      "phase": 3
+    }
+  ],
+  "expect": {
+    "events": 74
+  }
+}

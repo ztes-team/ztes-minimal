@@ -1,0 +1,18 @@
+{
+  "note": "[τ] a recorded request, entered once",
+  "inputs": {
+    "context": [
+      "n_request_p",
+      "n_request_q",
+      "all_account"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Entry"
+    }
+  },
+  "body": {
+    "stated": "(w['who'] == 'p' and n_request_p > 0) or (w['who'] == 'q' and n_request_q > 0)",
+    "result": "stated and all(e['who'] != w['who'] for e in all_account)"
+  }
+}

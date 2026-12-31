@@ -1,0 +1,16 @@
+{
+  "note": "[τ] once, exactly version 2 of the criterion of b",
+  "inputs": {
+    "context": [
+      "k"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Change"
+    }
+  },
+  "body": {
+    "carried": "[[s['abstraction'], s['role'], s['version']] for s in w['specifications']]",
+    "result": "k == 0 and carried == [['b', 'criterion', 2]]"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "note": "[ω] one request",
+  "inputs": {
+    "context": [
+      "k"
+    ]
+  },
+  "returns": "Request",
+  "body": {
+    "result": "{'amount': 1} if k == 0 else None"
+  }
+}

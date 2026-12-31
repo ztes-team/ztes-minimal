@@ -1,0 +1,19 @@
+{
+  "note": "[ω] once, version 2 of the criterion of b",
+  "constants": {
+    "NEW": {
+      "$specifications": [
+        "b/criterion.v2"
+      ]
+    }
+  },
+  "inputs": {
+    "context": [
+      "k"
+    ]
+  },
+  "returns": "Change",
+  "body": {
+    "result": "{'for': 'b', 'specifications': NEW} if k == 0 else None"
+  }
+}

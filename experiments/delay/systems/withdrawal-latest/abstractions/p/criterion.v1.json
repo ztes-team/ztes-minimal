@@ -1,0 +1,16 @@
+{
+  "note": "[τ] once, and no withdrawal of q in the record",
+  "inputs": {
+    "context": [
+      "k",
+      "n_q"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Withdrawal"
+    }
+  },
+  "body": {
+    "result": "k == 0 and n_q == 0 and w['amount'] == 1"
+  }
+}

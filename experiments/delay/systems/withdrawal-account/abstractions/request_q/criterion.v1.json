@@ -1,0 +1,15 @@
+{
+  "note": "[τ] one request of 1",
+  "inputs": {
+    "context": [
+      "k"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Request"
+    }
+  },
+  "body": {
+    "result": "k == 0 and w['amount'] == 1"
+  }
+}

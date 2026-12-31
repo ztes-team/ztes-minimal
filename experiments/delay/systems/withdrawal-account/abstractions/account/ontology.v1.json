@@ -1,0 +1,15 @@
+{
+  "note": "[ω] the next request that is not entered yet",
+  "inputs": {
+    "context": [
+      "n_request_p",
+      "n_request_q",
+      "all_account"
+    ]
+  },
+  "returns": "Entry",
+  "body": {
+    "open": "[a for a, n in [['p', n_request_p], ['q', n_request_q]] if n > 0 and all(e['who'] != a for e in all_account)]",
+    "result": "{'who': open[0]} if len(open) > 0 else None"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "note": "[τ] once, both withdrawals are recorded, and the rule names q",
+  "inputs": {
+    "context": [
+      "k",
+      "n_p",
+      "n_q"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Refund"
+    }
+  },
+  "body": {
+    "result": "k == 0 and n_p > 0 and n_q > 0 and w == {'of': 'q', 'amount': 1}"
+  }
+}

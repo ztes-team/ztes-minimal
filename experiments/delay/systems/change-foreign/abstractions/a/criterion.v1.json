@@ -1,0 +1,16 @@
+{
+  "note": "[τ] version 1: once, after an event of authority_2",
+  "inputs": {
+    "context": [
+      "k",
+      "n_authority_2"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Act"
+    }
+  },
+  "body": {
+    "result": "k == 0 and n_authority_2 > 0 and w['act'] == 1"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "system": "withdrawal-compensation",
+  "title": "The account kept by compensation",
+  "abstractions": [
+    "p",
+    "q",
+    "refund"
+  ],
+  "types": {
+    "Withdrawal": {
+      "record": {
+        "amount": "integer",
+        "seen": "integer"
+      }
+    },
+    "Refund": {
+      "record": {
+        "of": "text",
+        "amount": "integer"
+      }
+    }
+  },
+  "bindings": {
+    "k": {
+      "from": "$self",
+      "select": "count",
+      "note": "how many events this abstraction has recorded"
+    },
+    "n_p": {
+      "from": "p",
+      "select": "count",
+      "note": "events of p recorded so far"
+    },
+    "n_q": {
+      "from": "q",
+      "select": "count",
+      "note": "events of q recorded so far"
+    }
+  },
+  "plan": [
+    {
+      "phase": 1
+    },
+    {
+      "phase": 2
+    },
+    {
+      "phase": 3
+    }
+  ],
+  "expect": {
+    "events": 8,
+    "values": {
+      "p": [
+        {
+          "amount": 1,
+          "seen": 0
+        }
+      ],
+      "q": [],
+      "refund": []
+    },
+    "any_schedule": {
+      "note": "a compensation is recorded exactly when both withdrawals are"
+    }
+  }
+}

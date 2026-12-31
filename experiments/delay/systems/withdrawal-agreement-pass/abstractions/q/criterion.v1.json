@@ -1,0 +1,19 @@
+{
+  "note": "[τ] once, when both entries are recorded and the claim is among the first HOLDS in the order p, q",
+  "inputs": {
+    "context": [
+      "k",
+      "all_claim_p",
+      "all_claim_q"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Withdrawal"
+    }
+  },
+  "body": {
+    "ready": "len(all_claim_p) > 0 and len(all_claim_q) > 0",
+    "claims": "[a for a, c in [['p', all_claim_p], ['q', all_claim_q]] if len(c) > 0 and c[0]['wants']]",
+    "result": "k == 0 and w['amount'] == 1 and ready and 'q' in claims[:HOLDS]"
+  }
+}

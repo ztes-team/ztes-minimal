@@ -1,0 +1,18 @@
+{
+  "note": "[τ] one entry",
+  "inputs": {
+    "context": [
+      "k"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Claim"
+    }
+  },
+  "body": {
+    "result": "k == 0 and w['wants'] == WANTS"
+  },
+  "constants": {
+    "WANTS": true
+  }
+}

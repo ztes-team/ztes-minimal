@@ -1,0 +1,14 @@
+{
+  "note": "[ω] withdraw 1 once the account has entered the request among the first HOLDS",
+  "inputs": {
+    "context": [
+      "k",
+      "all_account"
+    ]
+  },
+  "returns": "Withdrawal",
+  "body": {
+    "covered": "any(e['who'] == 'q' for e in all_account[:HOLDS])",
+    "result": "{'amount': 1} if k == 0 and covered else None"
+  }
+}

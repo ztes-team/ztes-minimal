@@ -1,0 +1,12 @@
+{
+  "note": "[ω] withdraw 1, once",
+  "inputs": {
+    "context": [
+      "k"
+    ]
+  },
+  "returns": "Withdrawal",
+  "body": {
+    "result": "{'amount': 1} if k == 0 else None"
+  }
+}

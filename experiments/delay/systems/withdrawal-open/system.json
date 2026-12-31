@@ -1,0 +1,56 @@
+{
+  "system": "withdrawal-open",
+  "title": "Two withdrawals from one account, each naming what it has read",
+  "abstractions": [
+    "p",
+    "q"
+  ],
+  "types": {
+    "Withdrawal": {
+      "record": {
+        "amount": "integer",
+        "seen": "integer"
+      }
+    }
+  },
+  "bindings": {
+    "k": {
+      "from": "$self",
+      "select": "count",
+      "note": "how many events this abstraction has recorded"
+    },
+    "n_p": {
+      "from": "p",
+      "select": "count",
+      "note": "events of p recorded so far"
+    },
+    "n_q": {
+      "from": "q",
+      "select": "count",
+      "note": "events of q recorded so far"
+    }
+  },
+  "plan": [
+    {
+      "phase": 1
+    },
+    {
+      "phase": 2
+    },
+    {
+      "phase": 3
+    }
+  ],
+  "expect": {
+    "events": 6,
+    "values": {
+      "p": [
+        {
+          "amount": 1,
+          "seen": 0
+        }
+      ],
+      "q": []
+    }
+  }
+}

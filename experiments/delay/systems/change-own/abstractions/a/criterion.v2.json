@@ -1,0 +1,15 @@
+{
+  "note": "[τ] version 2: nothing",
+  "inputs": {
+    "context": [
+      "all_a"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Step"
+    }
+  },
+  "body": {
+    "result": "len(all_a) < 0 and w['act'] == 1"
+  }
+}

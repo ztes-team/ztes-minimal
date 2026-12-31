@@ -1,0 +1,8 @@
+{
+  "note": "[ω] boundary: one presence report, a draw below 10; present when it is below P",
+  "boundary": true,
+  "returns": "Report",
+  "inputs": {
+    "context": {}
+  }
+}

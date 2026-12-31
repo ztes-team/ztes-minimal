@@ -1,0 +1,14 @@
+{
+  "note": "[ω] pass once, at the first complete round",
+  "inputs": {
+    "context": [
+      "k",
+      "all_merge"
+    ]
+  },
+  "returns": "Passage",
+  "body": {
+    "full": "[x for x in all_merge if len(x['present']) == N]",
+    "result": "{'round': full[0]['r']} if k == 0 and len(full) > 0 else None"
+  }
+}

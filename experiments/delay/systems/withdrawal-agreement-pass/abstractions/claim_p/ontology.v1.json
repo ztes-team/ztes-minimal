@@ -1,0 +1,15 @@
+{
+  "note": "[ω] one entry: a claim or a pass",
+  "inputs": {
+    "context": [
+      "k"
+    ]
+  },
+  "returns": "Claim",
+  "body": {
+    "result": "{'wants': WANTS} if k == 0 else None"
+  },
+  "constants": {
+    "WANTS": false
+  }
+}

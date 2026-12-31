@@ -1,0 +1,13 @@
+{
+  "note": "[ω] withdraw 1, once; name how many withdrawals of q are read",
+  "inputs": {
+    "context": [
+      "k",
+      "n_q"
+    ]
+  },
+  "returns": "Withdrawal",
+  "body": {
+    "result": "{'amount': 1, 'seen': n_q} if k == 0 else None"
+  }
+}

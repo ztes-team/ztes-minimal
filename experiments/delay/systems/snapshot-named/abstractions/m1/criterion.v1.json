@@ -1,0 +1,15 @@
+{
+  "note": "[τ] at most K reports, each one draw below 10",
+  "inputs": {
+    "context": [
+      "k"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Report"
+    }
+  },
+  "body": {
+    "result": "k < K and len(w) == 1 and 0 <= w[0] < 10"
+  }
+}

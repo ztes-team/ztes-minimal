@@ -1,0 +1,17 @@
+{
+  "note": "[τ] once, at the first complete round",
+  "inputs": {
+    "context": [
+      "k",
+      "all_merge"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Passage"
+    }
+  },
+  "body": {
+    "full": "[x for x in all_merge if len(x['present']) == N]",
+    "result": "k == 0 and len(full) > 0 and w['round'] == full[0]['r']"
+  }
+}

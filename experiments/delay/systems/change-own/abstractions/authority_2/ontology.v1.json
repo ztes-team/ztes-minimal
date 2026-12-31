@@ -1,0 +1,12 @@
+{
+  "note": "[ω] once, the statement that b is to change",
+  "inputs": {
+    "context": [
+      "k"
+    ]
+  },
+  "returns": "Approval",
+  "body": {
+    "result": "{'for': 'b'} if k == 0 else None"
+  }
+}

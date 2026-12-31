@@ -1,0 +1,13 @@
+{
+  "note": "[ω] act once, after an event of authority_2",
+  "inputs": {
+    "context": [
+      "k",
+      "n_authority_2"
+    ]
+  },
+  "returns": "Act",
+  "body": {
+    "result": "{'act': 1} if k == 0 and n_authority_2 > 0 else None"
+  }
+}

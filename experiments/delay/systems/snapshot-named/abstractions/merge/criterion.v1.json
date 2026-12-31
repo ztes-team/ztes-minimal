@@ -1,0 +1,24 @@
+{
+  "note": "[τ] the reports it names are recorded and give this round; it names more than the round before",
+  "inputs": {
+    "context": [
+      "all_m1",
+      "all_m2",
+      "all_m3",
+      "all_m4",
+      "k",
+      "all_merge"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Round"
+    }
+  },
+  "body": {
+    "lists": "[all_m1, all_m2, all_m3, all_m4]",
+    "before": "all_merge[-1]['seen'] if len(all_merge) > 0 else [0, 0, 0, 0]",
+    "named": "len(w['seen']) == N and all(before[j] <= w['seen'][j] <= len(lists[j]) for j in range(N)) and sum(w['seen']) > sum(before)",
+    "here": "[j + 1 for j in range(N) if named and w['seen'][j] > 0 and lists[j][w['seen'][j] - 1][0] < P]",
+    "result": "named and w['r'] == k + 1 and w['present'] == here"
+  }
+}

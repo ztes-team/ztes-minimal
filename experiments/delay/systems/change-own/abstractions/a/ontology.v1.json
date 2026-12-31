@@ -1,0 +1,23 @@
+{
+  "note": "[ω] adopt version 2 once authority_1 has stated it; otherwise act after an event of authority_2",
+  "constants": {
+    "NEW": {
+      "$specifications": [
+        "a/criterion.v2"
+      ]
+    }
+  },
+  "inputs": {
+    "context": [
+      "n_authority_1",
+      "n_authority_2",
+      "all_a"
+    ]
+  },
+  "returns": "Step",
+  "body": {
+    "changed": "any(len(e['specifications']) > 0 for e in all_a)",
+    "acted": "any(e['act'] == 1 for e in all_a)",
+    "result": "{'act': 0, 'specifications': NEW} if n_authority_1 > 0 and not changed else ({'act': 1, 'specifications': []} if n_authority_2 > 0 and not changed and not acted else None)"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "note": "[ω] no entry, ever",
+  "inputs": {
+    "context": [
+      "k"
+    ]
+  },
+  "returns": "Claim",
+  "body": {
+    "result": "None if k >= 0 else {'wants': True}"
+  }
+}

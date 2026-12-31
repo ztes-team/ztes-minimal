@@ -1,0 +1,16 @@
+{
+  "note": "[τ] once; the withdrawals of q it names are recorded, and it names none",
+  "inputs": {
+    "context": [
+      "k",
+      "n_q"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Withdrawal"
+    }
+  },
+  "body": {
+    "result": "k == 0 and w['amount'] == 1 and w['seen'] <= n_q and w['seen'] == 0"
+  }
+}

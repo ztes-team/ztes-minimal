@@ -1,0 +1,66 @@
+{
+  "system": "change-own",
+  "title": "The same change of versions, carried by an event of the own stream",
+  "abstractions": [
+    "authority_1",
+    "authority_2",
+    "a",
+    "b"
+  ],
+  "types": {
+    "Approval": {
+      "record": {
+        "for": "text"
+      }
+    },
+    "Step": {
+      "record": {
+        "act": "integer",
+        "specifications": {
+          "list": "specification"
+        }
+      }
+    }
+  },
+  "bindings": {
+    "k": {
+      "from": "$self",
+      "select": "count",
+      "note": "how many events this abstraction has recorded"
+    },
+    "n_authority_1": {
+      "from": "authority_1",
+      "select": "count",
+      "note": "events of authority_1 recorded so far"
+    },
+    "n_authority_2": {
+      "from": "authority_2",
+      "select": "count",
+      "note": "events of authority_2 recorded so far"
+    },
+    "all_a": {
+      "from": "a",
+      "select": "all",
+      "type": "Step"
+    },
+    "all_b": {
+      "from": "b",
+      "select": "all",
+      "type": "Step"
+    }
+  },
+  "plan": [
+    {
+      "phase": 1
+    },
+    {
+      "phase": 2
+    },
+    {
+      "phase": 3
+    }
+  ],
+  "expect": {
+    "events": 13
+  }
+}
