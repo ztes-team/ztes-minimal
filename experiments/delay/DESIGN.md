@@ -55,8 +55,9 @@ every determinate lineage has the stream it has in a fair execution over one rec
 boundary streams and the same governing changes; (c) a longer delay postpones its admissions and
 changes none of them.
 
-**Corollary 13 (replacement without agreement).** (i) Every admission is determined by the context that its event
-names, or the invocation is Pending. (ii) A worker that replaces another one, whether or not that one has really
+**Corollary 13 (replacement without agreement).** (i) The judgment of every admission is a function of its
+recorded candidate and of its reads. In a determinate lineage the candidate is a function of the reads too. An invocation
+that lacks an input it needs is Pending. (ii) A worker that replaces another one, whether or not that one has really
 stopped, writes a stream of its own. No address is then attempted by both, and every order that respects the reads
 of both streams is Valid; no agreement is used. (iii) An abstraction that waits for two given events of these
 streams and, if they conflict, compensates one of them by a fixed rule is a determinate lineage, so by Theorem W the
@@ -229,3 +230,6 @@ time.
   corrected by a compensation. So (W2) names a stream by its writer, Corollary 13 has a new text, P8 keeps its content and
   shows why (W2) is stated so, and `withdrawal-successor`, `withdrawal-successor-stopped` and P10 are new. The results of
   P1–P9 do not change.
+* **31 December 2026, after the run of the new systems: part (i) of Corollary 13 has the wording of the paper.** The first
+  wording said that every admission is determined by its context. For a merge or a boundary event only the judgment
+  is; its candidate is recorded. No prediction and no result depends on the wording.
