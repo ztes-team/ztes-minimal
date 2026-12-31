@@ -166,4 +166,20 @@ time.
 
 ## Changes
 
-None yet.
+* **31 December 2026, before any run of Part C.** A fifth system, `systems/withdrawal-agreement`, and
+  prediction P9. Reason: two abstractions that want one resource need no single writer if both are
+  known and each first records what it wants. Each then waits for both entries and applies one rule to
+  them, so the decision is determined by its inputs. Corollary 13 states this as its last part: *if the
+  contenders for a resource are known and each records a claim or a pass, a fixed rule over these
+  entries is a determinate lineage; it needs no agreement protocol, and its price is the wait for the
+  slowest entry.*
+  * The system: `claim_p` and `claim_q` record one entry each, `{"wants": true}` or `{"wants": false}`; `p`
+    and `q` wait for both entries, and the first HOLDS = 1 of those that want, in the order p, q, are
+    admitted. All four lineages are determinate, so every one of them may have two workers.
+  * **P9.** With both wanting, in every sequence of steps `p` alone is admitted; with only `q` wanting, `q`
+    alone; no address receives two contents with two workers for every lineage; every linear extension
+    of the reads is Valid. If `claim_q` never records its entry, nothing is admitted: the withdrawal of
+    `p` stays Pending.
+* **31 December 2026, after a first trial of `copies.py`** (one seed per system, no result kept). The list
+  of possible transfers is updated after each step instead of being computed again, because
+  `split-witness-full` with its 80 copies took ten minutes. The set of schedules is the same.
