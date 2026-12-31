@@ -1,0 +1,12 @@
+{
+  "note": "[ω] no entry, ever",
+  "inputs": {
+    "context": [
+      "n_request_p"
+    ]
+  },
+  "returns": "Entry",
+  "body": {
+    "result": "None if n_request_p >= 0 else {'who': 'p'}"
+  }
+}

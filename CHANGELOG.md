@@ -27,8 +27,8 @@ Z₀.
   own with the unchanged Z₀; events travel between the stores with random delays, and no insert is
   conditional between two workers. In 323 runs of nine determinate systems, with up to two workers for a
   lineage and crashes, all copies end with the streams of one shared store (Theorem W). Every admission of all
-  483 runs replays on its reads (Proposition 20). Nine small systems are followed through every sequence of steps:
-  a change of versions from another stream (Counterexample 7), two writers of one abstraction (Corollary 13), and one
+  483 runs replays on its reads (Proposition 20). Eleven small systems are followed through every sequence of steps:
+  a change of versions from another stream (Counterexample 7), the replacement of a worker without any agreement (Corollary 13), and one
   account that the system keeps by an abstraction, by a rule over recorded claims, or by compensation. The
   relation of Lemma 12 agrees with a search through all orders.
 * **Study X33, replay from separate logs** ([README](experiments/separate-logs/README.md)). On the 47 records of X1 every

@@ -136,6 +136,54 @@ every delay. The rule of the account can be broken for a time, and the record sh
 """)
 
 
+def account(first=None):
+    """An account that enters at most HOLDS requests in its own stream. first: the account it takes over from."""
+    me, ctx = "account_2" if first else "account_1", ["n_request_p", "n_request_q", "all_account_2" if first else "all_account_1"]
+    seen, limit = "", ""
+    if first:
+        ctx.append(f"n_{first}")
+        seen, limit = f", 'seen': n_{first}", f" and n_{first} == 0"
+    stated = "((w['who'] == 'p' and n_request_p > 0) or (w['who'] == 'q' and n_request_q > 0))"
+    note = f"; it has read no entry of {first} and names that" if first else ""
+    return {"ontology.v1": spec(f"[ω] the first recorded request, once{note}", ctx,
+                                f"{{'who': open[0]{seen}}} if len(open) > 0 and len(all_{me}) < HOLDS{limit} else None",
+                                returns="Late" if first else "Entry", open="[a for a, n in [['p', n_request_p], ['q', n_request_q]] if n > 0]"),
+            "criterion.v1": spec(f"[τ] a recorded request, at most HOLDS of them{note}", ctx,
+                                 f"{stated} and len(all_{me}) < HOLDS" + (f" and w['seen'] <= n_{first} and w['seen'] == 0" if first else ""),
+                                 candidate="Late" if first else "Entry")}
+
+
+def through(me):
+    """A withdrawal whose request one of the two accounts has entered."""
+    ctx, covered = ["k", "all_account_1", "all_account_2"], f"any(e['who'] == '{me}' for e in all_account_1[:HOLDS]) or any(e['who'] == '{me}' for e in all_account_2[:HOLDS])"
+    return {"ontology.v1": spec("[ω] withdraw 1 once an account has entered the request", ctx, "{'amount': 1} if k == 0 and covered else None",
+                                returns="Withdrawal", covered=covered),
+            "criterion.v1": spec("[τ] once, for a request that an account has entered", ctx, "k == 0 and w['amount'] == 1 and covered",
+                                 candidate="Withdrawal", covered=covered)}
+
+
+rule = ["k", "n_p", "n_q", "all_account_1"]
+both = dict(ready="k == 0 and n_p > 0 and n_q > 0 and len(all_account_1) > 0", other="[a for a in ['p', 'q'] if len(all_account_1) > 0 and a != all_account_1[0]['who']]")
+SUCCESSOR = """
+A worker is replaced without any agreement (Corollary 13). `account_2` takes over from `account_1`, and nobody establishes whether `account_1`
+has really stopped. Each account writes a stream of its own, so no address is written by both. `account_2` states in `seen` how many
+entries of `account_1` it has read, and enters a request only if it has read none. If `account_1` was only late, both may have entered a request
+and both withdrawals may be admitted. `refund` waits for that fact and compensates the withdrawal that `account_1` has not entered. The
+rule is fixed and the events are recorded, so every delay leaves the same compensation.
+"""
+silent_account = {**account(), "ontology.v1": spec("[ω] no entry, ever", ["n_request_p"], "None if n_request_p >= 0 else {'who': 'p'}", returns="Entry")}
+for suffix, first, events, values in (("", account(), 19, {"account_1": [{"who": "p"}], "p": [{"amount": 1}]}), ("-stopped", silent_account, 19, {"account_1": [], "refund": []})):
+    system("withdrawal-successor" + suffix, "An account whose worker is replaced" + (" and never writes" if suffix else " while it may still write"),
+           {**entry, "Late": {"record": {"who": "text", "seen": "integer"}}, "Refund": {"record": {"of": "text", "amount": "integer"}}},
+           {**count("request_p"), **count("request_q"), **count("account_1"), **every("account_1", "Entry"), **every("account_2", "Late"), **count("p"), **count("q")},
+           {"request_p": request, "request_q": request, "account_1": first, "account_2": account("account_1"), "p": through("p"), "q": through("q"),
+            "refund": {"ontology.v1": spec("[ω] once both withdrawals are recorded, compensate the one that account_1 has not entered", rule,
+                                           "{'of': other[0], 'amount': 1} if ready else None", returns="Refund", **both),
+                       "criterion.v1": spec("[τ] once, both withdrawals are recorded, and the rule names this one", rule,
+                                            "ready and w == {'of': other[0], 'amount': 1}", candidate="Refund", **both)}},
+           {"events": events, "values": values, "any_schedule": {"note": "a compensation is recorded exactly when both withdrawals are"}}, SUCCESSOR, constants=HOLDS)
+
+
 # ---- Part C: a change of versions from another stream, and from the own stream ---------------------------------
 
 NOTE = {"Approval": {"record": {"for": "text"}}}

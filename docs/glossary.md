@@ -98,6 +98,7 @@ The name stays, because it is part of recorded payloads. Read it as Pending.
 | Pending while an input has not arrived | Not Yet | the same |
 | an objection to a judgment of the latest state, and the relation → (Lemma 12) | `Set.relation` | `experiments/delay/order.py` |
 | a resource as an abstraction, a rule over claims, a compensation | `withdrawal-account`, `withdrawal-agreement`, `withdrawal-compensation` | `experiments/delay/systems` |
+| a worker that replaces another one and writes a stream of its own (Corollary 13) | `account_2` of `withdrawal-successor` | the same |
 
 ## The classes of execution outcomes (Theorem 4, §6.2) in a run
 

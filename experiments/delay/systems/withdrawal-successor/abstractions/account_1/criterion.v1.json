@@ -1,0 +1,17 @@
+{
+  "note": "[τ] a recorded request, at most HOLDS of them",
+  "inputs": {
+    "context": [
+      "n_request_p",
+      "n_request_q",
+      "all_account_1"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Entry"
+    }
+  },
+  "body": {
+    "result": "((w['who'] == 'p' and n_request_p > 0) or (w['who'] == 'q' and n_request_q > 0)) and len(all_account_1) < HOLDS"
+  }
+}

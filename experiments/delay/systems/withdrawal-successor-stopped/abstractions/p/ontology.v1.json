@@ -1,0 +1,15 @@
+{
+  "note": "[ω] withdraw 1 once an account has entered the request",
+  "inputs": {
+    "context": [
+      "k",
+      "all_account_1",
+      "all_account_2"
+    ]
+  },
+  "returns": "Withdrawal",
+  "body": {
+    "covered": "any(e['who'] == 'p' for e in all_account_1[:HOLDS]) or any(e['who'] == 'p' for e in all_account_2[:HOLDS])",
+    "result": "{'amount': 1} if k == 0 and covered else None"
+  }
+}

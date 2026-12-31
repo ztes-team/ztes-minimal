@@ -1,0 +1,20 @@
+{
+  "note": "[τ] once, both withdrawals are recorded, and the rule names this one",
+  "inputs": {
+    "context": [
+      "k",
+      "n_p",
+      "n_q",
+      "all_account_1"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Refund"
+    }
+  },
+  "body": {
+    "ready": "k == 0 and n_p > 0 and n_q > 0 and len(all_account_1) > 0",
+    "other": "[a for a in ['p', 'q'] if len(all_account_1) > 0 and a != all_account_1[0]['who']]",
+    "result": "ready and w == {'of': other[0], 'amount': 1}"
+  }
+}

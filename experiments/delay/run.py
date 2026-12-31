@@ -114,7 +114,7 @@ def small(name, workers=1, single=()):
 
 PART_C = ("change-foreign", "change-own")
 PART_D = ("withdrawal-latest", "withdrawal-open", "withdrawal-account", "withdrawal-agreement", "withdrawal-agreement-pass",
-          "withdrawal-agreement-silent", "withdrawal-compensation")
+          "withdrawal-agreement-silent", "withdrawal-compensation", "withdrawal-successor", "withdrawal-successor-stopped")
 
 
 def parts_cd(log=print):
@@ -142,6 +142,12 @@ def summarize(a, b, cd):
     fails = {p: [r["copies with a judgment that fails"] for r in b[p]["runs"]] for p in WRITER}
     every = [f for r in cd.values() for f in r["final sets"]]
     both_acts = lambda f: bool(f["payloads"].get("a")) and bool(f["payloads"].get("b"))
+
+    def replaced(f):
+        """The withdrawal of a request that account_1 has not entered is compensated exactly when both are recorded."""
+        two, first = len(paid(f)) == 2, f["payloads"].get("account_1", [{}])[0].get("who")
+        return len(paid(f)) >= 1 and [r["of"] for r in f["payloads"].get("refund", [])] == ([w for w in "pq" if w != first] if two else [])
+
     both = lambda name: sum(f["sequences"] for f in sets(name) if len(paid(f)) == 2)
     return {
         "P1": a["lemma"]["disagreements"] == 0 and a["control"]["acyclic without a Valid order"] > 0,
@@ -163,6 +169,11 @@ def summarize(a, b, cd):
         "P8": cd["withdrawal-account, two workers for account"]["two contents at"] == ["account"]
               and cd["withdrawal-agreement, two workers for every lineage"]["sequences with two contents"] == 0,
         "P9": all(f["acyclic"] == (f["valid"] > 0) and f["valid are the linear extensions of →"] for f in every),
+        "P10": any(len(paid(f)) == 2 for f in sets("withdrawal-successor"))
+               and all(replaced(f) for f in sets("withdrawal-successor"))
+               and all(len(paid(f)) == 1 and not f["payloads"].get("refund") and not f["payloads"].get("account_1")
+                       and paid(f) == [f["payloads"]["account_2"][0]["who"]] for f in sets("withdrawal-successor-stopped"))
+               and all(cd[n]["sequences with two contents"] == 0 for n in PART_D[7:]) and all(valid_all(f) for n in PART_D[7:] for f in sets(n)),
         "counts": {
             "runs over copies": sum(len(v["runs"]) for v in b.values()), "runs of determinate systems": len(det),
             "crashes": sum(r["crashes"] for v in b.values() for r in v["runs"]),

@@ -1,0 +1,17 @@
+{
+  "note": "[ω] once both withdrawals are recorded, compensate the one that account_1 has not entered",
+  "inputs": {
+    "context": [
+      "k",
+      "n_p",
+      "n_q",
+      "all_account_1"
+    ]
+  },
+  "returns": "Refund",
+  "body": {
+    "ready": "k == 0 and n_p > 0 and n_q > 0 and len(all_account_1) > 0",
+    "other": "[a for a in ['p', 'q'] if len(all_account_1) > 0 and a != all_account_1[0]['who']]",
+    "result": "{'of': other[0], 'amount': 1} if ready else None"
+  }
+}

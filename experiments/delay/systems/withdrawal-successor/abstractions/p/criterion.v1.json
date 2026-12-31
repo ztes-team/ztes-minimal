@@ -1,0 +1,18 @@
+{
+  "note": "[τ] once, for a request that an account has entered",
+  "inputs": {
+    "context": [
+      "k",
+      "all_account_1",
+      "all_account_2"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Withdrawal"
+    }
+  },
+  "body": {
+    "covered": "any(e['who'] == 'p' for e in all_account_1[:HOLDS]) or any(e['who'] == 'p' for e in all_account_2[:HOLDS])",
+    "result": "k == 0 and w['amount'] == 1 and covered"
+  }
+}

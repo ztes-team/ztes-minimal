@@ -10,7 +10,7 @@ Lemma 12.
   delay, the predictions and the changes.
 - [`copies.py`](copies.py): the copies, the transfer of events and the schedules.
 - [`order.py`](order.py): the replay on the reads, Lemma 12 and the search over every schedule.
-- [`run.py`](run.py): the driver. `systems/`: the ten small systems, written by `systems/generate.py`.
+- [`run.py`](run.py): the driver. `systems/`: the twelve small systems, written by `systems/generate.py`.
 
 ```bash
 python experiments/delay/run.py            # about ten minutes; writes results/
@@ -46,9 +46,18 @@ specified. Three ways, on the same Z₀, over every sequence of steps:
 
 | Specification | System | Sequences | Outcome | Price |
 |---|---|---|---|---|
-| (1) the account is an abstraction whose stream orders the requests | [`withdrawal-account`](systems/withdrawal-account/DESIGN.md) | 3,866,440 | one withdrawal, the first in the stream of `account` | one worker for `account`; with two, some sequences write two contents at one address |
+| (1) the account is an abstraction whose stream orders the requests | [`withdrawal-account`](systems/withdrawal-account/DESIGN.md) | 3,866,440 | one withdrawal, the first in the stream of `account` | the claims pass through one stream, named by its one writer |
 | (2) both contenders record a claim or a pass; one rule over both entries | [`withdrawal-agreement`](systems/withdrawal-agreement/DESIGN.md) | 132 | always the same withdrawal, also with two workers for every lineage | the wait for the slower entry; if it never comes, nothing is admitted ([`silent`](systems/withdrawal-agreement-silent/DESIGN.md)); a [pass](systems/withdrawal-agreement-pass/DESIGN.md) lets the other through |
 | (3) both are admitted and one is compensated | [`withdrawal-compensation`](systems/withdrawal-compensation/DESIGN.md) | 108 | a compensation in exactly the 104 sequences that admit both, always the same one | the rule is broken until the compensation |
+
+**Replacing a worker needs no agreement** (Corollary 13). In [`withdrawal-successor`](systems/withdrawal-successor/DESIGN.md)
+`account_2` takes over from `account_1` while `account_1` may still write; nobody establishes whether it has stopped. Each
+writes a stream of its own, so no address is written by both, and every order that keeps the reads is Valid. The system
+has 93,158 states. At every end where both accounts have let a withdrawal through, `refund` has compensated the one that
+`account_1` did not enter, so one withdrawal counts. If `account_1` never writes
+([`stopped`](systems/withdrawal-successor-stopped/DESIGN.md)), one withdrawal is admitted through `account_2` and nothing
+is compensated. Two workers that write *one* stream under one name can put two contents at one address; that is why a
+stream is named by its writer (W2).
 
 [`withdrawal-latest`](systems/withdrawal-latest/DESIGN.md) reads the latest state instead of naming its reads. When both of its withdrawals are
 admitted, no order of the two is Valid: the decisions could not have been made over one store (Lemma 12). The

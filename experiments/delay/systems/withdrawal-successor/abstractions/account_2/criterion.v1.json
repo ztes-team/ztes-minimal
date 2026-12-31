@@ -1,0 +1,18 @@
+{
+  "note": "[τ] a recorded request, at most HOLDS of them; it has read no entry of account_1 and names that",
+  "inputs": {
+    "context": [
+      "n_request_p",
+      "n_request_q",
+      "all_account_2",
+      "n_account_1"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Late"
+    }
+  },
+  "body": {
+    "result": "((w['who'] == 'p' and n_request_p > 0) or (w['who'] == 'q' and n_request_q > 0)) and len(all_account_2) < HOLDS and w['seen'] <= n_account_1 and w['seen'] == 0"
+  }
+}

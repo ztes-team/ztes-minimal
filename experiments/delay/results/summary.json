@@ -1,5 +1,6 @@
 {
  "P1": true,
+ "P10": true,
  "P2": true,
  "P3": true,
  "P4": true,
@@ -11,7 +12,7 @@
  "counts": {
   "crashes": 759,
   "events judged on their reads": 41934,
-  "final sets": 38,
+  "final sets": 75,
   "final sets with a cycle": 2,
   "runs in which another copy fails": {
    "examples/passage/direct": 29,
@@ -31,7 +32,9 @@
    "withdrawal-agreement-silent": 2,
    "withdrawal-compensation": 108,
    "withdrawal-latest": 6,
-   "withdrawal-open": 6
+   "withdrawal-open": 6,
+   "withdrawal-successor": 20107295948536310,
+   "withdrawal-successor-stopped": 68845622160
   },
   "sequences in which both are admitted": {
    "withdrawal-compensation": 104,

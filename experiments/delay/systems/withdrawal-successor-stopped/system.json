@@ -1,0 +1,108 @@
+{
+  "system": "withdrawal-successor-stopped",
+  "title": "An account whose worker is replaced and never writes",
+  "abstractions": [
+    "request_p",
+    "request_q",
+    "account_1",
+    "account_2",
+    "p",
+    "q",
+    "refund"
+  ],
+  "types": {
+    "Request": {
+      "record": {
+        "amount": "integer"
+      }
+    },
+    "Entry": {
+      "record": {
+        "who": "text"
+      }
+    },
+    "Withdrawal": {
+      "record": {
+        "amount": "integer"
+      }
+    },
+    "Late": {
+      "record": {
+        "who": "text",
+        "seen": "integer"
+      }
+    },
+    "Refund": {
+      "record": {
+        "of": "text",
+        "amount": "integer"
+      }
+    }
+  },
+  "constants": {
+    "HOLDS": 1
+  },
+  "bindings": {
+    "k": {
+      "from": "$self",
+      "select": "count",
+      "note": "how many events this abstraction has recorded"
+    },
+    "n_request_p": {
+      "from": "request_p",
+      "select": "count",
+      "note": "events of request_p recorded so far"
+    },
+    "n_request_q": {
+      "from": "request_q",
+      "select": "count",
+      "note": "events of request_q recorded so far"
+    },
+    "n_account_1": {
+      "from": "account_1",
+      "select": "count",
+      "note": "events of account_1 recorded so far"
+    },
+    "all_account_1": {
+      "from": "account_1",
+      "select": "all",
+      "type": "Entry"
+    },
+    "all_account_2": {
+      "from": "account_2",
+      "select": "all",
+      "type": "Late"
+    },
+    "n_p": {
+      "from": "p",
+      "select": "count",
+      "note": "events of p recorded so far"
+    },
+    "n_q": {
+      "from": "q",
+      "select": "count",
+      "note": "events of q recorded so far"
+    }
+  },
+  "plan": [
+    {
+      "phase": 1
+    },
+    {
+      "phase": 2
+    },
+    {
+      "phase": 3
+    }
+  ],
+  "expect": {
+    "events": 19,
+    "values": {
+      "account_1": [],
+      "refund": []
+    },
+    "any_schedule": {
+      "note": "a compensation is recorded exactly when both withdrawals are"
+    }
+  }
+}

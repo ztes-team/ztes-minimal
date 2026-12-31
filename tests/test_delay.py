@@ -33,10 +33,10 @@ def stored(folder, name):
     return json.loads((ROOT / "experiments" / folder / "results" / name).read_text(encoding="utf-8"))
 
 
-@pytest.mark.parametrize("folder, n", [("delay", 9), ("separate-logs", 5)])
+@pytest.mark.parametrize("folder, n", [("delay", 10), ("separate-logs", 5)])
 def test_every_registered_prediction_holds_in_the_stored_results(folder, n):
     s = stored(folder, "summary.json")
-    assert [k for k in s if k != "counts"] == [f"P{i}" for i in range(1, n + 1)]
+    assert set(s) - {"counts"} == {f"P{i}" for i in range(1, n + 1)}
     assert all(v for k, v in s.items() if k != "counts")
 
 
@@ -77,8 +77,14 @@ def test_a_change_of_versions_belongs_to_the_stream_it_governs():
     assert all(f["valid are the linear extensions of →"] for f in foreign + own)          # Lemma 12
 
 
-def test_two_writers_of_one_account_need_an_agreement():
-    """Corollary 13."""
+def test_a_worker_is_replaced_without_agreement():
+    """Corollary 13: a successor writes a stream of its own, and a compensation corrects a conflict; (W2): one name, one writer."""
+    r = x32.small("withdrawal-successor")
+    assert r["sequences with two contents"] == 0 and all(f["valid"] == f["orders"] > 0 for f in r["final sets"])
+    ends = [([w for w in "pq" if f["payloads"].get(w)], [x["of"] for x in f["payloads"].get("refund", [])], f["payloads"]["account_1"][0]["who"])
+            for f in r["final sets"]]
+    assert any(len(paid) == 2 for paid, _, _ in ends)
+    assert all(back == ([w for w in "pq" if w != first] if len(paid) == 2 else []) for paid, back, first in ends)
     assert x32.two_accounts()["two contents at"] == ["account"]
     assert x32.small("withdrawal-agreement", workers=2)["sequences with two contents"] == 0
 

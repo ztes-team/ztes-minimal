@@ -174,13 +174,19 @@ one order of the whole record.
 * **What the specification must provide.** An ontology that waits for its complete horizon needs nothing more:
   its lineage is the same under every delay, and even two workers write the same event at the same address. An
   abstraction that reads the latest state should name what it has read, as `seen` does in
-  [`snapshot-named`](../experiments/delay/systems/snapshot-named/DESIGN.md), and has one worker. An abstraction adopts a
+  [`snapshot-named`](../experiments/delay/systems/snapshot-named/DESIGN.md), and it writes a stream of its own. An abstraction adopts a
   change of its rules in an event of its own.
 * **What belongs to the system.** A resource, such as an account, is an abstraction. Whether two correct admissions
   together break a rule of the system, and whether the system waits, agrees by a rule or compensates, is written in
   specifications; the study executes [all three](../experiments/delay/README.md#the-rule-of-a-system-one-account-three-specifications).
-* **Where a consensus protocol belongs.** Only where several workers may write the next event of one abstraction that is
-  not determined by its inputs, for example to replace the worker of an account that has failed for good.
+* **Replacing a worker.** A worker that takes over writes a second stream and reads the first. Nobody has to agree
+  whether the first worker has stopped. If both have acted and the system does not accept that, a
+  [compensation](../experiments/delay/systems/withdrawal-successor/DESIGN.md) corrects it, and the record keeps all three events.
+* **State and its synchronization.** The calculus has no state that a protocol would synchronize: a state is a function of
+  the recorded context, and an event is never overwritten. Protocols such as Paxos and Raft, which may replace what was
+  stored before a decision, work on a state, at the level of the reduct. A system can specify them, with a state as an
+  abstraction and an event for each step. It needs that only if it demands one irrevocable choice for an effect outside the
+  record that cannot be compensated.
 
 This is a study and not a third mode of the configuration: it runs in one process, and its transfers are simulated.
 

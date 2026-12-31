@@ -1,0 +1,16 @@
+{
+  "note": "[ω] the first recorded request, once; it has read no entry of account_1 and names that",
+  "inputs": {
+    "context": [
+      "n_request_p",
+      "n_request_q",
+      "all_account_2",
+      "n_account_1"
+    ]
+  },
+  "returns": "Late",
+  "body": {
+    "open": "[a for a, n in [['p', n_request_p], ['q', n_request_q]] if n > 0]",
+    "result": "{'who': open[0], 'seen': n_account_1} if len(open) > 0 and len(all_account_2) < HOLDS and n_account_1 == 0 else None"
+  }
+}
