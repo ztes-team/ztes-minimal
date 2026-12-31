@@ -80,8 +80,8 @@ realizes it. The terms are those of the base paper; the [glossary](glossary.md) 
 code.
 
 ```
-record        C    ::= ⟨ e₁, …, eₙ ⟩                       (* Cⁿ: the prefix of length n *)
-event         e    ::= ⟨ coord, payload, link ⟩            (* link: the hash of the previous event *)
+record        C    ::= ⟨ e₀, …, eₙ₋₁ ⟩                     (* Cⁿ: the prefix of length n *)
+event         e    ::= ⟨ coord, payload ⟩                  (* coord includes n and the predecessor link *)
 coord              ::= genesis
                      | spec(A, role, k)                    (* a specification event *)
                      | exec(A, carries*)                   (* an admitted candidate *)
@@ -90,7 +90,9 @@ role               ::= criterion | ontology
 abstraction   A    ::= ( R, Sω, Sτ )                       (* a directory abstractions/<A>/ *)
 ontology      Sω   :  Cⁿ ⇀ candidate                       (* partial: ⊥ when there is no candidate *)
 criterion     Sτ   :  Cⁿ × candidate → { true, false }     (* total *)
-horizon       H(A) ::= the lineages Sω and Sτ read          (* the union of "from" *)
+sources       L(A) ::= the union of "from" in Sω and Sτ
+horizon       EH   ::= events on L(A) in admission order
+view          Vis  ::= selection from EH for the invocation
 
 outcome            ::= admitted                            (* one exec event is appended *)
                      | refused                             (* τ is false; nothing is appended *)
@@ -99,12 +101,12 @@ outcome            ::= admitted                            (* one exec event is 
 
 | Rule | Statement | Realized by |
 |---|---|---|
-| [**Axiom 0**](glossary.md#the-record-and-the-two-relations) | Cⁿ⁺¹ = Cⁿ · exec(A) exactly when ω = Sω(Cⁿ) ≠ ⊥ and Sτ(Cⁿ, ω) = true, with the versions active in Cⁿ. Nothing else extends the record. | `substrate/z0.py` |
+| [**Axiom 0**](glossary.md#the-record-and-the-two-relations) | For a live, bound invocation on Cⁿ, append Rec exactly once on completion with accepted content. Use the active versions and include the root checks for carried specifications. | `substrate/z0.py` |
 | [**τ_root**](glossary.md#the-record-and-the-two-relations) | Every specification is judged before it is recorded: well formed (Layers 3–4), the next version of its lineage, an ontology bound to the active criterion. | `substrate/governance.py` |
 | [**R1, governed revision**](glossary.md#the-record-and-the-two-relations) | A new version becomes active only by an admitted event: a `govern` step, or specifications carried by a candidate that the proposer's criterion admits. Earlier judgments keep their versions. | `govern` (Layer 2), `{ list: "specification" }` (Layer 3) |
-| [**R2, verification replay**](glossary.md#the-record-and-the-two-relations) | For every exec event at position n, the criterion active at Cⁿ⁻¹ judges the recorded payload true again. | `python -m ztes verify` (`substrate/replay.py`) |
+| [**R2, verification replay**](glossary.md#the-record-and-the-two-relations) | At zero-based position n, recover the invocation, tested content and versions active on Cⁿ. Reproduce the judgment there. See [invocation recovery](substrate.md#atomic-append). | `python -m ztes verify` (`substrate/replay.py`) |
 | [**Boundary**](glossary.md#the-record-and-the-two-relations) | An occurrence from the environment becomes a fact only by admission. Replay reads the record, never the source. | `"boundary": true`, `sources`, `external` |
-| [**Theorem K**](glossary.md#execution-order-and-termination) | Fair executions with complete horizons give the same history of each lineage under every schedule. | `requires`, bindings without defaults (Layer 3) |
+| [**Theorem K**](glossary.md#execution-order-and-termination) | Named contents and applicable versions agree for a determinate subsystem under [the hypotheses of §5.3](distribution.md#scheduling-reuse-and-replay-on-a-single-record). Availability alone does not establish stability. | Depends on the system and the executions compared |
 
 The code prints the outcome `pending` as `Not Yet` (counted as U); the base paper reserves *Not Yet*
 for the status of a goal ([the outcome of one invocation](glossary.md#the-outcome-of-one-invocation)).
@@ -191,9 +193,10 @@ The systems that use each construct of this layer: [the index](constructs.md#lay
 
 ## Layer 3. A specification: `criterion.v<k>.json`, `ontology.v<k>.json`
 
-A criterion τ judges a candidate on a prefix of the record, and its answer is total. An ontology ω
-proposes a candidate, or ⊥ (`None`) when it has none yet. The file name gives the abstraction,
-the role and the version.
+A criterion τ must yield a Boolean on its entire declared product. Validation checks the
+declaration and defaults. The author must establish the remaining semantic obligation,
+including safe use of empty selections. An ontology ω proposes content or returns `None`
+when it has no proposal. The file name gives the abstraction, role and version.
 
 ### Grammar
 
@@ -276,9 +279,9 @@ The systems that use each construct of this layer: [the index](constructs.md#lay
 
 | | Rule | Checked by |
 |---|---|---|
-| <a id="L3-1"></a>L3-1 | A criterion is total: every binding with `select` `last`, `first` or `one` has a `default`. | `validation.py` |
-| <a id="L3-2"></a>L3-2 | An ontology's body yields its candidate or `None` (⊥). A criterion's body yields `True` or `False`. | `model/ontological.py`, `model/epistemic.py` |
-| <a id="L3-3"></a>L3-3 | The union of `from` over both specifications of an abstraction is its **event horizon**. A lineage that is not an abstraction of the system is external. | `model/epistemic.py` |
+| <a id="L3-1"></a>L3-1 | A criterion declares `total: true` and supplies a `default` for every binding with `select` equal to `last`, `first` or `one`. | `validation.py` |
+| <a id="L3-2"></a>L3-2 | An ontology's body yields its proposal or `None` (⊥). A criterion's body yields `True` or `False`. | `model/ontological.py`, `model/eschatological.py` at evaluation |
+| <a id="L3-3"></a>L3-3 | The union of `from` over both active specifications declares the lineages whose events form the horizon. A lineage outside the system is external. | `model/epistemic.py`, `substrate/lookups.py` |
 | <a id="L3-4"></a>L3-4 | A `where` uses `x`, constants and bindings declared before it. For a `map` or a `frozen` binding, `key`, `value` and `where` use no other binding, because the result is kept in the index. | `validation.py` |
 | <a id="L3-5"></a>L3-5 | `key` is required for `map`. `window` and `frozen` belong to `all`. Two events with the same key are an error. | `validation.py`, `model/epistemic.py` |
 | <a id="L3-6"></a>L3-6 | `requires` belongs to a computed ontology. | `validation.py` |

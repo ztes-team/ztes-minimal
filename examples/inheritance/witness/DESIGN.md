@@ -25,3 +25,8 @@ for the hash link of `target`, which commits to the omitted event without reveal
 of `target` passes on both. A verifier with the coordinates of every event (the skeleton) sees that
 position 8 of C is a reading of `beta`, so the witness set of `target` contains it and the inheritance
 is refused; for C′ position 8 belongs to `gamma` and the inheritance suffices.
+
+## Supplementary example
+
+[What does a projection preserve?](PROJECTION.md) compares two schedules with equal readings.
+It runs separately from X1 and X33 and leaves the registered inputs and results unchanged.

@@ -3,7 +3,7 @@
 The three axes of the lifting each have their own module:
 
     epistemic.py       [C]  κ(C): what a specification reads from the record (bindings, maps,
-                            constants, derived values); its horizon             §9.1.1, Def. 10
+                            constants, derived values) and declared sources     §9.1.1, Def. 10
     ontological.py     [ω]  Sω: realization, ω or ⊥ (Not Yet)                   §3.4.1, D1
     eschatological.py  [τ]  Sτ: judgment, exactly one Boolean                   §3.4.1, D2
 

@@ -1,13 +1,13 @@
 # Examples
 
-The executable counterparts of the examples in the base paper *A Calculus of Execution for
-Interacting Binary Relations* (version 8; all versions: https://doi.org/10.5281/zenodo.20474341), and further
-systems on the same Z₀. They come in three groups:
+The [core calculus](../docs/calculus.md) supplies a common local admission rule.
+Each design below supplies the additional relations, inputs and criteria for its domain.
+Section numbers refer to the v8_6 working revision of *A Calculus of Execution for Interacting Binary Relations*.
 
-* **The ten worked examples** of Section 8 and Table 8, in [reading order](#reading-order). Seven
-  come from the worked examples of the paper; two (`aco`, `aco-draw`) apply the same method to a
-  heuristic, and `aco` is also the colony of the eight defective mechanisms of Table 5. The tenth,
-  `agent`, executes the conjunctive system criterion of §9.2 (Definition 14), with ethics, ecology
+* **Worked examples** in [reading order](#reading-order). The original ten retain their
+  plans and archived results. The supplementary `inspection` model illustrates §8.7 on
+  the same Z₀. The heuristic systems include the colony of Table 5. The example
+  `agent` executes the conjunctive system criterion of §9.2 (Definition 14), with ethics, ecology
   and energy as criteria of their own, and the compensation of §9.3.
 * **The systems of §6.9 and of the registered studies** ([table](#the-systems-of-69-and-the-registered-studies)).
   Table 8 of version 8 lists three of them, `passage`, `inheritance` and `lineage`.
@@ -37,22 +37,23 @@ A guided walk through the package, starting with one invocation of `sqrt2`, is i
 
 ## Reading order
 
-Each example adds one thing to the one before it; the first line of every `DESIGN.md` says what.
+The table identifies the formal result or domain question illustrated by each design.
 
 | | Example | Paper | Table 10 | Abstractions | Events | What it adds |
 |---|---|---|---|---|---|---|
 | 1 | [`sqrt2`](sqrt2/DESIGN.md) | §8.2 (simplified) | C2, C3 | 2 | 16 | the smallest system: two abstractions, one governed change |
-| 2 | [`dedekind-cut`](dedekind-cut/DESIGN.md) | §8.1–8.5, Table 6 | C2, C3 | 3 | 26 | three streams; a wrong horizon found at termination and repaired by governance |
+| 2 | [`dedekind-cut`](dedekind-cut/DESIGN.md) | §8.1–8.5, Table 6 | C2, C3 | 3 | 26 | three streams; a faulty input binding found at termination and repaired by governance |
 | 3 | [`payment`](payment/DESIGN.md) | §1.1, Table 2 | C1 | 4 | 21 | equal payloads, different grounds; protective refusal |
 | 4 | [`prime-witnesses`](prime-witnesses/DESIGN.md) | §8.3 | C1, C4 | 3 | 26 | the record resolves a multivalued relation (10 = 5 + 5, not 3 + 7) |
 | 5 | [`factorization`](factorization/DESIGN.md) | §8.7, Table 7 | C1, C6 | 3 | 27 | admitted certificates are reused: checking replaces search |
+| 5a | [`inspection`](inspection/DESIGN.md) | §§4.3.4, 5.1, 8.7 | C1, C7 | 3 | 14 | a grade determines a proposal, joint clearance also matters for admission, and the reports have their own addresses |
 | 6 | [`tsp`](tsp/DESIGN.md) | §8.8 | C2, C6 | 2 | 468 | exact TSP (Held–Karp); the record is the memo table across instances |
 | 7 | [`tsp-bnb`](tsp-bnb/DESIGN.md) | §8.8 | C6 | 3 | 71 | exact TSP by branch and bound; recorded bounds prune; optimality as a recorded proof |
 | 8 | [`aco`](aco/DESIGN.md) | §8.8, Table 5 | C2 | 2 | 73 | a heuristic: the trail is a lineage, evaporation a window, a quota replaces the draw |
 | 9 | [`aco-draw`](aco-draw/DESIGN.md) | §8.8 | C2 | 3 | 138 | the same colony with a random draw, recorded as a boundary event |
 | 10 | [`agent`](agent/DESIGN.md) | §9.2, §9.3 | C1, C2 | 7 | 85 | where ethics is: ethics, ecology and energy judge every proposal of an agent as abstractions of their own; silence is not consent; compensation; a governed norm |
 
-The event counts include the KPI step with which every plan ends. The column Table 10 names the contributions of the paper that the example confirms; one Z₀ executes all ten (C5).
+Counts include the initial entry, specifications and any final profile recorded by the plan. The `inspection` plan has no profile step. All examples use the same Z₀ (C5).
 
 ## The systems of §6.9 and the registered studies
 
@@ -62,7 +63,7 @@ The event counts include the KPI step with which every plan ends. The column Tab
 | [`inheritance/witness`](inheritance/README.md) | §6.9, Counterexample 6 | C7 | 3 | 11 | row `inheritance` of Table 8: an omitted reading that looks like one that never existed | [X1](../experiments/inheritance/README.md) |
 | [`lineage/chain`](lineage/README.md) | §6.9, §10.3 | C7 | 4 | 49 | ten generations, each closing with a governing event that carries the next rule | [X3](../experiments/lineage/README.md) |
 
-X4, the order-evidence study, executes `passage/snapshot` and `payment`, one of the ten examples,
+X4, the order-evidence study, executes `passage/snapshot` and `payment`, one of the original ten examples,
 in all orders of the events around one decision; it lives in OEE Blockchain, with copies of the two
 systems ([map](../docs/map.md#repositories)). The studies are described in the [guide to the experiments](../experiments/README.md#registered-studies).
 
@@ -89,10 +90,11 @@ each `DESIGN.md` gives the providers, the runs and the costs.
 | If you want to see … | look at |
 |---|---|
 | one invocation of Axiom 0, step by step | `sqrt2`, with `run --trace`, and `docs/tour.md` |
-| Not Yet (⊥; Pending in the paper): an abstraction that waits and leaves no event | `sqrt2` (`upper`), `factorization` (`factor`) |
+| Pending at this observation, with no event appended | `sqrt2` (`upper`), `factorization` (`factor`) |
 | a false judgment that protects, and one that closes | `payment` (`transfer`); `sqrt2` (`lower`) |
 | D1: several valid answers, one admitted, no choice function | `prime-witnesses`, `aco` |
 | D2: a criterion that knows nothing of how the candidate was made | `factorization`, `aco` (`tour`) |
+| factorization of a map through an observation | `inspection`, `inheritance/witness` |
 | a governed change (R1) and replay across it (R2) | `sqrt2`, `dedekind-cut`, `tsp` |
 | a defect of the design, diagnosed and repaired | `dedekind-cut` |
 | equal payloads distinguished only by evidence | `payment` |
@@ -109,13 +111,14 @@ each `DESIGN.md` gives the providers, the runs and the costs.
 
 ## What each example shows
 
-| Example | D1 contextual resolution | D2 separated admission | Not Yet (⊥) | τ false | Governed change | Ends |
+| Example | D1 contextual resolution | D2 separated admission | Not Yet (Pending) | τ false | Governed change | Ends |
 |---|---|---|---|---|---|---|
 | `sqrt2` | which bound moves is decided by the record | criteria change, ontologies stay | the other bound | refinement stops at 1/64 | criteria v2 | closed + wait |
-| `dedekind-cut` | one integer bound per index | a² ≤ 2d² < (a + 1)² | intervals before their bound | denominator n = 5 | horizon repair of `intervals` | closed + waits |
+| `dedekind-cut` | one integer bound per index | a² ≤ 2d² < (a + 1)² | intervals before their bound | denominator n = 5 | binding repair of `intervals` | closed + waits |
 | `payment` | – | proposing ≠ admitting | transfer before its check | the third payment | – | closed + waits |
 | `prime-witnesses` | witness chosen among visible primes | arithmetic check only | before enough primes | prime 29 | – | closed + waits |
 | `factorization` | the last certificate is reused | product, certificates, provenance | factor before its primes | prime 29 | – | closed + waits |
+| `inspection` | latest reports | both clear and minimum grade | one report missing | withheld clearance, in the prefix test | – | one release |
 | `tsp` | the next subproblem, read from the record | a subproblem checked from its predecessors | tour before its subproblems | – | a city is added; a new question | waits |
 | `tsp-bnb` | best-first among open nodes | any valid shorter tour is accepted | proof before the frontier is closed | – | a city is added; the seed | waits |
 | `aco` | the walk of an ant, from the trail it sees | any valid tour is experience | `best` when an ant does not improve | budget of 60 ants | – (K is a governed parameter) | closed + wait |
@@ -131,13 +134,13 @@ them is defined in each context. After two admissions a governed change replaces
 45/32, 91/64; `lower` closed on 181/128, `upper` in permanent wait.
 The shortest example; start here.
 
-### dedekind-cut: the construction of §8.2 with a horizon repair
+### dedekind-cut: the construction of §8.2 with a binding repair
 
 Three streams: denominators 2ⁿ, integer bounds aₙ with aₙ² ≤ 2·4ⁿ < (aₙ + 1)², and intervals
 [aₙ/2ⁿ, (aₙ + 1)/2ⁿ]. The interval ontology v1 reads a wrong lineage, so after the first execution
 the termination report shows `intervals` waiting on the external lineage `bound`, although the
-bounds are in the record (§6.3, §8.4; class 𝔓 of Theorem 4). A governed change admits ontology v2 with the correct
-horizon (§8.5), and the five intervals of Table 6 follow: [1, 2], [1, 3/2], [5/4, 3/2], [11/8, 3/2],
+criterion already declares the recorded stream `bounds` (§§6.3, 8.4). A governed change admits
+ontology v2 with the correct input binding (§8.5), and the five intervals of Table 6 follow: [1, 2], [1, 3/2], [5/4, 3/2], [11/8, 3/2],
 [11/8, 23/16].
 
 ### prime-witnesses: interactions over a prime stream
@@ -161,6 +164,19 @@ factorization. The optional plans record 27 and 28 events respectively.
 only, waiting while a needed prime is missing. Certificates: h₁ = 2·3·5·7·11, h₂ = h₁·13 (gcd 2,310),
 h₃ = h₂·17 (gcd 30,030), h₄ = 17·19·23 (gcd 17 with h₃). The criterion checks the product, the prime
 certificates and the provenance without any search.
+
+### inspection: a projection for a stated purpose
+
+Run `python -m ztes run examples/inspection` from the repository root. The default plan
+records a single release. The [design](inspection/DESIGN.md) gives two pairs of cuts with
+different consequences. The [test](../tests/test_inspection.py) compares all 69 ordered
+prefixes of two streams of length three. At the first release attempt there are seven
+pending outcomes, 32 rejections and 30 admissions. See also the [two histories with equal
+readings](inheritance/witness/PROJECTION.md). These checks have their own input families
+and leave the original study populations unchanged.
+The [extension](../experiments/inspection-evolution/README.md) compares the same 69 prefixes
+under three criteria. The report pattern is reusable only under its stated conditions.
+An earlier admission retains its grounds when a later version changes the decision.
 
 ### tsp: an NP-hard problem, solved once and reused
 
@@ -217,7 +233,7 @@ evidence lets R2 reproduce both judgments.
 
 ## Beyond Table 8: physics
 
-[`physics/`](physics/README.md) holds systems outside the ten examples of the paper, on the same Z₀ and
+[`physics/`](physics/README.md) holds systems outside the worked examples of the paper, on the same Z₀ and
 in the same standard form. Its first model, [`path-sums`](physics/path-sums/DESIGN.md), computes
 Feynman's sum over paths for a relativistic particle on a lattice. The sum is computed slice by
 slice, in exact arithmetic, with the record as the memo table, in three systems:
@@ -235,7 +251,7 @@ by a compensation event, admissible only after the certificate, that adds dephas
 
 ## Beyond Table 8: computability
 
-[`computability/`](computability/README.md) holds a second branch of systems outside the ten examples
+[`computability/`](computability/README.md) holds a second branch of systems outside the worked examples
 of the paper. Its first model, [`halting`](computability/halting/DESIGN.md), executes the modalities
 of halting with the evidence for every verdict. Each class of Theorem 4 is stated for the maximal
 execution of a fixed regime and a named family of goals; together the systems show all four:
@@ -269,8 +285,8 @@ under the rules that admitted it.
 ## Tests of the examples
 
 Every example states its expected end in `system.json` (`"expect"`); `python -m ztes run` compares
-the run with it and reports `Expect  OK`. `tests/test_examples.py` checks the same for all examples
-and adds the checks that need more than the final record:
+the run with it and reports `Expect  OK`. The [inspection tests](../tests/test_inspection.py) also
+check every interleaving before a first release. For the original ten, `tests/test_examples.py` adds the checks below.
 
 | Test | Checks |
 |---|---|

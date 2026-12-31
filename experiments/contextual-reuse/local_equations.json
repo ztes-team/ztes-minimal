@@ -1,0 +1,123 @@
+{
+  "counts": {
+    "all_pairs": 46656,
+    "locally_certified": 3888,
+    "uncertified_distinct_terminal": 31104,
+    "uncertified_equal_terminal": 11664
+  },
+  "only_one_equation_fails": {
+    "A": {
+      "local_equations": {
+        "A": false,
+        "B": true,
+        "Z": true
+      },
+      "reference_A": 0,
+      "reference_B_of_A": [
+        0,
+        0
+      ],
+      "reference_Z_of_AB": [
+        "Pending",
+        "Pending",
+        "Pending",
+        "Pending"
+      ],
+      "reference_output": [
+        0,
+        0,
+        "Pending"
+      ],
+      "target_A_of_B": [
+        1,
+        0
+      ],
+      "target_B": 0,
+      "target_Z_of_A": [
+        "Pending",
+        "Done(1)"
+      ],
+      "target_output": [
+        1,
+        0,
+        "Done(1)"
+      ]
+    },
+    "B": {
+      "local_equations": {
+        "A": true,
+        "B": false,
+        "Z": true
+      },
+      "reference_A": 0,
+      "reference_B_of_A": [
+        0,
+        0
+      ],
+      "reference_Z_of_AB": [
+        "Pending",
+        "Pending",
+        "Pending",
+        "Pending"
+      ],
+      "reference_output": [
+        0,
+        0,
+        "Pending"
+      ],
+      "target_A_of_B": [
+        0,
+        1
+      ],
+      "target_B": 1,
+      "target_Z_of_A": [
+        "Pending",
+        "Done(1)"
+      ],
+      "target_output": [
+        1,
+        1,
+        "Done(1)"
+      ]
+    },
+    "Z": {
+      "local_equations": {
+        "A": true,
+        "B": true,
+        "Z": false
+      },
+      "reference_A": 0,
+      "reference_B_of_A": [
+        0,
+        0
+      ],
+      "reference_Z_of_AB": [
+        "Pending",
+        "Pending",
+        "Pending",
+        "Pending"
+      ],
+      "reference_output": [
+        0,
+        0,
+        "Pending"
+      ],
+      "target_A_of_B": [
+        0,
+        0
+      ],
+      "target_B": 0,
+      "target_Z_of_A": [
+        "Done(1)",
+        "Pending"
+      ],
+      "target_output": [
+        0,
+        0,
+        "Done(1)"
+      ]
+    }
+  },
+  "reference_graphs": 648,
+  "target_graphs": 72
+}

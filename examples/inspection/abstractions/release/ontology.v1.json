@@ -1,0 +1,14 @@
+{
+  "note": "[ω] Propose the lower grade once both reports are available and no release has been recorded.",
+  "inputs": {
+    "context": [
+      "a",
+      "b",
+      "k"
+    ]
+  },
+  "returns": "Grade",
+  "body": {
+    "result": "{'grade': min(a['grade'], b['grade'])} if k == 0 and a['grade'] > 0 and b['grade'] > 0 else None"
+  }
+}

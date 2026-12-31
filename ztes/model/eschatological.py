@@ -2,17 +2,17 @@
 
     Sτ : Dτ × Ω → 𝔹     total and Boolean
 
-judge(C, s, w) is step 3b of an invocation: it reads κτ(C) (epistemic.project), adds the
-candidate w under the name the criterion declares, evaluates the body, and returns exactly one
-Boolean.
+judge(C, s, w) implements the criterion in step 3b. It reads κτ(C) (epistemic.project),
+adds the supplied content w under its declared name, evaluates the body and checks that
+the result is Boolean. For carried specifications Z₀ also requires the root checks.
 
 D2 (ontology–admission separation): the criterion is a separate specification with its own
 inputs. It does not repeat the ontology; it checks what an admitted value must satisfy,
 whatever produced the candidate. It is judged on the same prefix Cⁿ as the realization.
 
-Totality is established before the criterion is recorded (validation.py: every binding that
-could be missing has a default), so ⊥ cannot occur here; if it did, it would be a defect of
-the specification and is reported as such.
+S1.2 requires a Boolean on the declared product. Validation checks the declaration and
+defaults for last, first and one. The author must establish totality of the body as well.
+An evaluation error supplies no Boolean verdict.
 """
 from . import types
 from .epistemic import prepared, project
@@ -33,7 +33,7 @@ def judge(C, s, w):
         return evaluate(s["body"], env, prepared(s).ns)
     try:
         r = located(s, run)
-    except Undefined as x:                                     # excluded by validation: τ is total
+    except Undefined as x:                                     # a breach of the criterion contract
         raise SpecError(f"{where_of(s)}: criterion is not total: {x}") from None
     if not isinstance(r, bool):
         raise SpecError(f"{where_of(s)}: criterion contract: the result must be a Boolean, got {r!r}")

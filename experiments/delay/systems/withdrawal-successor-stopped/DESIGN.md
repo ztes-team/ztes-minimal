@@ -2,8 +2,8 @@
 
 *Written by [`generate.py`](../generate.py) for study [X32](../../DESIGN.md).*
 
-A worker is replaced without any agreement (Corollary 13). `account_2` takes over from `account_1`, and nobody establishes whether `account_1`
-has really stopped. Each account writes a stream of its own, so no address is written by both. `account_2` states in `seen` how many
-entries of `account_1` it has read, and enters a request only if it has read none. If `account_1` was only late, both may have entered a request
-and both withdrawals may be admitted. `refund` waits for that fact and compensates the withdrawal that `account_1` has not entered. The
-rule is fixed and the events are recorded, so every delay leaves the same compensation.
+The successor `account_2` has its own lineage (Corollary 13). It records the number of entries it has seen from
+`account_1` and selects a request only if that number is zero. If both accounts select the same request, only
+one withdrawal follows. The rule issues a refund exactly when both distinct withdrawals `p` and `q` are recorded.
+It reverses the one that `account_1` did not select. Equal recorded choices and withdrawals give the same
+compensation. Different deliveries may change those choices.

@@ -634,13 +634,37 @@
    "abstraction": "answer",
    "comparisons": 13,
    "cuts moved": 11,
+   "evaluation failures": [
+    {
+     "error": "SpecError",
+     "message": "answer/criterion.v1, body 'result': IndexError: list index out of range",
+     "position": 24,
+     "shift": -1,
+     "stream": "left"
+    },
+    {
+     "error": "SpecError",
+     "message": "answer/criterion.v1, body 'result': IndexError: list index out of range",
+     "position": 24,
+     "shift": -1,
+     "stream": "right"
+    },
+    {
+     "error": "SpecError",
+     "message": "answer/criterion.v1, body 'result': IndexError: list index out of range",
+     "position": 31,
+     "shift": -1,
+     "stream": "left"
+    }
+   ],
    "events": 2,
    "events with a changed verdict": 2,
+   "events with an evaluation failure": 2,
    "most per stream": 2,
    "reads an order between streams": [],
    "streams": 10,
    "true in every order": 2,
-   "verdicts changed": 11,
+   "verdicts changed": 8,
    "version": 1,
    "version recovered": 2
   },
@@ -762,13 +786,37 @@
    "abstraction": "answer",
    "comparisons": 13,
    "cuts moved": 11,
+   "evaluation failures": [
+    {
+     "error": "SpecError",
+     "message": "answer/criterion.v1, body 'result': IndexError: list index out of range",
+     "position": 24,
+     "shift": -1,
+     "stream": "left"
+    },
+    {
+     "error": "SpecError",
+     "message": "answer/criterion.v1, body 'result': IndexError: list index out of range",
+     "position": 24,
+     "shift": -1,
+     "stream": "right"
+    },
+    {
+     "error": "SpecError",
+     "message": "answer/criterion.v1, body 'result': IndexError: list index out of range",
+     "position": 30,
+     "shift": -1,
+     "stream": "left"
+    }
+   ],
    "events": 2,
    "events with a changed verdict": 2,
+   "events with an evaluation failure": 2,
    "most per stream": 2,
    "reads an order between streams": [],
    "streams": 10,
    "true in every order": 2,
-   "verdicts changed": 11,
+   "verdicts changed": 8,
    "version": 1,
    "version recovered": 2
   },
@@ -876,13 +924,44 @@
    "abstraction": "answer",
    "comparisons": 12,
    "cuts moved": 10,
+   "evaluation failures": [
+    {
+     "error": "SpecError",
+     "message": "answer/criterion.v1, body 'result': IndexError: list index out of range",
+     "position": 24,
+     "shift": -1,
+     "stream": "left"
+    },
+    {
+     "error": "SpecError",
+     "message": "answer/criterion.v1, body 'result': IndexError: list index out of range",
+     "position": 24,
+     "shift": -1,
+     "stream": "right"
+    },
+    {
+     "error": "SpecError",
+     "message": "answer/criterion.v1, body 'result': IndexError: list index out of range",
+     "position": 27,
+     "shift": -1,
+     "stream": "left"
+    },
+    {
+     "error": "SpecError",
+     "message": "answer/criterion.v1, body 'result': IndexError: list index out of range",
+     "position": 27,
+     "shift": -1,
+     "stream": "right"
+    }
+   ],
    "events": 2,
    "events with a changed verdict": 2,
+   "events with an evaluation failure": 2,
    "most per stream": 2,
    "reads an order between streams": [],
    "streams": 10,
    "true in every order": 2,
-   "verdicts changed": 10,
+   "verdicts changed": 6,
    "version": 1,
    "version recovered": 2
   },
@@ -976,13 +1055,44 @@
    "abstraction": "answer",
    "comparisons": 12,
    "cuts moved": 10,
+   "evaluation failures": [
+    {
+     "error": "SpecError",
+     "message": "answer/criterion.v1, body 'result': IndexError: list index out of range",
+     "position": 24,
+     "shift": -1,
+     "stream": "left"
+    },
+    {
+     "error": "SpecError",
+     "message": "answer/criterion.v1, body 'result': IndexError: list index out of range",
+     "position": 24,
+     "shift": -1,
+     "stream": "right"
+    },
+    {
+     "error": "SpecError",
+     "message": "answer/criterion.v1, body 'result': IndexError: list index out of range",
+     "position": 27,
+     "shift": -1,
+     "stream": "left"
+    },
+    {
+     "error": "SpecError",
+     "message": "answer/criterion.v1, body 'result': IndexError: list index out of range",
+     "position": 27,
+     "shift": -1,
+     "stream": "right"
+    }
+   ],
    "events": 2,
    "events with a changed verdict": 2,
+   "events with an evaluation failure": 2,
    "most per stream": 2,
    "reads an order between streams": [],
    "streams": 10,
    "true in every order": 2,
-   "verdicts changed": 10,
+   "verdicts changed": 6,
    "version": 1,
    "version recovered": 2
   },

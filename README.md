@@ -2,24 +2,32 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24416119.svg)](https://doi.org/10.5281/zenodo.24416119)
 
-**ZTES executes the OEE calculus of execution: a problem written as binary relations runs as
-abstractions that propose and admit steps in one append-only record, and every run can be checked
-again from that record alone.**
+**ZTES Minimal implements the local admission rule of the OEE calculus.**
+A bound invocation reads a prefix, proposes content and submits it to the applicable
+criterion. Each accepted contribution becomes a distinct event.
 
 ```
-problem → binary relations → abstractions: ω proposes, τ admits → one record C → replay (R2)
-                                   a change of rules is an admitted event too (R1)
+domain specifications → realization → judgment → recording on acceptance → replay
+                                  changes of authority follow the same rule
 ```
 
-> **The substrate and its applications.** This repository is the substrate: Axiom 0, the record, R1
-> and R2, with the guided tour, the glossary, the language reference and the examples of the base
-> paper. The applications of the calculus are in repositories named `oee-<domain>`: **OEE Heuristic
-> Agents** holds the heuristic systems and the experiments of the companion paper, which run on this
-> substrate at a pinned revision; **OEE History and Creation** holds Seobe, the executable instance
-> of the ontology paper; **OEE Evolutive Consensus** holds the executable supplement of the FUEE paper
-> and its registered studies X5–X17 and X19–X21; **OEE Blockchain** holds the order-evidence study X4
-> and X23–X25: the verification on Hyperledger Fabric, purpose limitation and disclosure on Fabric.
-> The [map](docs/map.md#repositories) links them.
+[Where the calculus ends and an application begins](docs/calculus.md) maps the formal
+roles of §§3–4.1 to the implementation. R1 and R2 are properties proved under stated
+assumptions. Systems in [examples](examples/README.md) supply their own relations,
+goals, evidence and criteria. The [study guide](experiments/README.md) identifies the
+hypotheses tested in finite systems. For domain projects built on ZTES, see the
+[map of repositories](docs/map.md#repositories).
+
+A short route through the examples starts with [two equal readings](examples/inheritance/witness/PROJECTION.md)
+and continues with [two inspection reports](examples/inspection/DESIGN.md). The second example
+separates the proposed grade, the verdict and the addresses of its sources.
+The [extension under governed changes](experiments/inspection-evolution/README.md)
+asks what must survive a change of criterion. On 69 report prefixes, the joint
+task requires exactly five classes under the initial rule. Supporting the first
+two rules requires seven classes. Supporting all three requires eight.
+Each historical judgment keeps its original authority.
+The [contextual reuse study](experiments/contextual-reuse/README.md) pairs two
+payment runs and checks which changes preserve the full observation or only the record.
 
 ## Start here
 
@@ -64,30 +72,30 @@ of universal statements (§8.3).
 | the ontology Sω | ontological axis, ω | proposes a candidate y from the context; partial: may be undefined (⊥) |
 | the criterion Sτ | eschatological axis, τ | judges a completed candidate; total and Boolean |
 
-**One rule of execution: Axiom 0, applied by Z₀.** Z₀ is the fixed, domain-independent procedure that
-applies Axiom 0 over C: the zeroth tier, presupposed rather than admitted, below every abstraction
-(§3.4.1). For a prefix Cⁿ: if Sω(Cⁿ) is undefined, nothing happens
-(**Not Yet**; the paper calls this local outcome Pending, see [`docs/glossary.md`](docs/glossary.md)). Otherwise the candidate ω is judged by Sτ(Cⁿ, ω), and only on `true` is the event
-⟨coordinate, ω⟩ appended, giving Cⁿ⁺¹. Iterating this rule is **eschatological induction** (§3.4,
-§4.1.3).
+**The local rule.** For a bound invocation on the ordered prefix Cⁿ, Z₀ applies Axiom 0.
+At a finite observation, `Not Yet` (Pending) means that no completed contribution is available.
+This observation leaves open whether the realization will eventually return. The criterion
+is evaluated only for completed content w. If it accepts, Z₀ records the occurrence
+⟨coordinate, w⟩ and obtains Cⁿ⁺¹. Iteration is **eschatological induction**
+(§§3.4 and 4.1.3). See the [glossary](docs/glossary.md).
 
 **Two ideas.**
 * **D1, contextual resolution.** A relation may allow many y for one x. The substrate never chooses
   among them: the record resolves the ontology to at most one candidate (§3.2.2).
 * **D2, separated admission.** The criterion is an independent object, specified and versioned
-  separately from the ontology, and judged on the same prefix (§3.2, Proposition 15).
+  separately from the ontology. It evaluates the submitted content on the same prefix (§3.2).
 
-**The architecture S1 and what it guarantees.** One append-only shared order, a deterministic
-criterion, immutable specification versions activated only through the record, retained evidence,
-and a certified record (§3.3). Together these give
+**Architecture and requirements.** S1 gives the record, the typed roles, the coherent
+constructor, immutable versions, activation rules, retained evidence and the Valid condition.
+Under the effectiveness and resolution assumptions of Theorem B, Axiom 0 on S1 yields
 
-* **R1**: governance follows the same rule as execution: a new specification version is itself an
-  admitted event and is active only from then on;
-* **R2**: every admitted event can be re-derived from its prefix and the recorded specifications.
+* **R1** — Each change of authority is admitted under the preceding authority. Its effect
+  begins after that event.
+* **R2** — The invocation, applicable versions and tested content are recoverable at the original prefix. The verifier can repeat the judgment.
 
-The conditions are inseparable: dropping any one of them loses R1 or R2 (Theorems B, C, C′, D,
-§4.2.1). S1 together with Z₀ is the execution substrate: S1 is its architecture and Z₀ the procedure
-that executes over it.
+The minimality result concerns the comparison class in §4.2.1. Removing a safeguard permits
+a counterexample to the joint guarantee. The implementation also offers a full verifier
+that checks how each internal contribution was generated.
 
 **Termination.** A system is terminal when no abstraction can extend the record (§4.6.5). Each
 abstraction then is either **closed** (it has a candidate, but the criterion refuses it) or in
@@ -108,7 +116,7 @@ Step 0 is the design, which `DESIGN.md` records; steps 1–3 are the phases of a
 | **2. Ontologies** | – | binds every ontology to its admitted criterion and records it; no evaluation | `Z0.admit_ontology` |
 | **3. Execute** | – | applies Axiom 0 to the abstractions on an agenda until the system is terminal | `Z0.execute`, `System.run` |
 | **Change** | Write a new version and add a `govern` step. | records it as an event; the changed abstraction runs again | plan step `govern` |
-| **Verify** | – | replays the whole record from C alone (R2) and compares the end with `expect` | `substrate/replay.py`, `check_expect` |
+| **Verify** | – | rechecks recorded judgments (R2) and, in full mode, internal realizations. The expected end is a separate check | `substrate/replay.py`, `check_expect` |
 
 How the substrate realizes this is in [`docs/substrate.md`](docs/substrate.md). How to write a system, with the full reference of the JSON
 files, is in [`docs/writing-a-system.md`](docs/writing-a-system.md); the examples are described
@@ -234,10 +242,10 @@ model is independent of infrastructure, and this is one possible implementation 
 purpose: it shows the ideas of the paper, not every case.
 
 * **The base paper** [2]: *A Calculus of Execution for Interacting Binary Relations* (Škarić,
-  Ivanović, M. Radenković, Prokhorov, Labus, B. Radenković), version 8 of the preprint on Zenodo
-  (all versions: https://doi.org/10.5281/zenodo.20474341). It defines the calculus; its Section 8 and Table 8
-  describe the worked examples. Every section, theorem, corollary and table number in this
-  repository refers to this version, whose labels from version 7 are unchanged.
+  Ivanović, M. Radenković, Prokhorov, Labus, B. Radenković), preprint, version 8 (working revision v8_6,
+  [all versions](https://doi.org/10.5281/zenodo.20474341)). Its Section 8 and Table 8
+  describe the worked examples. Use the [reproduction guide](REPRODUCING.md) to identify
+  baseline data and checks supplied with this revision.
 * **The companion paper** [4], [*Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus*](https://doi.org/10.5281/zenodo.25294588),
   is a Zenodo preprint. It studies the heuristic agents of OEE Heuristic Agents
   ([map](docs/map.md#repositories)), which run on ZTES, and uses the [execution indicators](docs/substrate.md#execution-indicators-kpi-abstractions-above-the-substrate).
@@ -346,7 +354,7 @@ ztes.yaml              the configuration, with its defaults
    Society Colloquium Publications, Vol. 41; American Mathematical Society: Providence, RI, 1987.
    https://doi.org/10.1090/coll/041
 2. Škarić, M.; Ivanović, A.; Radenković, M.; Prokhorov, S.; Labus, A.; Radenković, B. *A Calculus of
-   Execution for Interacting Binary Relations*. Preprint, version 8. Zenodo **2026**.
+   Execution for Interacting Binary Relations*. Preprint, version 8, working revision v8_6.
    [All versions](https://doi.org/10.5281/zenodo.20474341)
 3. Ivanović, A.; Radenković, M.; Prokhorov, S.; Labus, A.; Radenković, B. Zero Tier Execution
    Substrate for Evolutionary Software Systems. *Systems* **2026**, 14, 547.

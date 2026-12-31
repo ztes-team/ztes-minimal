@@ -16,7 +16,7 @@ Section, theorem and table numbers refer to version 8 of the base paper.
 | `test_redis_backend` | the same system on Redis |
 | `test_the_same_record_under_every_configuration` | every example gives the same events in memory, on disk, on Redis (batch 1 and 7), with services on a replica, and over HTTP |
 | `test_every_example_by_workers_on_every_store`, `test_every_example_under_random_schedules` | phase 3 by one worker per abstraction: every record replays, every abstraction ends the same way, `expect` holds under any schedule |
-| `test_a_lost_race_outside_the_horizon_keeps_the_judgment` | Lemma 6 in Z₀: a judgment stands while its horizon stands |
+| `test_a_lost_race_outside_the_horizon_keeps_the_judgment` | Lemma 6 in Z₀: a judgment is preserved at fixed versions, invocation, parameters, selected view and tested content |
 | `test_workers_as_separate_processes` | three worker processes and a coordinator on one record |
 | `test_a_service_waits_for_its_replica` | a lagging replica delays the run and does not change the record |
 | `test_an_append_no_replica_confirmed_stops_the_run_and_the_run_continues` | replica confirmation; the run continues from the record |
@@ -148,11 +148,26 @@ the finite convolution records and check the admitted evidence under a change of
 | `test_the_counted_operations_of_one_convolution` | X22: one convolution of length 16 takes 128 multiplications, the registered count plus the scaling by 1/N (Change 1) |
 | `test_one_record_of_each_variant_is_read_as_stored` | X22: the script that shows each variant of X18 is read as stored; the spectral clauses agree with the certificate |
 | `test_every_registered_prediction_holds_in_the_stored_results` (`tests/test_delay.py`) | X32 and X33: the ten and the five predictions hold |
-| `test_a_delay_changes_no_determinate_stream` | X32, Theorem W: copies without a shared store hold the streams of one record, also with two workers for a lineage and crashes |
-| `test_a_judgment_of_the_latest_state_replays_on_its_reads_and_not_on_every_copy` | X32, Proposition 20: why an event names its reads |
+| [test_inspection.py](../tests/test_inspection.py) | The first release under every interleaving of two report streams. Five joint classes on 69 prefixes and a separate check of 140 full schedules. |
+| [test_inspection_evolution.py](../tests/test_inspection_evolution.py) | Three criteria on the same report family. The joint minima grow from five to seven to eight. A later registration preserves replay of a prior decision. |
+| [test_admission_scope.py](../tests/test_admission_scope.py) | Independent finite checks for W(a), Counterexample 7, Lemma 12 and Corollary 12. Objections are derived from the tested judgments. |
+| `test_x32_replay_modes_on_receiving_copies` | Distinguish positive judgment replay from failure of full replay on a receiving prefix. |
+| `test_x33_self_amendment_uses_the_prior_version_and_excludes_the_target` | Select the strictly preceding criterion, exclude self-amendment from neighbors and compare the recorded reference independently. |
+| `test_a_delay_changes_no_determinate_stream` | X32 compares payload streams without profile and checks conflicts at one address separately. |
+| `test_a_judgment_of_the_latest_state_replays_on_its_reads_and_not_on_every_copy` | X32, recorded judgment versus the latest visible state |
 | `test_the_rule_of_an_account_is_specified_and_not_given` | X32: two correct withdrawals can break the rule of an account; an abstraction for the account, a rule over claims or a compensation keeps it |
 | `test_a_change_of_versions_belongs_to_the_stream_it_governs` | X32, Counterexample 7 and its repair |
-| `test_a_worker_is_replaced_without_agreement` | X32, Corollary 13: the successor of an account writes a stream of its own, and a compensation corrects a conflict |
-| `test_an_admission_replays_from_separate_logs` | X33, Corollary 12 on the record of `agent`, and the counts of §4.3.4 |
+| `test_a_worker_is_replaced_without_agreement` | X32, a distinct successor lineage and compensation for two distinct withdrawals |
+| [test_projection.py](../tests/test_projection.py) | On the two witness histories, the last value determines the verdict. Recovering the source address requires further evidence. |
+| `test_an_admission_replays_from_separate_logs` | X33, Corollary 12 on the record of `agent`, and the counts of §§4.2.7 and 4.3.4 |
+| `test_x33_displaced_cuts_distinguish_false_from_failed_evaluations` | X33, six false verdicts and four evaluation failures for two events in the archived `no_trigger` record |
+| `test_x33_counts_keep_scoped_totals_and_boolean_outcomes_separate` | X33, separate scoped and overall counts. Evaluation failures alone cannot establish P3 |
 | `test_the_small_systems_run_as_they_say` | the 15 small systems of X32 and X33 pass the static check, replay and end as `"expect"` states |
 | `test_the_studies_compute_their_stored_results_again`, `test_the_study_computes_its_stored_results_again` (slow) | every stored result computed again and compared |
+
+## Contextual reuse
+
+[`test_contextual_reuse.py`](../tests/test_contextual_reuse.py) regenerates the
+[three reports](../experiments/contextual-reuse/README.md) on local equations,
+observations and business projections. It checks full prefixes for the paired
+payment fixture and projected settlements under the alternative plan policies.

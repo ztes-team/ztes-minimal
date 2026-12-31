@@ -15,8 +15,8 @@ refused by τ_root (substrate/governance.py) and found by `check`, never at exec
                  "frozen", true or false, and the where of a frozen binding uses no other binding
     body         expressions: each compiles, uses only declared names, and "result" is defined;
                  a function: obeys language.py, and its parameters are declared inputs
-    criterion    [τ] returns "boolean", total, a typed candidate, and a value for every
-                 binding that might be missing (defaults for last, first, one): Sτ is total
+    criterion    [τ] declares "boolean" and total, gives a typed candidate, and supplies
+                 defaults for last, first and one
     ontology     [ω] partial, a valid return type, and a field "criterion" naming the criterion
                  it is bound to (which criterion is a question about C: τ_root checks it); at
                  most one field of its record type is {"list": "specification"}: the field in
@@ -26,8 +26,8 @@ refused by τ_root (substrate/governance.py) and found by `check`, never at exec
                  "calls": count}) has a body that computes the input of the service, and returns
                  the record OCCURRENCE (model/ontological.py)
 
-What the specification means for its domain is not checked here: that is the role of its
-criterion in phase 3.
+The author must also establish that every input in the declared domain yields a Boolean
+judgment. These static checks alone cannot establish semantic totality.
 """
 from . import language, rules, types
 from .epistemic import SELECT

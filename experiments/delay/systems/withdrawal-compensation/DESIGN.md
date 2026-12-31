@@ -4,5 +4,5 @@
 
 Specification (3) of the account. The withdrawals are those of [`withdrawal-open`](../withdrawal-open/DESIGN.md), and
 nobody waits. `refund` states the rule of the account: once both withdrawals are recorded, the one of `q` is
-compensated. That both are recorded is a positive fact, and the rule is fixed, so the compensation is the same under
-every delay. The rule of the account can be broken for a time, and the record shows both the breach and the repair (§9.3).
+compensated. For fixed withdrawals the rule gives the same compensation under every delay. Some schedules
+admit only one withdrawal and no refund. The record shows any temporary breach and its repair (§9.3).

@@ -6,12 +6,15 @@
  "P5": true,
  "counts": {
   "comparisons": 8046,
+  "comparisons in the scope": 6652,
   "criteria": 339,
   "criteria that read an order between streams": 38,
   "cuts moved": 1914,
+  "evaluation failures": 14,
   "events": 4279,
   "events in the scope": 4099,
   "events with a changed verdict": 636,
+  "events with an evaluation failure": 8,
   "outside the scope": [
    {
     "abstraction": "plan",
@@ -282,6 +285,7 @@
   ],
   "records": 47,
   "streams": 6460,
+  "streams in the scope": 5441,
   "terms": [
    {
     "after the change": false,
@@ -332,6 +336,7 @@
     "party_2": 1
    }
   ],
-  "verdicts changed": 1104
+  "verdicts changed": 1090,
+  "verdicts unchanged": 810
  }
 }

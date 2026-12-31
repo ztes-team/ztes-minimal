@@ -1,11 +1,11 @@
-# √2 as a Dedekind cut from three streams, with a governed horizon repair: design (step 0)
+# √2 as a Dedekind cut from three streams, with a governed repair of an input binding: design (step 0)
 
 *Paper: §8.1–8.5, Table 6. Tags: [C] epistemic, [ω] ontological, [τ] eschatological (see the README).*
 
-**What this example adds.** After `sqrt2`: three streams instead of two, and a defect of the design (a wrong horizon) that the termination report exposes and a governed change repairs.
+**What this example adds.** After `sqrt2`: three streams instead of two, and a defect of the design (a faulty binding) that the termination report exposes and a governed change repairs.
 
 The executable counterpart of §8.1–8.2 (Table 6), §8.4 (Pending versus protective rejection) and
-§8.5 (governed horizon repair and R2). Unlike `sqrt2`, which bisects, this is the construction of
+§8.5 (governed repair of an input binding and R2). Unlike `sqrt2`, which bisects, this is the construction of
 the paper: dyadic denominators, integer bounds, and intervals are three separate streams.
 
 ## 1. Problem
@@ -30,13 +30,17 @@ admitted bound for n); each right component is the payload of an admitted event.
 |---|---|---|---|---|
 | `denominators` (αN) | Den | {n: k, d: 2ᵏ}, k = number of admitted denominators | n = k, d = 2ⁿ, n ≤ 4 | `denominators` |
 | `bounds` (αB) | Bnd | for the admitted denominator of index k: a = isqrt(2d²); ⊥ while it is not admitted | n = k, the denominator is recorded, a² ≤ 2d² < (a + 1)² | `bounds`, `denominators` |
-| `intervals` (αD) | Int | for the admitted bound of index k: [a/d, (a + 1)/d]; ⊥ while it is not visible | n = k, exactly one recorded bound for n, lo = a/d, hi = (a + 1)/d | v1: `intervals`, **`bound`**; v2: `intervals`, `bounds` |
+| `intervals` (αD) | Int | for the admitted bound of index k: [a/d, (a + 1)/d]; ⊥ while it is not visible | n = k, exactly one recorded bound for n, lo = a/d, hi = (a + 1)/d | v1: `intervals`, **`bound`**, `bounds`; v2: `intervals`, `bounds` |
 
 Payloads are records: `{"n": 2, "d": 4}`, `{"n": 2, "d": 4, "a": 5}`, `{"n": 2, "lo": "5/4", "hi": "3/2"}`.
 
 **The defect.** `intervals/ontology.v1` reads the lineage `bound` instead of `bounds`. That lineage
 is not part of the system, so the ontology never sees a bound. The criterion reads `bounds`
-correctly; only the interface of the realization is wrong.
+correctly. The combined horizon therefore already contains admitted bounds.
+Version 2 corrects only the realization’s binding. In the implementation
+`lookups.horizon` gives the declared names. Filtering the prefix by those
+names yields the horizon of Definition 10. The selector in Definition 11
+determines which of those entries reaches each role.
 
 ## 4. Design decisions and what they illustrate
 

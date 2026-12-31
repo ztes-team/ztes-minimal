@@ -90,6 +90,7 @@ class Set:
         return self.memo[key]
 
     def valid(self, order):
+        """Check indices, applicable versions and acceptance. The search does not reconstruct Rec or run ω."""
         have = {}
         for a, j in order:
             if have.get(a, 0) != j - 1 or not self.judged((a, j), have):
@@ -112,7 +113,7 @@ class Set:
         return edges
 
     def study(self):
-        """The orders that keep reads before their readers, how many are Valid, and whether → is acyclic."""
+        """Count read-respecting orders that pass the judgment checks and test the graph of Lemma 12."""
         orders = list(linear(self.E, self.reads))
         edges = self.relation()
         valid = [o for o in orders if self.valid(o)]

@@ -19,6 +19,7 @@ sys.path[:0] = [str(ROOT), str(HERE.parent / "inheritance")]
 import corpus  # noqa: E402
 from ztes.model import judge  # noqa: E402
 from ztes.model.epistemic import lineages  # noqa: E402
+from ztes.model.errors import SpecError  # noqa: E402
 from ztes.model.view import Index, Record  # noqa: E402
 from ztes.substrate.governance import carried  # noqa: E402
 from ztes.substrate.replay import verify  # noqa: E402
@@ -52,6 +53,17 @@ class Logs:
         """How many events of the stream of a stand before position k."""
         return bisect.bisect_left(self.streams.get(a, ()), k)
 
+    def criterion_cut(self, a, k):
+        """Return the active criterion address and the size of its adjacent-entry certificate."""
+        log = self.versions.get(a, ())
+        pos = lambda entry: entry[0]
+        left = bisect.bisect_left(log, k, key=pos)
+        if left == 0:
+            raise ValueError(f"No criterion for {a} before position {k}")
+        # Exclude every declaration carried by the target itself. It takes effect only afterwards.
+        right = bisect.bisect_right(log, k, lo=left, key=pos)
+        return log[left - 1][1], 1 + (right < len(log))
+
     def join(self, cuts, how, rnd=None):
         """A record of the cut streams, joined without regard to how they stood in K."""
         names = [a for a in cuts for _ in range(cuts[a])]
@@ -68,13 +80,9 @@ class Logs:
             C.append(e)
         return Record(C, len(C), ix)
 
-    def judged(self, k, cuts, how="declared", rnd=None):
-        """The judgment of event k on the joined streams: True, False, or None if it cannot be evaluated."""
-        e = self.K[k]
-        try:
-            return bool(judge(self.join(cuts, how, rnd), self.specs[e["coord"]["criterion"]], e["payload"]))
-        except Exception:                                            # a cut can take away what a body needs
-            return None
+    def judged(self, k, criterion, cuts, how="declared", rnd=None):
+        """Judge the recorded content under the criterion recovered from the version log."""
+        return judge(self.join(cuts, how, rnd), criterion, self.K[k]["payload"])
 
 
 def reads_order(s):
@@ -89,8 +97,9 @@ def study_record(name, K):
         c = e["coord"]
         if c["kind"] != "exec":
             continue
-        s = L.specs[c["criterion"]]
         a = c["abstraction"]
+        addr, version_cost = L.criterion_cut(a, k)
+        s = L.specs[addr]
         row = rows.setdefault((a, s["version"]), {
             "abstraction": a, "version": s["version"], "reads an order between streams": reads_order(s), "events": 0,
             "version recovered": 0, "true in every order": 0, "comparisons": 0, "streams": 0, "most per stream": 0,
@@ -99,24 +108,32 @@ def study_record(name, K):
         cuts = {b: L.cut(b, k) for b in declared}
         rnd = random.Random(f"X33|{name}|{k}")
         row["events"] += 1
-        versions = [p for p, _ in L.versions[a]]
-        v = bisect.bisect_left(versions, k)
-        row["version recovered"] += L.versions[a][v - 1][1] == c["criterion"]
-        row["true in every order"] += all(L.judged(k, cuts, how, rnd) is True for how in ("declared", "reverse", "random"))
-        # the comparisons used: the last event before the cut and the first after it, in the versions and in every other stream
-        used = [(v > 0) + (v < len(versions))]
+        # Only the agreement check uses the address stored on the event.
+        row["version recovered"] += addr == c["criterion"]
+        outcomes = [L.judged(k, s, cuts, how, rnd) for how in ("declared", "reverse", "random")]
+        row["true in every order"] += all(result is True for result in outcomes)
+        # Count the available neighbours at each proposed cut, independently of the search cost.
+        used = [version_cost]
         used += [(cuts[b] > 0) + (cuts[b] < len(L.streams.get(b, ()))) for b in declared if b != a]
         row["comparisons"] += sum(used)
         row["streams"] += len(used)
         row["most per stream"] = max(row["most per stream"], *used)
         if row["reads an order between streams"]:
             continue
-        changed = 0
+        changed = failed = 0
         for b in declared:
             for d in (-1, 1):
                 if b != a and 0 <= cuts[b] + d <= len(L.streams.get(b, ())):
                     row["cuts moved"] += 1
-                    changed += L.judged(k, {**cuts, b: cuts[b] + d}) is not True
+                    try:
+                        changed += L.judged(k, s, {**cuts, b: cuts[b] + d}) is False
+                    except SpecError as exc:
+                        # A displaced cut may remove an input used by the body. Preserve the diagnostic.
+                        row.setdefault("evaluation failures", []).append({
+                            "position": k, "stream": b, "shift": d, "error": type(exc).__name__, "message": str(exc)})
+                        failed += 1
+        if failed:
+            row["events with an evaluation failure"] = row.get("events with an evaluation failure", 0) + 1
         row["verdicts changed"] += changed
         row["events with a changed verdict"] += changed > 0
     return sorted(rows.values(), key=lambda r: (r["abstraction"], r["version"]))
@@ -220,6 +237,9 @@ def summarize(records, c):
     consent = place("consent", consent=2)
     needed = {x["comparisons"][0]: x["still needed"] for x in consent["certificates"]}
     before = [p for p in pairs if not p["after the change"]]
+    moved = sum(r["cuts moved"] for r in scope)
+    changed = sum(r["verdicts changed"] for r in scope)
+    failed = sum(len(r.get("evaluation failures", ())) for r in scope)
     return {
         "P1": all(r["events"] == r["version recovered"] == r["true in every order"] for r in scope) and all(r["events"] == r["version recovered"] for _, r in outside),
         "P2": all(r["most per stream"] <= 2 for _, r in rows),
@@ -233,7 +253,11 @@ def summarize(records, c):
             "outside the scope": [{"record": n, "abstraction": r["abstraction"], "version": r["version"], "events": r["events"],
                                    "verdict changes in some order": r["events"] - r["true in every order"]} for n, r in outside],
             "streams": sum(r["streams"] for _, r in rows), "comparisons": sum(r["comparisons"] for _, r in rows),
-            "cuts moved": sum(r["cuts moved"] for r in scope), "verdicts changed": sum(r["verdicts changed"] for r in scope),
+            "streams in the scope": sum(r["streams"] for r in scope),
+            "comparisons in the scope": sum(r["comparisons"] for r in scope),
+            "cuts moved": moved, "verdicts changed": changed, "verdicts unchanged": moved - changed - failed,
+            "evaluation failures": failed,
+            "events with an evaluation failure": sum(r.get("events with an evaluation failure", 0) for r in scope),
             "events with a changed verdict": sum(r["events with a changed verdict"] for r in scope),
             "terms": pairs}}
 
@@ -245,15 +269,16 @@ def main():
     records, c = compute()
     out = {"corpus.json": records, "least.json": c, "summary.json": summarize(records, c)}
     print(json.dumps(out["summary.json"], indent=1, ensure_ascii=False))
+    files = {n: (json.dumps(x, indent=1, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8") for n, x in out.items()}
+    sums = [f"{hashlib.sha256(files[n]).hexdigest()}  {n}" for n in sorted(files)]
+    files["SHA256SUMS.txt"] = ("\n".join(sums) + "\n").encode("ascii")
     if args.check:
-        bad = [n for n, x in out.items() if json.loads((RESULTS / n).read_text(encoding="utf-8")) != json.loads(json.dumps(x))]
+        bad = [n for n, data in files.items() if (RESULTS / n).read_bytes().replace(b"\r\n", b"\n") != data]
         print("results agree" if not bad else f"differ: {bad}")
         sys.exit(bool(bad))
     RESULTS.mkdir(exist_ok=True)
-    for n, x in out.items():
-        (RESULTS / n).write_text(json.dumps(x, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
-    sums = [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}" for p in sorted(RESULTS.glob("*.json"))]
-    (RESULTS / "SHA256SUMS.txt").write_text("\n".join(sums) + "\n")
+    for n, data in files.items():
+        (RESULTS / n).write_bytes(data)
 
 
 if __name__ == "__main__":

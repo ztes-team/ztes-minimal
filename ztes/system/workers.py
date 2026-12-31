@@ -12,28 +12,23 @@ What stays in one place, and why:
     one store decides the order (S1.1);
   * the plan: a coordinator records the specifications (phases 1 and 2), the governed changes
     and the KPI, with the workers paused, so that a regime changes as a whole;
-  * termination: a worker that has nothing to add on Cⁿ says so; when all say it for the same
-    n, and n is the length of C, no invocation can extend C: Terminal_r(C) holds. The result
-    of a worker depends on Cⁿ alone, so this is established exactly and not by waiting.
+  * termination: the coordinator checks idle reports at a common record length n and
+    verifies the length. This tests Terminal_r(C) under the source and evaluation
+    conventions of the current regime.
 
-A worker is its own agenda. After Not Yet or false it waits until an event appears in its
-event horizon, or a specification of its own; events elsewhere cannot change its result
-(Lemma 6) and do not wake it. For the same reason a worker that loses the race for position n
-to an event outside its horizon appends the candidate it has at n + 1 (Z0._stands).
+After Not Yet or false a worker waits for a change to its own lineage, declared inputs
+or specifications. For a fixed invocation with unchanged versions and selected inputs,
+Lemma 6 permits reuse of the proposal and judgment. Z0._stands checks a sufficient
+condition. Proposals that carry specifications are evaluated again after a lost race.
 
-Axiom 0 does not fix the order in which abstractions are invoked, and here the order is
-decided by a race, so two runs may give two records. Each is valid (R2). The history of an
-abstraction whose result is determined by its inputs is the same in all of them (Theorem K),
-and with it the "expect" of a system; the counts of the profile depend on the schedule.
+The store serializes admissions while workers evaluate concurrently. Two schedules may
+yield different records that each pass replay. Theorem K compares named contents and
+applicable versions under its stability, closure, fairness and comparison assumptions.
+Profile counts can depend on the schedule.
 
-This is one possible distribution of the execution, kept small; it is not the widest or the
-fastest one. The appends form one order whatever the number of workers, so what runs in
-parallel is the evaluation of ontologies and criteria.
-
-A worker holds no state of its own: what it knows it reads from the record. A worker that
-fails is started again and continues; the invocation it lost left no event, and the new one is
-judged on the current prefix, so a failure is a delay and nothing else. (What is lost is the
-count of its invocations that ended at Not Yet or false, which were never in C.)
+A restarted worker reads the current prefix. A missed admission attempt may therefore
+be judged on different inputs. Unrecorded attempts and consumed draws need separate
+evidence if exact recovery matters (docs/distribution.md).
 
 Workers and coordinator tell each other how far they are through notes of the store
 (store.py), which are not events: "control" (written by the coordinator) and "worker|<name>".
@@ -91,10 +86,9 @@ class Worker:
         self.occurrence = None                           # drawn for an invocation that has not ended yet
         self.last = (NOT_YET, None)
         self.seen, self.due, self.told = 0, True, None   # due: an invocation could change something
-        # A worker keeps nothing that the record does not give back. Started on a record that
-        # already holds events of its abstraction (after a failure), it takes them as admitted
-        # and lets its source pass the occurrences they used; its first invocation is judged on
-        # the prefix it finds, as that of any worker that was merely slow.
+        # Skip one draw per recorded admission. This recovers a reproducible source's
+        # cursor if draws and admissions correspond one to one in order. A rejected
+        # draw can advance the source without increasing this count.
         own = sum(1 for e in read(self.store) if e["coord"]["kind"] == "exec" and e["coord"]["abstraction"] == name)
         self.outcomes = {"I": own, "A": own, "U": 0, "H": 0, "F": 0}
         for _ in range(own if self.source else 0):

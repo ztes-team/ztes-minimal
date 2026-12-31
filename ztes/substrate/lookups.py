@@ -1,9 +1,9 @@
 """[Z₀][C] Specifications in the record: admitted versions, the active one, horizons.   Paper: S1.3, Def. 10
 
 A specification exists for execution only once its event is admitted, and the active version
-of a specification is the last one admitted (S1.3). The event horizon of an abstraction is the
-set of lineages its active specifications read (Definition 10, §5.1). These are rules of Z₀
-about C; the model only declares what a specification reads (model.epistemic.lineages).
+of a specification is the last one admitted (S1.3). horizon returns the declared source
+names Lα. The ordered subsequence of their events forms EHα(C) (Definition 10, §5.1).
+Each specification supplies its own bindings (model.epistemic.lineages).
 """
 from ..model.epistemic import lineages
 from ..model.view import indexed
@@ -29,7 +29,7 @@ def load(C, address):
 
 
 def horizon(C, abstraction):
-    """[Definition 10] The event horizon of an abstraction under its active specifications.
+    """[Definition 10] Source names Lα declared by both active specifications together.
 
     Computed once per pair of active versions and kept in the index of the record.
     """

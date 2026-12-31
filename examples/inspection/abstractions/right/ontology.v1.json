@@ -1,0 +1,12 @@
+{
+  "note": "[ω] Supply the next report in the fixed series.",
+  "inputs": {
+    "context": [
+      "k"
+    ]
+  },
+  "returns": "Report",
+  "body": {
+    "result": "RIGHT[k] if k < len(RIGHT) else None"
+  }
+}

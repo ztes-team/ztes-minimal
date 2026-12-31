@@ -8,7 +8,7 @@ of §9.1.1). The inputs are
     derived            named expressions over the constants and the library, computed once
                        per specification content (e.g. a distance matrix)
     inputs.context     named bindings over C, evaluated in order:
-                         {"from": a | [a, …],                     lineages read: the horizon
+                         {"from": a | [a, …],                     declared source lineages
                           "select": "last"|"first"|"one"|"all"|"count"|"exists"|"map",
                           "type": T,                               how payloads are read (types.py)
                           "where": "expr over x",                  optional filter; may use x, the
@@ -23,11 +23,10 @@ of §9.1.1). The inputs are
                        "select": "map" also has "key" (and optionally "value"), expressions
                        over x; it gives a read-only mapping {key: value}.
 
-The union of "from" over both specifications of an abstraction is its event horizon
-(Definition 10, §5.1): its result can change only when an event of one of these lineages is
-admitted, or when its own specification changes. The agenda of Z₀ relies on exactly this.
-A window narrows what is read inside a lineage, not the horizon: older events remain in C and
-are simply not read, so forgetting needs no change of the record (S1.1).
+The union of "from" over both active specifications gives the declared source names Lα.
+The event horizon EHα(C) consists of their events in admission order (Definition 10, §5.1).
+After version resolution each binding selects its inputs. A window restricts the selected
+view while older entries remain in the horizon (Definition 11).
 
 Performance. Bindings are answered from the index of the record (view.py), never by scanning
 C; a map is kept in that index and extended with each new event, so no invocation rebuilds it;
@@ -49,7 +48,7 @@ SELECT = ("last", "first", "one", "all", "count", "exists", "map")
 
 
 def lineages(s):
-    """[C] The lineages a specification reads: the union of its "from" fields (its part of the horizon)."""
+    """[C] The source names declared by this specification, in order of first mention."""
     out = []
     for b in s["inputs"]["context"].values():
         for a in ([b["from"]] if isinstance(b["from"], str) else b["from"]):

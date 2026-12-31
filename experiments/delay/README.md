@@ -1,48 +1,78 @@
-# Delay is latency: a record kept in copies (X32)
+# Delay and replay on copies (X32)
 
-Every abstraction works on a copy of its own, copies lag, and no store is shared. What does the calculus
-still guarantee, and what must a system specify for itself? This study executes §5.7 of the base paper,
-*A Calculus of Execution for Interacting Binary Relations*, version 8 (all versions:
-https://doi.org/10.5281/zenodo.20474341): Proposition 20, Theorem W, Corollary 13, Counterexample 7 and
-Lemma 12.
+Study X32 examines §5.7 of [*A Calculus of Execution for Interacting Binary Relations*, version 8](https://doi.org/10.5281/zenodo.20474341).
+Each worker runs the same Z₀ on a separate store. The study asks which observations agree across
+copies, which judgments can be verified again and which resource policies a system must supply.
 
-- [`DESIGN.md`](DESIGN.md): the design, registered before the first run, with the statements, the model of
-  delay, the predictions and the changes.
-- [`copies.py`](copies.py): the copies, the transfer of events and the schedules.
-- [`order.py`](order.py): the replay on the reads, Lemma 12 and the search over every schedule.
-- [`run.py`](run.py): the driver. `systems/`: the twelve small systems, written by `systems/generate.py`.
+- [Registered design](DESIGN.md) and [interpretation of the results](DESIGN.md#changes).
+- [Copies and schedules](copies.py), [judgments and order search](order.py), [driver](run.py).
+- [Generator](systems/generate.py) for the twelve small systems.
 
 ```bash
-python experiments/delay/run.py            # about ten minutes; writes results/
-python experiments/delay/run.py --check    # computes everything again and compares
-python experiments/delay/run.py --fast     # half a minute: fewer schedules, all predictions
+python experiments/delay/run.py            # recompute and write results/
+python experiments/delay/run.py --check    # recompute and compare with the archive
+python experiments/delay/run.py --fast     # reduced sample, all predictions, no file writes
 ```
 
 ## The calculus on copies
 
-Each worker is the unchanged Z₀ on a store of its own. An event travels as its address (lineage, position in
-the lineage), its payload, the versions it names and its reads; the copy that takes it records it at its own
-next free position. No insert is conditional between two workers.
+Axiom 0 applies to a worker's ordered local prefix. A received message carries an address,
+content, version references, any carried specifications and the read lengths. A receiving copy
+records the message at its next local position. The workers share no store. No step chooses one
+complete proposal for all workers at an address, as would be required to implement (W1).
 
-| | Runs | Result |
-|---|---|---|
-| nine systems whose results are determined by their inputs | 323, with random delays; 160 of them with two workers for each such lineage and up to five crashes | all copies end with the streams of one shared store; no address receives two contents; in 239 runs two copies hold the same events in different orders |
-| four systems that resolve a candidate against what they find, or read the latest state | 160 | every event replays on its reads. A judgment of the *latest* state fails on another copy in 40 of 40 runs of `examples/passage/snapshot` and 29 of 40 of `examples/passage/direct`; the same merge, once it names its reads ([`snapshot-named`](systems/snapshot-named/DESIGN.md)), replays on every copy |
+**Three comparisons.** In the 323 runs of nine determinate systems, all final copies agreed
+with the reference execution on the payload streams compared by `streams` (excluding `profile`).
+In 239 runs, two copies differed in the order of events. The separate conflict check
+`content` compared local writes at each address on payload, both version references and
+carried specifications. It found no discrepancy in these 323 runs. Read lengths can differ.
+The third check took one representative per address from the first final copy of each run.
+Across all 483 runs, all 41,934 representatives passed the version and criterion checks on the
+recorded reads.
 
-In all 483 runs each of the 41,934 events replays on its reads. A missing event is Not Yet: attempts on the
-determinate systems ended there, or at a refusal, 46,259 times, and no stream changed.
+**Replay on receiving prefixes.** Each failure column counts runs with at least one failing
+copy. Judgment replay checks the recorded content. Full replay additionally recomputes
+internal content by applying the ontology to the receiving prefix.
 
-**A change of versions belongs to the stream it governs.** When an event of another stream changes the
-criterion of an abstraction ([`change-foreign`](systems/change-foreign/DESIGN.md)), 68 of 304 sequences of steps end in a set of
-events that has no Valid order. When each abstraction carries its next version in its own stream
-([`change-own`](systems/change-own/DESIGN.md)), every order that keeps the reads is Valid in all 1,782 sequences.
+| Systems | Runs | Judgment replay failures | Full replay failures |
+|---|---:|---:|---:|
+| Nine determinate systems | 323 | 0 | 0 |
+| `direct` | 40 | 29 | 29 |
+| `snapshot` | 40 | 40 | 40 |
+| [`snapshot-named`](systems/snapshot-named/DESIGN.md) | 40 | 0 | 40 |
+| `prime-witnesses` | 40 | 0 | 32 |
+
+The criterion of `snapshot-named` reads lengths from the recorded content. Its ontology
+computes the lengths present on the receiving copy. The judgment survives changes to those
+lengths even when the original realization cannot be reproduced. Proposition 20 requires
+the realization of the bound invocation to be preserved too, together with all the inputs
+needed to construct the logical event.
+
+**Orders of a fixed set (Lemma 12).** A final state with conflicting contents is counted
+separately. Where equal contents have several read histories, the search takes one
+representative per address. For each of the 75 resulting final sets in the small systems,
+[order.py](order.py) compared the graph with all read-respecting orders.
+The archived `valid` count records those passing the local index, version and criterion
+checks. A judgment is evaluated on the stream prefixes in canonical stream order. This
+search does not independently reconstruct the constructor output or rerun the ontology.
+The graph and the search agreed in these sets and in 46,656 abstract four-event instances
+with individual objections specified in advance. In the 2,000 controls with joint failures,
+the last event always had both members of its forbidden pair before it. No order passed,
+although there was no individual objection. This illustrates the joint hypothesis of Lemma 12(ii).
+
+**Version changes.** In [`change-foreign`](systems/change-foreign/DESIGN.md) a different
+stream changes the criterion. In 68 of 304 schedules no read-respecting order of the final
+set passed the checks (Counterexample 7). In [`change-own`](systems/change-own/DESIGN.md)
+the governed lineage carries its own change. All read-respecting orders passed in all
+1,782 schedules.
 
 ## The rule of a system: one account, three specifications
 
-An account holds 1, and `p` and `q` each want 1. A resource is not a primitive of the calculus. With no
-specification for the account ([`withdrawal-open`](systems/withdrawal-open/DESIGN.md)) both withdrawals are admitted in four of six
-sequences, and both admissions are correct: each names what it has read. The rule of the account has to be
-specified. Three ways, on the same Z₀, over every sequence of steps:
+The account holds one unit and each of `p` and `q` requests one unit. Both withdrawals occur
+in four of six schedules of [`withdrawal-open`](systems/withdrawal-open/DESIGN.md).
+Each criterion accepts its recorded read count. In [`withdrawal-latest`](systems/withdrawal-latest/DESIGN.md)
+each criterion tests the current count. If both withdrawals occur, neither order passes
+both judgments. Axiom 0 supplies the admission rule. The example supplies the account policy.
 
 | Specification | System | Sequences | Outcome | Price |
 |---|---|---|---|---|
@@ -50,21 +80,22 @@ specified. Three ways, on the same Z₀, over every sequence of steps:
 | (2) both contenders record a claim or a pass; one rule over both entries | [`withdrawal-agreement`](systems/withdrawal-agreement/DESIGN.md) | 132 | always the same withdrawal, also with two workers for every lineage | the wait for the slower entry; if it never comes, nothing is admitted ([`silent`](systems/withdrawal-agreement-silent/DESIGN.md)); a [pass](systems/withdrawal-agreement-pass/DESIGN.md) lets the other through |
 | (3) both are admitted and one is compensated | [`withdrawal-compensation`](systems/withdrawal-compensation/DESIGN.md) | 108 | a compensation in exactly the 104 sequences that admit both, always the same one | the rule is broken until the compensation |
 
-**Replacing a worker needs no agreement** (Corollary 13). In [`withdrawal-successor`](systems/withdrawal-successor/DESIGN.md)
-`account_2` takes over from `account_1` while `account_1` may still write; nobody establishes whether it has stopped. Each
-writes a stream of its own, so no address is written by both, and every order that keeps the reads is Valid. The system
-has 93,158 states. At every end where both accounts have let a withdrawal through, `refund` has compensated the one that
-`account_1` did not enter, so one withdrawal counts. If `account_1` never writes
-([`stopped`](systems/withdrawal-successor-stopped/DESIGN.md)), one withdrawal is admitted through `account_2` and nothing
-is compensated. Two workers that write *one* stream under one name can put two contents at one address; that is why a
-stream is named by its writer (W2).
+**Replacing a worker (Corollary 13).** [`withdrawal-successor`](systems/withdrawal-successor/DESIGN.md)
+gives `account_2` a separate lineage while `account_1` may still write. No address received two
+contents in the search over 93,158 states. Every read-respecting order of each final set passed
+the local index, version and criterion checks. Of the **34 distinct final sets**, both accounts
+selected the same request in 15, different requests in 16, and only `account_1` selected a request
+in three. A compensation occurred exactly when both distinct withdrawals `p` and `q` were
+admitted. It reversed the withdrawal that `account_1` did not select. The choice depends on
+the recorded inputs, which may themselves vary across schedules.
 
-[`withdrawal-latest`](systems/withdrawal-latest/DESIGN.md) reads the latest state instead of naming its reads. When both of its withdrawals are
-admitted, no order of the two is Valid: the decisions could not have been made over one store (Lemma 12). The
-relation of Lemma 12, computed from its definition, agrees with a search through all orders on every final set
-of these systems and on all 46,656 abstract instances with four events.
+In the [stopped control](systems/withdrawal-successor-stopped/DESIGN.md) only `account_2`
+authorized a withdrawal. No compensation occurred. Two workers writing to one lineage outside
+the determinate class can put conflicting contents at one address, motivating (W2).
 
 ## Files
 
-`results/lemma12.json`, `results/copies.json` (one row per run), `results/small.json` (every final set of the
-small systems), `results/summary.json` (the predictions), `results/SHA256SUMS.txt`.
+`results/lemma12.json` covers the abstract instances and controls. `results/copies.json`
+contains one row per sampled run. `results/small.json` reports conflict-free final sets
+and counts schedules with conflicting contents separately. `results/summary.json` reports
+the predictions. `results/SHA256SUMS.txt` lists checksums for the four files.

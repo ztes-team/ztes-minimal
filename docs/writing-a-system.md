@@ -59,8 +59,8 @@ sections, in this order (see [`examples/sqrt2/DESIGN.md`](../examples/sqrt2/DESI
    component X is (it will be read from the record) and what the right component Y is (it will be
    the payload of an admitted event).
 3. **Lifting: the abstractions.** One abstraction per relation, in a table with columns: abstraction,
-   relation, ontology (what it proposes, and when it is ⊥), criterion (what it admits), horizon (the
-   lineages it reads).
+   relation, ontology (what it proposes and when it is ⊥), criterion (what it admits), declared
+   lineages and the selectors each specification uses.
 4. **Design decisions.** What the design illustrates or guarantees, e.g. why no selector is needed
    (D1), what the criterion checks independently of the ontology (D2), how abstractions interact
    only through C.
@@ -191,7 +191,7 @@ itself, is a binding. `context` is either an object of bindings or a list of dec
 
 | Field | Meaning |
 |---|---|
-| `from` | the lineage(s) read. The union over both specifications is the abstraction's **event horizon**. A lineage that is not an abstraction of the system is **external**. |
+| `from` | the declared lineages. Their union over both active specifications gives the source names. The **event horizon** contains their events in record order. A lineage outside the system is **external**. |
 | `select` | `last` (latest value), `first`, `one` (the single qualifying value; more than one is an error), `all` (list of values), `count`, `exists`, `map` (below) |
 | `window` | with `select: "all"`: only the last K qualifying events are read (K an integer or the name of a constant). Older events stay in C; they are simply not read |
 | `frozen` | with `select: "all"`: `true` gives every value decoded once, immutable (lists become tuples, records read-only) and shared by every read, kept in the index; its `where` may use `x`, constants, derived values and helper functions, but not other bindings. For a history that grows with the run |
@@ -201,7 +201,14 @@ itself, is a binding. `context` is either an object of bindings or a list of dec
 
 Without a default, `last`/`first`/`one` with no qualifying event make the realization **undefined
 (⊥)**: the abstraction waits for an event in its horizon. In a criterion every such binding needs a
-default, because τ must be total.
+default. These defaults cover missing entries. To meet S1.2, show that the criterion returns a
+Boolean for **every** input in its declared domain. For example, `all` can yield an empty list.
+An unguarded lookup of its last element may fail even when validation accepts the specification.
+An evaluation error is neither a refusal nor a Pending result.
+
+A declaration makes a source available to a selector. In [dedekind-cut](../examples/dedekind-cut),
+the criterion names `bounds`, so its events already belong to the horizon of `intervals`.
+Ontology v1 asks for `bound` and waits. Version 2 corrects that binding.
 
 ### The complete horizon comes first: `requires`
 
@@ -237,23 +244,28 @@ summary shows where one may be missing.
 
 ### A criterion that does not depend on the schedule
 
-Under one agenda every criterion is judged on the prefix the agenda gives it. By workers the
-prefix depends on a race, and a criterion that reads the record in the wrong way can then give
-another history under another schedule. R2 cannot see this: each judgment was true on its own
-prefix. Two designs avoid it.
+Replay checks a judgment at its historical prefix. Different schedules may expose different
+prefixes and yield different accepted contents. To use Theorem K (§5.3), check the following.
 
-* **A complete horizon.** The ontology waits (`requires`, or a binding without a default) until
-  every event its result depends on is recorded. This is the hypothesis of Theorem K, and the
-  examples use it.
-* **Positive atoms.** The criterion reads other lineages only as "an event with this content is
-  recorded" (`exists`, a lookup in a `map`, `any(…)` over `all`), combined with and, or and there
-  exists, and its own lineage only for its position and for uniqueness. A judgment of this form
-  stays true on every extension of the record.
+* **Stability.** Fix the active version and the abstraction’s own output prefix. Whenever a
+  next admission is enabled, extending the other input streams componentwise must preserve
+  enabledness and the named output. A binding without a default or a `requires` count checks
+  availability. In [inspection](../examples/inspection/DESIGN.md) both reports are present
+  at cuts (1, 1) and (1, 3), yet extending the right stream changes the admitted grade from
+  1 to 2. An immutable named input or a certified final boundary can help establish stability.
+* **Positive evidence.** An existential test of an immutable fact stays true under extensions
+  that preserve its witness. This proves only one part of the obligation. Check the proposed
+  value and the remaining admission conditions too.
+* **Order and absence.** The last report of one stream is a streamwise selection. Which of
+  two streams reported last depends on their interleaving. Under Principle R (§5.2), an
+  ordinary consumer requiring cross-stream order or absence waits for an admitted observation
+  from a merge abstraction. A definitive end marker requires a source that respects it.
+* **Comparison.** Start with the same configuration and a closed determinate subsystem.
+  Each version declares finitely many inputs. Fix the named external streams, including
+  merges and boundary inputs. Require fairness and, under K2, matching ordered changes
+  at the corresponding local admission counts.
 
-What is neither, a count, a last value or an absence read from another lineage, is the case of
-Principle R (§5.2): make it a recorded event first. An end of a stream, for example, is a verdict
-"no item k" that the source makes final by admitting no item at k or beyond. Experiment E2
-([`experiments/README.md`](../experiments/README.md)) shows both designs and what goes wrong without them.
+See [the schedule comparisons](distribution.md) and [experiment E2](../experiments/README.md).
 
 ### Map bindings: the record as a lookup table
 
@@ -493,9 +505,9 @@ problem: lower/criterion.v2: binding 'lower': a criterion binding with select la
 
 ## 5. Rules that make a system terminate
 
-* An abstraction is evaluated again only when an event appears in its horizon or its specification
-  changes. If its criterion admits the same kind of candidate forever, the system never becomes
-  terminal; the substrate stops at an admission limit and says so.
+* The agenda revisits a writer after admission and readers after a change in their inputs
+  or specifications. An unlimited sequence of admissions prevents termination. The substrate
+  reports when the admission limit interrupts a run.
 * Make each criterion require progress (a strictly smaller interval, a strictly larger count) and a
   bound or goal at which it becomes false.
 * A missing default in an ontology binding is the way to say "wait for this lineage".

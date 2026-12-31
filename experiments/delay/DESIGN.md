@@ -233,3 +233,12 @@ time.
 * **31 December 2026, after the run of the new systems: part (i) of Corollary 13 has the wording of the paper.** The first
   wording said that every admission is determined by its context. For a merge or a boundary event only the judgment
   is; its candidate is recorded. No prediction and no result depends on the wording.
+* **31 December 2026, after the runs, clarification for v8_4.** Section 2 above preserves the
+  registered statements. For the current hypotheses use §5.7 of the paper and the
+  [study report](README.md). The comparison of streams with the reference uses payloads.
+  The separate conflict check includes versions and carried specifications. The search over
+  orders tests local indices and judgments. Reproducing an admission under Proposition 20
+  requires stability of the bound realization and preservation of the constructor as well.
+  Corollary 13 compares compensations for fixed named inputs. In the replacement experiment
+  both distinct withdrawals must be recorded to trigger a refund. No prediction, schedule,
+  system specification or archived result has changed.

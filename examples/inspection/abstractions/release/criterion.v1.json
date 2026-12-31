@@ -1,0 +1,17 @@
+{
+  "note": "[τ] Both reports must clear the item and the submitted grade must be the lower one. Admit at most one release.",
+  "inputs": {
+    "context": [
+      "a",
+      "b",
+      "k"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Grade"
+    }
+  },
+  "body": {
+    "result": "k == 0 and a['grade'] > 0 and b['grade'] > 0 and a['clear'] and b['clear'] and w['grade'] == min(a['grade'], b['grade'])"
+  }
+}

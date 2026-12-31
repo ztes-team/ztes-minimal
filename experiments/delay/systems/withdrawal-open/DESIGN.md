@@ -4,5 +4,5 @@
 
 The same rule as in [`withdrawal-latest`](../withdrawal-latest/DESIGN.md), but a withdrawal states in `seen` how many
 withdrawals of the other it has read, and the criterion judges that number. The judgment stays true when the
-other withdrawal arrives, so the record is Valid in every order. The rule of the account is not specified
-anywhere: nothing in the system says that both together are one too many.
+other withdrawal arrives. If both record zero, both orders pass the criterion checks. On the second
+prefix, however, a fresh realization would report one. The system has no joint balance constraint.

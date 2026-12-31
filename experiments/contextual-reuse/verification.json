@@ -1,0 +1,201 @@
+{
+  "fixed_prefix": {
+    "equal_extension_distinct_observation": 10,
+    "ordered_pairs": 36,
+    "same_admission_different_extension": 2
+  },
+  "remark_A": {
+    "factorable": 462,
+    "not_factorable": 834,
+    "wrong_tables_on_good_keys": 2526
+  },
+  "payment": {
+    "all_steps_equal": true,
+    "bad_verdict_cache_steps": [
+      9,
+      15
+    ],
+    "both_replays_pass": true,
+    "full_prefixes_equal": true,
+    "history_length": 18,
+    "paired_attempts": 16,
+    "paired_results": [
+      {
+        "after": 9,
+        "before": 9,
+        "content": null,
+        "name": "transfer",
+        "outcome": "Not Yet",
+        "step": 1
+      },
+      {
+        "after": 9,
+        "before": 9,
+        "content": null,
+        "name": "override",
+        "outcome": "Not Yet",
+        "step": 2
+      },
+      {
+        "after": 10,
+        "before": 9,
+        "content": {
+          "amount": 50,
+          "from": "a",
+          "id": 1,
+          "to": "b"
+        },
+        "name": "requests",
+        "outcome": "admitted",
+        "step": 3
+      },
+      {
+        "after": 11,
+        "before": 10,
+        "content": {
+          "id": 1,
+          "passed": true
+        },
+        "name": "fraud_check",
+        "outcome": "admitted",
+        "step": 4
+      },
+      {
+        "after": 12,
+        "before": 11,
+        "content": {
+          "amount": 50,
+          "from": "a",
+          "to": "b"
+        },
+        "name": "transfer",
+        "outcome": "admitted",
+        "step": 5
+      },
+      {
+        "after": 12,
+        "before": 12,
+        "content": null,
+        "name": "override",
+        "outcome": "Not Yet",
+        "step": 6
+      },
+      {
+        "after": 13,
+        "before": 12,
+        "content": {
+          "amount": 50,
+          "from": "a",
+          "id": 2,
+          "to": "b"
+        },
+        "name": "requests",
+        "outcome": "admitted",
+        "step": 7
+      },
+      {
+        "after": 14,
+        "before": 13,
+        "content": {
+          "id": 2,
+          "passed": false
+        },
+        "name": "fraud_check",
+        "outcome": "admitted",
+        "step": 8
+      },
+      {
+        "after": 14,
+        "before": 14,
+        "content": {
+          "amount": 50,
+          "from": "a",
+          "to": "b"
+        },
+        "name": "transfer",
+        "outcome": "false",
+        "step": 9
+      },
+      {
+        "after": 15,
+        "before": 14,
+        "content": {
+          "by": "supervisor-1",
+          "id": 2
+        },
+        "name": "override",
+        "outcome": "admitted",
+        "step": 10
+      },
+      {
+        "after": 16,
+        "before": 15,
+        "content": {
+          "amount": 50,
+          "from": "a",
+          "to": "b"
+        },
+        "name": "transfer",
+        "outcome": "admitted",
+        "step": 11
+      },
+      {
+        "after": 17,
+        "before": 16,
+        "content": {
+          "amount": 50,
+          "from": "a",
+          "id": 3,
+          "to": "b"
+        },
+        "name": "requests",
+        "outcome": "admitted",
+        "step": 12
+      },
+      {
+        "after": 18,
+        "before": 17,
+        "content": {
+          "id": 3,
+          "passed": false
+        },
+        "name": "fraud_check",
+        "outcome": "admitted",
+        "step": 13
+      },
+      {
+        "after": 18,
+        "before": 18,
+        "content": null,
+        "name": "override",
+        "outcome": "Not Yet",
+        "step": 14
+      },
+      {
+        "after": 18,
+        "before": 18,
+        "content": {
+          "amount": 50,
+          "from": "a",
+          "to": "b"
+        },
+        "name": "transfer",
+        "outcome": "false",
+        "step": 15
+      },
+      {
+        "after": 18,
+        "before": 18,
+        "content": null,
+        "name": "override",
+        "outcome": "Not Yet",
+        "step": 16
+      }
+    ],
+    "predicate_calls": {
+      "direct": 11,
+      "indexed": 3
+    },
+    "schedule": "TORFTORFTOTRFOTO"
+  }
+}

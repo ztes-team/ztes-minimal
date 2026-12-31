@@ -4,6 +4,7 @@ from separate logs (experiments/separate-logs, X33).
 The fast tests check the stored results, a few runs over copies and every schedule of the small systems;
 the slow ones compute the studies again and compare them with the stored results.
 """
+import gzip
 import importlib.util
 import json
 import subprocess
@@ -51,11 +52,26 @@ def test_a_delay_changes_no_determinate_stream(path):
 
 
 def test_a_judgment_of_the_latest_state_replays_on_its_reads_and_not_on_every_copy():
-    """Proposition 20: an event that names its reads replays on every copy; one that reads the latest state only on its reads."""
+    """Naming the cut for the criterion can preserve judgment replay while full replay still fails."""
     latest = [x32.one_run("examples/passage/snapshot", ("merge",), 1, s, None) for s in (1, 2, 3)]
     named = [x32.one_run("experiments/delay/systems/snapshot-named", ("merge",), 1, s, None) for s in (1, 2, 3)]
     assert all(r["events that fail on their reads"] == 0 for r in latest + named)
-    assert any(r["copies with a judgment that fails"] for r in latest) and not any(r["copies with a judgment that fails"] for r in named)
+    assert all(r["copies with a judgment that fails"] for r in latest)
+    assert all(not r["copies with a judgment that fails"] and r["copies that fail the full replay"] for r in named)
+
+
+def test_x32_replay_modes_on_receiving_copies():
+    archived = stored("delay", "copies.json")
+    def failures(rows):
+        return (len(rows), sum(bool(r["copies with a judgment that fails"]) for r in rows),
+                sum(bool(r["copies that fail the full replay"]) for r in rows))
+
+    assert failures(archived["examples/passage/snapshot"]["runs"]) == (40, 40, 40)
+    assert failures(archived["experiments/delay/systems/snapshot-named"]["runs"]) == (40, 0, 40)
+    assert failures(archived["examples/prime-witnesses"]["runs"]) == (40, 0, 32)
+    assert failures(archived["examples/passage/direct"]["runs"]) == (40, 29, 29)
+    determinate = [r for system in archived.values() if system["group"] == "determinate" for r in system["runs"]]
+    assert failures(determinate) == (323, 0, 0)
 
 
 def test_the_rule_of_an_account_is_specified_and_not_given():
@@ -83,7 +99,13 @@ def test_a_worker_is_replaced_without_agreement():
     assert r["sequences with two contents"] == 0 and all(f["valid"] == f["orders"] > 0 for f in r["final sets"])
     ends = [([w for w in "pq" if f["payloads"].get(w)], [x["of"] for x in f["payloads"].get("refund", [])], f["payloads"]["account_1"][0]["who"])
             for f in r["final sets"]]
-    assert any(len(paid) == 2 for paid, _, _ in ends)
+    # Two accounts can name the same request. Only two distinct payments trigger a refund.
+    choices = [(f["payloads"]["account_1"][0]["who"], f["payloads"].get("account_2", [{}])[0].get("who"))
+               for f in r["final sets"]]
+    assert len(choices) == 34
+    assert sum(a == b for a, b in choices) == 15
+    assert sum(b is not None and a != b for a, b in choices) == 16
+    assert all((len(paid) == 2) == (b is not None and a != b) for (a, b), (paid, _, _) in zip(choices, ends))
     assert all(back == ([w for w in "pq" if w != first] if len(paid) == 2 else []) for paid, back, first in ends)
     assert x32.two_accounts()["two contents at"] == ["account"]
     assert x32.small("withdrawal-agreement", workers=2)["sequences with two contents"] == 0
@@ -95,8 +117,74 @@ def test_an_admission_replays_from_separate_logs():
     s.run(st, log=quiet)
     rows = x33.study_record("agent", [dict(e) for e in read(st)])
     assert rows and all(r["events"] == r["version recovered"] == r["true in every order"] and r["most per stream"] <= 2 for r in rows)
-    c = {r["place"]["consent"]: r for r in x33.part_c()["consent"]}
+    panels = x33.part_c()
+    c = {r["place"]["consent"]: r for r in panels["consent"]}
     assert (c[2]["a"], c[2]["b"], [x["still needed"] for x in c[2]["certificates"]]) == (1, 1, [1, 0])
+    for name, change in (("terms-governed", "governor"), ("terms-data", "terms")):
+        after = next(r for r in panels[name] if r["place"][change] == 1)
+        assert (after["a"], after["b"]) == (3, 4)
+        assert after["certificates"] == [{"comparisons": ["party_1 1 before", "party_2 1 before", "party_2 2 after"],
+                                          "still needed": 1}]
+
+
+def test_x33_self_amendment_uses_the_prior_version_and_excludes_the_target():
+    st = MemoryStore()
+    System(ROOT / "experiments/delay/systems/change-own").run(st, log=quiet)
+    K = [dict(e) for e in read(st)]
+    logs = x33.Logs(K)
+    k, = logs.streams["a"]
+    (initial, old), (change, new) = logs.versions["a"]
+    assert change == k and old == K[k]["coord"]["criterion"] and new != old
+    assert logs.criterion_cut("a", k) == (old, 1)
+    assert logs.criterion_cut("a", k + 1) == (new, 1)
+    assert logs.criterion_cut("a", k - 1) == (old, 2)
+    with pytest.raises(ValueError, match="No criterion"):
+        logs.criterion_cut("a", initial)
+    # A damaged reference must affect only the comparison. The active specification
+    # and the streams it declares are recovered independently of this field.
+    K[k] = {**K[k], "coord": {**K[k]["coord"], "criterion": new}}
+    row = next(r for r in x33.study_record("change-own", K) if r["abstraction"] == "a")
+    assert row["version"] == 1 and row["version recovered"] == 0
+    assert row["true in every order"] == row["events"] == 1
+
+
+def test_x33_displaced_cuts_distinguish_false_from_failed_evaluations():
+    """Reproduce a failing control on an archived record, including the two overlapping event counts."""
+    with gzip.open(ROOT / "examples/computability/goldbach-governed-convolution/results/records.json.gz") as f:
+        K = json.load(f)["no_trigger"]
+    rows = x33.study_record("archive/goldbach-governed-convolution/no_trigger", K)
+    answer = next(r for r in rows if r["abstraction"] == "answer")
+    assert answer["events"] == answer["true in every order"] == 2
+    assert answer["verdicts changed"] == 6
+    assert answer["events with a changed verdict"] == answer["events with an evaluation failure"] == 2
+    failures = answer["evaluation failures"]
+    assert len(failures) == 4
+    assert {(f["position"], f["stream"], f["shift"]) for f in failures} == {
+        (k, b, -1) for k in (24, 27) for b in ("left", "right")}
+    assert all(f["error"] == "SpecError" and "IndexError" in f["message"] for f in failures)
+
+
+def test_x33_counts_keep_scoped_totals_and_boolean_outcomes_separate():
+    records = stored("separate-logs", "corpus.json")
+    c = stored("separate-logs", "least.json")
+    summary = x33.summarize(records, c)
+    expected = stored("separate-logs", "summary.json")
+    # corpus.json sorts record names. The original summary follows the execution order of the corpus.
+    for report in (summary, expected):
+        report["counts"]["outside the scope"].sort(key=lambda r: (r["record"], r["abstraction"], r["version"]))
+    assert summary == expected
+    n = summary["counts"]
+    assert (n["events in the scope"], n["comparisons in the scope"], n["streams in the scope"]) == (4099, 6652, 5441)
+    assert (n["events"], n["comparisons"], n["streams"]) == (4279, 8046, 6460)
+    assert (n["verdicts changed"], n["verdicts unchanged"], n["evaluation failures"]) == (1090, 810, 14)
+    assert n["cuts moved"] == n["verdicts changed"] + n["verdicts unchanged"] + n["evaluation failures"] == 1914
+    assert (n["events with a changed verdict"], n["events with an evaluation failure"]) == (636, 8)
+    # With only failed evaluations, P3 has no witness.
+    failed_only = [r for rs in records.values() for r in rs if r.get("evaluation failures")]
+    assert failed_only and all(r["events with a changed verdict"] == r["events"] for r in failed_only)
+    controls = [{**r, "cuts moved": len(r["evaluation failures"]), "verdicts changed": 0,
+                 "events with a changed verdict": 0} for r in failed_only]
+    assert not x33.summarize({"failed only": controls}, c)["P3"]
 
 
 def test_the_small_systems_run_as_they_say():

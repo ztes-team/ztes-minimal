@@ -71,20 +71,22 @@ and its worker waits until its specifications are carried). A specification carr
 abstraction makes that abstraction due, as a `govern` step does. A KPI profile is recorded for the
 abstractions of the system at its first measurement; one adopted after that is not counted by it.
 
-**Races.** Z₀ may append a candidate one position later without computing it again when the event
-that took the position is outside its horizon (Lemma 6). An event that carries a specification of
-the abstraction counts as inside it, and a candidate that carries specifications is always judged
-again, since the versions it continues may have changed.
+**Races.** For a fixed bound invocation, Z₀ may reuse the result on an extended prefix
+when intervening events leave the declared inputs, the writer's lineage and its own versions
+unchanged (Lemma 6). A carried specification can change an active version. A proposal
+that itself carries specifications is evaluated again because the versions it continues may
+have changed.
 
 ## 4. Determinism
 
-Whether the moment of a change is the same under every schedule is a property of the system, not of
-Z₀. The pattern that keeps Theorem K: the proposing abstraction records a decision at every point
-where one is due, also when it changes nothing (an event that carries no specification), and the
-abstractions it may change wait for that decision through an ordinary binding, as the searchers of
-the VNS examples wait for the incumbent of their round. A change then takes effect at a position
-fixed by complete horizons. A proposer that reads the record "as it stands" gives a valid record
-whose course depends on the schedule, as the asynchronous forms do.
+A proposer can record a decision for every round, including a decision to retain the current
+version. The affected abstractions wait for that decision through an ordinary binding, as
+the searchers of the VNS examples wait for the incumbent of their round. Check that the
+decision and the local count at which it applies agree across schedules, including the order
+of changes at equal counts. Theorem K2 also requires input stability and the remaining
+[comparison hypotheses](distribution.md#scheduling-reuse-and-replay-on-a-single-record).
+A proposer that simply reads the latest result can give different decisions in two runs
+that each pass replay.
 
 ## 5. Where in the code
 

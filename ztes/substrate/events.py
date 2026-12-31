@@ -9,11 +9,10 @@ An event has two logical fields, e = ⟨coord(e), payload(e)⟩ (§3.2.5, §9.1)
              or a realized candidate ω (phase 3), which may carry specifications
              (substrate/governance.py); the coordinate then lists them
 
-Rec is deterministic (S1.2): the same prefix, invocation and payload always
-give the same event. The hash link `prev` makes the record self-certifying
-(S1.5): changing any admitted event breaks the link of the next one, and
-together with the retained specifications it keeps the evidence that R2
-needs (S1.4).
+The same prefix, invocation and payload give the same event. Position n identifies an
+admission in this record. Recovering a previously bound invocation under S1.2 also requires
+a naming convention or a retained identifier (docs/substrate.md). The predecessor link
+is one field of the constructor. S1.5 requires both constructor equality and acceptance.
 """
 import hashlib
 

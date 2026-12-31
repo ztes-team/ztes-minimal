@@ -1,0 +1,15 @@
+{
+  "note": "[τ] Record the scheduled report only, including a negative clearance.",
+  "inputs": {
+    "context": [
+      "k"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Report"
+    }
+  },
+  "body": {
+    "result": "k < len(RIGHT) and w == RIGHT[k] and w['grade'] in (1, 2)"
+  }
+}

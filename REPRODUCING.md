@@ -2,20 +2,58 @@
 
 This page lists every result of the base paper that comes from this repository. For each it gives
 the command that produces it, what the command prints, and the test that checks it. Section, table
-and theorem numbers refer to version 8 of the base paper, *A Calculus of Execution for Interacting
-Binary Relations* (Zenodo 2026; all versions: https://doi.org/10.5281/zenodo.20474341), whose labels from version 7 are unchanged.
+and theorem numbers refer to the working revision v8_6 of *A Calculus of Execution for Interacting
+Binary Relations* ([all versions](https://doi.org/10.5281/zenodo.20474341)).
 For the companion preprint [*Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus*](https://doi.org/10.5281/zenodo.25294588),
 see the evidence index of OEE Heuristic Agents ([map](docs/map.md#where-is-what)).
 
+## Contextual reuse in §5.4
+
+The [protocol and fixtures](experiments/contextual-reuse/README.md) distinguish
+Remark A, the local equations of Proposition B′ and the criterion for equality
+of successor prefixes. Running the following test regenerates the three reports.
+
+```bash
+python -m pytest -q tests/test_contextual_reuse.py
+```
+
+## Companion checks for v8_6
+
+The patch is cumulative from source revision `3716f38b3ccc9ca3b2527c787b91203ccb19ebf5`.
+It adds examples and checks on the same execution engine. The populations of X32 and X33
+remain fixed. See [the scope guide](docs/calculus.md) for hypotheses and proof obligations.
+Run the following commands from the patched root after installing the documented dependencies.
+
+```bash
+python -m ztes run examples/inspection
+python examples/inheritance/witness/projection.py
+python experiments/inspection-evolution/run.py --check
+python -m pytest -q tests/test_inspection.py tests/test_inspection_evolution.py tests/test_projection.py tests/test_admission_scope.py
+python experiments/delay/run.py --fast
+python experiments/separate-logs/run.py --check
+```
+
+The inspection plan has 14 entries. Its prefix test covers 69 orders at 16 cuts.
+Counting each full schedule gives a separate sample of 140, including 40 admissions.
+The evolution check uses the 69 prefixes for each of three governing versions.
+The joint answer partitions have 5, 7 and 8 blocks as the requested family grows.
+For the [construction and its replay control](experiments/inspection-evolution/README.md)
+use the stored results in that directory. X18 uses the checkout’s convention for
+line endings in the byte comparison against regenerated files.
+The projection check distinguishes two source addresses at a common latest value.
+The independent checks derive objections from 1,856 judgment tables with read relations,
+including 496 instances satisfying the joint hypothesis. The quick delay run covers
+115 runs and differs from the complete replication with `--check`.
+
 ```bash
 pip install -r requirements.txt          # Python 3.12 or later
-python -m pytest -q                      # every check below, in about ten minutes
+python -m pytest -q                      # includes the longer study replications
 python -m pytest -q -m "not slow"        # a fast subset without the repeated runs by workers, about a minute
 ```
 
-Every `run` ends with `R2  replay of N events: OK` (the whole record replayed from the empty prefix)
-and `Expect  OK` (the end stated in `system.json` holds). Under the agenda every record is the same
-on every machine; `tests/test_records.py` pins each one by its number of events and a digest.
+For the example plans below, `R2  replay of N events: OK` labels the default full check,
+which also re-evaluates internal realizations. `Expect  OK` checks the declared end.
+The agenda records are pinned by event count and digest in `tests/test_records.py`.
 
 ### Revisions used by OEE Heuristic Agents
 
@@ -41,8 +79,9 @@ make no claim of speed. Where an execution shows an infinite object, it shows a 
 | §8.3: prime witnesses | `python -m ztes run examples/prime-witnesses` | under the agenda 10 = 5 + 5, 14 = 7 + 7, 20 = 3 + 17; twins (3, 5), (5, 7), (11, 13), (17, 19); 26 events | `test_example_meets_its_expected_end` |
 | §8.3: 3 + 7 in another execution | `python -m ztes run examples/prime-witnesses --workers` | under some schedules 10 = 3 + 7, because 7 is already recorded when `goldbach` is invoked (`docs/distribution.md`) | `test_every_example_under_random_schedules` |
 | §8.4: the interface defect | `python -m ztes run examples/dedekind-cut` | after the first execution: `intervals permanent wait (Not Yet): waits on external ['bound']` and the diagnosis | `test_dedekind_cut_repair` |
-| §8.5: governed horizon repair, R2 across it | the same run | ontology v2 of `intervals` is recorded before the first interval; R2 replays every event, those before the repair under v1 | `test_dedekind_cut_repair` |
+| §8.5: governed repair of a binding, R2 across it | the same run | ontology v2 of `intervals` is recorded before the first interval; R2 replays every event, those before the repair under v1 | `test_dedekind_cut_repair` |
 | §8.7, Table 7: factorization by reused certificates | `python -m ztes run examples/factorization` | h₁ = 2·3·5·7·11, h₂ = h₁·13, h₃ = h₂·17, h₄ = 17·19·23; 27 events | `test_factor_criterion_rejects_a_false_certificate` |
+| §§4.3.4, 5.1 and 8.7, factorization through a selected view | `python -m ztes run examples/inspection` | one release of grade 1. The separate test covers 7 pending attempts, 32 refusals and 30 admissions | `tests/test_inspection.py` |
 | §8.8: Held–Karp over three questions | `python -m ztes run examples/tsp --metrics` | 192, 256 and 0 new subproblems; `"subproblems": 448, "needed": 720`; 468 events | `test_tsp_is_optimal_and_reuses_recorded_subproblems` |
 | §8.8: the 230 evaluations of `tour` | the same run | `tour  230  3  227  224  0`: 230 invocations, 3 admitted, 227 Pending, of which 224 stop before the body runs, no false judgment | `test_tsp_kpi_measures_reuse_on_demand` |
 | §8.8: branch and bound | `python -m ztes run examples/tsp-bnb --metrics` | 34 expansions of 1,237 internal nodes for seven cities, 14 of 8,660 for eight (16 without the seed); length 38; 71 events | `test_tsp_bnb_prunes_by_recorded_bounds` |
@@ -115,23 +154,25 @@ python -m pytest -q tests/test_workers.py               # random schedules and k
 
 Under every schedule tested, every record replays and every abstraction ends in the same state. A result
 determined by its inputs has the same history of every lineage as under the agenda; a result
-resolved against the context it finds (D1) may take another valid course. All ten examples were
+resolved against the context it finds (D1) may take another valid course. The original ten examples were
 run under 40 random schedules each (400 runs) without a replay failure, and the nine of 0.1.0 also
 with workers killed and started again; `docs/distribution.md` gives the details and the limits.
 
 ## The contributions of Table 10
 
-| Contribution | Confirmed here by |
+| Contribution | Examples and limits |
 |---|---|
 | C1 Two interacting relations | `prime-witnesses` (the record resolves 10), `factorization` (certificates checked without search), `payment` (equal payloads, different grounds), `agent` (one proposal, three criteria of its own: ethics, ecology, energy) |
-| C2 Inseparable substrate | R2 for every example; `python -m ztes defects`; governed changes in `sqrt2`, `dedekind-cut` and `tsp`; experiment E2: R2 holds even where the history depends on the schedule, which only Principle R excludes |
+| C2 Inseparable substrate | `python -m ztes defects` distinguishes the verification modes. Governed changes in `sqrt2`, `dedekind-cut` and `tsp` illustrate admission under the preceding authority. |
 | C3 Taxonomy of execution outcomes | `sqrt2` (a finite prefix of the unbounded bisection, class 𝔒), `dedekind-cut` (class 𝔓 and its governed repair); experiment E7: what a finite record shows, 𝔗 and 𝔓 from terminal records (𝔓 also in E4) |
-| C4 Nondeterminism in the record | `tests/test_workers.py`: the same histories under random schedules; experiment E6: the same verdict in every tested schedule while the abandoned work varies (Corollary 7) |
-| C5 Agnosticism | one Z₀ for all ten examples, with no code specific to any of them; `tests/test_config.py`: the same record in memory, on disk, on Redis, in process and over HTTP |
+| C4 Determinacy under specified inputs | The worker tests check replay and the declared invariants. E6 compares verdicts under different schedules. X32 separates reference payload comparisons, address conflicts and replay on receiving copies. |
+| C5 Agnosticism | one Z₀ for the original ten examples and inspection, with no code specific to any of them; `tests/test_config.py`: the same record in memory, on disk, on Redis, in process and over HTTP |
 | C6 Reuse and pruning | `tsp` (448 of 720 subproblems), `tsp-bnb` (34 of 1,237 and 14 of 8,660 nodes), the 224 of 227 Pending evaluations of `tour` that stop before the body runs; experiments E3 (each value once, a new root continues the record) and E4 (only demanded arguments: 242 values for f(10⁹)) |
+| C7 Inheritance | X1 tests witness sets. The two projection examples compare values and sources. X33 counts adjacent-entry certificates and distinguishes false verdicts from failed evaluations. |
+| C8 Governance | X18 and X22 test the governance pattern under the assumptions of their designs. |
 
-The remaining rows of Table 10 (learned clauses, the adaptive agent, k-SAT) come from
-oee-heuristic-agents.
+See the [map](docs/map.md) for the contributions of OEE Heuristic Agents and
+OEE Evolutive Consensus to the examples in Table 10.
 
 [`docs/glossary.md`](docs/glossary.md) gives the terms of the paper next to those of the output,
 in particular Pending in the paper and Not Yet in the output.
@@ -158,8 +199,8 @@ its first run, an offline check (`run.py --check`) and tests; departures from a 
 its `DESIGN.md`. X1 and X2 are the studies of §6.9, listed in Table 8 and in row C7 of Table 10. X3 is
 the study of the open problem "Successive inheritance" (§10.3, Table 8). X18 executes the governance
 pattern of §5.6 (Definition 12c, Propositions 16 and 17, Lemmas 9 and 10) and X22 its spectral
-reading (Lemma 11, §6.4); both are in Table 8 and in row C8 of Table 10. X32 executes
-§5.7 (Proposition 20, Theorem W, Corollary 13, Counterexample 7, Lemma 12) and X33 Corollary 12 of §6.9; both are in
+reading (Lemma 11, §6.4). Both appear in Table 8 and in row C8 of Table 10. X32 examines
+finite instances and controls for §5.7. X33 tests the evidence for one judgment under Corollary 12 (§6.9). Both appear in
 Table 8 and in rows C4 and C7 of Table 10. X4, the order-evidence study, was registered and first run here and now
 lives in OEE Blockchain, which reproduces it ([map](docs/map.md#repositories)). The [guide to the experiments](experiments/README.md#registered-studies)
 states the question and the result of each.
@@ -180,12 +221,13 @@ states the question and the result of each.
 | X22, the spectral reading of the pattern of X18: the certificate as correlations, computed by a number-theoretic transform | `python experiments/spectral/run.py` | `P1`, `P2` hold: 490,074 coefficients in 4,795 records equal their integers; L3-I1, L3-I2 and L3-S2 agree with I1, I2 and S2 on every record | `test_every_registered_prediction_holds_in_the_stored_results` in `tests/test_spectral.py`, `test_the_transform_agrees_with_the_direct_sums` |
 | X22, the filters of the anti-patterns and the attempts | the same command | `P3` holds: filters fire in 0, 0, 122, 141, 18 and 326 scripts (the conditions, ¬a1–¬a5); `P4`: 1,534 refused f, c and m each | `test_one_record_of_each_variant_is_read_as_stored` |
 | X22, the cost of one correlation over all lags | the same command | counted multiplications for n = 1 to 64, directly and by the transform (with and without the scaling by 1/N) | `test_the_counted_operations_of_one_convolution` |
-| X32, Theorem W: a delay changes no determinate stream | `python experiments/delay/run.py` | `P3` holds: 323 runs over copies, 759 crashes in all 483 runs, no address with two contents, 239 runs with copies in different orders | `test_a_delay_changes_no_determinate_stream` in `tests/test_delay.py` |
-| X32, Proposition 20: every admission replays on its reads | the same command | `P2`, `P4` hold: 41,934 events; a judgment of the latest state fails on another copy in 40 and 29 of 40 runs, and in none once it names its reads | `test_a_judgment_of_the_latest_state_replays_on_its_reads_and_not_on_every_copy` |
-| X32, Counterexample 7 | the same command | `P5` holds: 68 of 304 sequences of `change-foreign` have no Valid order and none of `change-own` | `test_a_change_of_versions_belongs_to_the_stream_it_governs` |
-| X32, Corollary 13: a worker is replaced without agreement | the same command | `P8`, `P10` hold: over the 93,158 states of `withdrawal-successor` no address has two contents, and at every end a compensation is recorded exactly when both withdrawals are; two workers under one name write two contents | `test_a_worker_is_replaced_without_agreement` |
+| X32, Theorem W | `python experiments/delay/run.py --check` | 323 determinate runs matched reference payload streams excluding profile, with order differences in 239 runs. The check at each address also covers versions and carried specifications. | `test_a_delay_changes_no_determinate_stream` |
+| X32, Proposition 20 | the same command | Version and criterion checks passed for 41,934 address representatives from the first final copies. In 40 snapshot-named runs, judgments passed on every copy but full replay failed on a receiving copy in every run. | `test_x32_replay_modes_on_receiving_copies` |
+| X32, Counterexample 7 | the same command | In 68 of 304 schedules of `change-foreign`, no read-respecting order passed the local index, version and criterion checks. All such orders passed for `change-own`. | `test_a_change_of_versions_belongs_to_the_stream_it_governs` |
+| X32, Corollary 13 | the same command | In 93,158 states of `withdrawal-successor` no address had conflicting contents. Compensation occurred exactly when distinct withdrawals p and q were admitted. | `test_a_worker_is_replaced_without_agreement` |
 | X32, one account by three specifications | the same command | `P6`, `P7` hold: both withdrawals in 4 of 6 sequences without a rule; one with the account, the rule over claims, or a compensation | `test_the_rule_of_an_account_is_specified_and_not_given` |
-| X32, Lemma 12 | the same command | `P1`, `P9` hold: 46,656 abstract instances, 10,879 of them acyclic, and 75 final sets, no disagreement | the same tests |
-| X33, Corollary 12: replay from separate logs | `python experiments/separate-logs/run.py` | `P1`–`P3` hold: 4,099 of 4,099 admissions in the scope, 8,046 comparisons over 6,460 logs | `test_an_admission_replays_from_separate_logs` |
-| X33, the counts of §4.2.7 and §4.3.4 | the same command | `P4`, `P5` hold: one comparison more after the certificate with the grant; one or two more for the fixed criterion before the change | the same test |
+| X32, Lemma 12 | the same command | 46,656 four-event instances with individual objections given in advance, 10,879 acyclic. Agreement with the order tests in 75 conflict-free final sets. | `tests/test_delay.py` |
+| Supplement to X1 and §4.3.4, [projection](examples/inheritance/witness/PROJECTION.md) | `python examples/inheritance/witness/projection.py` | two equal latest readings give the same verdict at different addresses | `tests/test_projection.py` |
+| X33, Corollary 12 | `python experiments/separate-logs/run.py --check` | The criterion recovered from its log accepted 4,099 in-scope entries in each of three joins. Adjacent certificates use 6,652 comparisons over 5,441 log occurrences in scope and 8,046 over 6,460 overall. Of 1,914 shifts, 1,090 yield false, 810 true and 14 fail during evaluation. | `tests/test_delay.py` |
+| X33, the counts of §4.2.7 and §4.3.4 | the same command | `P4`, `P5` hold. Recovering the full cut from the grant certificate takes one further comparison. Before the change the fixed design needs one or two more for the full basis | `test_an_admission_replays_from_separate_logs` |
 | X1–X3, X18, X22, X32 and X33, the stored results again | `python experiments/<study>/run.py --check` | `all results agree` (X1, X2), `results agree` (X3, X18, X22, X32, X33) | `test_the_studies_compute_their_stored_results_again`; `test_the_study_computes_its_stored_results_again` in `tests/test_lineage.py`, `tests/test_authority.py` and `tests/test_spectral.py` (slow) |

@@ -1,0 +1,67 @@
+{
+  "analogy": {
+    "B_image": [
+      2,
+      true
+    ],
+    "positions": [
+      7,
+      10
+    ],
+    "word": "LRRR"
+  },
+  "cumulative_classes": [
+    5,
+    7,
+    8
+  ],
+  "cuts": 16,
+  "historical_control": {
+    "both_replay_modes_passed": true,
+    "cut": [
+      1,
+      2
+    ],
+    "grade": 2,
+    "v2": true,
+    "v3_on_original_inputs": false
+  },
+  "multiplicity_by_minimum_and_clearances": {
+    "1FT": 3,
+    "1TF": 10,
+    "1TT": 26,
+    "2FF": 6,
+    "2FT": 10,
+    "2TF": 3,
+    "2TT": 4,
+    "missing": 7
+  },
+  "outcomes": {
+    "both": {
+      "Not Yet": 7,
+      "admitted": 30,
+      "false": 32
+    },
+    "left": {
+      "Not Yet": 7,
+      "admitted": 43,
+      "false": 19
+    },
+    "right": {
+      "Not Yet": 7,
+      "admitted": 43,
+      "false": 19
+    }
+  },
+  "policy_order": [
+    "both",
+    "left",
+    "right"
+  ],
+  "report_words": 69,
+  "single_classes": [
+    5,
+    5,
+    5
+  ]
+}

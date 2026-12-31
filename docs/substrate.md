@@ -1,11 +1,10 @@
 # How the substrate works
 
-*How Z₀, the record and the tooling of ZTES Minimal realize the execution model: components,
-phase 3, carried specifications, atomic append, failures, the agenda and termination, deployment,
-configuration, local and distributed execution, execution indicators, performance and the Python
-API; then the eight conditions of the architecture S1, each broken by a defective mechanism. Back to
-the [README](../README.md).*
-
+[The calculus guide](calculus.md) states the core admission rule and the conditions used in
+the paper. This page explains how ZTES Minimal implements that rule on one ordered record.
+The three phases, service calls, conditional inserts and command-line labels describe this
+implementation. An application supplies the domain objects and its ontology and criterion.
+The [README](../README.md) gives the commands.
 
 ## Components: the model and the substrate
 
@@ -20,7 +19,7 @@ comments use one set of tags:
 | Tag | Part of the model | |
 |---|---|---|
 | `[C]` | epistemic axis: the record, what is read from it (κ(C)), how it is written | |
-| `[ω]` | ontological axis: Sω, realization, ⊥ (Not Yet) | D1 |
+| `[ω]` | ontological axis, realization of content or a Pending observation (`Not Yet`) | D1 |
 | `[τ]` | eschatological axis: Sτ, judgment, exactly one Boolean | D2 |
 | `[Z₀]` | Z₀, the fixed admission procedure of the zero-tier execution substrate (S1 together with Z₀): Axiom 0, τ_root, the only writer to C | §3.4.1 |
 | `[A0]` | one application of Axiom 0: an invocation, steps 3a, 3b, 3c | |
@@ -31,7 +30,7 @@ bodies), so that every part of a system says which axis it belongs to.
 
 | Package | Module | Role | Paper |
 |---|---|---|---|
-| **model**: the OEE model | `epistemic.py` [C] | κ(C): bindings over C, maps, constants, derived values; the horizon a specification declares | §9.1.1, S1.4, Def. 10 |
+| **model**: the OEE model | `epistemic.py` [C] | κ(C) resolves the declared bindings, maps, constants and derived values | §9.1.1, S1.4, Def. 10 |
 | | `ontological.py` [ω] | Sω: realization, ω or ⊥ | §3.4.1, D1 |
 | | `eschatological.py` [τ] | Sτ: judgment, exactly one Boolean | §3.4.1, D2 |
 | | `view.py` [C] | the record as the model reads it: a prefix Cⁿ as a view, and its index | S1.1, §9.1 |
@@ -42,7 +41,7 @@ bodies), so that every part of a system says which axis it belongs to.
 | | `errors.py` | ⊥ (`Undefined`) and defects of specifications (`SpecError`) | §3.4.1 |
 | **substrate**: Z₀ and C | `store.py` [C] | the medium of C: append-only; the only write is one atomic conditional insert | S1.1, §9.1 |
 | | `events.py` [C] | events ⟨coordinate, payload⟩ and Rec; hash link to the previous event | §3.2.5, S1.2, S1.4, S1.5 |
-| | `lookups.py` [C] | admitted and active versions, event horizons | S1.3, Definition 10 |
+| | `lookups.py` [C] | admitted and active versions, declared lineage names | S1.3, Definition 10 |
 | | `governance.py` [Z₀] | τ_root: the API (model.validation) and the lineage in C; gives the reason of a refusal; the specifications a candidate carries | §3.4.1, §4.2.7, R1 |
 | | `z0.py` [Z₀] | **Z₀**: Axiom 0; phases 1, 2, 3; the only writer to C | §3.4.1, §3.4.3 |
 | | `replay.py` [R2] | R2 replay; each check is named by the S1 condition it protects | §4.2.6, Theorem C′ |
@@ -60,31 +59,40 @@ bodies), so that every part of a system says which axis it belongs to.
 
 ## Phase 3: one invocation of Axiom 0
 
+Fix a bound invocation i, its ordered input prefix Cⁿ and the versions a active on that prefix.
+For an ordinary proposal the following pseudocode uses w for the tested content.
+
 ```
-3a  ω := Sω(Cⁿ)                    ⊥ → Not Yet: τ is not called, nothing is appended   (D1)
-3b  b := Sτ(Cⁿ, ω)                 false → nothing is appended                        (D2)
-3c  put_if_absent(n, Rec(Cⁿ, ω))   only if b is true
+3a  observe ω(i, a, Cⁿ)              Pending → report Not Yet, skip τ, no append
+    on Completed(w) continue
+3b  b := τ(i, a, Cⁿ, w)             false → no append
+3c  put_if_absent(n, Rec(i, Cⁿ, w))  attempt an atomic append on true
 ```
 
-Phases 1 and 2 only record specifications. Evaluation happens only in phase 3. Not Yet is not a
-value of either function: it is the decision of Z₀ not to append when ω is undefined in Cⁿ.
+Phases 1 and 2 submit specifications to the root criterion. Their bodies run in phase 3.
+The driver prints `Not Yet` when no completed result is available and uses `None` internally.
+A finite observation does not decide whether a partial realization will ever return.
+A specification error is separate from both Pending and a Boolean refusal.
+Validation checks declarations and required defaults. Establishing a total Boolean criterion
+on the declared product remains the specification author's obligation under S1.2.
 
 ## Specifications carried by a candidate
 
-A specification enters C in one of two ways, both judged by τ_root: the plan records it from a file
-(phases 1 and 2, the step `govern`), or a candidate carries it in phase 3. An ontology whose record
-type has one field of type `{"list": "specification"}` carries, in that field, the specifications
-it proposes. In one invocation:
+A specification may be submitted directly in phases 1 and 2 or during a governed change.
+A phase-3 proposal can also carry specifications in a field of type `{"list": "specification"}`.
+The root criterion checks specifications in both cases.
 
-```
-3a  ω := Sω(Cⁿ); every ontology ω carries is bound to the criterion active at its place (as in phase 2)
-3b  b := Sτ(Cⁿ, ω)                 the criterion of the proposer judges the whole candidate
-    τ_root, in order               each carried specification on Cⁿ and the ones before it; one refused → false
-3c  put_if_absent(n, Rec(Cⁿ, ω))   one execution event; its coordinate lists what it carries
-```
+1. **Realization.** Bind each carried ontology to the criterion applicable at its place in the
+   proposed list. The resulting content w includes the bound specifications.
+2. **Judgment.** The proposer's criterion must accept w. Each carried specification must also
+   pass the root checks in order, accounting for the preceding proposals in that list.
+3. **Admission.** A single successful insert of Rec(i, Cⁿ, w) records the event. Its coordinate
+   lists the specifications it carries.
 
-Every carried specification is an admitted version from that event on (S1.3), and replay checks
-it as a specification event. A carried specification is code executed in the process: τ_root
+The carrying event uses the versions active immediately before it. An admitted change applies to
+subsequent events only (S1.3). Both replay modes check the carried declarations.
+
+A carried specification is code executed in the process: τ_root
 checks the rules of the language, which are rules of discipline and not a security sandbox, so a
 proposer builds carried specifications only from trusted sources, never from the answer of an
 external service. Z₀ knows no kinds of abstraction: who may change what is a question
@@ -98,23 +106,47 @@ a system, in [`docs/writing-a-system.md`](writing-a-system.md).
 
 ## Atomic append
 
-The key of an event is its position n. Z₀ takes Cⁿ, obtains ω and the judgment on that
-prefix, and writes with `put_if_absent(n, event)`: diskcache `add` under the key `C|n`, or Redis
-`SET {record}|n … NX`. If
-another instance of Z₀ has already written position n, the insert fails. If the event that took the
-position is outside the event horizon of the abstraction, the candidate and its judgment are the same
-on Cⁿ⁺¹ (Lemma 6) and the insert is repeated there; otherwise the invocation is judged again
-on Cⁿ⁺¹. Z₀ does not read back what it has appended: an admitted event costs one request to the
-store. An invocation that appends nothing (Not Yet, false) is reported only after one request has
-confirmed that position n is still free, that is, that Cⁿ was the latest prefix. The event at position n is therefore always one whose candidate and judgment hold on exactly Cⁿ. A pre-incremented
-counter would not give this guarantee, because it reserves a position before the judgment. Each
-event also carries the hash of its predecessor, so the record certifies itself (S1.5).
+In this single-log implementation, the next storage key is n = |Cⁿ|. Z₀ attempts
+`put_if_absent(n, event)` via diskcache `add` under `C|n` or Redis `SET {record}|n … NX`.
+An attempt that loses the position appends nothing. Z₀ reads the extended prefix and checks
+whether it can reuse the result.
+
+For a fixed bound invocation and applicable versions, Lemma 6 requires realization and judgment
+to factor through the selected view. `Z0._stands` checks all intervening events for changes to
+the worker's own lineage, declared horizon or specifications, including carried changes. When
+the check passes and the proposal itself carries no specifications, Z₀ can reuse the content and
+verdict. It constructs the event for the new position and predecessor. Otherwise it evaluates
+again. Before reporting `Not Yet` or `false`, it confirms that the prefix is still current.
+
+**What the record certifies.** In S1.5 each event e on prefix P must equal Rec(i, P, w) for its
+recorded invocation and tested content, and the applicable criterion must accept w. By S1.2 the
+constructor preserves the tested content, the invocation and the applicable version references.
+In this implementation, the predecessor link is one of the fields checked during replay.
+Its presence alone cannot establish either acceptance or generation.
+
+**Recovering the invocation.** `coord.n` locates the admission in this record. A key
+bound before the attempt must survive retries even when that position changes. In a
+single-writer stream with one uniquely determined live invocation per next output,
+the stream and its next local ordinal can name that invocation. Count earlier execution
+events on the same stream and add one. Recovery assumes that the remaining parameters
+are determined by the retained evidence. If distinct external triggers could otherwise
+produce identical fields on the same prefix, preserve their keys or immutable references
+in the application record. The generic coordinate has no separate trigger field.
+
+**Two replay modes.** The prefix determines the full active version vector. Each execution
+coordinate names the applicable local ontology and criterion. With recoverable invocation
+data, `verify --judgments` reproduces the historical judgment on the retained content
+(R2). The verifier also checks the coordinate, carried specifications and boundary evidence.
+For an external service the request can depend on the selected inputs. Replay checks the
+recorded request against the recomputed one and uses the recorded response without
+calling the service again. The default `verify` also recomputes internal content and
+compares it with the payload. Acceptance alone cannot establish production.
 
 ## What the substrate does when something goes wrong
 
 | Situation | Behaviour |
 |---|---|
-| the process stops after any event | the append is atomic, so C is a valid prefix. Running the same plan on the same record continues it: the schedule is walked again against the record (`system/resume.py`), nothing is rewritten, and the result is the record an uninterrupted run would give, the KPI profile included |
+| the agenda process stops after an admission | the atomic insert leaves a complete prefix. With the same plan and inputs, `system/resume.py` continues the agenda from the record. Worker mode starts a new run |
 | the store holds a record of another system | the first event that differs is reported (`DifferentRecord`); nothing is appended |
 | a stored event was changed | every event is checked against the hash of its predecessor when it is first read; execution stops (`CorruptRecord`). `verify` reads without that check, because its task is to say where and why the record fails |
 | an abstraction service does not answer | steps 3a and 3b write nothing, so the call is repeated (`services.retries`, each within `services.timeout`); then the invocation ends with `ServiceUnavailable` and nothing is appended |
@@ -122,32 +154,27 @@ event also carries the hash of its predecessor, so the record certifies itself (
 | Redis does not give the durability asked for | the store does not open (`NotDurable`) |
 | an append is not confirmed by the required replicas | the run stops (`NotDurable`); the event is on the primary, and the same command continues from the record |
 | a specification fails while it is evaluated | `SpecError` with the location of the expression; the run stops, the record stays valid |
-| two instances of Z₀ judge on the same prefix | one conditional insert succeeds; the other appends one position later if its horizon is untouched, and judges again if not |
+| two instances of Z₀ propose an event at the same position | one conditional insert succeeds. The other instance applies the reuse conditions above or evaluates again |
 
 Addresses of specifications and the links between events are full SHA-256 hashes; the listing of a
 record shows their first sixteen characters.
 
 ## The agenda and termination
 
-Phase 3 is driven by an agenda, as in a three-phase simulation:
+The agenda implements one scheduling policy. In a fixed regime it begins with every active
+abstraction and invokes each through Z₀.
 
-1. At the start every abstraction is on the agenda.
-2. Z₀ takes one abstraction and applies Axiom 0.
-   * **admitted:** the abstraction and every abstraction whose horizon contains it go back on the
-     agenda;
-   * **Not Yet or false:** the abstraction leaves the agenda and waits. Not Yet has two grounds:
-     the horizon is incomplete (a required event is not in Cⁿ; the body is not evaluated), or the
-     body, computed on a complete horizon, yields no candidate. false means that a candidate exists and τ refuses it on this prefix. Its result depends only on
-     the events in its horizon and on its active specifications, so it can change only when one of
-     those lineages gains an event or when a governed change gives it a new specification.
-3. **The agenda is empty.** No abstraction generates events, and no abstraction waits for an event
-   that can still occur in its horizon: Terminal_r(C) holds. Because every body is a terminating
-   expression over declared inputs, this is established exactly, not estimated by waiting.
+* After an admission the agenda revisits the writer and the readers whose horizons changed.
+  A governed change also requires revisiting affected specifications.
+* A missing required input skips the ontology body. A body can also finish without supplying
+  content. Both cases produce `Not Yet`. A completed refusal gives `false`. In these systems
+  another relevant event or specification change can trigger a new attempt.
 
-A governed change starts a new regime (§4.6.5): the changed abstraction goes back on the agenda and
-execution continues. Lineages outside the system (external abstractions) deliver no events yet, so
-their readers stay in permanent wait. A criterion that never closes would run forever; the
-substrate stops at an admission limit and reports that the system is not terminal.
+The terminality check relies on the declared horizons, the regime's invocation set and the
+evaluation assumptions of the driver. Once all relevant attempts have finished without a further
+admission and none is due, the agenda reports Terminal_r(C). This is a statement about the
+current regime. New governing events or external input may change the situation. The admission
+limit is a separate safeguard and reaching it does not establish terminality.
 
 ## Deployment as separate microservices
 
@@ -193,12 +220,10 @@ services:
 environment, and `--record`, `--redis`, `--http`, `--services` override the file. An unknown option
 is an error, not a silent default.
 
-**The configuration cannot change the record.** The same system gives the same events in memory,
-on disk, on Redis with any batch size, with services in process, over HTTP, or reading a replica
-(`tests/test_config.py` runs every example under these). What can change the record
-(`admission_limit`, the seed of a source) is therefore in `system.json`, not here.
-
-One option changes the order of events and nothing else: `execution.mode`.
+With the same agenda, inputs and plan, the configurations tested in `tests/test_config.py`
+produced the same records across storage and service choices. The admission limit and source
+seed belong to `system.json`. Changing `execution.mode` can change the schedule and the
+visible inputs of later invocations.
 
 ## Local or distributed execution
 
@@ -214,38 +239,32 @@ and `execution.local: false` each worker is a process or container of its own
 (`python -m ztes work SYSTEM ABSTRACTION`). The system is not touched: the same specifications
 and the same plan are executed.
 
-The order of invocations is then decided by a race, which Axiom 0 allows. Every record so
-obtained replays under R2 and every abstraction ends in the same state. A result determined by
-its inputs has the same history as under the agenda; a result resolved against the context it
-finds (D1) may take another valid course. All ten examples were run under 400 random schedules
-without a replay failure. A worker that fails is started again and continues from the record:
-it holds no state of its own, so a failure is a delay (for the nine examples of 0.1.0, 180 runs
-with 6,270 injected failures).
+Theorem K compares named contents and applicable versions on the determinate subsystem,
+assuming fair execution, stable maps, closure, fixed external inputs and matching ordered
+version changes under K2. An order-sensitive merge can itself change an external input.
+Across the reported 400 random schedules of ten examples, the resulting records replayed.
+In the earlier restart series, nine examples ran 180 times with 6,270 injected interruptions.
 
-This is a demonstration that the execution can be distributed as an option of the configuration.
-It is one possible distribution, kept small, and not the widest or the fastest one.
-[`docs/distribution.md`](distribution.md) explains what stays in one place, what was
-tested, and the limits.
+Both modes serialize inserts on one store. A service requests a specific prefix by length and
+waits for a lagging replica to acquire it. A service timeout is distinct from an observation of
+Pending by an invocation on that prefix.
 
-Three properties make the distributed form simple. There is one writer path: Z₀ appends to the
-primary with a conditional insert, so the order of C is decided in one place (S1.1). Everything
-else only reads prefixes Cⁿ, which never change, so any replica can serve any service, and each
-store object keeps what it has read; that is the whole cache, and it is never invalidated. And a
-service names the prefix it needs by its length n: a replica that is behind makes it wait, so
-replica lag affects speed and never a judgment. Not Yet is a different thing: it is a fact of Cⁿ
-(ω is undefined there), and it is the same on every replica that holds Cⁿ.
+The [separate-copy study](distribution.md#a-record-kept-only-in-copies) simulates a different
+setup. In X32, a receiving copy can reproduce a judgment while failing to regenerate the internal
+content. Proposition 20 requires preservation of the bound invocation's result and the logical
+constructor. Theorem W compares named streams under additional hypotheses. In
+[X33](../experiments/separate-logs/README.md), adjacent comparisons certify proposed read
+boundaries for one historical judgment. These are different verification tasks.
 
 ## Execution indicators (KPI): abstractions above the substrate
 
-KPI are not part of the calculus; they belong to the design of an execution. They are ordinary
-abstractions, admitted by Z₀ under Axiom 0, that are invoked only when an indicator is needed: a plan
-step `{"kpi": true}` (every example has one, at the end), or `System.measure(z0)` at any moment.
-Admitted events are immutable, so nothing has to be computed before it is asked for. No primitive is added
-(`system/kpi.py`):
+The system designer can specify execution indicators as ordinary abstractions under Axiom 0.
+The plan invokes them with `{"kpi": true}` or through `System.measure(z0)`. The mechanism
+lives in `system/kpi.py`.
 
 * **`profile`**, generated for every system, is a boundary abstraction (§5.2: `"boundary": true`).
   Its candidate is the count of outcomes the agenda has observed for each abstraction: I
-  invocations, A admitted, U ⊥ (Not Yet), F τ false, and H, the part of U
+  invocations, A admitted, U Pending (`Not Yet`), F τ false, and H, the part of U
   decided by the horizon alone: a required event was not in Cⁿ and nothing was computed. U − H and
   F are then the invocations that computed without producing an event. U and F leave no event in
   C, so this is how they enter it. The criterion checks what C confirms (A equals the events of
@@ -291,7 +310,7 @@ Measured on this machine: 20,000 events of two interacting abstractions run in 0
 3.4 s with diskcache, and replay in 0.4 s. The exact TSP of `examples/tsp`, run for a single
 instance:
 
-| Cities | Subproblems | Run | Per subproblem | Replay (R2) |
+| Cities | Subproblems | Run | Per subproblem | Replay |
 |---|---|---|---|---|
 | 8 | 448 | 0.05 s | 0.1 ms | 0.02 s |
 | 10 | 2,304 | 0.22 s | 0.1 ms | 0.08 s |
@@ -330,10 +349,9 @@ system.save("examples/squares", design="# squares …")     # the same system as
 
 ## The eight conditions, broken one at a time
 
-`python -m ztes defects` runs the ant colony of `examples/aco` on a sound mechanism and then on
-eight defective ones (`ztes/defects.py`), one for each essential condition of S1 (Theorem C,
-Table 5; the deviations of Theorem D). Each defect is something an ordinary implementation of the
-method would do, and each is found by the ordinary replay, which reads only the record:
+`python -m ztes defects` runs the ant colony of `examples/aco` on the reference mechanism
+and eight defective variants (`ztes/defects.py`, Table 5). The rows distinguish failure modes
+within S1.1–S1.5. The full verifier detects all eight in this example.
 
 | | Condition | The deviation | Replay stops with | Lost |
 |---|---|---|---|---|
@@ -346,11 +364,10 @@ method would do, and each is found by the ordinary replay, which reads only the 
 | 7 | certification (S1.5) | a tour is appended after the budget is spent | criterion is false on replay | R2 |
 | 8 | record, then activate | a new criterion judges before its event is recorded | criterion version not active | R1 |
 
-The defects are built outside Z₀: each is a record Z₀ would not have written. The last column is
-read from the check that failed (`replay.lost`), not asserted by the defect. In cases 1 and 6 the
-verifier stops because it re-derives every candidate, which is more than R2 requires; the hash
-link (case 1) and the re-judgment of the stored candidate (case 6) would stop it as well. In case 3
-every stored tour still passes its criterion, so every judgment replays and R2 holds; what fails is
-single-valuedness of the realization (S1.2), which only the full replay finds, because it
-re-derives each candidate (§8.8).
+The defects are introduced outside Z₀. The last column reflects the failed check reported by
+`replay.lost`. In cases 1 and 6, full replay detects a mismatch while re-deriving internal content.
+The predecessor link in case 1 and the stored-content judgment in case 6 also detect these
+defects in judgment-only mode. In case 3, all stored tours satisfy their criteria even though
+an unrecorded input affected generation. Only full replay detects the discrepancy. The
+judgment-only verifier therefore detects seven of the eight injected defects.
 

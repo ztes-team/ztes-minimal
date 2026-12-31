@@ -43,8 +43,8 @@ system("withdrawal-open", "Two withdrawals from one account, each naming what it
        {"events": 6, "values": {"p": [{"amount": 1, "seen": 0}], "q": []}}, """
 The same rule as in [`withdrawal-latest`](../withdrawal-latest/DESIGN.md), but a withdrawal states in `seen` how many
 withdrawals of the other it has read, and the criterion judges that number. The judgment stays true when the
-other withdrawal arrives, so the record is Valid in every order. The rule of the account is not specified
-anywhere: nothing in the system says that both together are one too many.
+other withdrawal arrives. If both record zero, both orders pass the criterion checks. On the second
+prefix, however, a fresh realization would report one. The system has no joint balance constraint.
 """)
 
 HOLDS = {"HOLDS": 1}
@@ -131,8 +131,8 @@ system("withdrawal-compensation", "The account kept by compensation", {**OPEN, "
         "any_schedule": {"note": "a compensation is recorded exactly when both withdrawals are"}}, """
 Specification (3) of the account. The withdrawals are those of [`withdrawal-open`](../withdrawal-open/DESIGN.md), and
 nobody waits. `refund` states the rule of the account: once both withdrawals are recorded, the one of `q` is
-compensated. That both are recorded is a positive fact, and the rule is fixed, so the compensation is the same under
-every delay. The rule of the account can be broken for a time, and the record shows both the breach and the repair (§9.3).
+compensated. For fixed withdrawals the rule gives the same compensation under every delay. Some schedules
+admit only one withdrawal and no refund. The record shows any temporary breach and its repair (§9.3).
 """)
 
 
@@ -165,11 +165,11 @@ def through(me):
 rule = ["k", "n_p", "n_q", "all_account_1"]
 both = dict(ready="k == 0 and n_p > 0 and n_q > 0 and len(all_account_1) > 0", other="[a for a in ['p', 'q'] if len(all_account_1) > 0 and a != all_account_1[0]['who']]")
 SUCCESSOR = """
-A worker is replaced without any agreement (Corollary 13). `account_2` takes over from `account_1`, and nobody establishes whether `account_1`
-has really stopped. Each account writes a stream of its own, so no address is written by both. `account_2` states in `seen` how many
-entries of `account_1` it has read, and enters a request only if it has read none. If `account_1` was only late, both may have entered a request
-and both withdrawals may be admitted. `refund` waits for that fact and compensates the withdrawal that `account_1` has not entered. The
-rule is fixed and the events are recorded, so every delay leaves the same compensation.
+The successor `account_2` has its own lineage (Corollary 13). It records the number of entries it has seen from
+`account_1` and selects a request only if that number is zero. If both accounts select the same request, only
+one withdrawal follows. The rule issues a refund exactly when both distinct withdrawals `p` and `q` are recorded.
+It reverses the one that `account_1` did not select. Equal recorded choices and withdrawals give the same
+compensation. Different deliveries may change those choices.
 """
 silent_account = {**account(), "ontology.v1": spec("[ω] no entry, ever", ["n_request_p"], "None if n_request_p >= 0 else {'who': 'p'}", returns="Entry")}
 for suffix, first, events, values in (("", account(), 19, {"account_1": [{"who": "p"}], "p": [{"amount": 1}]}), ("-stopped", silent_account, 19, {"account_1": [], "refund": []})):
@@ -239,7 +239,8 @@ system("change-own", "The same change of versions, carried by an event of the ow
        {"events": 13}, """
 The system of [`change-foreign`](../change-foreign/DESIGN.md) with one difference: an authority only states that a change is
 due, and `a` and `b` carry their own next version, in an event of their own stream, once they have read the statement. The place of
-the change among the events of `a` is then a fact of the stream of `a`, and every order that keeps the reads is Valid.
+the change among the events of `a` is then a fact of its own stream. The previous version governs the
+change itself. Every read-respecting order in this example passes the index, version and criterion checks.
 """)
 
 
@@ -274,5 +275,6 @@ system("snapshot-named", "The passage of examples/passage/snapshot with a merge 
 Four members report presence, a merge records who is present by the latest reports, and a passage needs a complete round. In
 [`examples/passage/snapshot`](../../../../examples/passage/snapshot/DESIGN.md) the criterion of the merge compares the round with the latest
 reports at the moment of the judgment. Here a round also states, in `seen`, how many reports of each member it has read, and the
-criterion judges the round on those reports. Its judgment therefore stays true when further reports arrive, and it replays on every copy.
+criterion judges the round on those reports. Judgment replay succeeds even with additional reports. Full
+replay can fail because the ontology recomputes the current lengths instead of reading the stored `seen`.
 """, constants={"N": N, "K": K, "P": P}, sources={m: {"random": {"seed": 100 + j, "size": 1, "below": BELOW}} for j, m in enumerate(M, 1)})

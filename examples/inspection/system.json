@@ -1,0 +1,158 @@
+{
+  "system": "inspection",
+  "title": "Two reports for a single item. What information does each task require?",
+  "abstractions": [
+    "left",
+    "right",
+    "release"
+  ],
+  "types": {
+    "Report": {
+      "record": {
+        "grade": "integer",
+        "clear": "boolean"
+      }
+    },
+    "Grade": {
+      "record": {
+        "grade": "integer"
+      }
+    }
+  },
+  "constants": {
+    "LEFT": [
+      {
+        "grade": 2,
+        "clear": true
+      },
+      {
+        "grade": 2,
+        "clear": false
+      },
+      {
+        "grade": 1,
+        "clear": true
+      }
+    ],
+    "RIGHT": [
+      {
+        "grade": 1,
+        "clear": true
+      },
+      {
+        "grade": 2,
+        "clear": false
+      },
+      {
+        "grade": 2,
+        "clear": true
+      }
+    ]
+  },
+  "bindings": {
+    "k": {
+      "from": "$self",
+      "select": "count"
+    },
+    "a": {
+      "from": "left",
+      "select": "last",
+      "type": "Report",
+      "default": {
+        "grade": 0,
+        "clear": false
+      }
+    },
+    "b": {
+      "from": "right",
+      "select": "last",
+      "type": "Report",
+      "default": {
+        "grade": 0,
+        "clear": false
+      }
+    }
+  },
+  "plan": [
+    {
+      "phase": 1
+    },
+    {
+      "phase": 2
+    },
+    {
+      "phase": 3
+    }
+  ],
+  "expect": {
+    "events": 14,
+    "values": {
+      "left": [
+        {
+          "grade": 2,
+          "clear": true
+        },
+        {
+          "grade": 2,
+          "clear": false
+        },
+        {
+          "grade": 1,
+          "clear": true
+        }
+      ],
+      "right": [
+        {
+          "grade": 1,
+          "clear": true
+        },
+        {
+          "grade": 2,
+          "clear": false
+        },
+        {
+          "grade": 2,
+          "clear": true
+        }
+      ],
+      "release": [
+        {
+          "grade": 1
+        }
+      ]
+    },
+    "any_schedule": {
+      "events": 14,
+      "values": {
+        "left": [
+          {
+            "grade": 2,
+            "clear": true
+          },
+          {
+            "grade": 2,
+            "clear": false
+          },
+          {
+            "grade": 1,
+            "clear": true
+          }
+        ],
+        "right": [
+          {
+            "grade": 1,
+            "clear": true
+          },
+          {
+            "grade": 2,
+            "clear": false
+          },
+          {
+            "grade": 2,
+            "clear": true
+          }
+        ]
+      }
+    }
+  }
+}

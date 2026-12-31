@@ -1,5 +1,13 @@
 # Experiments E1–E7 and registered studies X1–X3, X18, X22, X32 and X33
 
+The [inspection extension](inspection-evolution/README.md) accompanies §8.7 of v8_6.
+It is a separate worked example. Its 69 prefixes per rule and its retrospective
+control lie outside the populations of the registered studies.
+
+The [contextual reuse study](contextual-reuse/README.md) accompanies §5.4.
+It compares keys, local substitutions and records on finite inputs and pairs two
+payment runs at fixed rules. It is independent of the registered study counts.
+
 Seven small experiments, each answering one question about the calculus of the base paper, *A
 Calculus of Execution for Interacting Binary Relations* (version 8; all versions:
 https://doi.org/10.5281/zenodo.20474341). They show loops, recursion and decomposition
@@ -224,7 +232,7 @@ first run; an oracle or an exhaustive enumeration stands next to the executions 
 agree execution by execution, and `run.py --check` computes every stored result again. Departures
 from a design are recorded in its `DESIGN.md`. X1 and X2 are the studies of §6.9, X3 that of the
 open problem "Successive inheritance" (§10.3), X18 the governance pattern of §5.6 and X22 its
-spectral reading (§6.4). X32 executes §5.7, records kept in copies, and X33 Corollary 12 of §6.9. X4 was registered and first run here and now lives in OEE Blockchain, the
+spectral reading (§6.4). X32 examines finite cases and controls for §5.7. X33 tests judgment replay under the stream conventions of §6.9. X4 was registered and first run here and now lives in OEE Blockchain, the
 supplement of the paper it serves, where X23 (its verification on Hyperledger Fabric), X24 (purpose
 limitation) and X25 (disclosure on Fabric) were registered;
 X5–X17 and X19–X21 are in OEE Evolutive Consensus
@@ -248,5 +256,5 @@ for X2 the design and the driver are in one commit, made before any result was c
 | X23 | Verification on Hyperledger Fabric, in OEE Blockchain ([map](../docs/map.md#repositories)) | whether the contract of the blockchain paper, executed on Hyperledger Fabric 2.5.17, gives the outcomes, histories and least proofs of its finite checks | six cases C1–C6 in three chaincodes; two recorded ledgers | every prediction F1–F9 holds on both recordings, 313 checks each |
 | X24 | Purpose limitation and readiness for audit, in OEE Blockchain ([map](../docs/map.md#repositories)) | whether a shortest proof of the outcome discloses the history beyond its purpose, and what purpose limitation costs if the history is asked for later | the 170 pairs of the renewal of consent in the blockchain paper | every shortest proof is either within its purpose or ready for audit; in 6 pairs the purpose-limited proof is one comparison longer; P1–P5 hold |
 | X25 | What a verifier receives from a Fabric ledger, in OEE Blockchain ([map](../docs/map.md#repositories)) | positions, pairs, blocks and bytes a verifier receives with a shortest proof, compared with the ledger | the recordings of X23, 20 runs | each position costs its block; a proof of the history needs 2–5 blocks (10–25 KB); M1–M3 hold after one correction of the program |
-| X32 | [Delay is latency](delay/README.md) | what the calculus guarantees when every abstraction works on a copy that lags, with no shared store (Proposition 20, Theorem W, Corollary 13, Counterexample 7, Lemma 12), and how a system specifies the rule of a resource | 13 systems over copies; eleven small systems in every sequence of steps, in `experiments/delay/systems` | 323 runs of determinate systems end with the streams of one store, whatever the delays, crashes and second workers; all 41,934 events replay on their reads; one account is kept by an abstraction of its own, by a rule over claims, or by compensation, on the same Z₀, and its worker is replaced without agreement |
-| X33 | [Replay from separate logs](separate-logs/README.md) | which facts of order a verifier with the complete separate logs needs to judge one admission again (Corollary 12, §§4.2.7, 4.3.4) | the 47 records of X1; `experiments/separate-logs/systems` | 4,099 of 4,099 admissions in the scope replay from their logs joined in any order, with at most two comparisons per log; moving a cut by one event changes 1,104 of 1,914 verdicts |
+| X32 | [Delay and replay on copies](delay/README.md) | which comparisons survive delay under the tested assumptions | 13 systems on copies and exhaustive small cases | 323 determinate runs matched reference payload streams. Separate checks covered versions, conflicts, 41,934 representatives on recorded reads and the two replay modes. |
+| X33 | [Replay from separate logs](separate-logs/README.md) | what certifies a proposed position for one historical judgment | 47 records and three small systems | For 4,099 in-scope admissions the recovered criterion matched the reference and accepted the content in three joins. Of 1,914 shifts, 1,090 yield false, 810 true and 14 fail during evaluation. |

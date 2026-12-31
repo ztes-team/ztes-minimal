@@ -6,6 +6,7 @@ it with the stored results.
 """
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 
@@ -54,8 +55,14 @@ def test_the_systems_on_disk_are_those_the_driver_writes(tmp_path):
                 and "__pycache__" not in p.parts}
 
     assert sorted(p.name for p in on_disk.iterdir() if p.is_dir()) == sorted(f"{v}-{w}" for v, w in run.SHOWCASE.items())
+    # Git can check out all fixtures as LF or CRLF. Adapt only the generated
+    # bytes to that one convention. Mixed endings in a fixture still fail.
+    sample = next(on_disk.glob("*/system.json")).read_bytes()
+    eol = b"\r\n" if sample.endswith(b"\r\n") else b"\n"
     for v, w in run.SHOWCASE.items():
-        assert files(on_disk / f"{v}-{w}") == files(tmp_path / f"{v}-{w}")
+        generated = files(tmp_path / f"{v}-{w}")
+        expected = {name: data.replace(os.linesep.encode("ascii"), eol) for name, data in generated.items()}
+        assert files(on_disk / f"{v}-{w}") == expected
 
 
 @pytest.mark.slow

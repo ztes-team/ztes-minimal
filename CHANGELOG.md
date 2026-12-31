@@ -17,6 +17,36 @@ unchanged. The entries of earlier versions keep the version of the paper they ci
 | 0.1.1 | 2026-11-26 | the tenth example `agent`; seven experiments on control as interacting relations; workers adopt carried abstractions | [10.5281/zenodo.24563789](https://doi.org/10.5281/zenodo.24563789) |
 | 0.1.0 | 2026-11-21 | Z₀ with Axiom 0 and τ_root, replay under R2, nine examples, eight defective mechanisms | [10.5281/zenodo.24416120](https://doi.org/10.5281/zenodo.24416120) |
 
+## Unreleased
+
+* **Contextual reuse in S1.** [Paired payments and finite checks](experiments/contextual-reuse/README.md)
+  accompany Remark A, Proposition B′ and the record corollary in §5.4. The
+  inspection study illustrates a sufficient summary that cannot update itself.
+
+* **Inspection under three successive criteria.** The [extension](experiments/inspection-evolution/README.md)
+  checks the coarsest partitions, the limits of reusing a pattern and a historical
+  replay control. This is a worked example for §8.7 with its own data.
+* **Scope and reproduction.** Separate the reads required for a judgment from those
+  for regeneration. Distinguish bindings from the combined horizon and admissions
+  from attempts. Refresh the constructs index. Compare X18 generated files in the
+  checkout’s line-ending convention while retaining the byte comparison.
+
+* **Companion to the v8_6 working revision.** The [scope guide](docs/calculus.md)
+  locates the core rule, the hypotheses of the system results and the application designs.
+  [Inspection](examples/inspection/DESIGN.md) tests a projection at 16 cuts and 69 ordered
+  prefixes. Finite controls cover W(a), Counterexample 7, Lemma 12 and Corollary 12.
+* **Replay and ordering.** X32 distinguishes the two replay modes on receiving copies,
+  the check at an address and the reference payload comparison. X33 uses the criterion
+  recovered from the strictly preceding log and checks its address separately. A declaration
+  carried by the target is excluded from both neighbors. No executable code in Z₀ changes.
+* **Projection example.** The [supplement to X1](examples/inheritance/witness/PROJECTION.md)
+  separates equal readings from the addresses that supplied them. The X32 notes specify the
+  scope of content agreement and historical replay. The registered hypotheses and input populations are unchanged.
+* **X33 measurement correction.** The displaced-cut control now reports 1,090 false verdicts,
+  810 true verdicts and 14 evaluation failures separately. The five registered predictions
+  retain their original interpretation. Scoped comparison counts now accompany corpus totals.
+  See the [dated correction](experiments/separate-logs/DESIGN.md#changes).
+
 ## 0.1.7 (2026-12-31)
 
 The repository follows version 8 of the base paper, which gained §5.7 (records kept in copies) and

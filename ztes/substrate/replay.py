@@ -1,20 +1,15 @@
 """[R2] Deterministic verification replay from the record alone.     Paper: §4.2.6, Theorem B, Theorem C′
 
-The replay uses only C: no service, no state of Z₀, no clock. For every event at position n it
-re-derives the event from the prefix Cⁿ with the model (ztes.model) and reports the first check
-that fails, named by the S1 condition it protects. By Theorem C′, a judgment-relevant violation
-of S1 at an admitted event shows up here, at that event.
+Replay inspects the original prefix at each zero-based position n. Both modes recover
+the active versions, check coordinates and reapply the criterion to the recorded content.
+For a boundary occurrence they check its type. For an external service they also check
+the recorded input against the request computed on that prefix without calling the service.
 
-Two modes. The full replay (the default) re-derives every candidate with the ontology active at
-its event and then re-judges it with the criterion: it checks the judgment and also that the
-candidate follows from the record. With judgments_only the recorded candidate is judged again as
-it stands, and the ontology is not evaluated (except for a boundary event, whose occurrence is
-checked against its type): the position, the hash link, the specifications, the active versions
-and every judgment are checked, which is what R2 requires, and the cost of the ontologies (the
-search of a heuristic, for example) is not paid again. What this mode does not check is that a
-candidate is the one its ontology gives on its prefix: a candidate computed from inputs that are
-not in the record (S1.2), and admissible, passes. Of the eight defects of Table 5 (ztes defects)
-it finds seven; the third, a colony whose draws were never recorded, only the full replay finds.
+R2 assumes recoverable invocation data (docs/substrate.md). Constructor checks provide
+additional evidence for Valid. The default mode also recomputes internal contributions.
+With judgments_only a recorded value can pass even if its realization would differ.
+Of the eight controls in Table 5 (ztes defects), only full replay detects the third,
+a colony whose draws were never recorded.
 
 An execution event that carries specifications (governance.py) is checked as every execution
 event, and in both modes also as specification events are: τ_root must admit what it carries, in
