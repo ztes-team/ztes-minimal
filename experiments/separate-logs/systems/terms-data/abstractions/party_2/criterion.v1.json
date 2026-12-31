@@ -1,0 +1,21 @@
+{
+  "note": "[τ] the next entry of this party",
+  "constants": {
+    "KINDS": [
+      "consent",
+      "objection"
+    ]
+  },
+  "inputs": {
+    "context": [
+      "k"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Entry"
+    }
+  },
+  "body": {
+    "result": "k < len(KINDS) and w['kind'] == KINDS[k]"
+  }
+}

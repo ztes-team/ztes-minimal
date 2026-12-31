@@ -1,0 +1,12 @@
+{
+  "note": "[ω] one payment of 1",
+  "inputs": {
+    "context": [
+      "k"
+    ]
+  },
+  "returns": "Payment",
+  "body": {
+    "result": "{'amount': 1} if k == 0 else None"
+  }
+}

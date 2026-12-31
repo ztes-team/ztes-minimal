@@ -1,0 +1,17 @@
+{
+  "note": "[ω] the next entry",
+  "constants": {
+    "KINDS": [
+      "consent"
+    ]
+  },
+  "inputs": {
+    "context": [
+      "k"
+    ]
+  },
+  "returns": "Entry",
+  "body": {
+    "result": "{'kind': KINDS[k]} if k < len(KINDS) else None"
+  }
+}

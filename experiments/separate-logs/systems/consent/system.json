@@ -1,0 +1,51 @@
+{
+  "system": "consent",
+  "title": "A payment after a grant of consent and its renewal",
+  "abstractions": [
+    "consent",
+    "payment"
+  ],
+  "types": {
+    "Entry": {
+      "record": {
+        "kind": "text"
+      }
+    },
+    "Payment": {
+      "record": {
+        "amount": "integer"
+      }
+    }
+  },
+  "bindings": {
+    "k": {
+      "from": "$self",
+      "select": "count",
+      "note": "how many events this abstraction has recorded"
+    },
+    "n_consent": {
+      "from": "consent",
+      "select": "count",
+      "note": "events of consent recorded so far"
+    },
+    "all_consent": {
+      "from": "consent",
+      "select": "all",
+      "type": "Entry"
+    }
+  },
+  "plan": [
+    {
+      "phase": 1
+    },
+    {
+      "phase": 2
+    },
+    {
+      "phase": 3
+    }
+  ],
+  "expect": {
+    "events": 8
+  }
+}

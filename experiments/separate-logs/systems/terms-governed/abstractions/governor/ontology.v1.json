@@ -1,0 +1,19 @@
+{
+  "note": "[ω] once, version 2 of the criterion of payment",
+  "constants": {
+    "NEW": {
+      "$specifications": [
+        "payment/criterion.v2"
+      ]
+    }
+  },
+  "inputs": {
+    "context": [
+      "k"
+    ]
+  },
+  "returns": "Change",
+  "body": {
+    "result": "{'specifications': NEW} if k == 0 else None"
+  }
+}

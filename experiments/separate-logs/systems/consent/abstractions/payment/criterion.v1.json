@@ -1,0 +1,16 @@
+{
+  "note": "[τ] once, with a consent on record",
+  "inputs": {
+    "context": [
+      "k",
+      "n_consent"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Payment"
+    }
+  },
+  "body": {
+    "result": "k == 0 and w['amount'] == 1 and n_consent > 0"
+  }
+}

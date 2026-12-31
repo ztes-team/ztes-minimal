@@ -88,4 +88,7 @@ conditions and counts what the evidence costs.
 
 ## Changes
 
-None yet.
+* **31 December 2026, before the first run.** P5 made exact. The second party of the two systems records two
+  entries, a consent and then an objection. A cut at an end of its stream takes one comparison and a cut between
+  the two entries takes two, so for a payment before the change b in `terms-data` exceeds b in
+  `terms-governed` by one or two.

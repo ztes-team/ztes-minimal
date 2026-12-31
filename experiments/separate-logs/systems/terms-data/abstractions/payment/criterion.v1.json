@@ -1,0 +1,18 @@
+{
+  "note": "[τ] once, under the terms in force: 1, or 2 once they are published",
+  "inputs": {
+    "context": [
+      "k",
+      "n_terms",
+      "n_party_1",
+      "all_party_2"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Payment"
+    }
+  },
+  "body": {
+    "result": "k == 0 and w['amount'] == 1 and ((n_party_1 > 0 and len(all_party_2) > 0 and all_party_2[-1]['kind'] == 'consent') if n_terms > 0 else (n_party_1 > 0))"
+  }
+}

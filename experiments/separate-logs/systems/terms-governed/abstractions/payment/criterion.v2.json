@@ -1,0 +1,17 @@
+{
+  "note": "[τ] terms 2: also with a consent as the last entry of the second party",
+  "inputs": {
+    "context": [
+      "k",
+      "n_party_1",
+      "all_party_2"
+    ],
+    "candidate": {
+      "name": "w",
+      "type": "Payment"
+    }
+  },
+  "body": {
+    "result": "k == 0 and w['amount'] == 1 and n_party_1 > 0 and len(all_party_2) > 0 and all_party_2[-1]['kind'] == 'consent'"
+  }
+}

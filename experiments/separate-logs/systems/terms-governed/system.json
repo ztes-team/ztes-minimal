@@ -1,0 +1,65 @@
+{
+  "system": "terms-governed",
+  "title": "Terms as governance: a new version of the criterion",
+  "abstractions": [
+    "party_1",
+    "party_2",
+    "governor",
+    "payment"
+  ],
+  "types": {
+    "Entry": {
+      "record": {
+        "kind": "text"
+      }
+    },
+    "Payment": {
+      "record": {
+        "amount": "integer"
+      }
+    },
+    "Change": {
+      "record": {
+        "specifications": {
+          "list": "specification"
+        }
+      }
+    }
+  },
+  "bindings": {
+    "k": {
+      "from": "$self",
+      "select": "count",
+      "note": "how many events this abstraction has recorded"
+    },
+    "n_party_1": {
+      "from": "party_1",
+      "select": "count",
+      "note": "events of party_1 recorded so far"
+    },
+    "n_terms": {
+      "from": "terms",
+      "select": "count",
+      "note": "events of terms recorded so far"
+    },
+    "all_party_2": {
+      "from": "party_2",
+      "select": "all",
+      "type": "Entry"
+    }
+  },
+  "plan": [
+    {
+      "phase": 1
+    },
+    {
+      "phase": 2
+    },
+    {
+      "phase": 3
+    }
+  ],
+  "expect": {
+    "events": 14
+  }
+}
