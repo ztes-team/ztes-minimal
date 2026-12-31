@@ -32,7 +32,7 @@ problem → binary relations → abstractions: ω proposes, τ admits → one re
 | Write your own system | [Specification guide](docs/writing-a-system.md) · [Language reference](docs/language.md) (the grammar on one page) |
 | See how the substrate works inside | [The substrate](docs/substrate.md) |
 | Explore reuse, pruning, changes of rules and halting | [Computability guide](examples/computability/README.md) · [Experiments E1–E7](experiments/README.md) · [Physics models](examples/physics/README.md) |
-| Read the registered studies: inheritance, passage, a lineage of successors, the authority over a criterion and its spectral reading | [Registered studies X1–X3, X18 and X22](experiments/README.md#registered-studies) |
+| Read the registered studies: inheritance, passage, a lineage of successors, the authority over a criterion and its spectral reading, records kept in copies that lag, and replay from separate logs | [Registered studies X1–X3, X18, X22, X32 and X33](experiments/README.md#registered-studies) |
 | Call an outside service, such as a language model | [External services](docs/external-services.md) · [classes of services](docs/service-classes.md) · [quantum processors](docs/quantum-services.md) |
 | Read the papers behind it | [The base paper, the FUEE journal paper and the companion paper](#the-papers) |
 | Look up a term or a change | [Glossary](docs/glossary.md) · [Changelog](CHANGELOG.md) · [Tests](docs/tests.md) |
@@ -216,14 +216,14 @@ Expect  OK
 | [docs/language.md](docs/language.md) | the grammar of the specifications on one page |
 | [docs/constructs.md](docs/constructs.md) | every construct of the language with the systems that use it |
 | [docs/specifications-in-execution.md](docs/specifications-in-execution.md) | specifications carried by a candidate: design and mechanism |
-| [docs/distribution.md](docs/distribution.md) | local or distributed execution as an option of the configuration |
+| [docs/distribution.md](docs/distribution.md) | local or distributed execution as an option of the configuration; a record kept only in copies |
 | [docs/external-services.md](docs/external-services.md) | external services as boundary abstractions; replay without the service |
 | [docs/service-classes.md](docs/service-classes.md) | five classes of external services (cloud-native, FPGA, language models, GPU solvers, quantum processors): behaviour, cost, strengths, anomalies, examples, and hypothetical specifications in `docs/specs` |
 | [docs/quantum-services.md](docs/quantum-services.md) | a quantum processor as an external service: access, budget, the examples `quantum-sat` and `quantum-repair` |
 | [docs/glossary.md](docs/glossary.md) | the terms of the papers next to those of the repository |
 | [docs/tests.md](docs/tests.md) | the main tests and what each shows |
 | [examples/README.md](examples/README.md) | every example, in reading order |
-| [experiments/README.md](experiments/README.md) | the experiments E1–E7 and the registered studies X1–X3, X18 and X22: questions, results, controls |
+| [experiments/README.md](experiments/README.md) | the experiments E1–E7 and the registered studies X1–X3, X18, X22, X32 and X33: questions, results, controls |
 | [REPRODUCING.md](REPRODUCING.md) · [CHANGELOG.md](CHANGELOG.md) | every result of the paper with its command and test; what changed between versions |
 
 ## The papers
@@ -292,7 +292,7 @@ examples/<name>/       one directory per system: system.json, DESIGN.md, abstrac
 examples/physics/      models outside Table 8: path sums and an absorbing walk (§6.5)
 examples/computability/  halting, structural memoization, factorization patterns, Goldbach
 experiments/e<k>-…/    the experiments E1–E7, run by experiments/run.py
-experiments/<study>/   the registered studies X1–X3, X18 and X22: DESIGN.md, README.md, run.py, results/
+experiments/<study>/   the registered studies X1–X3, X18, X22, X32 and X33: DESIGN.md, README.md, run.py, results/
 tests/                 every test; docs/tests.md lists the main ones
 tools/                 generators of docs/constructs.md and of the editor schemas
 REPRODUCING.md         every result of the paper: command, output, test

@@ -128,7 +128,7 @@ the finite convolution records and check the admitted evidence under a change of
 | `test_e6_short_circuit_fixes_the_verdict_and_waiting_fixes_every_lineage` | variant 3: the same verdict in every schedule tested; variant 1: the same history of every lineage in five runs. It is also the regression test of the coordinator of workers, which once judged a run terminal before abstractions brought in by the last event had been invoked |
 | `test_e7_what_a_finite_record_shows` | 𝔗 and 𝔓 read from terminal records; the goal of `sqrt2-digits` recorded in a run that goes on; `goldbach` decided by no window |
 
-## Registered studies (`tests/test_inheritance_passage.py`, `tests/test_lineage.py`, `tests/test_authority.py`, `tests/test_spectral.py`)
+## Registered studies (`tests/test_inheritance_passage.py`, `tests/test_lineage.py`, `tests/test_authority.py`, `tests/test_spectral.py`, `tests/test_delay.py`)
 
 | Test | What it shows |
 |---|---|
@@ -147,4 +147,12 @@ the finite convolution records and check the admitted evidence under a change of
 | `test_the_transform_agrees_with_the_direct_sums` | X22: over Z_257 with length 16 the inverse undoes the transform, and every correlation and convolution of sequences of length up to 8 equals the direct one |
 | `test_the_counted_operations_of_one_convolution` | X22: one convolution of length 16 takes 128 multiplications, the registered count plus the scaling by 1/N (Change 1) |
 | `test_one_record_of_each_variant_is_read_as_stored` | X22: the script that shows each variant of X18 is read as stored; the spectral clauses agree with the certificate |
+| `test_every_registered_prediction_holds_in_the_stored_results` (`tests/test_delay.py`) | X32 and X33: the nine and the five predictions hold |
+| `test_a_delay_changes_no_determinate_stream` | X32, Theorem W: copies without a shared store hold the streams of one record, also with two workers for a lineage and crashes |
+| `test_a_judgment_of_the_latest_state_replays_on_its_reads_and_not_on_every_copy` | X32, Proposition 20: why an event names its reads |
+| `test_the_rule_of_an_account_is_specified_and_not_given` | X32: two correct withdrawals can break the rule of an account; an abstraction for the account, a rule over claims or a compensation keeps it |
+| `test_a_change_of_versions_belongs_to_the_stream_it_governs` | X32, Counterexample 7 and its repair |
+| `test_two_writers_of_one_account_need_an_agreement` | X32, Corollary 13 |
+| `test_an_admission_replays_from_separate_logs` | X33, Corollary 12 on the record of `agent`, and the counts of §4.3.4 |
+| `test_the_small_systems_run_as_they_say` | the 13 small systems of X32 and X33 pass the static check, replay and end as `"expect"` states |
 | `test_the_studies_compute_their_stored_results_again`, `test_the_study_computes_its_stored_results_again` (slow) | every stored result computed again and compared |

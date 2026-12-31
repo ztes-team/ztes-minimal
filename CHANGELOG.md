@@ -8,13 +8,35 @@ unchanged. The entries of earlier versions keep the version of the paper they ci
 
 | Version | Date | In short | DOI |
 |---|---|---|---|
-| 0.1.6 | 2026-12-24 | the registered studies X3 (a lineage of successors), X18 (the authority over a criterion) and X22 (its spectral reading); X4 (order evidence) registered here and moved to OEE Blockchain; the documentation reorganized, links to other repositories only in `docs/map.md` | assigned on publication |
+| 0.1.7 | 2026-12-31 | the registered studies X32 (records kept in copies that lag; one account specified in three ways) and X33 (replay from separate logs) of version 8 | assigned on publication |
+| 0.1.6 | 2026-12-24 | the registered studies X3 (a lineage of successors), X18 (the authority over a criterion) and X22 (its spectral reading); X4 (order evidence) registered here and moved to OEE Blockchain; the documentation reorganized, links to other repositories only in `docs/map.md` | [10.5281/zenodo.25642724](https://doi.org/10.5281/zenodo.25642724) |
 | 0.1.5 | 2026-12-23 | the registered studies X1 (inheritance) and X2 (synchronized passage) of §6.9 of version 7 | [10.5281/zenodo.25577484](https://doi.org/10.5281/zenodo.25577484) |
 | 0.1.4 | 2026-12-15 | external services (language models, a GPU solver, quantum processors); the language reference; the map of the work; CC BY 4.0 for records and results | [10.5281/zenodo.25256193](https://doi.org/10.5281/zenodo.25256193) |
 | 0.1.3 | 2026-11-28 | physics and computability on the record; a guide to the examples; every result of the paper in REPRODUCING | [10.5281/zenodo.24634452](https://doi.org/10.5281/zenodo.24634452) |
 | 0.1.2 | 2026-11-27 | E7, what a finite record shows about Theorem 4; claims about schedules name fair or tested schedules | [10.5281/zenodo.24608321](https://doi.org/10.5281/zenodo.24608321) |
 | 0.1.1 | 2026-11-26 | the tenth example `agent`; seven experiments on control as interacting relations; workers adopt carried abstractions | [10.5281/zenodo.24563789](https://doi.org/10.5281/zenodo.24563789) |
 | 0.1.0 | 2026-11-21 | Z₀ with Axiom 0 and τ_root, replay under R2, nine examples, eight defective mechanisms | [10.5281/zenodo.24416120](https://doi.org/10.5281/zenodo.24416120) |
+
+## 0.1.7 (2026-12-31)
+
+The repository follows version 8 of the base paper, which gained §5.7 (records kept in copies) and
+Corollary 12 (§6.9). No specification, address or record of an earlier version changes, and neither does
+Z₀.
+
+* **Study X32, delay is latency** ([README](experiments/delay/README.md)). Every abstraction works on a store of its
+  own with the unchanged Z₀; events travel between the stores with random delays, and no insert is
+  conditional between two workers. In 323 runs of nine determinate systems, with up to two workers for a
+  lineage and crashes, all copies end with the streams of one shared store (Theorem W). Every admission of all
+  483 runs replays on its reads (Proposition 20). Ten small systems are followed through every sequence of steps:
+  a change of versions from another stream (Counterexample 7), two writers of one abstraction (Corollary 13), and one
+  account that the system keeps by an abstraction, by a rule over recorded claims, or by compensation. The
+  relation of Lemma 12 agrees with a search through all orders.
+* **Study X33, replay from separate logs** ([README](experiments/separate-logs/README.md)). On the 47 records of X1 every
+  admission whose criterion reads no order between logs is judged again from its declared logs, joined without regard to
+  the original order (Corollary 12). Three small systems give the least numbers of comparisons behind "Equality in the
+  reduct" (§4.3.4) and "A rule as governance or as data" (§4.2.7).
+* **Documentation.** `docs/distribution.md` says what a record kept only in copies needs from a store and from a
+  specification, and what belongs to the system; the glossary has the terms of §5.7. The DOI of 0.1.6 is recorded.
 
 ## 0.1.6 (2026-12-24)
 

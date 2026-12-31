@@ -153,12 +153,14 @@ interacting relations. Each is run by one command and checked by `tests/test_exp
 
 ## Registered studies
 
-Five studies answer questions of version 8 of the base paper. Each has a design registered before
+Seven studies answer questions of version 8 of the base paper. Each has a design registered before
 its first run, an offline check (`run.py --check`) and tests; departures from a design are recorded in
 its `DESIGN.md`. X1 and X2 are the studies of §6.9, listed in Table 8 and in row C7 of Table 10. X3 is
 the study of the open problem "Successive inheritance" (§10.3, Table 8). X18 executes the governance
 pattern of §5.6 (Definition 12c, Propositions 16 and 17, Lemmas 9 and 10) and X22 its spectral
-reading (Lemma 11, §6.4); both are in Table 8 and in row C8 of Table 10. X4, the order-evidence study, was registered and first run here and now
+reading (Lemma 11, §6.4); both are in Table 8 and in row C8 of Table 10. X32 executes
+§5.7 (Proposition 20, Theorem W, Corollary 13, Counterexample 7, Lemma 12) and X33 Corollary 12 of §6.9; both are in
+Table 8 and in rows C4 and C7 of Table 10. X4, the order-evidence study, was registered and first run here and now
 lives in OEE Blockchain, which reproduces it ([map](docs/map.md#repositories)). The [guide to the experiments](experiments/README.md#registered-studies)
 states the question and the result of each.
 
@@ -178,4 +180,11 @@ states the question and the result of each.
 | X22, the spectral reading of the pattern of X18: the certificate as correlations, computed by a number-theoretic transform | `python experiments/spectral/run.py` | `P1`, `P2` hold: 490,074 coefficients in 4,795 records equal their integers; L3-I1, L3-I2 and L3-S2 agree with I1, I2 and S2 on every record | `test_every_registered_prediction_holds_in_the_stored_results` in `tests/test_spectral.py`, `test_the_transform_agrees_with_the_direct_sums` |
 | X22, the filters of the anti-patterns and the attempts | the same command | `P3` holds: filters fire in 0, 0, 122, 141, 18 and 326 scripts (the conditions, ¬a1–¬a5); `P4`: 1,534 refused f, c and m each | `test_one_record_of_each_variant_is_read_as_stored` |
 | X22, the cost of one correlation over all lags | the same command | counted multiplications for n = 1 to 64, directly and by the transform (with and without the scaling by 1/N) | `test_the_counted_operations_of_one_convolution` |
-| X1–X3, X18 and X22, the stored results again | `python experiments/<study>/run.py --check` | `all results agree` (X1, X2), `results agree` (X3, X18, X22) | `test_the_studies_compute_their_stored_results_again`; `test_the_study_computes_its_stored_results_again` in `tests/test_lineage.py`, `tests/test_authority.py` and `tests/test_spectral.py` (slow) |
+| X32, Theorem W: a delay changes no determinate stream | `python experiments/delay/run.py` | `P3` holds: 323 runs over copies, 759 crashes in all 483 runs, no address with two contents, 239 runs with copies in different orders | `test_a_delay_changes_no_determinate_stream` in `tests/test_delay.py` |
+| X32, Proposition 20: every admission replays on its reads | the same command | `P2`, `P4` hold: 41,934 events; a judgment of the latest state fails on another copy in 40 and 29 of 40 runs, and in none once it names its reads | `test_a_judgment_of_the_latest_state_replays_on_its_reads_and_not_on_every_copy` |
+| X32, Corollary 13 and Counterexample 7 | the same command | `P5`, `P8` hold: 68 of 304 sequences of `change-foreign` have no Valid order and none of `change-own`; two writers of `account` write two contents | `test_a_change_of_versions_belongs_to_the_stream_it_governs`, `test_two_writers_of_one_account_need_an_agreement` |
+| X32, one account by three specifications | the same command | `P6`, `P7` hold: both withdrawals in 4 of 6 sequences without a rule; one with the account, the rule over claims, or a compensation | `test_the_rule_of_an_account_is_specified_and_not_given` |
+| X32, Lemma 12 | the same command | `P1`, `P9` hold: 46,656 abstract instances, 10,879 of them acyclic, and 38 final sets, no disagreement | the same tests |
+| X33, Corollary 12: replay from separate logs | `python experiments/separate-logs/run.py` | `P1`–`P3` hold: 4,099 of 4,099 admissions in the scope, 8,046 comparisons over 6,460 logs | `test_an_admission_replays_from_separate_logs` |
+| X33, the counts of §4.2.7 and §4.3.4 | the same command | `P4`, `P5` hold: one comparison more after the certificate with the grant; one or two more for the fixed criterion before the change | the same test |
+| X1–X3, X18, X22, X32 and X33, the stored results again | `python experiments/<study>/run.py --check` | `all results agree` (X1, X2), `results agree` (X3, X18, X22, X32, X33) | `test_the_studies_compute_their_stored_results_again`; `test_the_study_computes_its_stored_results_again` in `tests/test_lineage.py`, `tests/test_authority.py` and `tests/test_spectral.py` (slow) |

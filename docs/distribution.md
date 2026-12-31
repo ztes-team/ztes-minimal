@@ -161,6 +161,29 @@ Not tested here: a real Redis server with replicas, and workers on several machi
 were injected inside one process; a process killed by the operating system behaves the same as
 far as the record is concerned, but that was not run.
 
+## A record kept only in copies
+
+The two modes above keep one store, which decides the order of C. The calculus needs less (§5.7 of the paper).
+In the registered study [X32](../experiments/delay/README.md) every abstraction has a store of its own and the
+unchanged Z₀. Events travel between the stores with a delay and arrive in different orders, and nobody decides
+one order of the whole record.
+
+* **What the store must provide.** An address (lineage, position in the lineage) is written once; the events of one
+  stream arrive in their order; every event arrives sooner or later. No conditional insert between two
+  abstractions, and no consensus protocol.
+* **What the specification must provide.** An ontology that waits for its complete horizon needs nothing more:
+  its lineage is the same under every delay, and even two workers write the same event at the same address. An
+  abstraction that reads the latest state should name what it has read, as `seen` does in
+  [`snapshot-named`](../experiments/delay/systems/snapshot-named/DESIGN.md), and has one worker. An abstraction adopts a
+  change of its rules in an event of its own.
+* **What belongs to the system.** A resource, such as an account, is an abstraction. Whether two correct admissions
+  together break a rule of the system, and whether the system waits, agrees by a rule or compensates, is written in
+  specifications; the study executes [all three](../experiments/delay/README.md#the-rule-of-a-system-one-account-three-specifications).
+* **Where a consensus protocol belongs.** Only where several workers may write the next event of one abstraction that is
+  not determined by its inputs, for example to replace the worker of an account that has failed for good.
+
+This is a study and not a third mode of the configuration: it runs in one process, and its transfers are simulated.
+
 ## Limits
 
 * **Appends do not run in parallel.** C has one order, whatever the number of workers. What runs

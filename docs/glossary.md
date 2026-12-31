@@ -88,6 +88,17 @@ The name stays, because it is part of recorded payloads. Read it as Pending.
 | — | a lineage of holders: each passes the record on, losing each payload copy with probability λ; policies P0–P3 | X3, `examples/lineage/chain` |
 | — | the outcome Q (activation and judgment) and the historical ground B (activation and the exact prefixes the contract names) of one decision D; a confirmation states the side of one event relative to D | X4, in OEE Blockchain ([map](map.md#repositories)) |
 
+## Records kept in copies (§5.7; the registered study X32)
+
+| In the base paper | In this repository | Where |
+|---|---|---|
+| a distributed record: one stream per lineage, the event at position j of β has the address (β, j) (Definition 15) | the messages between copies; the position `n` and the hash link belong to one copy only | `experiments/delay/copies.py` |
+| a copy; a worker that invokes one abstraction on its copy | `Copy`: a store of its own and the unchanged Z₀ | the same |
+| the reads V(e) of an event; an invocation that names its reads | `Message.reads`; a payload field such as `seen` that the criterion judges | the same; `experiments/delay/systems/snapshot-named` |
+| Pending while an input has not arrived | Not Yet | the same |
+| an objection to a judgment of the latest state, and the relation → (Lemma 12) | `Set.relation` | `experiments/delay/order.py` |
+| a resource as an abstraction, a rule over claims, a compensation | `withdrawal-account`, `withdrawal-agreement`, `withdrawal-compensation` | `experiments/delay/systems` |
+
 ## The classes of execution outcomes (Theorem 4, §6.2) in a run
 
 Theorem 4 classifies whole executions relative to the goals of a task. A run of the substrate is
