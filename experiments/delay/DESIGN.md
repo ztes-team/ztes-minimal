@@ -1,17 +1,18 @@
 # Delay is latency: design (registered before the first run)
 
-Registered on 31 December 2026, before any code of this study was written or run. A later change to
-the design is recorded below, under "Changes", with its date and reason.
+Registered on 31 December 2026 (commit 317cbbb), before any code of this study was written or run.
+Later changes are listed below, under "Changes", with their date and reason; Parts C and D had not
+been run when they were made.
 
 Study X32 continues the shared numbering of the registered studies of the ZTES team
 ([map](../../docs/map.md#repositories)). Section and theorem numbers refer to version 8 of the base
 paper (all versions: https://doi.org/10.5281/zenodo.20474341). Its §5.7 states the results that this
-study executes: Definition 15, Lemma 12, Theorem W, Corollary 13 and Counterexample 7.
+study executes: Definition 15, Proposition 20, Theorem W, Corollary 13, Counterexample 7 and Lemma 12.
 
 *Before the registration.* A scratch program in plain Python, without ZTES, simulated 300 random
 networks of lineages that wait for named inputs (6,000 runs with copies that lag, reorder and
-repeat) and the two withdrawals of Part C. Every run gave the streams of one store, and four of six
-orders let both withdrawals through. That program is not part of the study, and P2 and P5 below
+repeat) and two withdrawals from one account. Every run gave the streams of one store, and four of six
+orders let both withdrawals through. That program is not part of the study, and P3 and P6 below
 expect what it showed.
 
 ## 1. The question
@@ -19,50 +20,61 @@ expect what it showed.
 S1.1 appends every event to one sequence, and §9.1 realizes the append by one atomic operation. A
 distributed database promises less: a write reaches its copies at different times. An event of the
 calculus is unique, is written once and is only read afterward, and an input that is missing is
-reported as Pending. How much of a common order does the record then need?
+reported as Pending. The study separates two questions.
 
-1. When do judgments made on different copies have a common Valid order?
-2. For which lineages does a delay change only when an event is admitted, and not which event?
-3. Where is one writer, or an agreement between writers, still needed?
+1. **The calculus.** What do Axiom 0 and the OEE space guarantee when every abstraction works on a copy
+   of its own, and what must the store provide?
+2. **The system.** A resource, such as the balance of an account, is not a primitive of the calculus. It is
+   represented by an abstraction, and whether a state of it is acceptable is a rule of the system. Which
+   specifications keep such a rule when the copies lag?
 
 ## 2. The statements
 
-A **distributed record** keeps each lineage as a stream of its own. The event at position j of
-lineage β has the address (β, j). A **copy** is a family of finite prefixes of the streams. A worker
-makes each judgment on its own copy, which only grows. The **reads** V(e) of an event e are the
-copy on which it was judged, restricted to its declared streams, its own stream and the events that
-gave its abstraction its versions.
+**Definition 15.** A *distributed record* keeps each lineage as a stream of its own. The event at
+position j of lineage β has the address (β, j). A *copy* is a family of finite prefixes of the streams.
+A worker invokes its abstraction on its copy, which only grows. The *reads* V(e) of an event e are
+the prefixes on which it was judged: its declared streams, its own stream and the events that gave its
+abstraction its versions. An invocation *names its reads* if the event retains their lengths and its
+judgment is evaluated on those prefixes.
 
-**Lemma 12.** Let E be a finite set of events that contains the reads of each of its members. An
-*objection* to e is an event outside V(e) with which the judgment of e fails on every copy within E
-that contains V(e) and omits e. Write e′ → e if e′ ∈ V(e), and e → e″ if e″ is an objection to e.
-(i) In every Valid order of E in which every event follows its reads, every event precedes its
-objections; if → has a cycle, there is no such order. (ii) If, for every e, the judgment of e holds
-on every copy within E that contains V(e), omits e and contains no objection to e, and if → is
-acyclic, then every linear extension of → is a Valid order of E.
+**Conditions.** (W1) An address is written once and never changed, and a copy receives each stream in
+its order. (W2) A lineage whose next candidate is not determined by its declared inputs (§5.3, input
+stability) has one writer. (W3) After the event that gives an abstraction its first versions, which every
+event of that abstraction has read, its versions are changed only by events of its own stream. (W4)
+Every written event eventually enters every copy that declares it, and a persistently enabled attempt
+is eventually completed.
 
-**Theorem W.** Conditions: (W1) an address is written once and never changed, and a copy receives
-each stream in its order; (W2) every merge and boundary lineage, and every lineage whose versions
-change during the execution, has one writer; the others, whose next candidate is determined by
-their declared inputs (§5.3, input stability), may have several; (W3) after the event that gives an
-abstraction its first versions, which every event of that abstraction has read, its versions are
-changed only by events of its own stream, and the criterion of a lineage with one writer is
-persistent: a candidate admitted on a copy stays admissible when the other streams grow; (W4) every
-written event eventually enters every copy that declares it, and a persistently enabled attempt is
-eventually completed. Then (a) no address receives two contents; (b) the relation "is read by" is
-acyclic and each of its linear extensions, over any finite set that contains its reads, is a Valid
-order; (c) every determinate lineage has the stream it has in a fair execution over one record with
-the same merge and boundary streams and the same governing changes; (d) a longer delay postpones
-admissions and changes none of them. Claims (a) and (b) do not use (W4).
+**Proposition 20 (the calculus on copies).** Let every invocation be input-stable or name its reads, and let
+(W1) and (W3) hold. The relation "is read by" is acyclic, and over every finite set of events that contains
+the reads of its members each of its linear extensions is a Valid record. So R1 and R2 hold, whatever the
+delays, and no agreement between workers of different abstractions is used.
 
-**Corollary 13.** An address of a lineage outside W2's first group needs no agreement between its
-writers. An address of a merge or boundary lineage with several possible writers does: a write-once
-address that each of them may fill with its own candidate solves consensus among them.
+**Theorem W (delay is latency).** Under (W1)–(W4) and Principle R, (a) no address receives two contents; (b)
+every determinate lineage has the stream it has in a fair execution over one record with the same merge and
+boundary streams and the same governing changes; (c) a longer delay postpones its admissions and
+changes none of them.
 
-**Counterexample 7.** (i) Two withdrawals of 1 from an account that holds 1, each admitted when the
-other is absent from the copy, can both be admitted; no order of the two events is Valid. (ii) Two
-authorities change the criteria of two abstractions from streams of their own; each abstraction acts
-under its old version after it has seen the change of the other. No order of the four events is Valid.
+**Corollary 13.** Several workers of one determinate abstraction need no agreement. Several workers of
+another abstraction do: a write-once address that each of them may fill with its own candidate solves
+consensus among them.
+
+**Counterexample 7 (without W3).** Two authorities change the criteria of two abstractions from streams of
+their own; each abstraction acts under its old version after it has seen the change of the other. No order
+of the four events is Valid.
+
+**Lemma 12 (decisions that look like decisions over one store).** Let the judgments of a finite set E of
+events read the latest state of the copy instead of naming their reads. An *objection* to e is an event
+outside V(e) with which the judgment of e fails on every copy within E that contains V(e) and omits e.
+Write e′ → e if e′ ∈ V(e), and e → e″ if e″ is an objection to e. (i) In every Valid order of E in which
+every event follows its reads, every event precedes its objections; if → has a cycle, there is no such
+order. (ii) If, for every e, the judgment of e holds on every copy within E that contains V(e), omits e and
+contains no objection to e, and if → is acyclic, then every linear extension of → is a Valid order of E.
+
+**The rules of a system.** Two withdrawals of 1 from an account that holds 1, each admitted without seeing the
+other, are two correct admissions. That they break the rule of the account is a statement about the system. The
+system can (1) represent the account by an abstraction whose stream orders the claims, (2) let known
+contenders record a claim or a pass and apply a fixed rule to these entries, or (3) admit both and
+compensate. The calculus and the store are the same in all three.
 
 ## 3. The model of delay
 
@@ -79,9 +91,11 @@ under its old version after it has seen the change of the other. No order of the
   and 3, so that some runs have copies far behind. A run ends when no step can change any copy.
 * **A crash** empties the copy of a worker of a determinate lineage. The worker starts again from the
   initial record and takes the events back from the other copies; an event that had not left the copy
-  is lost and must be computed again. The events of merge and boundary lineages are kept by their
-  writer.
+  is lost and must be computed again. The events of the other lineages are kept by their writer.
 * **The specifications** of phases 1 and 2 are the common initial record of every copy.
+* **Two replays.** The replay *of a copy* is the ordinary replay of ZTES: every event is judged again on
+  the whole prefix before it in that copy. The replay *on the reads* judges every event on a record built
+  from its reads alone.
 
 ## 4. The parts
 
@@ -94,64 +108,79 @@ there the hypothesis of (ii) fails.
 
 **Part B, systems on ZTES Minimal.** Each system runs once under the agenda and 40 times over copies,
 20 runs with one worker for every lineage and 20 with two workers for every determinate lineage and
-crashes. After a run the program replays every copy, compares the streams of all copies with one
-another and with those of the agenda, and collects every content ever written at each address.
+crashes (`split-witness-full`, which needs 80 copies: 3 and 0). After a run the program replays every
+copy, replays every event on its reads, compares the streams of all copies with one another and with
+those of the agenda, and collects every content ever written at each address.
 
 | Group | Systems |
 |---|---|
 | determinate, with boundary streams where the system has them | `examples/factorization`, `examples/payment`, `examples/inheritance/witness`, `examples/passage/rhythm`, `experiments/e1-loop/while-do`, `experiments/e2-end/iteration`, `experiments/e4-demand/sparse`, `experiments/e4-demand/cycle` |
 | new abstractions born from the events of others | `experiments/e6-decomposition/split-witness-full` |
 | resolved by the context it finds (D1) | `examples/prime-witnesses` |
-| a merge whose criterion reads the interleaving again | `examples/passage/snapshot` |
-| no merge, outside Principle R | `examples/passage/direct` |
-| a merge that names what it has taken | `systems/snapshot-named` (new) |
+| judgments that read the latest state of other streams | `examples/passage/snapshot`, `examples/passage/direct` |
+| the merge of `snapshot`, naming its reads | `systems/snapshot-named` (new) |
 
-**Part C, small systems, every schedule.** The program follows every sequence of steps of four new
-systems and collects every final set of events:
+**Part C, changes of versions, every schedule.** The program follows every sequence of steps of two
+new systems and collects every final set of events:
 
-* `systems/withdrawal-absence`: `p` and `q`, each admitted when the other is not recorded;
-* `systems/withdrawal-merge`: requests of both, a `teller` that takes them one by one, and `p` and
-  `q`, admitted when their request is among the first HOLDS = 1 taken;
 * `systems/change-foreign`: `authority_1` carries version 2 of the criterion of `a`, `authority_2`
   that of `b`; version 1 of `a` admits an act after an event of `authority_2`, version 1 of `b` after
   an event of `authority_1`, and version 2 of each admits nothing;
 * `systems/change-own`: the same, but each authority only states the change, and `a` and `b` carry
   their own next version in an event of their own stream.
 
-For every final set the program tests all orders of its events by replay and compares the result with
-the relation →, computed from its definition by judging each event on every copy within the set. It
-also runs `withdrawal-merge` with two workers for `teller`.
+**Part D, one account, every schedule.** An account holds 1 and `p` and `q` each want to withdraw 1:
+
+| System | Specification |
+|---|---|
+| `systems/withdrawal-latest` | each is admitted when the other is not in the record; the judgment reads the latest state |
+| `systems/withdrawal-open` | the same rule, but each event names how many events of the other it has read |
+| `systems/withdrawal-account` | (1) both state a request; `account` enters the requests one by one in its stream; a withdrawal is admitted when its request is among the first HOLDS = 1 entries |
+| `systems/withdrawal-agreement` | (2) `claim_p` and `claim_q` record one entry each, a claim or a pass; `p` and `q` wait for both; the first HOLDS = 1 claims in the order p, q are admitted |
+| `systems/withdrawal-compensation` | (3) the withdrawals of `withdrawal-open`, and `refund`, which admits a compensation of the withdrawal of `q` once both withdrawals are recorded |
+
+For every final set of Parts C and D the program tests all orders of its events by the replay of the
+judgments and compares the result with the relation →, computed from its definition by judging each event on
+every copy within the set. It also runs `withdrawal-account` with two workers for `account`, and
+`withdrawal-agreement` with two workers for every lineage, with only `q` claiming, and with a `claim_q` that
+never answers.
 
 ## 5. Predictions
 
 * **P1 (Part A).** In every instance the Valid orders that keep reads before their readers are exactly
   the linear extensions of →; there is one if and only if → is acyclic. In the control at least one
   instance has an acyclic → and no Valid order.
-* **P2 (Part B, determinate systems and `split-witness-full`).** In every run every copy replays in
+* **P2 (Proposition 20; Parts B, C and D).** In every run every event replays on its reads.
+* **P3 (Theorem W; the determinate systems and `split-witness-full`).** In every run every copy replays in
   full, all copies hold the same streams, these are the streams of the agenda, and no address is ever
-  written with two contents, also with two workers and crashes.
-* **P3 (Part B).** For at least one of these systems two copies of one run hold the same events in
-  different orders.
+  written with two contents, also with two workers and crashes. For at least one of these systems two
+  copies of one run hold the same events in different orders.
 * **P4 (Part B, the other systems).** `prime-witnesses`: every judgment replays on every copy, the
   copies of one run agree, and the stream of `goldbach` differs between runs. `snapshot` and
   `direct`: every judgment replays on the copy of the writer of `merge`, and of `passage` for
   `direct`; in some run a judgment fails on another copy. `snapshot-named`: every judgment replays on
   every copy.
-* **P5 (withdrawals).** `withdrawal-absence`: six sequences of steps, four of which admit both; for
-  these there is no Valid order. `withdrawal-merge`: in every sequence exactly one of `p` and `q` is
-  admitted, the one that the first event of `teller` names, and every linear extension of the reads
-  is Valid.
-* **P6 (changes of versions).** `change-foreign`: some final sets hold an act of `a` and an act of `b`,
-  each under version 1 with the other's authority read; these and only these have no Valid order.
-  `change-own`: every linear extension of the reads is Valid for every final set.
-* **P7 (two writers of a merge).** With two workers for `teller` some sequence writes two contents at
-  one address of `teller`. With two workers for `p` none does.
-* **P8 (Part C).** For every final set of the four systems, a Valid order that keeps reads before
-  their readers exists if and only if → is acyclic.
+* **P5 (Part C).** `change-foreign`: some final sets hold an act of `a` and an act of `b`, each under
+  version 1 with the other's authority read; these and only these have no Valid order. `change-own`: every
+  linear extension of the reads is Valid for every final set.
+* **P6 (Part D, no specification for the account).** `withdrawal-open` and `withdrawal-latest`: six sequences
+  of steps, four of which admit both withdrawals. In `withdrawal-open` every order of the events is Valid; in
+  `withdrawal-latest` none is when both are admitted.
+* **P7 (Part D, the three specifications).** Every linear extension of the reads is Valid in all of them.
+  * `withdrawal-account`: in every sequence exactly one of `p` and `q` is admitted, the one that the first
+    event of `account` names.
+  * `withdrawal-agreement`: with both claiming, `p` alone in every sequence; with only `q` claiming, `q`
+    alone; with a silent `claim_q`, nothing: the withdrawals stay Pending.
+  * `withdrawal-compensation`: a compensation is recorded in exactly the sequences that admit both
+    withdrawals, always for `q`, so every final set leaves one withdrawal that counts.
+* **P8 (Corollary 13).** With two workers for `account` some sequence writes two contents at one address of
+  `account`. With two workers for every lineage of `withdrawal-agreement` none does.
+* **P9 (Lemma 12, Parts C and D).** For every final set a Valid order that keeps reads before their
+  readers exists if and only if → is acyclic.
 
-P1 and P8 test Lemma 12, P2, P3 and P6 Theorem W, P4 its condition on the criterion of a merge, P7
-Corollary 13 and P5 with P6 Counterexample 7. The theorem is proved in the paper; the study tests that
-the program satisfies its conditions and that each condition is needed where the paper says so.
+The statements are proved in the paper. The study tests that the program satisfies their conditions, that each
+condition is needed where the paper says so, and that the three specifications of the account behave as
+described.
 
 ## 6. What the study does not show
 
@@ -166,20 +195,15 @@ time.
 
 ## Changes
 
-* **31 December 2026, before any run of Part C.** A fifth system, `systems/withdrawal-agreement`, and
-  prediction P9. Reason: two abstractions that want one resource need no single writer if both are
-  known and each first records what it wants. Each then waits for both entries and applies one rule to
-  them, so the decision is determined by its inputs. Corollary 13 states this as its last part: *if the
-  contenders for a resource are known and each records a claim or a pass, a fixed rule over these
-  entries is a determinate lineage; it needs no agreement protocol, and its price is the wait for the
-  slowest entry.*
-  * The system: `claim_p` and `claim_q` record one entry each, `{"wants": true}` or `{"wants": false}`; `p`
-    and `q` wait for both entries, and the first HOLDS = 1 of those that want, in the order p, q, are
-    admitted. All four lineages are determinate, so every one of them may have two workers.
-  * **P9.** With both wanting, in every sequence of steps `p` alone is admitted; with only `q` wanting, `q`
-    alone; no address receives two contents with two workers for every lineage; every linear extension
-    of the reads is Valid. If `claim_q` never records its entry, nothing is admitted: the withdrawal of
-    `p` stays Pending.
+* **31 December 2026, before any run of Parts C and D: two levels.** The registered text treated two
+  withdrawals from one account as a counterexample to a common order of the record. A resource is
+  not a primitive of the calculus, and its rule belongs to the system. The statements are therefore divided:
+  Proposition 20 says what the calculus gives on copies without any condition on a resource, once an
+  event names its reads; Lemma 12 says when judgments of the latest state look like judgments over one
+  store; and the account is specified in three ways, with compensation as the third. New systems:
+  `withdrawal-open`, `withdrawal-agreement` and `withdrawal-compensation`; `withdrawal-absence` is now
+  `withdrawal-latest` and `withdrawal-merge` is `withdrawal-account`. New predictions: P2, the second half of P6,
+  and P7 for the agreement and the compensation; the others are the registered ones under new numbers.
 * **31 December 2026, after a first trial of `copies.py`** (one seed per system, no result kept). The list
-  of possible transfers is updated after each step instead of being computed again, because
-  `split-witness-full` with its 80 copies took ten minutes. The set of schedules is the same.
+  of possible transfers is updated after each step instead of being computed again, and
+  `split-witness-full`, which needs 80 copies, has 3 runs instead of 40, because one run takes minutes.
