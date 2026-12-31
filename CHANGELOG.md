@@ -8,7 +8,7 @@ unchanged. The entries of earlier versions keep the version of the paper they ci
 
 | Version | Date | In short | DOI |
 |---|---|---|---|
-| 0.1.7 | 2026-12-31 | the registered studies X32 (records kept in copies that lag; one account specified in three ways) and X33 (replay from separate logs) of version 8 | assigned on publication |
+| 0.1.7 | 2026-12-31 | the registered studies X32 (records kept in copies that lag; one account specified in three ways) and X33 (replay from separate logs) of version 8; the reuse of a computation and two inspections under changing criteria | assigned on publication |
 | 0.1.6 | 2026-12-24 | the registered studies X3 (a lineage of successors), X18 (the authority over a criterion) and X22 (its spectral reading); X4 (order evidence) registered here and moved to OEE Blockchain; the documentation reorganized, links to other repositories only in `docs/map.md` | [10.5281/zenodo.25642724](https://doi.org/10.5281/zenodo.25642724) |
 | 0.1.5 | 2026-12-23 | the registered studies X1 (inheritance) and X2 (synchronized passage) of §6.9 of version 7 | [10.5281/zenodo.25577484](https://doi.org/10.5281/zenodo.25577484) |
 | 0.1.4 | 2026-12-15 | external services (language models, a GPU solver, quantum processors); the language reference; the map of the work; CC BY 4.0 for records and results | [10.5281/zenodo.25256193](https://doi.org/10.5281/zenodo.25256193) |
@@ -17,46 +17,16 @@ unchanged. The entries of earlier versions keep the version of the paper they ci
 | 0.1.1 | 2026-11-26 | the tenth example `agent`; seven experiments on control as interacting relations; workers adopt carried abstractions | [10.5281/zenodo.24563789](https://doi.org/10.5281/zenodo.24563789) |
 | 0.1.0 | 2026-11-21 | Z₀ with Axiom 0 and τ_root, replay under R2, nine examples, eight defective mechanisms | [10.5281/zenodo.24416120](https://doi.org/10.5281/zenodo.24416120) |
 
-## Unreleased
-
-* **Contextual reuse in S1.** [Paired payments and finite checks](experiments/contextual-reuse/README.md)
-  accompany Remark A, Proposition B′ and the record corollary in §5.4. The
-  inspection study illustrates a sufficient summary that cannot update itself.
-
-* **Inspection under three successive criteria.** The [extension](experiments/inspection-evolution/README.md)
-  checks the coarsest partitions, the limits of reusing a pattern and a historical
-  replay control. This is a worked example for §8.7 with its own data.
-* **Scope and reproduction.** Separate the reads required for a judgment from those
-  for regeneration. Distinguish bindings from the combined horizon and admissions
-  from attempts. Refresh the constructs index. Compare X18 generated files in the
-  checkout’s line-ending convention while retaining the byte comparison.
-
-* **Companion to the v8_6 working revision.** The [scope guide](docs/calculus.md)
-  locates the core rule, the hypotheses of the system results and the application designs.
-  [Inspection](examples/inspection/DESIGN.md) tests a projection at 16 cuts and 69 ordered
-  prefixes. Finite controls cover W(a), Counterexample 7, Lemma 12 and Corollary 12.
-* **Replay and ordering.** X32 distinguishes the two replay modes on receiving copies,
-  the check at an address and the reference payload comparison. X33 uses the criterion
-  recovered from the strictly preceding log and checks its address separately. A declaration
-  carried by the target is excluded from both neighbors. No executable code in Z₀ changes.
-* **Projection example.** The [supplement to X1](examples/inheritance/witness/PROJECTION.md)
-  separates equal readings from the addresses that supplied them. The X32 notes specify the
-  scope of content agreement and historical replay. The registered hypotheses and input populations are unchanged.
-* **X33 measurement correction.** The displaced-cut control now reports 1,090 false verdicts,
-  810 true verdicts and 14 evaluation failures separately. The five registered predictions
-  retain their original interpretation. Scoped comparison counts now accompany corpus totals.
-  See the [dated correction](experiments/separate-logs/DESIGN.md#changes).
-
 ## 0.1.7 (2026-12-31)
 
-The repository follows version 8 of the base paper, which gained §5.7 (records kept in copies) and
-Corollary 12 (§6.9). No specification, address or record of an earlier version changes, and neither does
-Z₀.
+The repository follows version 8 of the base paper, which gained §5.7 (records kept in copies),
+Corollary 12 (§6.9), the reuse of a computation (§5.4) and the two inspections (§8.7). No specification, address or record of an earlier version changes, and neither does
+the code of Z₀.
 
 * **Study X32, delay is latency** ([README](experiments/delay/README.md)). Every abstraction works on a store of its
   own with the unchanged Z₀; events travel between the stores with random delays, and no insert is
   conditional between two workers. In 323 runs of nine determinate systems, with up to two workers for a
-  lineage and crashes, all copies end with the streams of one shared store (Theorem W). Every admission of all
+  lineage and crashes, all copies end with the streams of one shared store (Theorem W). Every judgment of all
   483 runs replays on its reads (Proposition 20). Eleven small systems are followed through every sequence of steps:
   a change of versions from another stream (Counterexample 7), the replacement of a worker without any agreement (Corollary 13), and one
   account that the system keeps by an abstraction, by a rule over recorded claims, or by compensation. The
@@ -65,8 +35,26 @@ Z₀.
   admission whose criterion reads no order between logs is judged again from its declared logs, joined without regard to
   the original order (Corollary 12). Three small systems give the least numbers of comparisons behind "Equality in the
   reduct" (§4.3.4) and "A rule as governance or as data" (§4.2.7).
-* **Documentation.** `docs/distribution.md` says what a record kept only in copies needs from a store and from a
-  specification, and what belongs to the system; the glossary has the terms of §5.7. The DOI of 0.1.6 is recorded.
+* **X33, a corrected count.** The control that moves a cut by one event counted a failed evaluation as a changed
+  verdict. Of 1,914 moves, 1,090 change the verdict, 810 keep it and 14 cannot be evaluated; the first count was 1,104. The
+  five predictions hold as before. The driver also takes the criterion from the log of declarations and compares its
+  address with the recorded one. The [design](experiments/separate-logs/DESIGN.md#changes) records the correction, and commit `3716f38` keeps the
+  first results.
+* **X32, two modes of replay on a copy.** The study reports judgment replay and full replay separately. In
+  `snapshot-named` every judgment replays on every copy, but the ontology counts the reports it finds, so the full
+  replay fails on some copy in each of the 40 runs. No result changes.
+* **Contextual reuse** ([README](experiments/contextual-reuse/README.md)). Finite checks and paired payment runs for §5.4: when a key
+  suffices, when a changed computation preserves every observation (Proposition 21), and what the record keeps of it
+  (Corollary 14).
+* **Two inspections** ([design](examples/inspection/DESIGN.md), [extension](experiments/inspection-evolution/README.md)). A release decided from two
+  reports, under three successive criteria: five classes of report histories suffice for each criterion, seven for the first
+  two together and eight for all three (§8.7). [Two equal readings](examples/inheritance/witness/PROJECTION.md) illustrate §4.3.4.
+* **Writing without agreement** (Corollary 15). `tests/test_admission_scope.py` checks it on 343 small systems over
+  every schedule of two workers; X32 is its larger execution. The same file checks Theorem W(a), Counterexample 7, Lemma 12 and Corollary 12 independently of the drivers.
+* **Documentation.** [`docs/calculus.md`](docs/calculus.md) says where the calculus ends and an application begins. `docs/distribution.md` says
+  what a record kept only in copies needs from a store and from a specification, and what belongs to the system. The
+  terms follow version 8 of the paper: the event horizon holds every event of the declared lineages, and an invocation
+  selects its view from it. The DOIs of 0.1.6 and of OEE Evolutive Consensus 0.1.0 are recorded.
 
 ## 0.1.6 (2026-12-24)
 

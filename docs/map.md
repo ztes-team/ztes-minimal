@@ -77,9 +77,8 @@ The companion paper [*Observable, Governable, Cooperative*](https://doi.org/10.5
 Section and table numbers for that paper refer to the [16 December 2026 version](https://doi.org/10.5281/zenodo.25294589).
 The ontology paper, *An Ontology of History and Creation for Evolutionary AI Systems*, is in
 preparation; its Table 2 draws on the registered studies of ZTES Minimal and on the order-evidence
-study. The blockchain paper, *Minimal Evidence of Event Order for Deterministic Agents under Evolving
-Rules* (up to version 1.27 *Deterministic Admission and Minimal Evidence of Event Order for M2M
-Payments on Blockchains with Evolving Rules*), is in preparation.
+study. The blockchain paper, *Event Order and the Cost of Auditing Decisions under Evolving
+Rules* (called *Minimal Evidence of Event Order* in earlier versions), is in preparation.
 
 ## Repositories
 
@@ -88,8 +87,8 @@ Payments on Blockchains with Evolving Rules*), is in preparation.
 | [ZTES Minimal](https://github.com/ztes-team/ztes-minimal) | the substrate: Z₀, the record, R1 and R2; the examples, experiments and registered studies of the base paper |
 | [OEE Heuristic Agents](https://github.com/ztes-team/oee-heuristic-agents) | heuristic systems and the experiments of the companion paper, on ZTES Minimal at a pinned revision |
 | [OEE History and Creation](https://github.com/ztes-team/oee-history-creation) | Seobe, the executable instance of the ontology paper, with the patterns and their studies; called `seobe` until December 2026 |
-| [OEE Evolutive Consensus](https://github.com/ztes-team/oee-evolutive-consensus) | the supplement of the FUEE paper: every claim of the paper with its evidence, the registered studies X5–X14, and X15–X17 and X19–X21 beyond it, which the base paper cites (§5.6, §8.9); on ZTES Minimal at a pinned revision |
-| [OEE Blockchain](https://github.com/ztes-team/oee-blockchain) | the supplement of the blockchain paper: the order-evidence study (X4, registered in ZTES Minimal) with copies of the systems it executes, the finite checks of the paper, a debit under a changing rule, the verification on Hyperledger Fabric (X23), purpose limitation (X24) and disclosure on Fabric (X25) |
+| [OEE Evolutive Consensus](https://github.com/ztes-team/oee-evolutive-consensus) | the supplement of the FUEE paper: every claim of the paper with its evidence, the registered studies X5–X14, and X15–X17 and X19–X21 beyond it, which the base paper cites (§5.6, §8.9); on ZTES Minimal at a pinned revision; release 0.1.0, https://doi.org/10.5281/zenodo.25642899 |
+| [OEE Blockchain](https://github.com/ztes-team/oee-blockchain) | the supplement of the blockchain paper: the order-evidence study (X4, registered in ZTES Minimal) with copies of the systems it executes, the finite checks of the paper, a debit under a changing rule, the verification on Hyperledger Fabric (X23, X25, X28), purpose limitation (X24), and executions on ZTES of consent, a settlement, changing terms and the horizons of a partner and an auditor (X29–X31, X34) |
 
 `ztes-minimal` is the only repository named after the substrate; every application of the calculus
 is named `oee-<domain>`. A renamed repository keeps its old address as a redirect. This page holds

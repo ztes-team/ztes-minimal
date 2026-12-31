@@ -4,11 +4,6 @@
     "ordered_pairs": 36,
     "same_admission_different_extension": 2
   },
-  "remark_A": {
-    "factorable": 462,
-    "not_factorable": 834,
-    "wrong_tables_on_good_keys": 2526
-  },
   "payment": {
     "all_steps_equal": true,
     "bad_verdict_cache_steps": [
@@ -197,5 +192,10 @@
       "indexed": 3
     },
     "schedule": "TORFTORFTOTRFOTO"
+  },
+  "remark_A": {
+    "factorable": 462,
+    "not_factorable": 834,
+    "wrong_tables_on_good_keys": 2526
   }
 }

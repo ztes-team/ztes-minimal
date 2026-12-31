@@ -150,7 +150,28 @@ multiple machines or process termination by the operating system.
 
 The [X32 driver](../experiments/delay/run.py) simulates delayed delivery in a single process.
 Workers use local Z₀ stores, and their receipt orders can differ. This setup is an experiment
-outside the two configuration modes.
+outside the two configuration modes. Nobody decides one order of the whole record.
+
+### What the store, the specification and the system provide
+
+* **The store.** An address (lineage, position in the lineage) keeps one record. The events of one stream arrive in
+  their order, and every event that a worker needs arrives sooner or later. No conditional insert between two
+  abstractions and no consensus protocol is needed.
+* **The specification.** An ontology that waits for its complete horizon needs nothing more. Its lineage is the same
+  under every delay, and two workers write the same record at the same address (Corollary 15). An abstraction that reads
+  the latest state names what it has read, in its ontology as well as in its criterion, and writes a stream of its own. An
+  abstraction adopts a change of its rules in an event of its own.
+* **The system.** A resource, such as an account, is not a primitive of the calculus. It is an abstraction, and its state
+  is a function of its stream. Whether two correct admissions together break a rule of the system, and whether the system waits,
+  agrees by a rule or compensates, is written in specifications
+  ([three of them](../experiments/delay/README.md#the-rule-of-a-system-one-account-three-specifications)).
+* **Replacing a worker.** A worker that takes over writes a second stream and reads the first (Corollary 13). Nobody has to
+  establish whether the first worker has stopped. If both have acted and the system does not accept that, a
+  [compensation](../experiments/delay/systems/withdrawal-successor/DESIGN.md) corrects it, and the record keeps all the events.
+* **State and its synchronization.** The basic model has no state that a protocol would synchronize. A state is a function
+  of the recorded context, and an admitted event is never overwritten. Paxos and Raft synchronize the replicas of a state and may
+  replace tentative data before a decision. A system can specify them, with an event for each step. It needs that only if it
+  demands one irrevocable choice for an effect outside the record that cannot be compensated.
 
 ### Local tests and retained writes
 
@@ -160,11 +181,16 @@ each stream is fixed. The relative order of two streams may vary. A local test r
 bindings, selected inputs and evidence to be available. S itself may have gaps in the dependencies
 of other entries. Local success produces a proposal.
 
-Under W1 the store retains one complete winning record per occupied address. Only retained first
-writes enter D. The logical address (α, k) names the k-th occurrence of the persistent lineage α
-across version changes. Storage positions and predecessor links may depend on the local order.
-The experiment compares proposals and local histories without implementing a shared choice of
-the complete winning record.
+Under W1 each occupied address keeps one complete record. Only first writes enter D. The logical
+address (α, k) names the k-th occurrence of the persistent lineage α across version changes.
+Storage positions and predecessor links may depend on the local order.
+
+**Writing without agreement (Corollary 15).** For a determinate lineage W1 needs no choice between the workers.
+The address is the key of the invocation, and the record holds the address, the content and the applicable versions. All
+successful proposals at one address are then the same record, so a plain write suffices and a repeated write changes nothing.
+Read lengths travel with the record as evidence. If they, or a free invocation key, were part of the record, two equal
+contents could give two records, and the store would have to keep one of them with its evidence. X32 has the first form: its
+workers never test whether an address is taken by another copy.
 
 **Proposition 20.** For a finite set of retained events closed under reads, one can construct a
 single execution after C* in any order that respects those reads, subject to the following conditions.
@@ -242,8 +268,8 @@ when **both distinct withdrawals** p and q are recorded. It reverses the withdra
 For the stream-agreement conclusion of Corollary 13(iii), both the conflict test and the
 compensation content must depend only on the fixed addresses, named contents, applicable versions
 and other inputs fixed across the compared runs. A rule that reads a variable invocation key
-can distinguish histories whose named streams agree. The simulation establishes no general
-consensus guarantee.
+can distinguish histories whose named streams agree. The section uses no consensus
+protocol and gives none.
 
 ## Limits of the shared-store modes
 

@@ -2,7 +2,7 @@
 
 The [core calculus](../docs/calculus.md) supplies a common local admission rule.
 Each design below supplies the additional relations, inputs and criteria for its domain.
-Section numbers refer to the v8_6 working revision of *A Calculus of Execution for Interacting Binary Relations*.
+Section numbers refer to version 8 of the base paper, *A Calculus of Execution for Interacting Binary Relations*.
 
 * **Worked examples** in [reading order](#reading-order). The original ten retain their
   plans and archived results. The supplementary `inspection` model illustrates §8.7 on

@@ -17,7 +17,7 @@ python -m pytest -q tests/test_contextual_reuse.py
 
 The tests compare each generated JSON value with its archived counterpart. Run
 each driver as a separate process. Python 3.12 and the project dependencies are
-sufficient. These checks belong to the manuscript companion, outside X1–X33.
+sufficient. These checks accompany §5.4 of the base paper and are outside the registered series X1–X33.
 
 ## What the checks establish
 
@@ -25,7 +25,7 @@ sufficient. These checks belong to the manuscript companion, outside X1–X33.
   It enumerates 1,296 key and target pairs, including 462 with a unique table on
   attained keys. It compares the two tagged outcomes and Pending under each of
   four criteria on two contents. All 36 ordered comparisons satisfy the record
-  criterion. Ten have equal records with different full observations. In two,
+  criterion of Corollary 14. Ten have equal records with different full observations. In two,
   equal append bits conceal distinct records. These are comparisons at the
   admission interface, not competing outputs of a deterministic invocation.
 * The same driver pairs two runs of [payment](../../examples/payment) after
@@ -46,7 +46,7 @@ sufficient. These checks belong to the manuscript companion, outside X1–X33.
   preserve all ports. Another 11,664 agree at the terminal port despite a
   failed equation. Each local equation has a witness where it alone fails
   and the terminal result changes. The enumeration illustrates the sufficient
-  conditions of Proposition B′. Its proof is independent of these finite counts.
+  conditions of Proposition 21. Its proof is independent of these finite counts.
 * [run.py](run.py) with `--inspection` reproduces [results.json](results.json).
   The inspection field includes a fixed-history key that fails after an update.
   Omitting the flag skips that field. The driver counts graph checks by profiling
@@ -107,5 +107,5 @@ intersection is an observed equality for this fixture. No independence axiom is 
 - [Payment rules and plan checking](../../examples/computability/structural-memoization/thread/governed/lib.py)
 - [Existing thread tests](../../tests/test_structural_memoization_thread.py)
 
-In OEE v8_6 see Axiom 0 and S1, Definitions 6, 10–12b and Proposition 14.
+In version 8 of the base paper see Axiom 0 and S1, Definitions 6 and 10–12b, Propositions 14 and 21 and Corollary 14.
 The study is a supplementary comparison. It does not claim a new benchmark identifier.

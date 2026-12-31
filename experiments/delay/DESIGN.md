@@ -233,7 +233,7 @@ time.
 * **31 December 2026, after the run of the new systems: part (i) of Corollary 13 has the wording of the paper.** The first
   wording said that every admission is determined by its context. For a merge or a boundary event only the judgment
   is; its candidate is recorded. No prediction and no result depends on the wording.
-* **31 December 2026, after the runs, clarification for v8_4.** Section 2 above preserves the
+* **31 December 2026, after the runs, clarification of the statements.** Section 2 above preserves the
   registered statements. For the current hypotheses use §5.7 of the paper and the
   [study report](README.md). The comparison of streams with the reference uses payloads.
   The separate conflict check includes versions and carried specifications. The search over
@@ -242,3 +242,6 @@ time.
   Corollary 13 compares compensations for fixed named inputs. In the replacement experiment
   both distinct withdrawals must be recorded to trigger a refund. No prediction, schedule,
   system specification or archived result has changed.
+* **31 December 2026, after the runs: Corollary 15.** The paper now states apart what the runs with two workers for each
+  determinate lineage show: all proposals at one address are the same record, so the workers need no agreement. P3 and
+  P8 test it as registered. No prediction and no result changes.

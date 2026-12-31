@@ -150,13 +150,14 @@ the finite convolution records and check the admitted evidence under a change of
 | `test_every_registered_prediction_holds_in_the_stored_results` (`tests/test_delay.py`) | X32 and X33: the ten and the five predictions hold |
 | [test_inspection.py](../tests/test_inspection.py) | The first release under every interleaving of two report streams. Five joint classes on 69 prefixes and a separate check of 140 full schedules. |
 | [test_inspection_evolution.py](../tests/test_inspection_evolution.py) | Three criteria on the same report family. The joint minima grow from five to seven to eight. A later registration preserves replay of a prior decision. |
-| [test_admission_scope.py](../tests/test_admission_scope.py) | Independent finite checks for W(a), Counterexample 7, Lemma 12 and Corollary 12. Objections are derived from the tested judgments. |
+| [test_admission_scope.py](../tests/test_admission_scope.py) | Independent finite checks for W(a), Corollary 15, Counterexample 7, Lemma 12 and Corollary 12. Objections are derived from the tested judgments. |
 | `test_x32_replay_modes_on_receiving_copies` | Distinguish positive judgment replay from failure of full replay on a receiving prefix. |
 | `test_x33_self_amendment_uses_the_prior_version_and_excludes_the_target` | Select the strictly preceding criterion, exclude self-amendment from neighbors and compare the recorded reference independently. |
 | `test_a_delay_changes_no_determinate_stream` | X32 compares payload streams without profile and checks conflicts at one address separately. |
 | `test_a_judgment_of_the_latest_state_replays_on_its_reads_and_not_on_every_copy` | X32, recorded judgment versus the latest visible state |
 | `test_the_rule_of_an_account_is_specified_and_not_given` | X32: two correct withdrawals can break the rule of an account; an abstraction for the account, a rule over claims or a compensation keeps it |
 | `test_a_change_of_versions_belongs_to_the_stream_it_governs` | X32, Counterexample 7 and its repair |
+| `test_workers_of_a_determinate_lineage_write_the_same_record` | X32, Corollary 15: a plain write suffices with two workers for each determinate lineage, and does not for a lineage that is not determinate |
 | `test_a_worker_is_replaced_without_agreement` | X32, a distinct successor lineage and compensation for two distinct withdrawals |
 | [test_projection.py](../tests/test_projection.py) | On the two witness histories, the last value determines the verdict. Recovering the source address requires further evidence. |
 | `test_an_admission_replays_from_separate_logs` | X33, Corollary 12 on the record of `agent`, and the counts of §§4.2.7 and 4.3.4 |

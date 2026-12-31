@@ -97,7 +97,8 @@ The KPI of `tsp` retains the label `tour_not_yet`. Read that counter as Pending.
 | distributed record (Definition 15) | address (β, j) belongs to the persistent lineage β. Position `n` and predecessor link belong to a local record | `experiments/delay/copies.py` |
 | copy U and local sequence S | U gives prefixes per stream. S is the ordered local input of a particular attempt | `Copy` uses a local store and Z₀ |
 | reads V(e) and named selection (Proposition 20) | a named read binds a cut before evaluation. For generation, the realization must also preserve its selection | `Message.reads` and the `snapshot-named` control illustrate the distinction |
-| Theorem W | stable maps yield agreement on named content and versions under the stated hypotheses. W1 separately requires retaining the complete winning record | [Local tests and retained writes](distribution.md#local-tests-and-retained-writes) |
+| Theorem W | stable maps yield agreement on named content and versions under the stated hypotheses. W1 also asks for one complete record at an address | [Local tests and retained writes](distribution.md#local-tests-and-retained-writes) |
+| writing without agreement (Corollary 15) | the workers of a determinate lineage write the same record at one address, so a plain write suffices. The reads are evidence that travels with the record | `content` and `Message.reads` in `experiments/delay/copies.py` |
 | objection and precedence (Lemma 12) | an earlier objection defeats version applicability or criterion acceptance. Sufficiency needs the joint hypothesis, including constructor equality | `Set.relation` in `experiments/delay/order.py` |
 | account policies | `withdrawal-account`, `withdrawal-agreement`, `withdrawal-compensation` | `experiments/delay/systems` |
 | replacement on a fresh lineage (Corollary 13) | `account_2` of `withdrawal-successor`. Compensation follows admission of both distinct withdrawals | [X32](../experiments/delay/README.md) |

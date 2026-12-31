@@ -99,7 +99,7 @@ conditions and counts what the evidence costs.
   controls, Part C targets and predictions P1–P5 are unchanged. Commit
   `3716f38b3ccc9ca3b2527c787b91203ccb19ebf5` preserves the original driver, results and checksums.
   The [study report](README.md) describes the correction and distinguishes the comparison targets.
-* **31 December 2026, after the runs, verification for v8_4.** The driver now selects the
+* **31 December 2026, after the runs, the criterion taken from the log.** The driver now selects the
   criterion directly from the declaration log and checks its address separately against the
   recorded reference. It requires a strictly earlier declaration and excludes declarations
   carried by the target itself from its adjacent-entry certificate. The original positions

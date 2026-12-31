@@ -60,6 +60,16 @@ def test_a_judgment_of_the_latest_state_replays_on_its_reads_and_not_on_every_co
     assert all(not r["copies with a judgment that fails"] and r["copies that fail the full replay"] for r in named)
 
 
+def test_workers_of_a_determinate_lineage_write_the_same_record():
+    """Corollary 15: no insert is conditional between the workers, and no address receives two records."""
+    archived = stored("delay", "copies.json")
+    determinate = [r for system in archived.values() if system["group"] == "determinate" for r in system["runs"]]
+    assert sum(r["workers"] == 2 for r in determinate) == 160
+    assert not any(r["two contents"] for r in determinate)
+    assert x32.small("withdrawal-agreement", workers=2)["sequences with two contents"] == 0
+    assert x32.two_accounts()["two contents at"] == ["account"]          # (W2): this lineage is not determinate
+
+
 def test_x32_replay_modes_on_receiving_copies():
     archived = stored("delay", "copies.json")
     def failures(rows):

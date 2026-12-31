@@ -1,6 +1,6 @@
 # Experiments E1–E7 and registered studies X1–X3, X18, X22, X32 and X33
 
-The [inspection extension](inspection-evolution/README.md) accompanies §8.7 of v8_6.
+The [inspection extension](inspection-evolution/README.md) accompanies §8.7 of the base paper.
 It is a separate worked example. Its 69 prefixes per rule and its retrospective
 control lie outside the populations of the registered studies.
 

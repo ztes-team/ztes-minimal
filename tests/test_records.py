@@ -54,7 +54,7 @@ PINNED = {                      # example: (events, digest of the record)
     "gpu-tour":          (13, "fb626f5da7b5e8e2"),   # added after 0.1.3: a GPU routing solver as an external service, the CPU stand-in (untimed since 15 Dec 2026)
     "quantum-sat-core":  (37, "94df45e8a7927f80"),   # added after 0.1.3: a located call at each stall of WalkSAT, the seeded simulator
     "quantum-sat-scale": (18, "6804e3c2173742e4"),   # added after 0.1.3: four instances of 10 to 16 variables, two batches of the seeded simulator
-    "inspection":     (14,  "d4a862b6fdc67ffb"),   # v8_4 companion, reference agenda
+    "inspection":     (14,  "d4a862b6fdc67ffb"),   # added in 0.1.7: two inspection reports and one release (§8.7)
     "sqrt2":           (16,  "2ac1e04d3a666ca2"),
     "tsp":             (468, "2f197520f400df1c"),
     "tsp-bnb":         (71,  "0ac6d3fa72f98c17"),

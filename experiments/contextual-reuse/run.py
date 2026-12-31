@@ -241,7 +241,7 @@ def negative_controls():
 def inspectors():
     path = ROOT / "experiments" / "inspection-evolution" / "run.py"
     if not path.exists():
-        raise SystemExit("Missing inspection-evolution in the v8_6 companion tree")
+        raise SystemExit("Missing experiments/inspection-evolution")
     ex = module(path, "local_inspectors")
     S = ex.inspection()
     coord = [(i, j) for i in range(4) for j in range(4)]

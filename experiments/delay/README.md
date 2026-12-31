@@ -18,14 +18,16 @@ python experiments/delay/run.py --fast     # reduced sample, all predictions, no
 
 Axiom 0 applies to a worker's ordered local prefix. A received message carries an address,
 content, version references, any carried specifications and the read lengths. A receiving copy
-records the message at its next local position. The workers share no store. No step chooses one
-complete proposal for all workers at an address, as would be required to implement (W1).
+records the message at its next local position. The workers share no store, and no insert is
+conditional between two of them. Address, content, versions and carried specifications form the record; the read lengths
+travel with it as evidence. For a determinate lineage all proposals at one address are then the same record
+(Corollary 15), so no step has to choose between them.
 
 **Three comparisons.** In the 323 runs of nine determinate systems, all final copies agreed
 with the reference execution on the payload streams compared by `streams` (excluding `profile`).
 In 239 runs, two copies differed in the order of events. The separate conflict check
 `content` compared local writes at each address on payload, both version references and
-carried specifications. It found no discrepancy in these 323 runs. Read lengths can differ.
+carried specifications. It found no discrepancy in these 323 runs, 160 of them with two workers for each determinate lineage. Read lengths can differ.
 The third check took one representative per address from the first final copy of each run.
 Across all 483 runs, all 41,934 representatives passed the version and criterion checks on the
 recorded reads.
@@ -80,9 +82,9 @@ both judgments. Axiom 0 supplies the admission rule. The example supplies the ac
 | (2) both contenders record a claim or a pass; one rule over both entries | [`withdrawal-agreement`](systems/withdrawal-agreement/DESIGN.md) | 132 | always the same withdrawal, also with two workers for every lineage | the wait for the slower entry; if it never comes, nothing is admitted ([`silent`](systems/withdrawal-agreement-silent/DESIGN.md)); a [pass](systems/withdrawal-agreement-pass/DESIGN.md) lets the other through |
 | (3) both are admitted and one is compensated | [`withdrawal-compensation`](systems/withdrawal-compensation/DESIGN.md) | 108 | a compensation in exactly the 104 sequences that admit both, always the same one | the rule is broken until the compensation |
 
-**Replacing a worker (Corollary 13).** [`withdrawal-successor`](systems/withdrawal-successor/DESIGN.md)
+**Replacing a worker needs no agreement (Corollary 13).** [`withdrawal-successor`](systems/withdrawal-successor/DESIGN.md)
 gives `account_2` a separate lineage while `account_1` may still write. No address received two
-contents in the search over 93,158 states. Every read-respecting order of each final set passed
+contents in the search over 93,158 states, and nobody established whether `account_1` had stopped. Every read-respecting order of each final set passed
 the local index, version and criterion checks. Of the **34 distinct final sets**, both accounts
 selected the same request in 15, different requests in 16, and only `account_1` selected a request
 in three. A compensation occurred exactly when both distinct withdrawals `p` and `q` were

@@ -23,7 +23,7 @@ quiet = lambda *_: None
 
 
 def content(m):
-    """Compare payloads, both version references and carried specifications. Read evidence is omitted here."""
+    """What a write puts at an address: the payload, the versions and carried specifications. The reads are evidence, not part of the record."""
     return types.canon([m.payload, m.ontology, m.criterion, m.carries])
 
 

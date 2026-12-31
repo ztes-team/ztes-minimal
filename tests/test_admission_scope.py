@@ -26,6 +26,52 @@ def test_w_agreement_at_one_address():
     assert (total, stable) == (81, 11)
 
 
+def _writes(first, second, evidence=False):
+    """Every record that two workers of one lineage can write at the addresses 1 and 2, over all schedules.
+
+    A foreign stream has two entries. A worker holds a prefix of it, of length x, and the entries of its own
+    lineage that it wrote or received. first[x] and second[y][x] give the next content or None, where y is the
+    first entry of the lineage. A worker writes without a test whether the address is taken. With `evidence`
+    the record also holds x.
+    """
+    start = ((0, ()), (0, ()))
+    seen, todo, written = {start}, [start], {1: set(), 2: set()}
+    while todo:
+        state = todo.pop()
+        for w in (0, 1):
+            (x, own), (_, other) = state[w], state[1 - w]
+            steps = [(x + 1, own)] if x < 2 else []
+            if len(own) < len(other):
+                steps.append((x, own + (other[len(own)],)))              # the next record of the other worker
+            if len(own) < 2:
+                content = (second[own[0]] if own else first)[x]
+                if content is not None:
+                    written[len(own) + 1].add((content, x) if evidence else content)
+                    steps.append((x, own + (content,)))
+            for mine in steps:
+                new = (mine, state[1]) if w == 0 else (state[0], mine)
+                if new not in seen:
+                    seen.add(new)
+                    todo.append(new)
+    return written
+
+
+def test_corollary_15_a_plain_write_suffices_for_stable_maps():
+    """Two workers of one determinate lineage never test an address, and each address gets one record."""
+    tables = list(product((None, 0, 1), repeat=3))
+    stable = [t for t in tables if all(a is None or a == b for a, b in zip(t, t[1:]))]
+    assert len(stable) == 7
+    two_with_evidence = 0
+    for first, *second in product(stable, repeat=3):
+        assert all(len(records) <= 1 for records in _writes(first, second).values())
+        two_with_evidence += any(len(records) > 1 for records in _writes(first, second, evidence=True).values())
+    assert two_with_evidence > 0                                         # the reads must stay outside the record
+    # Without stability the first address gets two records exactly if the map takes two values.
+    nothing = [(None,) * 3] * 2
+    conflicts = [t for t in tables if len(_writes(t, nothing)[1]) > 1]
+    assert conflicts == [t for t in tables if {0, 1} <= set(t)] and len(conflicts) == 12
+
+
 def test_counterexample_7_has_no_order_preserving_both_versions():
     """Enumerate orders of four events, independently of worker schedules."""
     reads = [('g2', 'a'), ('g1', 'b')]

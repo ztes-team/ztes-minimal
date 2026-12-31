@@ -1,4 +1,4 @@
-"""Finite diagnostic for the local equations of Proposition B′.
+"""Finite diagnostic for the local equations of Proposition 21.
 Standard-library only, Python 3.12. No repository required.
 """
 from collections import Counter
