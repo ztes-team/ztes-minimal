@@ -248,7 +248,7 @@ purpose: it shows the ideas of the paper, not every case.
 
 * **The base paper** [2]: *A Calculus of Execution for Interacting Binary Relations* (Škarić,
   Ivanović, M. Radenković, Prokhorov, Labus, B. Radenković), version 8 of the preprint on Zenodo
-  (all versions: https://doi.org/10.5281/zenodo.20474341). It defines the calculus; its Section 8 and Table 8
+  (https://doi.org/10.5281/zenodo.25839099). It defines the calculus; its Section 8 and Table 8
   describe the worked examples. Every section, theorem, corollary and table number in this
   repository refers to this version, whose labels from version 7 are unchanged.
 * **The companion paper** [4], [*Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus*](https://doi.org/10.5281/zenodo.25294588),
@@ -360,7 +360,7 @@ ztes.yaml              the configuration, with its defaults
    https://doi.org/10.1090/coll/041
 2. Škarić, M.; Ivanović, A.; Radenković, M.; Prokhorov, S.; Labus, A.; Radenković, B. *A Calculus of
    Execution for Interacting Binary Relations*. Preprint, version 8. Zenodo **2026**.
-   [All versions](https://doi.org/10.5281/zenodo.20474341)
+   https://doi.org/10.5281/zenodo.25839099 · [All versions](https://doi.org/10.5281/zenodo.20474341)
 3. Ivanović, A.; Radenković, M.; Prokhorov, S.; Labus, A.; Radenković, B. Zero Tier Execution
    Substrate for Evolutionary Software Systems. *Systems* **2026**, 14, 547.
    https://doi.org/10.3390/systems14050547

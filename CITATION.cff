@@ -30,6 +30,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25642724"
     description: "Version 0.1.6"
+  - type: doi
+    value: "10.5281/zenodo.25838893"
+    description: "Version 0.1.7"
 license:
   - MIT
   - CC-BY-4.0
@@ -94,7 +97,7 @@ references:
     publisher: {name: "Zenodo"}
     year: 2026
     version: "8"
-    doi: "10.5281/zenodo.20474341"
+    doi: "10.5281/zenodo.25839099"
   - type: generic
     status: preprint
     title: "Observable, Governable, Cooperative: A Taxonomy of Heuristic Knowledge in the OEE Calculus"

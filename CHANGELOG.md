@@ -8,7 +8,7 @@ unchanged. The entries of earlier versions keep the version of the paper they ci
 
 | Version | Date | In short | DOI |
 |---|---|---|---|
-| 0.1.7 | 2026-12-31 | the registered studies X32 (records kept in copies that lag; one account specified in three ways) and X33 (replay from separate logs) of version 8; the reuse of a computation and two inspections under changing criteria | assigned on publication |
+| 0.1.7 | 2026-12-31 | the registered studies X32 (records kept in copies that lag; one account specified in three ways) and X33 (replay from separate logs) of version 8; the reuse of a computation and two inspections under changing criteria | [10.5281/zenodo.25838893](https://doi.org/10.5281/zenodo.25838893) |
 | 0.1.6 | 2026-12-24 | the registered studies X3 (a lineage of successors), X18 (the authority over a criterion) and X22 (its spectral reading); X4 (order evidence) registered here and moved to OEE Blockchain; the documentation reorganized, links to other repositories only in `docs/map.md` | [10.5281/zenodo.25642724](https://doi.org/10.5281/zenodo.25642724) |
 | 0.1.5 | 2026-12-23 | the registered studies X1 (inheritance) and X2 (synchronized passage) of §6.9 of version 7 | [10.5281/zenodo.25577484](https://doi.org/10.5281/zenodo.25577484) |
 | 0.1.4 | 2026-12-15 | external services (language models, a GPU solver, quantum processors); the language reference; the map of the work; CC BY 4.0 for records and results | [10.5281/zenodo.25256193](https://doi.org/10.5281/zenodo.25256193) |
@@ -16,6 +16,11 @@ unchanged. The entries of earlier versions keep the version of the paper they ci
 | 0.1.2 | 2026-11-27 | E7, what a finite record shows about Theorem 4; claims about schedules name fair or tested schedules | [10.5281/zenodo.24608321](https://doi.org/10.5281/zenodo.24608321) |
 | 0.1.1 | 2026-11-26 | the tenth example `agent`; seven experiments on control as interacting relations; workers adopt carried abstractions | [10.5281/zenodo.24563789](https://doi.org/10.5281/zenodo.24563789) |
 | 0.1.0 | 2026-11-21 | Z₀ with Axiom 0 and τ_root, replay under R2, nine examples, eight defective mechanisms | [10.5281/zenodo.24416120](https://doi.org/10.5281/zenodo.24416120) |
+
+## Unreleased
+
+* Version 8 of the base paper is published (https://doi.org/10.5281/zenodo.25839099). The README, `CITATION.cff` and
+  REPRODUCING cite it by its own DOI. The DOI of 0.1.7 is recorded.
 
 ## 0.1.7 (2026-12-31)
 
